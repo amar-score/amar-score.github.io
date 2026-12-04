@@ -1,0 +1,118 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>SCORE PREDICT</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--line:#263650;--text:#eef4ff;--muted:#9aabc4;--accent:#65e6b4}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 80% 0%,#162846 0,transparent 35%),var(--bg);color:var(--text);font:15px system-ui,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:22px 16px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#65e6b4,#3e83d9);display:grid;place-items:center;color:#07111d;font-weight:900;font-size:19px}
+h1{font-size:18px;letter-spacing:1.4px;margin:0}
+.sub{color:var(--muted);font-size:12px;margin-top:3px}
+.pill{border:1px solid #2c4561;color:var(--accent);border-radius:99px;padding:7px 10px;font-size:11px;font-weight:700}
+.hero{padding:22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(140deg,#15243a,#101827 70%);margin-bottom:16px}
+.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:1.6px}
+.hero h2{font-size:25px;line-height:1.2;margin:9px 0}
+.hero p{color:var(--muted);margin:0;font-size:13px;line-height:1.55}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
+.card h3{font-size:15px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+label{font-size:12px;color:var(--muted)}
+input,select{width:100%;border:1px solid #30415b;border-radius:11px;padding:12px;background:#0c1422;color:var(--text);font:inherit}
+.hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}
+button{border:0;border-radius:12px;background:var(--accent);color:#06131a;font-weight:800;padding:14px 17px;font-size:14px;width:100%;margin-top:15px}
+.result{display:none;text-align:center;background:linear-gradient(145deg,#142d32,#111b2b);border-color:#2d6659}
+.score{font-size:48px;letter-spacing:4px;font-weight:900;margin:8px 0;color:var(--accent)}
+.teams{font-size:13px;color:var(--muted)}
+.confidence{display:inline-block;padding:7px 11px;border-radius:99px;background:#1d3a39;color:#8df0c7;font-size:11px;font-weight:800}
+.breakdown{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;text-align:left}
+.mini{background:#0d1725;border:1px solid var(--line);border-radius:12px;padding:12px}
+.mini small{color:var(--muted);display:block;font-size:11px}
+.mini strong{font-size:18px}
+footer{color:#7588a5;font-size:11px;text-align:center;margin-top:22px;line-height:1.6}
+@media(max-width:480px){.hero h2{font-size:22px}.wrap{padding:16px 13px 30px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="brand"><div class="logo">SP</div><div><h1>SCORE PREDICT</h1><div class="sub">FOOTBALL SCORE ESTIMATOR</div></div></div>
+<span class="pill">DARK EDITION</span>
+</header>
+<section class="hero">
+<div class="eyebrow">MATCH ANALYSIS</div>
+<h2>Prediksi skor, lebih simpel.</h2>
+<p>Pilih liga, masukkan nama tim dan statistik gol terbaru. Sistem akan menghitung perkiraan skor untuk analisis hiburan.</p>
+</section>
+<section class="card">
+<h3>01 — Detail pertandingan</h3>
+<div class="grid">
+<div class="field full"><label for="league">Liga / kompetisi</label>
+<select id="league">
+<option>Premier League</option><option>La Liga</option><option>Serie A</option><option>Bundesliga</option><option>Ligue 1</option><option>Champions League</option><option>Europa League</option><option>Liga Indonesia</option><option>Kompetisi lainnya</option>
+</select></div>
+<div class="field"><label for="home">Tim kandang</label><input id="home" placeholder="Contoh: Liverpool"></div>
+<div class="field"><label for="away">Tim tandang</label><input id="away" placeholder="Contoh: Chelsea"></div>
+</div>
+</section>
+<section class="card">
+<h3>02 — Statistik gol terbaru</h3>
+<div class="grid">
+<div class="field"><label for="hFor">Kandang: rata-rata gol dicetak</label><input id="hFor" type="number" min="0" max="6" step=".1" placeholder="mis. 1.8"></div>
+<div class="field"><label for="hAgainst">Kandang: rata-rata kebobolan</label><input id="hAgainst" type="number" min="0" max="6" step=".1" placeholder="mis. 0.9"></div>
+<div class="field"><label for="aFor">Tandang: rata-rata gol dicetak</label><input id="aFor" type="number" min="0" max="6" step=".1" placeholder="mis. 1.2"></div>
+<div class="field"><label for="aAgainst">Tandang: rata-rata kebobolan</label><input id="aAgainst" type="number" min="0" max="6" step=".1" placeholder="mis. 1.5"></div>
+</div>
+<div class="hint">Isi rata-rata dari beberapa pertandingan terakhir. Gunakan angka 0 sampai 6.</div>
+<button id="predict">HITUNG PREDIKSI SKOR</button>
+</section>
+<section class="card result" id="result" aria-live="polite">
+<div class="eyebrow">HASIL ESTIMASI</div>
+<div class="teams" id="fixture"></div>
+<div class="score" id="score">1 - 1</div>
+<span class="confidence">PERKIRAAN, BUKAN KEPASTIAN</span>
+<div class="breakdown">
+<div class="mini"><small>Estimasi gol kandang</small><strong id="eh">1.0</strong></div>
+<div class="mini"><small>Estimasi gol tandang</small><strong id="ea">1.0</strong></div>
+</div>
+<p class="hint">Hasil dihitung dari rata-rata gol yang kamu masukkan, dengan sedikit penyesuaian keuntungan kandang.</p>
+</section>
+<footer>Untuk analisis dan hiburan. Prediksi tidak menjamin hasil pertandingan. Versi ini belum mengambil statistik live secara otomatis.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function clamp(n,min,max){return Math.max(min,Math.min(max,n))}
+function poissonMode(lambda){
+let p=Math.exp(-lambda),best=0,bestP=p;
+for(let k=1;k<=6;k++){p*=lambda/k;if(p>bestP){bestP=p;best=k}}
+return best;
+}
+$('predict').addEventListener('click',()=>{
+const home=$('home').value.trim(),away=$('away').value.trim();
+const ids=['hFor','hAgainst','aFor','aAgainst'];
+const vals=ids.map(id=>Number($(id).value));
+if(!home||!away){alert('Isi nama kedua tim dulu.');return}
+if(vals.some((v,i)=>$(ids[i]).value===''||!Number.isFinite(v)||v<0||v>6)){alert('Isi semua statistik dengan angka 0 sampai 6.');return}
+const [hf,ha,af,aa]=vals;
+const expHome=clamp((hf+aa)/2+0.18,0.15,4.5);
+const expAway=clamp((af+ha)/2-0.08,0.15,4.5);
+$('fixture').textContent=`${home} vs ${away} • ${$('league').value}`;
+$('score').textContent=`${poissonMode(expHome)} - ${poissonMode(expAway)}`;
+$('eh').textContent=expHome.toFixed(2);
+$('ea').textContent=expAway.toFixed(2);
+$('result').style.display='block';
+$('result').scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+</body>
+  </html>
+  
