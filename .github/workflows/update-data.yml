@@ -23,51 +23,85 @@ jobs:
           node <<'NODE'
           const fs = require('fs');
 
+          const sleep = ms =>
+            new Promise(resolve => setTimeout(resolve, ms));
+
           async function run() {
             if (!process.env.API_TOKEN) {
               throw new Error('API token tidak ditemukan.');
             }
 
             const today = new Date();
-            const end = new Date(today.getTime() + 7 * 86400000);
-
-            const start = new Date(today.getTime() - 60 * 86400000);
-            const dateFrom = start.toISOString().slice(0, 10);
-            const dateTo = end.toISOString().slice(0, 10);
-
-            const url = new URL(
-              'https://api.football-data.org/v4/matches'
+            const start = new Date(
+              today.getTime() - 60 * 86400000
+            );
+            const end = new Date(
+              today.getTime() + 7 * 86400000
             );
 
-            url.searchParams.set('dateFrom', dateFrom);
-            url.searchParams.set('dateTo', dateTo);
+            const allMatches = new Map();
+            let current = new Date(start);
 
-            const response = await fetch(url, {
-              headers: {
-                'X-Auth-Token': process.env.API_TOKEN
+            while (current <= end) {
+              const chunkEnd = new Date(
+                Math.min(
+                  current.getTime() + 9 * 86400000,
+                  end.getTime()
+                )
+              );
+
+              const dateFrom = current.toISOString().slice(0, 10);
+              const dateTo = chunkEnd.toISOString().slice(0, 10);
+
+              const url = new URL(
+                'https://api.football-data.org/v4/matches'
+              );
+
+              url.searchParams.set('dateFrom', dateFrom);
+              url.searchParams.set('dateTo', dateTo);
+
+              console.log(`Mengambil data ${dateFrom} sampai ${dateTo}`);
+
+              const response = await fetch(url, {
+                headers: {
+                  'X-Auth-Token': process.env.API_TOKEN
+                }
+              });
+
+              if (!response.ok) {
+                const errorText = await response.text();
+                throw new Error(
+                  `API error ${response.status}: ${errorText}`
+                );
               }
-            });
 
-            if (!response.ok) {
-           const errorText = await response.text();
-           throw new Error(`API error: ${response.status} - ${errorText}`);
+              const data = await response.json();
+
+              for (const match of data.matches || []) {
+                allMatches.set(match.id, {
+                  id: match.id,
+                  competition: match.competition?.name ?? null,
+                  date: match.utcDate,
+                  status: match.status,
+                  home: match.homeTeam?.name ?? null,
+                  away: match.awayTeam?.name ?? null,
+                  homeScore: match.score?.fullTime?.home ?? null,
+                  awayScore: match.score?.fullTime?.away ?? null
+                });
+              }
+
+              current = new Date(
+                chunkEnd.getTime() + 86400000
+              );
+
+              if (current <= end) {
+                await sleep(6500);
+              }
             }
-            
-
-            const data = await response.json();
 
             const output = {
               updatedAt: new Date().toISOString(),
-              matches: (data.matches || []).map(match => ({
-                id: match.id,
-                competition: match.competition?.name ?? null,
-                date: match.utcDate,
-                status: match.status,
-                home: match.homeTeam?.name ?? null,
-                away: match.awayTeam?.name ?? null,
-                homeScore: match.score?.fullTime?.home ?? null,
-                awayScore: match.score?.fullTime?.away ?? null
-              }))
+              matches: [...allMatches.values()]
             };
 
             fs.mkdirSync('data', { recursive: true });
@@ -76,7 +110,9 @@ jobs:
               JSON.stringify(output, null, 2)
             );
 
-            console.log(`Data pertandingan: ${output.matches.length}`);
+            console.log(
+              `Data pertandingan berhasil disimpan: ${output.matches.length}`
+            );
           }
 
           run().catch(error => {
