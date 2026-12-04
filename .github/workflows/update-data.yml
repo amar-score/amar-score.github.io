@@ -32,7 +32,7 @@ jobs:
             const end = new Date(today.getTime() + 7 * 86400000);
 
             const start = new Date(today.getTime() - 60 * 86400000);
-const dateFrom = start.toISOString().slice(0, 10);
+            const dateFrom = start.toISOString().slice(0, 10);
             const dateTo = end.toISOString().slice(0, 10);
 
             const url = new URL(
