@@ -1,173 +1,277 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090d18">
-<title>SCORE PREDICT</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Football Statistics</title>
 <style>
-:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--line:#263650;--text:#eef4ff;--muted:#9aabc4;--accent:#65e6b4}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at 80% 0%,#162846 0,transparent 35%),var(--bg);color:var(--text);font:15px system-ui,sans-serif}
-.wrap{max-width:760px;margin:auto;padding:22px 16px 40px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
-.brand{display:flex;align-items:center;gap:11px}
-.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#65e6b4,#3e83d9);display:grid;place-items:center;color:#07111d;font-weight:900;font-size:19px}
-h1{font-size:18px;letter-spacing:1.4px;margin:0}
-.sub{color:var(--muted);font-size:12px;margin-top:3px}
-.pill{border:1px solid #2c4561;color:var(--accent);border-radius:99px;padding:7px 10px;font-size:11px;font-weight:700}
-.hero{padding:22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(140deg,#15243a,#101827 70%);margin-bottom:16px}
-.eyebrow{color:var(--accent);font-size:11px;font-weight:800;letter-spacing:1.6px}
-.hero h2{font-size:25px;line-height:1.2;margin:9px 0}
-.hero p{color:var(--muted);margin:0;font-size:13px;line-height:1.55}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0}
-.card h3{font-size:15px;margin:0 0 14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.field{display:flex;flex-direction:column;gap:7px}
-.field.full{grid-column:1/-1}
-label{font-size:12px;color:var(--muted)}
-input,select{width:100%;border:1px solid #30415b;border-radius:11px;padding:12px;background:#0c1422;color:var(--text);font:inherit}
-.hint{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}
-button{border:0;border-radius:12px;background:var(--accent);color:#06131a;font-weight:800;padding:14px 17px;font-size:14px;width:100%;margin-top:15px}
-.result{display:none;text-align:center;background:linear-gradient(145deg,#142d32,#111b2b);border-color:#2d6659}
-.score{font-size:48px;letter-spacing:4px;font-weight:900;margin:8px 0;color:var(--accent)}
-.teams{font-size:13px;color:var(--muted)}
-.confidence{display:inline-block;padding:7px 11px;border-radius:99px;background:#1d3a39;color:#8df0c7;font-size:11px;font-weight:800}
-.breakdown{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;text-align:left}
-.mini{background:#0d1725;border:1px solid var(--line);border-radius:12px;padding:12px}
-.mini small{color:var(--muted);display:block;font-size:11px}
-.mini strong{font-size:18px}
-footer{color:#7588a5;font-size:11px;text-align:center;margin-top:22px;line-height:1.6}
-@media(max-width:480px){.hero h2{font-size:22px}.wrap{padding:16px 13px 30px}}
+body{
+  margin:0;
+  padding:20px;
+  background:#0b1220;
+  color:#e5e7eb;
+  font-family:Arial,sans-serif;
+}
+.container{max-width:650px;margin:auto}
+h1{font-size:25px;margin-bottom:5px}
+.subtitle{color:#94a3b8;font-size:13px}
+.panel{
+  background:#151f30;
+  border:1px solid #263449;
+  border-radius:13px;
+  padding:17px;
+  margin-top:17px;
+}
+label{display:block;margin:13px 0 7px;color:#cbd5e1}
+input{
+  width:100%;
+  padding:13px;
+  border-radius:8px;
+  border:1px solid #34445c;
+  background:#0b1220;
+  color:white;
+  font-size:15px;
+}
+button{
+  width:100%;
+  margin-top:17px;
+  padding:14px;
+  border:0;
+  border-radius:8px;
+  background:#16a36a;
+  color:white;
+  font-weight:bold;
+  font-size:15px;
+}
+button:active{opacity:.8}
+.status{font-size:12px;color:#94a3b8;margin-top:12px}
+.team-title{font-size:18px;margin:0 0 12px}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+.stat{
+  background:#0b1220;
+  padding:12px 5px;
+  border-radius:8px;
+  text-align:center;
+}
+.stat strong{display:block;font-size:21px;margin-bottom:5px}
+.stat span{font-size:11px;color:#94a3b8}
+.average{margin-top:12px;font-size:13px;line-height:1.8}
+.match{
+  padding:11px 0;
+  border-bottom:1px solid #263449;
+  font-size:13px;
+  line-height:1.7;
+}
+.match:last-child{border:0}
+.result{font-weight:bold;color:#6ee7b7}
+.error{color:#fca5a5;font-size:13px}
+footer{
+  text-align:center;
+  color:#64748b;
+  font-size:11px;
+  margin:25px 0 10px;
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header class="top">
-<div class="brand"><div class="logo">SP</div><div><h1>SCORE PREDICT</h1><div class="sub">FOOTBALL SCORE ESTIMATOR</div></div></div>
-<span class="pill">DARK EDITION</span>
-</header>
-<section class="hero">
-<div class="eyebrow">MATCH ANALYSIS</div>
-<h2>Prediksi skor, lebih simpel.</h2>
-<p>Pilih liga, masukkan nama tim dan statistik gol terbaru. Sistem akan menghitung perkiraan skor untuk analisis hiburan.</p>
-</section>
-<section class="card">
-<h3>01 — Detail pertandingan</h3>
-<div class="grid">
-<div class="field full"><label for="league">Liga / kompetisi</label>
-<select id="league">
-<option>Premier League</option><option>La Liga</option><option>Serie A</option><option>Bundesliga</option><option>Ligue 1</option><option>Champions League</option><option>Europa League</option><option>Liga Indonesia</option><option>Kompetisi lainnya</option>
-</select></div>
-<div class="field"><label for="home">Tim kandang</label><input id="home" placeholder="Contoh: Liverpool"></div>
-<div class="field"><label for="away">Tim tandang</label><input id="away" placeholder="Contoh: Chelsea"></div>
+<div class="container">
+
+<h1>FOOTBALL STATISTICS</h1>
+<div class="subtitle">Statistik berdasarkan data pertandingan</div>
+
+<div class="panel">
+  <div id="dataStatus" class="status">Memuat data pertandingan...</div>
+
+  <label>Nama tim pertama</label>
+  <input id="team1" placeholder="Contoh: Arsenal">
+
+  <label>Nama tim kedua</label>
+  <input id="team2" placeholder="Contoh: Chelsea">
+
+  <button onclick="analyze()">LIHAT STATISTIK</button>
+  <div id="message" class="status"></div>
 </div>
-</section>
-<section class="card">
-<h3>02 — Statistik gol terbaru</h3>
-<div class="grid">
-<div class="field"><label for="hFor">Kandang: rata-rata gol dicetak</label><input id="hFor" type="number" min="0" max="6" step=".1" placeholder="mis. 1.8"></div>
-<div class="field"><label for="hAgainst">Kandang: rata-rata kebobolan</label><input id="hAgainst" type="number" min="0" max="6" step=".1" placeholder="mis. 0.9"></div>
-<div class="field"><label for="aFor">Tandang: rata-rata gol dicetak</label><input id="aFor" type="number" min="0" max="6" step=".1" placeholder="mis. 1.2"></div>
-<div class="field"><label for="aAgainst">Tandang: rata-rata kebobolan</label><input id="aAgainst" type="number" min="0" max="6" step=".1" placeholder="mis. 1.5"></div>
+
+<div id="results"></div>
+
+<footer>
+  Created by amar
+</footer>
+
 </div>
-<div class="hint">Isi rata-rata dari beberapa pertandingan terakhir. Gunakan angka 0 sampai 6.</div>
-<button id="predict">HITUNG PREDIKSI SKOR</button>
-</section>
-<section class="card result" id="result" aria-live="polite">
-<div class="eyebrow">HASIL ESTIMASI</div>
-<div class="teams" id="fixture"></div>
-<div class="score" id="score">1 - 1</div>
-<span class="confidence">PERKIRAAN, BUKAN KEPASTIAN</span>
-<div class="breakdown">
-<div class="mini"><small>Estimasi gol kandang</small><strong id="eh">1.0</strong></div>
-<div class="mini"><small>Estimasi gol tandang</small><strong id="ea">1.0</strong></div>
-</div>
-<p class="hint">Hasil dihitung dari rata-rata gol yang kamu masukkan, dengan sedikit penyesuaian keuntungan kandang.</p>
-</section>
-  <section class="card" id="matchData">
-  <h3>03 — Jadwal & Hasil Pertandingan</h3>
-  <p id="dataStatus" class="hint">Memuat data pertandingan...</p>
-  <div id="matchList"></div>
-</section>
 
 <script>
-async function loadMatchData() {
-  const status = document.getElementById('dataStatus');
-  const list = document.getElementById('matchList');
+let matches = [];
 
-  try {
-    const response = await fetch('./data/matches.json');
-    if (!response.ok) throw new Error('Data belum tersedia');
+async function loadData(){
+  const status = document.getElementById("dataStatus");
 
-    const data = await response.json();
-    status.textContent = 'Diperbarui: ' +
-      new Date(data.updatedAt).toLocaleString('id-ID');
+  try{
+    const response = await fetch("./data/matches.json?t=" + Date.now());
 
-    if (!data.matches.length) {
-      list.textContent = 'Belum ada jadwal pertandingan.';
-      return;
+    if(!response.ok){
+      throw new Error("File data tidak ditemukan.");
     }
 
-    list.replaceChildren();
+    const data = await response.json();
 
-    data.matches.forEach(match => {
-      const item = document.createElement('div');
-      item.className = 'mini';
-      item.style.marginTop = '10px';
+    if(!Array.isArray(data.matches)){
+      throw new Error("Format data tidak sesuai.");
+    }
 
-      const title = document.createElement('strong');
-      title.textContent = `${match.home} vs ${match.away}`;
+    matches = data.matches;
 
-      const detail = document.createElement('p');
-      detail.className = 'hint';
-      detail.textContent =
-        `${match.competition} • ${new Date(match.date).toLocaleString('id-ID')} • ${match.status}`;
+    const updated = data.updatedAt
+      ? new Date(data.updatedAt).toLocaleString("id-ID")
+      : "Tidak diketahui";
 
-      const score = document.createElement('p');
-      score.textContent =
-        match.homeScore !== null && match.awayScore !== null
-          ? `Skor: ${match.homeScore} - ${match.awayScore}`
-          : 'Skor belum tersedia';
+    status.textContent =
+      matches.length + " data pertandingan tersedia • Diperbarui: " + updated;
 
-      item.append(title, detail, score);
-      list.appendChild(item);
-    });
-  } catch (error) {
-    status.textContent = 'Data pertandingan belum dapat dimuat.';
+  }catch(error){
+    status.textContent = "Gagal memuat data pertandingan.";
+    document.getElementById("message").textContent = error.message;
   }
 }
 
-loadMatchData();
-                         </script>
-<footer>Untuk analisis dan hiburan. Prediksi tidak menjamin hasil pertandingan. Versi ini belum mengambil statistik live secara otomatis.</footer>
-</div>
-<script>
-const $=id=>document.getElementById(id);
-function clamp(n,min,max){return Math.max(min,Math.min(max,n))}
-function poissonMode(lambda){
-let p=Math.exp(-lambda),best=0,bestP=p;
-for(let k=1;k<=6;k++){p*=lambda/k;if(p>bestP){bestP=p;best=k}}
-return best;
+function getTeamMatches(team){
+  const name = team.trim().toLowerCase();
+
+  return matches
+    .filter(m =>
+      m.status === "FINISHED" &&
+      m.homeScore !== null &&
+      m.awayScore !== null &&
+      m.homeScore !== undefined &&
+      m.awayScore !== undefined &&
+      (
+        (m.home || "").toLowerCase() === name ||
+        (m.away || "").toLowerCase() === name
+      )
+    )
+    .sort((a,b) => new Date(b.date) - new Date(a.date))
+    .slice(0,5);
 }
-$('predict').addEventListener('click',()=>{
-const home=$('home').value.trim(),away=$('away').value.trim();
-const ids=['hFor','hAgainst','aFor','aAgainst'];
-const vals=ids.map(id=>Number($(id).value));
-if(!home||!away){alert('Isi nama kedua tim dulu.');return}
-if(vals.some((v,i)=>$(ids[i]).value===''||!Number.isFinite(v)||v<0||v>6)){alert('Isi semua statistik dengan angka 0 sampai 6.');return}
-const [hf,ha,af,aa]=vals;
-const expHome=clamp((hf+aa)/2+0.18,0.15,4.5);
-const expAway=clamp((af+ha)/2-0.08,0.15,4.5);
-$('fixture').textContent=`${home} vs ${away} • ${$('league').value}`;
-$('score').textContent=`${poissonMode(expHome)} - ${poissonMode(expAway)}`;
-$('eh').textContent=expHome.toFixed(2);
-$('ea').textContent=expAway.toFixed(2);
-$('result').style.display='block';
-$('result').scrollIntoView({behavior:'smooth',block:'center'});
-});
+
+function teamStats(team, games){
+  let wins=0, draws=0, losses=0;
+  let scored=0, conceded=0;
+
+  games.forEach(m=>{
+    const home = m.home.toLowerCase() === team.trim().toLowerCase();
+
+    const gf = home ? m.homeScore : m.awayScore;
+    const ga = home ? m.awayScore : m.homeScore;
+
+    scored += gf;
+    conceded += ga;
+
+    if(gf > ga) wins++;
+    else if(gf === ga) draws++;
+    else losses++;
+  });
+
+  return {
+    wins,draws,losses,scored,conceded,
+    avgScored:(scored/games.length).toFixed(2),
+    avgConceded:(conceded/games.length).toFixed(2)
+  };
+}
+
+function renderTeam(team){
+  const games = getTeamMatches(team);
+
+  if(games.length === 0){
+    return `
+      <div class="panel">
+        <h3 class="team-title">${escapeHTML(team)}</h3>
+        <p class="error">Data belum tersedia untuk tim ini.</p>
+      </div>`;
+  }
+
+  const s = teamStats(team,games);
+
+  const history = games.map(m=>{
+    const home = m.home.toLowerCase() === team.trim().toLowerCase();
+    const gf = home ? m.homeScore : m.awayScore;
+    const ga = home ? m.awayScore : m.homeScore;
+
+    let result = gf > ga ? "MENANG" : gf === ga ? "SERI" : "KALAH";
+
+    return `
+      <div class="match">
+        ${escapeHTML(m.home)} ${gf} - ${ga} ${escapeHTML(m.away)}
+        <br>
+        <span class="result">${result}</span>
+        • ${new Date(m.date).toLocaleDateString("id-ID")}
+        <br>
+        <span class="status">${escapeHTML(m.competition || "Kompetisi tidak diketahui")}</span>
+      </div>`;
+  }).join("");
+
+  return `
+    <div class="panel">
+      <h3 class="team-title">${escapeHTML(team)}</h3>
+      <div class="status">Berdasarkan ${games.length} pertandingan terakhir yang tersedia</div>
+
+      <div class="stats">
+        <div class="stat"><strong>${s.wins}</strong><span>Menang</span></div>
+        <div class="stat"><strong>${s.draws}</strong><span>Seri</span></div>
+        <div class="stat"><strong>${s.losses}</strong><span>Kalah</span></div>
+      </div>
+
+      <div class="average">
+        Rata-rata gol memasukkan: <b>${s.avgScored}</b><br>
+        Rata-rata gol kebobolan: <b>${s.avgConceded}</b>
+      </div>
+
+      <h4>Riwayat pertandingan</h4>
+      ${history}
+    </div>`;
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
+}
+
+function analyze(){
+  const a = document.getElementById("team1").value.trim();
+  const b = document.getElementById("team2").value.trim();
+  const message = document.getElementById("message");
+  const results = document.getElementById("results");
+
+  if(!matches.length){
+    message.textContent = "Data pertandingan belum berhasil dimuat.";
+    return;
+  }
+
+  if(!a || !b){
+    message.textContent = "Masukkan nama kedua tim terlebih dahulu.";
+    return;
+  }
+
+  if(a.toLowerCase() === b.toLowerCase()){
+    message.textContent = "Masukkan dua tim yang berbeda.";
+    return;
+  }
+
+  message.textContent = "";
+  results.innerHTML = renderTeam(a) + renderTeam(b);
+}
+
+loadData();
 </script>
 </body>
-  </html>
-  
+</html>
