@@ -1,0 +1,94 @@
+
+name: Update Football Data
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */6 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Get match data
+        env:
+          API_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+
+          async function run() {
+            if (!process.env.API_TOKEN) {
+              throw new Error('API token tidak ditemukan.');
+            }
+
+            const today = new Date();
+            const end = new Date(today.getTime() + 7 * 86400000);
+
+            const dateFrom = today.toISOString().slice(0, 10);
+            const dateTo = end.toISOString().slice(0, 10);
+
+            const url = new URL(
+              'https://api.football-data.org/v4/matches'
+            );
+
+            url.searchParams.set('dateFrom', dateFrom);
+            url.searchParams.set('dateTo', dateTo);
+
+            const response = await fetch(url, {
+              headers: {
+                'X-Auth-Token': process.env.API_TOKEN
+              }
+            });
+
+            if (!response.ok) {
+              throw new Error(`API error: ${response.status}`);
+            }
+
+            const data = await response.json();
+
+            const output = {
+              updatedAt: new Date().toISOString(),
+              matches: (data.matches || []).map(match => ({
+                id: match.id,
+                competition: match.competition?.name ?? null,
+                date: match.utcDate,
+                status: match.status,
+                home: match.homeTeam?.name ?? null,
+                away: match.awayTeam?.name ?? null,
+                homeScore: match.score?.fullTime?.home ?? null,
+                awayScore: match.score?.fullTime?.away ?? null
+              }))
+            };
+
+            fs.mkdirSync('data', { recursive: true });
+            fs.writeFileSync(
+              'data/matches.json',
+              JSON.stringify(output, null, 2)
+            );
+
+            console.log(`Data pertandingan: ${output.matches.length}`);
+          }
+
+          run().catch(error => {
+            console.error(error);
+            process.exit(1);
+          });
+          NODE
+
+      - name: Save data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/matches.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update match data"
+            git push
+          fi
+          
