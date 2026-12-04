@@ -1,18 +1,6 @@
 {
-  "updatedAt": "2026-12-04T14:34:05.070Z",
+  "updatedAt": "2026-12-04T20:16:52.041Z",
   "matches": [
-    {
-      "id": 555022,
-      "competition": "Campeonato Brasileiro Série A",
-      "date": "2026-10-07T22:30:00Z",
-      "status": "FINISHED",
-      "home": "RB Bragantino",
-      "away": "Mirassol FC",
-      "homeScore": 1,
-      "awayScore": 1,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 0
-    },
     {
       "id": 555027,
       "competition": "Campeonato Brasileiro Série A",
@@ -35,6 +23,18 @@
       "homeScore": 2,
       "awayScore": 1,
       "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 555022,
+      "competition": "Campeonato Brasileiro Série A",
+      "date": "2026-10-07T22:30:00Z",
+      "status": "FINISHED",
+      "home": "RB Bragantino",
+      "away": "Mirassol FC",
+      "homeScore": 1,
+      "awayScore": 1,
+      "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 0
     },
     {
@@ -98,18 +98,6 @@
       "awayHalfTimeScore": 1
     },
     {
-      "id": 555026,
-      "competition": "Campeonato Brasileiro Série A",
-      "date": "2026-10-09T00:30:00Z",
-      "status": "FINISHED",
-      "home": "SE Palmeiras",
-      "away": "EC Bahia",
-      "homeScore": 1,
-      "awayScore": 0,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 0
-    },
-    {
       "id": 555024,
       "competition": "Campeonato Brasileiro Série A",
       "date": "2026-10-09T00:30:00Z",
@@ -117,6 +105,18 @@
       "home": "Fluminense FC",
       "away": "Coritiba FBC",
       "homeScore": 4,
+      "awayScore": 0,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 555026,
+      "competition": "Campeonato Brasileiro Série A",
+      "date": "2026-10-09T00:30:00Z",
+      "status": "FINISHED",
+      "home": "SE Palmeiras",
+      "away": "EC Bahia",
+      "homeScore": 1,
       "awayScore": 0,
       "homeHalfTimeScore": 1,
       "awayHalfTimeScore": 0
@@ -206,6 +206,18 @@
       "awayHalfTimeScore": 0
     },
     {
+      "id": 561860,
+      "competition": "Championship",
+      "date": "2026-10-10T11:30:00Z",
+      "status": "FINISHED",
+      "home": "Swansea City AFC",
+      "away": "Norwich City FC",
+      "homeScore": 2,
+      "awayScore": 1,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 1
+    },
+    {
       "id": 560593,
       "competition": "Premier League",
       "date": "2026-10-10T11:30:00Z",
@@ -242,18 +254,6 @@
       "awayHalfTimeScore": 1
     },
     {
-      "id": 561860,
-      "competition": "Championship",
-      "date": "2026-10-10T11:30:00Z",
-      "status": "FINISHED",
-      "home": "Swansea City AFC",
-      "away": "Norwich City FC",
-      "homeScore": 2,
-      "awayScore": 1,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 1
-    },
-    {
       "id": 558588,
       "competition": "Serie A",
       "date": "2026-10-10T13:00:00Z",
@@ -263,42 +263,6 @@
       "homeScore": 2,
       "awayScore": 1,
       "homeHalfTimeScore": 2,
-      "awayHalfTimeScore": 0
-    },
-    {
-      "id": 565812,
-      "competition": "Bundesliga",
-      "date": "2026-10-10T13:30:00Z",
-      "status": "FINISHED",
-      "home": "1. FSV Mainz 05",
-      "away": "Bayer 04 Leverkusen",
-      "homeScore": 3,
-      "awayScore": 4,
-      "homeHalfTimeScore": 2,
-      "awayHalfTimeScore": 2
-    },
-    {
-      "id": 565818,
-      "competition": "Bundesliga",
-      "date": "2026-10-10T13:30:00Z",
-      "status": "FINISHED",
-      "home": "TSG 1899 Hoffenheim",
-      "away": "Hamburger SV",
-      "homeScore": 2,
-      "awayScore": 3,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 1
-    },
-    {
-      "id": 565817,
-      "competition": "Bundesliga",
-      "date": "2026-10-10T13:30:00Z",
-      "status": "FINISHED",
-      "home": "1. FC Union Berlin",
-      "away": "SV 07 Elversberg",
-      "homeScore": 1,
-      "awayScore": 0,
-      "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 0
     },
     {
@@ -326,15 +290,111 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 561865,
+      "id": 565817,
+      "competition": "Bundesliga",
+      "date": "2026-10-10T13:30:00Z",
+      "status": "FINISHED",
+      "home": "1. FC Union Berlin",
+      "away": "SV 07 Elversberg",
+      "homeScore": 1,
+      "awayScore": 0,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 565818,
+      "competition": "Bundesliga",
+      "date": "2026-10-10T13:30:00Z",
+      "status": "FINISHED",
+      "home": "TSG 1899 Hoffenheim",
+      "away": "Hamburger SV",
+      "homeScore": 2,
+      "awayScore": 3,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 1
+    },
+    {
+      "id": 565812,
+      "competition": "Bundesliga",
+      "date": "2026-10-10T13:30:00Z",
+      "status": "FINISHED",
+      "home": "1. FSV Mainz 05",
+      "away": "Bayer 04 Leverkusen",
+      "homeScore": 3,
+      "awayScore": 4,
+      "homeHalfTimeScore": 2,
+      "awayHalfTimeScore": 2
+    },
+    {
+      "id": 560601,
+      "competition": "Premier League",
+      "date": "2026-10-10T14:00:00Z",
+      "status": "FINISHED",
+      "home": "Aston Villa FC",
+      "away": "Brentford FC",
+      "homeScore": 2,
+      "awayScore": 2,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 1
+    },
+    {
+      "id": 561866,
       "competition": "Championship",
       "date": "2026-10-10T14:00:00Z",
       "status": "FINISHED",
-      "home": "Blackburn Rovers FC",
-      "away": "Cardiff City FC",
-      "homeScore": 2,
+      "home": "Bolton Wanderers FC",
+      "away": "Stoke City FC",
+      "homeScore": 1,
+      "awayScore": 2,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 1
+    },
+    {
+      "id": 561858,
+      "competition": "Championship",
+      "date": "2026-10-10T14:00:00Z",
+      "status": "FINISHED",
+      "home": "Sheffield United FC",
+      "away": "Lincoln City FC",
+      "homeScore": 3,
+      "awayScore": 0,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 561868,
+      "competition": "Championship",
+      "date": "2026-10-10T14:00:00Z",
+      "status": "FINISHED",
+      "home": "Middlesbrough FC",
+      "away": "Wolverhampton Wanderers FC",
+      "homeScore": 1,
+      "awayScore": 0,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 561864,
+      "competition": "Championship",
+      "date": "2026-10-10T14:00:00Z",
+      "status": "FINISHED",
+      "home": "Derby County FC",
+      "away": "Wrexham AFC",
+      "homeScore": 1,
       "awayScore": 1,
-      "homeHalfTimeScore": 2,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 560592,
+      "competition": "Premier League",
+      "date": "2026-10-10T14:00:00Z",
+      "status": "FINISHED",
+      "home": "Sunderland AFC",
+      "away": "Brighton & Hove Albion FC",
+      "homeScore": 0,
+      "awayScore": 2,
+      "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 0
     },
     {
@@ -386,75 +446,15 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 561864,
+      "id": 561865,
       "competition": "Championship",
       "date": "2026-10-10T14:00:00Z",
       "status": "FINISHED",
-      "home": "Derby County FC",
-      "away": "Wrexham AFC",
-      "homeScore": 1,
-      "awayScore": 1,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 0
-    },
-    {
-      "id": 560592,
-      "competition": "Premier League",
-      "date": "2026-10-10T14:00:00Z",
-      "status": "FINISHED",
-      "home": "Sunderland AFC",
-      "away": "Brighton & Hove Albion FC",
-      "homeScore": 0,
-      "awayScore": 2,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 0
-    },
-    {
-      "id": 560601,
-      "competition": "Premier League",
-      "date": "2026-10-10T14:00:00Z",
-      "status": "FINISHED",
-      "home": "Aston Villa FC",
-      "away": "Brentford FC",
+      "home": "Blackburn Rovers FC",
+      "away": "Cardiff City FC",
       "homeScore": 2,
-      "awayScore": 2,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 1
-    },
-    {
-      "id": 561866,
-      "competition": "Championship",
-      "date": "2026-10-10T14:00:00Z",
-      "status": "FINISHED",
-      "home": "Bolton Wanderers FC",
-      "away": "Stoke City FC",
-      "homeScore": 1,
-      "awayScore": 2,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 1
-    },
-    {
-      "id": 561858,
-      "competition": "Championship",
-      "date": "2026-10-10T14:00:00Z",
-      "status": "FINISHED",
-      "home": "Sheffield United FC",
-      "away": "Lincoln City FC",
-      "homeScore": 3,
-      "awayScore": 0,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 0
-    },
-    {
-      "id": 561868,
-      "competition": "Championship",
-      "date": "2026-10-10T14:00:00Z",
-      "status": "FINISHED",
-      "home": "Middlesbrough FC",
-      "away": "Wolverhampton Wanderers FC",
-      "homeScore": 1,
-      "awayScore": 0,
-      "homeHalfTimeScore": 0,
+      "awayScore": 1,
+      "homeHalfTimeScore": 2,
       "awayHalfTimeScore": 0
     },
     {
@@ -506,18 +506,6 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 564700,
-      "competition": "Primera Division",
-      "date": "2026-10-10T16:30:00Z",
-      "status": "FINISHED",
-      "home": "FC Barcelona",
-      "away": "Getafe CF",
-      "homeScore": 3,
-      "awayScore": 0,
-      "homeHalfTimeScore": 2,
-      "awayHalfTimeScore": 0
-    },
-    {
       "id": 565815,
       "competition": "Bundesliga",
       "date": "2026-10-10T16:30:00Z",
@@ -539,6 +527,18 @@
       "homeScore": 1,
       "awayScore": 1,
       "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 564700,
+      "competition": "Primera Division",
+      "date": "2026-10-10T16:30:00Z",
+      "status": "FINISHED",
+      "home": "FC Barcelona",
+      "away": "Getafe CF",
+      "homeScore": 3,
+      "awayScore": 0,
+      "homeHalfTimeScore": 2,
       "awayHalfTimeScore": 0
     },
     {
@@ -578,42 +578,6 @@
       "awayHalfTimeScore": 1
     },
     {
-      "id": 559673,
-      "competition": "Ligue 1",
-      "date": "2026-10-10T18:45:00Z",
-      "status": "FINISHED",
-      "home": "AS Monaco FC",
-      "away": "Toulouse FC",
-      "homeScore": 2,
-      "awayScore": 2,
-      "homeHalfTimeScore": 2,
-      "awayHalfTimeScore": 0
-    },
-    {
-      "id": 558586,
-      "competition": "Serie A",
-      "date": "2026-10-10T18:45:00Z",
-      "status": "FINISHED",
-      "home": "SSC Napoli",
-      "away": "Frosinone Calcio",
-      "homeScore": 3,
-      "awayScore": 0,
-      "homeHalfTimeScore": 2,
-      "awayHalfTimeScore": 0
-    },
-    {
-      "id": 559668,
-      "competition": "Ligue 1",
-      "date": "2026-10-10T18:45:00Z",
-      "status": "FINISHED",
-      "home": "FC Lorient",
-      "away": "Paris FC",
-      "homeScore": 1,
-      "awayScore": 0,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 0
-    },
-    {
       "id": 559666,
       "competition": "Ligue 1",
       "date": "2026-10-10T18:45:00Z",
@@ -638,16 +602,40 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 558878,
-      "competition": "Eredivisie",
-      "date": "2026-10-10T19:00:00Z",
+      "id": 559668,
+      "competition": "Ligue 1",
+      "date": "2026-10-10T18:45:00Z",
       "status": "FINISHED",
-      "home": "AFC Ajax",
-      "away": "NEC",
+      "home": "FC Lorient",
+      "away": "Paris FC",
       "homeScore": 1,
-      "awayScore": 1,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 1
+      "awayScore": 0,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 558586,
+      "competition": "Serie A",
+      "date": "2026-10-10T18:45:00Z",
+      "status": "FINISHED",
+      "home": "SSC Napoli",
+      "away": "Frosinone Calcio",
+      "homeScore": 3,
+      "awayScore": 0,
+      "homeHalfTimeScore": 2,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 559673,
+      "competition": "Ligue 1",
+      "date": "2026-10-10T18:45:00Z",
+      "status": "FINISHED",
+      "home": "AS Monaco FC",
+      "away": "Toulouse FC",
+      "homeScore": 2,
+      "awayScore": 2,
+      "homeHalfTimeScore": 2,
+      "awayHalfTimeScore": 0
     },
     {
       "id": 564702,
@@ -662,16 +650,16 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 567322,
-      "competition": "Primeira Liga",
-      "date": "2026-10-10T19:30:00Z",
+      "id": 558878,
+      "competition": "Eredivisie",
+      "date": "2026-10-10T19:00:00Z",
       "status": "FINISHED",
-      "home": "Académico de Viseu FC",
-      "away": "GD Estoril Praia",
-      "homeScore": 2,
+      "home": "AFC Ajax",
+      "away": "NEC",
+      "homeScore": 1,
       "awayScore": 1,
       "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 0
+      "awayHalfTimeScore": 1
     },
     {
       "id": 567321,
@@ -683,6 +671,18 @@
       "homeScore": 0,
       "awayScore": 1,
       "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 567322,
+      "competition": "Primeira Liga",
+      "date": "2026-10-10T19:30:00Z",
+      "status": "FINISHED",
+      "home": "Académico de Viseu FC",
+      "away": "GD Estoril Praia",
+      "homeScore": 2,
+      "awayScore": 1,
+      "homeHalfTimeScore": 1,
       "awayHalfTimeScore": 0
     },
     {
@@ -758,18 +758,6 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 558874,
-      "competition": "Eredivisie",
-      "date": "2026-10-11T12:30:00Z",
-      "status": "FINISHED",
-      "home": "PEC Zwolle",
-      "away": "SC Cambuur-Leeuwarden",
-      "homeScore": 0,
-      "awayScore": 1,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 0
-    },
-    {
       "id": 558875,
       "competition": "Eredivisie",
       "date": "2026-10-11T12:30:00Z",
@@ -782,16 +770,16 @@
       "awayHalfTimeScore": 2
     },
     {
-      "id": 560596,
-      "competition": "Premier League",
-      "date": "2026-10-11T13:00:00Z",
+      "id": 558874,
+      "competition": "Eredivisie",
+      "date": "2026-10-11T12:30:00Z",
       "status": "FINISHED",
-      "home": "Crystal Palace FC",
-      "away": "Nottingham Forest FC",
-      "homeScore": 3,
+      "home": "PEC Zwolle",
+      "away": "SC Cambuur-Leeuwarden",
+      "homeScore": 0,
       "awayScore": 1,
-      "homeHalfTimeScore": 2,
-      "awayHalfTimeScore": 1
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 0
     },
     {
       "id": 558583,
@@ -839,6 +827,18 @@
       "homeScore": 1,
       "awayScore": 2,
       "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 1
+    },
+    {
+      "id": 560596,
+      "competition": "Premier League",
+      "date": "2026-10-11T13:00:00Z",
+      "status": "FINISHED",
+      "home": "Crystal Palace FC",
+      "away": "Nottingham Forest FC",
+      "homeScore": 3,
+      "awayScore": 1,
+      "homeHalfTimeScore": 2,
       "awayHalfTimeScore": 1
     },
     {
@@ -902,18 +902,6 @@
       "awayHalfTimeScore": 1
     },
     {
-      "id": 565816,
-      "competition": "Bundesliga",
-      "date": "2026-10-11T15:30:00Z",
-      "status": "FINISHED",
-      "home": "SC Freiburg",
-      "away": "FC Schalke 04",
-      "homeScore": 2,
-      "awayScore": 1,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 1
-    },
-    {
       "id": 560598,
       "competition": "Premier League",
       "date": "2026-10-11T15:30:00Z",
@@ -924,6 +912,18 @@
       "awayScore": 3,
       "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 0
+    },
+    {
+      "id": 565816,
+      "competition": "Bundesliga",
+      "date": "2026-10-11T15:30:00Z",
+      "status": "FINISHED",
+      "home": "SC Freiburg",
+      "away": "FC Schalke 04",
+      "homeScore": 2,
+      "awayScore": 1,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 1
     },
     {
       "id": 558580,
@@ -986,18 +986,6 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 564705,
-      "competition": "Primera Division",
-      "date": "2026-10-11T19:00:00Z",
-      "status": "FINISHED",
-      "home": "Real Racing Club de Santander",
-      "away": "Valencia CF",
-      "homeScore": 2,
-      "awayScore": 2,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 1
-    },
-    {
       "id": 555030,
       "competition": "Campeonato Brasileiro Série A",
       "date": "2026-10-11T19:00:00Z",
@@ -1010,6 +998,18 @@
       "awayHalfTimeScore": 0
     },
     {
+      "id": 564705,
+      "competition": "Primera Division",
+      "date": "2026-10-11T19:00:00Z",
+      "status": "FINISHED",
+      "home": "Real Racing Club de Santander",
+      "away": "Valencia CF",
+      "homeScore": 2,
+      "awayScore": 2,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 1
+    },
+    {
       "id": 567324,
       "competition": "Primeira Liga",
       "date": "2026-10-11T19:30:00Z",
@@ -1020,18 +1020,6 @@
       "awayScore": 0,
       "homeHalfTimeScore": 1,
       "awayHalfTimeScore": 0
-    },
-    {
-      "id": 555036,
-      "competition": "Campeonato Brasileiro Série A",
-      "date": "2026-10-11T20:30:00Z",
-      "status": "FINISHED",
-      "home": "Grêmio FBPA",
-      "away": "SC Internacional",
-      "homeScore": 1,
-      "awayScore": 1,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 1
     },
     {
       "id": 555037,
@@ -1056,6 +1044,18 @@
       "awayScore": 0,
       "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 0
+    },
+    {
+      "id": 555036,
+      "competition": "Campeonato Brasileiro Série A",
+      "date": "2026-10-11T20:30:00Z",
+      "status": "FINISHED",
+      "home": "Grêmio FBPA",
+      "away": "SC Internacional",
+      "homeScore": 1,
+      "awayScore": 1,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 1
     },
     {
       "id": 555031,
@@ -1094,6 +1094,18 @@
       "awayHalfTimeScore": 1
     },
     {
+      "id": 564704,
+      "competition": "Primera Division",
+      "date": "2026-10-12T19:00:00Z",
+      "status": "FINISHED",
+      "home": "Levante UD",
+      "away": "Sevilla FC",
+      "homeScore": 3,
+      "awayScore": 3,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 1
+    },
+    {
       "id": 560597,
       "competition": "Premier League",
       "date": "2026-10-12T19:00:00Z",
@@ -1115,18 +1127,6 @@
       "homeScore": 1,
       "awayScore": 1,
       "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 1
-    },
-    {
-      "id": 564704,
-      "competition": "Primera Division",
-      "date": "2026-10-12T19:00:00Z",
-      "status": "FINISHED",
-      "home": "Levante UD",
-      "away": "Sevilla FC",
-      "homeScore": 3,
-      "awayScore": 3,
-      "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 1
     },
     {
@@ -1166,18 +1166,6 @@
       "awayHalfTimeScore": 1
     },
     {
-      "id": 575342,
-      "competition": "UEFA Champions League",
-      "date": "2026-10-13T16:45:00Z",
-      "status": "FINISHED",
-      "home": "Sabah FK",
-      "away": "SK Slavia Praha",
-      "homeScore": 2,
-      "awayScore": 0,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 0
-    },
-    {
       "id": 575341,
       "competition": "UEFA Champions League",
       "date": "2026-10-13T16:45:00Z",
@@ -1190,14 +1178,50 @@
       "awayHalfTimeScore": 1
     },
     {
-      "id": 561869,
+      "id": 575342,
+      "competition": "UEFA Champions League",
+      "date": "2026-10-13T16:45:00Z",
+      "status": "FINISHED",
+      "home": "Sabah FK",
+      "away": "SK Slavia Praha",
+      "homeScore": 2,
+      "awayScore": 0,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 561870,
       "competition": "Championship",
       "date": "2026-10-13T18:45:00Z",
       "status": "FINISHED",
-      "home": "Wolverhampton Wanderers FC",
-      "away": "Bolton Wanderers FC",
+      "home": "Wrexham AFC",
+      "away": "West Bromwich Albion FC",
       "homeScore": 1,
-      "awayScore": 3,
+      "awayScore": 2,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 561872,
+      "competition": "Championship",
+      "date": "2026-10-13T18:45:00Z",
+      "status": "FINISHED",
+      "home": "Cardiff City FC",
+      "away": "Watford FC",
+      "homeScore": 5,
+      "awayScore": 1,
+      "homeHalfTimeScore": 4,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 561874,
+      "competition": "Championship",
+      "date": "2026-10-13T18:45:00Z",
+      "status": "FINISHED",
+      "home": "Bristol City FC",
+      "away": "Blackburn Rovers FC",
+      "homeScore": 0,
+      "awayScore": 1,
       "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 1
     },
@@ -1226,39 +1250,75 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 561874,
+      "id": 561869,
       "competition": "Championship",
       "date": "2026-10-13T18:45:00Z",
       "status": "FINISHED",
-      "home": "Bristol City FC",
-      "away": "Blackburn Rovers FC",
-      "homeScore": 0,
-      "awayScore": 1,
+      "home": "Wolverhampton Wanderers FC",
+      "away": "Bolton Wanderers FC",
+      "homeScore": 1,
+      "awayScore": 3,
       "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 1
     },
     {
-      "id": 561870,
+      "id": 561876,
       "competition": "Championship",
-      "date": "2026-10-13T18:45:00Z",
+      "date": "2026-10-13T19:00:00Z",
       "status": "FINISHED",
-      "home": "Wrexham AFC",
-      "away": "West Bromwich Albion FC",
-      "homeScore": 1,
-      "awayScore": 2,
+      "home": "Stoke City FC",
+      "away": "Middlesbrough FC",
+      "homeScore": 2,
+      "awayScore": 3,
       "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 0
     },
     {
-      "id": 561872,
-      "competition": "Championship",
-      "date": "2026-10-13T18:45:00Z",
+      "id": 575347,
+      "competition": "UEFA Champions League",
+      "date": "2026-10-13T19:00:00Z",
       "status": "FINISHED",
-      "home": "Cardiff City FC",
-      "away": "Watford FC",
-      "homeScore": 5,
+      "home": "Viking FK",
+      "away": "FC Bayern München",
+      "homeScore": 3,
+      "awayScore": 3,
+      "homeHalfTimeScore": 2,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 575343,
+      "competition": "UEFA Champions League",
+      "date": "2026-10-13T19:00:00Z",
+      "status": "FINISHED",
+      "home": "FC Internazionale Milano",
+      "away": "Club Brugge KV",
+      "homeScore": 3,
+      "awayScore": 4,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 1
+    },
+    {
+      "id": 575349,
+      "competition": "UEFA Champions League",
+      "date": "2026-10-13T19:00:00Z",
+      "status": "FINISHED",
+      "home": "Villarreal CF",
+      "away": "SSC Napoli",
+      "homeScore": 3,
       "awayScore": 1,
-      "homeHalfTimeScore": 4,
+      "homeHalfTimeScore": 2,
+      "awayHalfTimeScore": 1
+    },
+    {
+      "id": 575345,
+      "competition": "UEFA Champions League",
+      "date": "2026-10-13T19:00:00Z",
+      "status": "FINISHED",
+      "home": "Club Atlético de Madrid",
+      "away": "Manchester United FC",
+      "homeScore": 2,
+      "awayScore": 0,
+      "homeHalfTimeScore": 1,
       "awayHalfTimeScore": 0
     },
     {
@@ -1307,66 +1367,6 @@
       "homeScore": 1,
       "awayScore": 4,
       "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 1
-    },
-    {
-      "id": 575345,
-      "competition": "UEFA Champions League",
-      "date": "2026-10-13T19:00:00Z",
-      "status": "FINISHED",
-      "home": "Club Atlético de Madrid",
-      "away": "Manchester United FC",
-      "homeScore": 2,
-      "awayScore": 0,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 0
-    },
-    {
-      "id": 561876,
-      "competition": "Championship",
-      "date": "2026-10-13T19:00:00Z",
-      "status": "FINISHED",
-      "home": "Stoke City FC",
-      "away": "Middlesbrough FC",
-      "homeScore": 2,
-      "awayScore": 3,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 0
-    },
-    {
-      "id": 575347,
-      "competition": "UEFA Champions League",
-      "date": "2026-10-13T19:00:00Z",
-      "status": "FINISHED",
-      "home": "Viking FK",
-      "away": "FC Bayern München",
-      "homeScore": 3,
-      "awayScore": 3,
-      "homeHalfTimeScore": 2,
-      "awayHalfTimeScore": 0
-    },
-    {
-      "id": 575343,
-      "competition": "UEFA Champions League",
-      "date": "2026-10-13T19:00:00Z",
-      "status": "FINISHED",
-      "home": "FC Internazionale Milano",
-      "away": "Club Brugge KV",
-      "homeScore": 3,
-      "awayScore": 4,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 1
-    },
-    {
-      "id": 575349,
-      "competition": "UEFA Champions League",
-      "date": "2026-10-13T19:00:00Z",
-      "status": "FINISHED",
-      "home": "Villarreal CF",
-      "away": "SSC Napoli",
-      "homeScore": 3,
-      "awayScore": 1,
-      "homeHalfTimeScore": 2,
       "awayHalfTimeScore": 1
     },
     {
@@ -1478,12 +1478,12 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 561884,
+      "id": 561887,
       "competition": "Championship",
       "date": "2026-10-17T11:30:00Z",
       "status": "FINISHED",
-      "home": "Millwall FC",
-      "away": "Lincoln City FC",
+      "home": "Middlesbrough FC",
+      "away": "Cardiff City FC",
       "homeScore": 2,
       "awayScore": 2,
       "homeHalfTimeScore": 0,
@@ -1502,18 +1502,6 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 561887,
-      "competition": "Championship",
-      "date": "2026-10-17T11:30:00Z",
-      "status": "FINISHED",
-      "home": "Middlesbrough FC",
-      "away": "Cardiff City FC",
-      "homeScore": 2,
-      "awayScore": 2,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 2
-    },
-    {
       "id": 561889,
       "competition": "Championship",
       "date": "2026-10-17T11:30:00Z",
@@ -1524,6 +1512,18 @@
       "awayScore": 0,
       "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 0
+    },
+    {
+      "id": 561884,
+      "competition": "Championship",
+      "date": "2026-10-17T11:30:00Z",
+      "status": "FINISHED",
+      "home": "Millwall FC",
+      "away": "Lincoln City FC",
+      "homeScore": 2,
+      "awayScore": 2,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 2
     },
     {
       "id": 564710,
@@ -1548,6 +1548,30 @@
       "awayScore": 0,
       "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 0
+    },
+    {
+      "id": 565822,
+      "competition": "Bundesliga",
+      "date": "2026-10-17T13:30:00Z",
+      "status": "FINISHED",
+      "home": "Hamburger SV",
+      "away": "VfB Stuttgart",
+      "homeScore": 1,
+      "awayScore": 0,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 565824,
+      "competition": "Bundesliga",
+      "date": "2026-10-17T13:30:00Z",
+      "status": "FINISHED",
+      "home": "SV 07 Elversberg",
+      "away": "FC Augsburg",
+      "homeScore": 4,
+      "awayScore": 3,
+      "homeHalfTimeScore": 3,
+      "awayHalfTimeScore": 1
     },
     {
       "id": 565821,
@@ -1586,28 +1610,52 @@
       "awayHalfTimeScore": 1
     },
     {
-      "id": 565822,
-      "competition": "Bundesliga",
-      "date": "2026-10-17T13:30:00Z",
+      "id": 561891,
+      "competition": "Championship",
+      "date": "2026-10-17T14:00:00Z",
       "status": "FINISHED",
-      "home": "Hamburger SV",
-      "away": "VfB Stuttgart",
+      "home": "West Bromwich Albion FC",
+      "away": "Blackburn Rovers FC",
+      "homeScore": 3,
+      "awayScore": 2,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 2
+    },
+    {
+      "id": 560611,
+      "competition": "Premier League",
+      "date": "2026-10-17T14:00:00Z",
+      "status": "FINISHED",
+      "home": "Brentford FC",
+      "away": "Liverpool FC",
       "homeScore": 1,
-      "awayScore": 0,
-      "homeHalfTimeScore": 0,
+      "awayScore": 2,
+      "homeHalfTimeScore": 1,
       "awayHalfTimeScore": 0
     },
     {
-      "id": 565824,
-      "competition": "Bundesliga",
-      "date": "2026-10-17T13:30:00Z",
+      "id": 561885,
+      "competition": "Championship",
+      "date": "2026-10-17T14:00:00Z",
       "status": "FINISHED",
-      "home": "SV 07 Elversberg",
-      "away": "FC Augsburg",
-      "homeScore": 4,
-      "awayScore": 3,
-      "homeHalfTimeScore": 3,
+      "home": "Bristol City FC",
+      "away": "Sheffield United FC",
+      "homeScore": 0,
+      "awayScore": 1,
+      "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 1
+    },
+    {
+      "id": 561881,
+      "competition": "Championship",
+      "date": "2026-10-17T14:00:00Z",
+      "status": "FINISHED",
+      "home": "Norwich City FC",
+      "away": "Portsmouth FC",
+      "homeScore": 0,
+      "awayScore": 1,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 0
     },
     {
       "id": 560610,
@@ -1620,30 +1668,6 @@
       "awayScore": 2,
       "homeHalfTimeScore": 2,
       "awayHalfTimeScore": 1
-    },
-    {
-      "id": 560602,
-      "competition": "Premier League",
-      "date": "2026-10-17T14:00:00Z",
-      "status": "FINISHED",
-      "home": "Fulham FC",
-      "away": "Hull City AFC",
-      "homeScore": 1,
-      "awayScore": 0,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 0
-    },
-    {
-      "id": 561886,
-      "competition": "Championship",
-      "date": "2026-10-17T14:00:00Z",
-      "status": "FINISHED",
-      "home": "Birmingham City FC",
-      "away": "Queens Park Rangers FC",
-      "homeScore": 3,
-      "awayScore": 0,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 0
     },
     {
       "id": 561882,
@@ -1670,6 +1694,18 @@
       "awayHalfTimeScore": 1
     },
     {
+      "id": 560602,
+      "competition": "Premier League",
+      "date": "2026-10-17T14:00:00Z",
+      "status": "FINISHED",
+      "home": "Fulham FC",
+      "away": "Hull City AFC",
+      "homeScore": 1,
+      "awayScore": 0,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 0
+    },
+    {
       "id": 561888,
       "competition": "Championship",
       "date": "2026-10-17T14:00:00Z",
@@ -1694,52 +1730,16 @@
       "awayHalfTimeScore": 1
     },
     {
-      "id": 560611,
-      "competition": "Premier League",
-      "date": "2026-10-17T14:00:00Z",
-      "status": "FINISHED",
-      "home": "Brentford FC",
-      "away": "Liverpool FC",
-      "homeScore": 1,
-      "awayScore": 2,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 0
-    },
-    {
-      "id": 561881,
+      "id": 561886,
       "competition": "Championship",
       "date": "2026-10-17T14:00:00Z",
       "status": "FINISHED",
-      "home": "Norwich City FC",
-      "away": "Portsmouth FC",
-      "homeScore": 0,
-      "awayScore": 1,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 0
-    },
-    {
-      "id": 561891,
-      "competition": "Championship",
-      "date": "2026-10-17T14:00:00Z",
-      "status": "FINISHED",
-      "home": "West Bromwich Albion FC",
-      "away": "Blackburn Rovers FC",
+      "home": "Birmingham City FC",
+      "away": "Queens Park Rangers FC",
       "homeScore": 3,
-      "awayScore": 2,
+      "awayScore": 0,
       "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 2
-    },
-    {
-      "id": 561885,
-      "competition": "Championship",
-      "date": "2026-10-17T14:00:00Z",
-      "status": "FINISHED",
-      "home": "Bristol City FC",
-      "away": "Sheffield United FC",
-      "homeScore": 0,
-      "awayScore": 1,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 1
+      "awayHalfTimeScore": 0
     },
     {
       "id": 564708,
@@ -1790,6 +1790,18 @@
       "awayHalfTimeScore": 1
     },
     {
+      "id": 560607,
+      "competition": "Premier League",
+      "date": "2026-10-17T16:30:00Z",
+      "status": "FINISHED",
+      "home": "Newcastle United FC",
+      "away": "Aston Villa FC",
+      "homeScore": 0,
+      "awayScore": 1,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 1
+    },
+    {
       "id": 564713,
       "competition": "Primera Division",
       "date": "2026-10-17T16:30:00Z",
@@ -1814,18 +1826,6 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 560607,
-      "competition": "Premier League",
-      "date": "2026-10-17T16:30:00Z",
-      "status": "FINISHED",
-      "home": "Newcastle United FC",
-      "away": "Aston Villa FC",
-      "homeScore": 0,
-      "awayScore": 1,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 1
-    },
-    {
       "id": 558869,
       "competition": "Eredivisie",
       "date": "2026-10-17T18:00:00Z",
@@ -1836,6 +1836,18 @@
       "awayScore": 4,
       "homeHalfTimeScore": 2,
       "awayHalfTimeScore": 3
+    },
+    {
+      "id": 559659,
+      "competition": "Ligue 1",
+      "date": "2026-10-17T18:45:00Z",
+      "status": "FINISHED",
+      "home": "ES Troyes AC",
+      "away": "Racing Club de Lens",
+      "homeScore": 1,
+      "awayScore": 3,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 2
     },
     {
       "id": 559660,
@@ -1862,16 +1874,16 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 559659,
-      "competition": "Ligue 1",
-      "date": "2026-10-17T18:45:00Z",
+      "id": 558868,
+      "competition": "Eredivisie",
+      "date": "2026-10-17T19:00:00Z",
       "status": "FINISHED",
-      "home": "ES Troyes AC",
-      "away": "Racing Club de Lens",
-      "homeScore": 1,
-      "awayScore": 3,
+      "home": "Sparta Rotterdam",
+      "away": "Willem II Tilburg",
+      "homeScore": 3,
+      "awayScore": 2,
       "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 2
+      "awayHalfTimeScore": 1
     },
     {
       "id": 564711,
@@ -1884,18 +1896,6 @@
       "awayScore": 0,
       "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 0
-    },
-    {
-      "id": 558868,
-      "competition": "Eredivisie",
-      "date": "2026-10-17T19:00:00Z",
-      "status": "FINISHED",
-      "home": "Sparta Rotterdam",
-      "away": "Willem II Tilburg",
-      "homeScore": 3,
-      "awayScore": 2,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 1
     },
     {
       "id": 555043,
@@ -1994,30 +1994,6 @@
       "awayHalfTimeScore": 1
     },
     {
-      "id": 560604,
-      "competition": "Premier League",
-      "date": "2026-10-18T13:00:00Z",
-      "status": "FINISHED",
-      "home": "AFC Bournemouth",
-      "away": "Sunderland AFC",
-      "homeScore": 2,
-      "awayScore": 0,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 0
-    },
-    {
-      "id": 559664,
-      "competition": "Ligue 1",
-      "date": "2026-10-18T13:00:00Z",
-      "status": "FINISHED",
-      "home": "Angers SCO",
-      "away": "Olympique de Marseille",
-      "homeScore": 2,
-      "awayScore": 5,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 2
-    },
-    {
       "id": 560605,
       "competition": "Premier League",
       "date": "2026-10-18T13:00:00Z",
@@ -2052,6 +2028,30 @@
       "awayScore": 3,
       "homeHalfTimeScore": 1,
       "awayHalfTimeScore": 2
+    },
+    {
+      "id": 559664,
+      "competition": "Ligue 1",
+      "date": "2026-10-18T13:00:00Z",
+      "status": "FINISHED",
+      "home": "Angers SCO",
+      "away": "Olympique de Marseille",
+      "homeScore": 2,
+      "awayScore": 5,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 2
+    },
+    {
+      "id": 560604,
+      "competition": "Premier League",
+      "date": "2026-10-18T13:00:00Z",
+      "status": "FINISHED",
+      "home": "AFC Bournemouth",
+      "away": "Sunderland AFC",
+      "homeScore": 2,
+      "awayScore": 0,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 0
     },
     {
       "id": 565827,
@@ -2090,15 +2090,15 @@
       "awayHalfTimeScore": 2
     },
     {
-      "id": 559658,
+      "id": 559663,
       "competition": "Ligue 1",
       "date": "2026-10-18T15:15:00Z",
       "status": "FINISHED",
-      "home": "Paris FC",
-      "away": "Stade Rennais FC 1901",
-      "homeScore": 4,
+      "home": "Le Havre AC",
+      "away": "AJ Auxerre",
+      "homeScore": 1,
       "awayScore": 3,
-      "homeHalfTimeScore": 2,
+      "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 1
     },
     {
@@ -2114,14 +2114,26 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 559663,
+      "id": 559658,
       "competition": "Ligue 1",
       "date": "2026-10-18T15:15:00Z",
       "status": "FINISHED",
-      "home": "Le Havre AC",
-      "away": "AJ Auxerre",
-      "homeScore": 1,
+      "home": "Paris FC",
+      "away": "Stade Rennais FC 1901",
+      "homeScore": 4,
       "awayScore": 3,
+      "homeHalfTimeScore": 2,
+      "awayHalfTimeScore": 1
+    },
+    {
+      "id": 565826,
+      "competition": "Bundesliga",
+      "date": "2026-10-18T15:30:00Z",
+      "status": "FINISHED",
+      "home": "Borussia Mönchengladbach",
+      "away": "TSG 1899 Hoffenheim",
+      "homeScore": 1,
+      "awayScore": 2,
       "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 1
     },
@@ -2136,18 +2148,6 @@
       "awayScore": 1,
       "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 0
-    },
-    {
-      "id": 565826,
-      "competition": "Bundesliga",
-      "date": "2026-10-18T15:30:00Z",
-      "status": "FINISHED",
-      "home": "Borussia Mönchengladbach",
-      "away": "TSG 1899 Hoffenheim",
-      "homeScore": 1,
-      "awayScore": 2,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 1
     },
     {
       "id": 558569,
@@ -2198,6 +2198,18 @@
       "awayHalfTimeScore": 0
     },
     {
+      "id": 559665,
+      "competition": "Ligue 1",
+      "date": "2026-10-18T18:45:00Z",
+      "status": "FINISHED",
+      "home": "Olympique Lyonnais",
+      "away": "OGC Nice",
+      "homeScore": 2,
+      "awayScore": 1,
+      "homeHalfTimeScore": 2,
+      "awayHalfTimeScore": 1
+    },
+    {
       "id": 558570,
       "competition": "Serie A",
       "date": "2026-10-18T18:45:00Z",
@@ -2210,14 +2222,14 @@
       "awayHalfTimeScore": 1
     },
     {
-      "id": 559665,
-      "competition": "Ligue 1",
-      "date": "2026-10-18T18:45:00Z",
+      "id": 555046,
+      "competition": "Campeonato Brasileiro Série A",
+      "date": "2026-10-18T19:00:00Z",
       "status": "FINISHED",
-      "home": "Olympique Lyonnais",
-      "away": "OGC Nice",
+      "home": "Grêmio FBPA",
+      "away": "Cruzeiro EC",
       "homeScore": 2,
-      "awayScore": 1,
+      "awayScore": 4,
       "homeHalfTimeScore": 2,
       "awayHalfTimeScore": 1
     },
@@ -2244,18 +2256,6 @@
       "awayScore": 1,
       "homeHalfTimeScore": 2,
       "awayHalfTimeScore": 0
-    },
-    {
-      "id": 555046,
-      "competition": "Campeonato Brasileiro Série A",
-      "date": "2026-10-18T19:00:00Z",
-      "status": "FINISHED",
-      "home": "Grêmio FBPA",
-      "away": "Cruzeiro EC",
-      "homeScore": 2,
-      "awayScore": 4,
-      "homeHalfTimeScore": 2,
-      "awayHalfTimeScore": 1
     },
     {
       "id": 555042,
@@ -2354,18 +2354,6 @@
       "awayHalfTimeScore": 1
     },
     {
-      "id": 575359,
-      "competition": "UEFA Champions League",
-      "date": "2026-10-20T16:45:00Z",
-      "status": "FINISHED",
-      "home": "Sabah FK",
-      "away": "Borussia Dortmund",
-      "homeScore": 1,
-      "awayScore": 2,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 1
-    },
-    {
       "id": 575360,
       "competition": "UEFA Champions League",
       "date": "2026-10-20T16:45:00Z",
@@ -2375,6 +2363,18 @@
       "homeScore": 2,
       "awayScore": 2,
       "homeHalfTimeScore": 2,
+      "awayHalfTimeScore": 1
+    },
+    {
+      "id": 575359,
+      "competition": "UEFA Champions League",
+      "date": "2026-10-20T16:45:00Z",
+      "status": "FINISHED",
+      "home": "Sabah FK",
+      "away": "Borussia Dortmund",
+      "homeScore": 1,
+      "awayScore": 2,
+      "homeHalfTimeScore": 1,
       "awayHalfTimeScore": 1
     },
     {
@@ -2388,6 +2388,42 @@
       "awayScore": 1,
       "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 0
+    },
+    {
+      "id": 575362,
+      "competition": "UEFA Champions League",
+      "date": "2026-10-20T19:00:00Z",
+      "status": "FINISHED",
+      "home": "VfB Stuttgart",
+      "away": "Club Atlético de Madrid",
+      "homeScore": 1,
+      "awayScore": 1,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 575364,
+      "competition": "UEFA Champions League",
+      "date": "2026-10-20T19:00:00Z",
+      "status": "FINISHED",
+      "home": "AS Roma",
+      "away": "ŠK Slovan Bratislava",
+      "homeScore": 4,
+      "awayScore": 0,
+      "homeHalfTimeScore": 2,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 575366,
+      "competition": "UEFA Champions League",
+      "date": "2026-10-20T19:00:00Z",
+      "status": "FINISHED",
+      "home": "SSC Napoli",
+      "away": "FK Bodø/Glimt",
+      "homeScore": 4,
+      "awayScore": 3,
+      "homeHalfTimeScore": 2,
+      "awayHalfTimeScore": 1
     },
     {
       "id": 575367,
@@ -2438,40 +2474,16 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 575362,
+      "id": 575368,
       "competition": "UEFA Champions League",
-      "date": "2026-10-20T19:00:00Z",
+      "date": "2026-10-21T16:45:00Z",
       "status": "FINISHED",
-      "home": "VfB Stuttgart",
-      "away": "Club Atlético de Madrid",
-      "homeScore": 1,
+      "home": "Como 1907",
+      "away": "Manchester United FC",
+      "homeScore": 4,
       "awayScore": 1,
       "homeHalfTimeScore": 1,
       "awayHalfTimeScore": 0
-    },
-    {
-      "id": 575364,
-      "competition": "UEFA Champions League",
-      "date": "2026-10-20T19:00:00Z",
-      "status": "FINISHED",
-      "home": "AS Roma",
-      "away": "ŠK Slovan Bratislava",
-      "homeScore": 4,
-      "awayScore": 0,
-      "homeHalfTimeScore": 2,
-      "awayHalfTimeScore": 0
-    },
-    {
-      "id": 575366,
-      "competition": "UEFA Champions League",
-      "date": "2026-10-20T19:00:00Z",
-      "status": "FINISHED",
-      "home": "SSC Napoli",
-      "away": "FK Bodø/Glimt",
-      "homeScore": 4,
-      "awayScore": 3,
-      "homeHalfTimeScore": 2,
-      "awayHalfTimeScore": 1
     },
     {
       "id": 575369,
@@ -2486,18 +2498,6 @@
       "awayHalfTimeScore": 2
     },
     {
-      "id": 575368,
-      "competition": "UEFA Champions League",
-      "date": "2026-10-21T16:45:00Z",
-      "status": "FINISHED",
-      "home": "Como 1907",
-      "away": "Manchester United FC",
-      "homeScore": 4,
-      "awayScore": 1,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 0
-    },
-    {
       "id": 564685,
       "competition": "Primera Division",
       "date": "2026-10-21T18:00:00Z",
@@ -2507,42 +2507,6 @@
       "homeScore": 3,
       "awayScore": 1,
       "homeHalfTimeScore": 2,
-      "awayHalfTimeScore": 0
-    },
-    {
-      "id": 575373,
-      "competition": "UEFA Champions League",
-      "date": "2026-10-21T19:00:00Z",
-      "status": "FINISHED",
-      "home": "Club Brugge KV",
-      "away": "Racing Club de Lens",
-      "homeScore": 3,
-      "awayScore": 0,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 0
-    },
-    {
-      "id": 575375,
-      "competition": "UEFA Champions League",
-      "date": "2026-10-21T19:00:00Z",
-      "status": "FINISHED",
-      "home": "Sporting Clube de Portugal",
-      "away": "LASK Linz",
-      "homeScore": 2,
-      "awayScore": 3,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 1
-    },
-    {
-      "id": 575371,
-      "competition": "UEFA Champions League",
-      "date": "2026-10-21T19:00:00Z",
-      "status": "FINISHED",
-      "home": "FC Internazionale Milano",
-      "away": "FK Shakhtar Donetsk",
-      "homeScore": 1,
-      "awayScore": 0,
-      "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 0
     },
     {
@@ -2588,6 +2552,42 @@
       "status": "FINISHED",
       "home": "Real Betis Balompié",
       "away": "Feyenoord Rotterdam",
+      "homeScore": 1,
+      "awayScore": 0,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 575373,
+      "competition": "UEFA Champions League",
+      "date": "2026-10-21T19:00:00Z",
+      "status": "FINISHED",
+      "home": "Club Brugge KV",
+      "away": "Racing Club de Lens",
+      "homeScore": 3,
+      "awayScore": 0,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 575375,
+      "competition": "UEFA Champions League",
+      "date": "2026-10-21T19:00:00Z",
+      "status": "FINISHED",
+      "home": "Sporting Clube de Portugal",
+      "away": "LASK Linz",
+      "homeScore": 2,
+      "awayScore": 3,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 1
+    },
+    {
+      "id": 575371,
+      "competition": "UEFA Champions League",
+      "date": "2026-10-21T19:00:00Z",
+      "status": "FINISHED",
+      "home": "FC Internazionale Milano",
+      "away": "FK Shakhtar Donetsk",
       "homeScore": 1,
       "awayScore": 0,
       "homeHalfTimeScore": 0,
@@ -2666,18 +2666,6 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 560620,
-      "competition": "Premier League",
-      "date": "2026-10-23T19:00:00Z",
-      "status": "FINISHED",
-      "home": "Ipswich Town FC",
-      "away": "Nottingham Forest FC",
-      "homeScore": 1,
-      "awayScore": 1,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 1
-    },
-    {
       "id": 561894,
       "competition": "Championship",
       "date": "2026-10-23T19:00:00Z",
@@ -2699,6 +2687,18 @@
       "homeScore": 1,
       "awayScore": 1,
       "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 1
+    },
+    {
+      "id": 560620,
+      "competition": "Premier League",
+      "date": "2026-10-23T19:00:00Z",
+      "status": "FINISHED",
+      "home": "Ipswich Town FC",
+      "away": "Nottingham Forest FC",
+      "homeScore": 1,
+      "awayScore": 1,
+      "homeHalfTimeScore": 1,
       "awayHalfTimeScore": 1
     },
     {
@@ -2798,18 +2798,6 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 558568,
-      "competition": "Serie A",
-      "date": "2026-10-25T14:00:00Z",
-      "status": "FINISHED",
-      "home": "Genoa CFC",
-      "away": "Venezia FC",
-      "homeScore": 1,
-      "awayScore": 0,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 0
-    },
-    {
       "id": 560613,
       "competition": "Premier League",
       "date": "2026-10-25T14:00:00Z",
@@ -2844,6 +2832,18 @@
       "awayScore": 1,
       "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 1
+    },
+    {
+      "id": 558568,
+      "competition": "Serie A",
+      "date": "2026-10-25T14:00:00Z",
+      "status": "FINISHED",
+      "home": "Genoa CFC",
+      "away": "Venezia FC",
+      "homeScore": 1,
+      "awayScore": 0,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 0
     },
     {
       "id": 560615,
@@ -3206,18 +3206,6 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 558553,
-      "competition": "Serie A",
-      "date": "2026-10-28T17:30:00Z",
-      "status": "FINISHED",
-      "home": "Parma Calcio 1913",
-      "away": "Udinese Calcio",
-      "homeScore": 0,
-      "awayScore": 0,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 0
-    },
-    {
       "id": 558549,
       "competition": "Serie A",
       "date": "2026-10-28T17:30:00Z",
@@ -3228,6 +3216,18 @@
       "awayScore": 4,
       "homeHalfTimeScore": 2,
       "awayHalfTimeScore": 1
+    },
+    {
+      "id": 558553,
+      "competition": "Serie A",
+      "date": "2026-10-28T17:30:00Z",
+      "status": "FINISHED",
+      "home": "Parma Calcio 1913",
+      "away": "Udinese Calcio",
+      "homeScore": 0,
+      "awayScore": 0,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 0
     },
     {
       "id": 558550,
@@ -3614,18 +3614,6 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 561912,
-      "competition": "Championship",
-      "date": "2026-10-31T15:00:00Z",
-      "status": "FINISHED",
-      "home": "Burnley FC",
-      "away": "Portsmouth FC",
-      "homeScore": 0,
-      "awayScore": 0,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 0
-    },
-    {
       "id": 560624,
       "competition": "Premier League",
       "date": "2026-10-31T15:00:00Z",
@@ -3672,6 +3660,18 @@
       "awayScore": 3,
       "homeHalfTimeScore": 1,
       "awayHalfTimeScore": 1
+    },
+    {
+      "id": 561912,
+      "competition": "Championship",
+      "date": "2026-10-31T15:00:00Z",
+      "status": "FINISHED",
+      "home": "Burnley FC",
+      "away": "Portsmouth FC",
+      "homeScore": 0,
+      "awayScore": 0,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 0
     },
     {
       "id": 560623,
@@ -3938,18 +3938,6 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 564732,
-      "competition": "Primera Division",
-      "date": "2026-10-31T20:00:00Z",
-      "status": "FINISHED",
-      "home": "FC Barcelona",
-      "away": "Deportivo Alavés",
-      "homeScore": 6,
-      "awayScore": 1,
-      "homeHalfTimeScore": 4,
-      "awayHalfTimeScore": 0
-    },
-    {
       "id": 558850,
       "competition": "Eredivisie",
       "date": "2026-10-31T20:00:00Z",
@@ -3959,6 +3947,18 @@
       "homeScore": 4,
       "awayScore": 0,
       "homeHalfTimeScore": 3,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 564732,
+      "competition": "Primera Division",
+      "date": "2026-10-31T20:00:00Z",
+      "status": "FINISHED",
+      "home": "FC Barcelona",
+      "away": "Deportivo Alavés",
+      "homeScore": 6,
+      "awayScore": 1,
+      "homeHalfTimeScore": 4,
       "awayHalfTimeScore": 0
     },
     {
@@ -4370,18 +4370,6 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 575386,
-      "competition": "UEFA Champions League",
-      "date": "2026-11-04T17:45:00Z",
-      "status": "FINISHED",
-      "home": "PAE AEK",
-      "away": "Real Madrid CF",
-      "homeScore": 2,
-      "awayScore": 3,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 1
-    },
-    {
       "id": 575387,
       "competition": "UEFA Champions League",
       "date": "2026-11-04T17:45:00Z",
@@ -4390,6 +4378,18 @@
       "away": "Liverpool FC",
       "homeScore": 3,
       "awayScore": 2,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 1
+    },
+    {
+      "id": 575386,
+      "competition": "UEFA Champions League",
+      "date": "2026-11-04T17:45:00Z",
+      "status": "FINISHED",
+      "home": "PAE AEK",
+      "away": "Real Madrid CF",
+      "homeScore": 2,
+      "awayScore": 3,
       "homeHalfTimeScore": 1,
       "awayHalfTimeScore": 1
     },
@@ -4416,54 +4416,6 @@
       "awayScore": 0,
       "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 0
-    },
-    {
-      "id": 575392,
-      "competition": "UEFA Champions League",
-      "date": "2026-11-04T20:00:00Z",
-      "status": "FINISHED",
-      "home": "FC Porto",
-      "away": "SSC Napoli",
-      "homeScore": 4,
-      "awayScore": 1,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 1
-    },
-    {
-      "id": 575388,
-      "competition": "UEFA Champions League",
-      "date": "2026-11-04T20:00:00Z",
-      "status": "FINISHED",
-      "home": "RB Leipzig",
-      "away": "Manchester City FC",
-      "homeScore": 2,
-      "awayScore": 3,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 1
-    },
-    {
-      "id": 575394,
-      "competition": "UEFA Champions League",
-      "date": "2026-11-04T20:00:00Z",
-      "status": "FINISHED",
-      "home": "Viking FK",
-      "away": "Sabah FK",
-      "homeScore": 4,
-      "awayScore": 1,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 1
-    },
-    {
-      "id": 575390,
-      "competition": "UEFA Champions League",
-      "date": "2026-11-04T20:00:00Z",
-      "status": "FINISHED",
-      "home": "PSV",
-      "away": "Club Brugge KV",
-      "homeScore": 1,
-      "awayScore": 2,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 1
     },
     {
       "id": 575391,
@@ -4514,16 +4466,52 @@
       "awayHalfTimeScore": 2
     },
     {
-      "id": 555075,
-      "competition": "Campeonato Brasileiro Série A",
-      "date": "2026-11-04T22:30:00Z",
+      "id": 575392,
+      "competition": "UEFA Champions League",
+      "date": "2026-11-04T20:00:00Z",
       "status": "FINISHED",
-      "home": "CR Flamengo",
-      "away": "Grêmio FBPA",
-      "homeScore": 3,
+      "home": "FC Porto",
+      "away": "SSC Napoli",
+      "homeScore": 4,
       "awayScore": 1,
-      "homeHalfTimeScore": 3,
-      "awayHalfTimeScore": 0
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 1
+    },
+    {
+      "id": 575388,
+      "competition": "UEFA Champions League",
+      "date": "2026-11-04T20:00:00Z",
+      "status": "FINISHED",
+      "home": "RB Leipzig",
+      "away": "Manchester City FC",
+      "homeScore": 2,
+      "awayScore": 3,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 1
+    },
+    {
+      "id": 575394,
+      "competition": "UEFA Champions League",
+      "date": "2026-11-04T20:00:00Z",
+      "status": "FINISHED",
+      "home": "Viking FK",
+      "away": "Sabah FK",
+      "homeScore": 4,
+      "awayScore": 1,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 1
+    },
+    {
+      "id": 575390,
+      "competition": "UEFA Champions League",
+      "date": "2026-11-04T20:00:00Z",
+      "status": "FINISHED",
+      "home": "PSV",
+      "away": "Club Brugge KV",
+      "homeScore": 1,
+      "awayScore": 2,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 1
     },
     {
       "id": 555070,
@@ -4538,15 +4526,15 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 555071,
+      "id": 555075,
       "competition": "Campeonato Brasileiro Série A",
-      "date": "2026-11-05T00:30:00Z",
+      "date": "2026-11-04T22:30:00Z",
       "status": "FINISHED",
-      "home": "Botafogo FR",
-      "away": "CA Mineiro",
-      "homeScore": 1,
-      "awayScore": 0,
-      "homeHalfTimeScore": 1,
+      "home": "CR Flamengo",
+      "away": "Grêmio FBPA",
+      "homeScore": 3,
+      "awayScore": 1,
+      "homeHalfTimeScore": 3,
       "awayHalfTimeScore": 0
     },
     {
@@ -4559,6 +4547,18 @@
       "homeScore": 0,
       "awayScore": 0,
       "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 555071,
+      "competition": "Campeonato Brasileiro Série A",
+      "date": "2026-11-05T00:30:00Z",
+      "status": "FINISHED",
+      "home": "Botafogo FR",
+      "away": "CA Mineiro",
+      "homeScore": 1,
+      "awayScore": 0,
+      "homeHalfTimeScore": 1,
       "awayHalfTimeScore": 0
     },
     {
@@ -4634,18 +4634,6 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 561932,
-      "competition": "Championship",
-      "date": "2026-11-06T20:00:00Z",
-      "status": "FINISHED",
-      "home": "Derby County FC",
-      "away": "Bolton Wanderers FC",
-      "homeScore": 3,
-      "awayScore": 1,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 1
-    },
-    {
       "id": 560634,
       "competition": "Premier League",
       "date": "2026-11-06T20:00:00Z",
@@ -4670,6 +4658,18 @@
       "awayHalfTimeScore": 0
     },
     {
+      "id": 561932,
+      "competition": "Championship",
+      "date": "2026-11-06T20:00:00Z",
+      "status": "FINISHED",
+      "home": "Derby County FC",
+      "away": "Bolton Wanderers FC",
+      "homeScore": 3,
+      "awayScore": 1,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 1
+    },
+    {
       "id": 567353,
       "competition": "Primeira Liga",
       "date": "2026-11-06T20:45:00Z",
@@ -4692,18 +4692,6 @@
       "awayScore": 3,
       "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 2
-    },
-    {
-      "id": 561938,
-      "competition": "Championship",
-      "date": "2026-11-07T12:30:00Z",
-      "status": "FINISHED",
-      "home": "Portsmouth FC",
-      "away": "Stoke City FC",
-      "homeScore": 1,
-      "awayScore": 2,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 0
     },
     {
       "id": 560632,
@@ -4742,6 +4730,18 @@
       "awayHalfTimeScore": 1
     },
     {
+      "id": 561938,
+      "competition": "Championship",
+      "date": "2026-11-07T12:30:00Z",
+      "status": "FINISHED",
+      "home": "Portsmouth FC",
+      "away": "Stoke City FC",
+      "homeScore": 1,
+      "awayScore": 2,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 0
+    },
+    {
       "id": 564744,
       "competition": "Primera Division",
       "date": "2026-11-07T13:00:00Z",
@@ -4778,6 +4778,30 @@
       "awayHalfTimeScore": 0
     },
     {
+      "id": 565850,
+      "competition": "Bundesliga",
+      "date": "2026-11-07T14:30:00Z",
+      "status": "FINISHED",
+      "home": "Borussia Dortmund",
+      "away": "SV 07 Elversberg",
+      "homeScore": 2,
+      "awayScore": 1,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 565848,
+      "competition": "Bundesliga",
+      "date": "2026-11-07T14:30:00Z",
+      "status": "FINISHED",
+      "home": "RB Leipzig",
+      "away": "FC Augsburg",
+      "homeScore": 5,
+      "awayScore": 2,
+      "homeHalfTimeScore": 3,
+      "awayHalfTimeScore": 1
+    },
+    {
       "id": 565851,
       "competition": "Bundesliga",
       "date": "2026-11-07T14:30:00Z",
@@ -4802,27 +4826,63 @@
       "awayHalfTimeScore": 1
     },
     {
-      "id": 565850,
-      "competition": "Bundesliga",
-      "date": "2026-11-07T14:30:00Z",
+      "id": 561935,
+      "competition": "Championship",
+      "date": "2026-11-07T15:00:00Z",
       "status": "FINISHED",
-      "home": "Borussia Dortmund",
-      "away": "SV 07 Elversberg",
+      "home": "Blackburn Rovers FC",
+      "away": "West Ham United FC",
       "homeScore": 2,
       "awayScore": 1,
       "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 0
     },
     {
-      "id": 565848,
-      "competition": "Bundesliga",
-      "date": "2026-11-07T14:30:00Z",
+      "id": 561931,
+      "competition": "Championship",
+      "date": "2026-11-07T15:00:00Z",
       "status": "FINISHED",
-      "home": "RB Leipzig",
-      "away": "FC Augsburg",
-      "homeScore": 5,
-      "awayScore": 2,
-      "homeHalfTimeScore": 3,
+      "home": "Charlton Athletic FC",
+      "away": "Sheffield United FC",
+      "homeScore": 2,
+      "awayScore": 1,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 1
+    },
+    {
+      "id": 560640,
+      "competition": "Premier League",
+      "date": "2026-11-07T15:00:00Z",
+      "status": "FINISHED",
+      "home": "Arsenal FC",
+      "away": "Hull City AFC",
+      "homeScore": 1,
+      "awayScore": 0,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 561937,
+      "competition": "Championship",
+      "date": "2026-11-07T15:00:00Z",
+      "status": "FINISHED",
+      "home": "Preston North End FC",
+      "away": "Southampton FC",
+      "homeScore": 1,
+      "awayScore": 0,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 561929,
+      "competition": "Championship",
+      "date": "2026-11-07T15:00:00Z",
+      "status": "FINISHED",
+      "home": "Queens Park Rangers FC",
+      "away": "Lincoln City FC",
+      "homeScore": 2,
+      "awayScore": 1,
+      "homeHalfTimeScore": 1,
       "awayHalfTimeScore": 1
     },
     {
@@ -4884,66 +4944,6 @@
       "awayScore": 0,
       "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 0
-    },
-    {
-      "id": 561935,
-      "competition": "Championship",
-      "date": "2026-11-07T15:00:00Z",
-      "status": "FINISHED",
-      "home": "Blackburn Rovers FC",
-      "away": "West Ham United FC",
-      "homeScore": 2,
-      "awayScore": 1,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 0
-    },
-    {
-      "id": 561931,
-      "competition": "Championship",
-      "date": "2026-11-07T15:00:00Z",
-      "status": "FINISHED",
-      "home": "Charlton Athletic FC",
-      "away": "Sheffield United FC",
-      "homeScore": 2,
-      "awayScore": 1,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 1
-    },
-    {
-      "id": 560640,
-      "competition": "Premier League",
-      "date": "2026-11-07T15:00:00Z",
-      "status": "FINISHED",
-      "home": "Arsenal FC",
-      "away": "Hull City AFC",
-      "homeScore": 1,
-      "awayScore": 0,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 0
-    },
-    {
-      "id": 561937,
-      "competition": "Championship",
-      "date": "2026-11-07T15:00:00Z",
-      "status": "FINISHED",
-      "home": "Preston North End FC",
-      "away": "Southampton FC",
-      "homeScore": 1,
-      "awayScore": 0,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 0
-    },
-    {
-      "id": 561929,
-      "competition": "Championship",
-      "date": "2026-11-07T15:00:00Z",
-      "status": "FINISHED",
-      "home": "Queens Park Rangers FC",
-      "away": "Lincoln City FC",
-      "homeScore": 2,
-      "awayScore": 1,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 1
     },
     {
       "id": 564745,
@@ -5030,18 +5030,6 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 559637,
-      "competition": "Ligue 1",
-      "date": "2026-11-07T18:00:00Z",
-      "status": "FINISHED",
-      "home": "AJ Auxerre",
-      "away": "Paris FC",
-      "homeScore": 0,
-      "awayScore": 1,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 0
-    },
-    {
       "id": 567347,
       "competition": "Primeira Liga",
       "date": "2026-11-07T18:00:00Z",
@@ -5052,6 +5040,18 @@
       "awayScore": 1,
       "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 1
+    },
+    {
+      "id": 559637,
+      "competition": "Ligue 1",
+      "date": "2026-11-07T18:00:00Z",
+      "status": "FINISHED",
+      "home": "AJ Auxerre",
+      "away": "Paris FC",
+      "homeScore": 0,
+      "awayScore": 1,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 0
     },
     {
       "id": 558531,
@@ -5162,6 +5162,42 @@
       "awayHalfTimeScore": 1
     },
     {
+      "id": 560636,
+      "competition": "Premier League",
+      "date": "2026-11-08T14:00:00Z",
+      "status": "FINISHED",
+      "home": "Sunderland AFC",
+      "away": "Chelsea FC",
+      "homeScore": 1,
+      "awayScore": 0,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 559636,
+      "competition": "Ligue 1",
+      "date": "2026-11-08T14:00:00Z",
+      "status": "FINISHED",
+      "home": "Stade Rennais FC 1901",
+      "away": "Lille OSC",
+      "homeScore": 1,
+      "awayScore": 2,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 1
+    },
+    {
+      "id": 560638,
+      "competition": "Premier League",
+      "date": "2026-11-08T14:00:00Z",
+      "status": "FINISHED",
+      "home": "Brighton & Hove Albion FC",
+      "away": "Brentford FC",
+      "homeScore": 2,
+      "awayScore": 0,
+      "homeHalfTimeScore": 2,
+      "awayHalfTimeScore": 0
+    },
+    {
       "id": 560635,
       "competition": "Premier League",
       "date": "2026-11-08T14:00:00Z",
@@ -5210,42 +5246,6 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 560636,
-      "competition": "Premier League",
-      "date": "2026-11-08T14:00:00Z",
-      "status": "FINISHED",
-      "home": "Sunderland AFC",
-      "away": "Chelsea FC",
-      "homeScore": 1,
-      "awayScore": 0,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 0
-    },
-    {
-      "id": 559636,
-      "competition": "Ligue 1",
-      "date": "2026-11-08T14:00:00Z",
-      "status": "FINISHED",
-      "home": "Stade Rennais FC 1901",
-      "away": "Lille OSC",
-      "homeScore": 1,
-      "awayScore": 2,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 1
-    },
-    {
-      "id": 560638,
-      "competition": "Premier League",
-      "date": "2026-11-08T14:00:00Z",
-      "status": "FINISHED",
-      "home": "Brighton & Hove Albion FC",
-      "away": "Brentford FC",
-      "homeScore": 2,
-      "awayScore": 0,
-      "homeHalfTimeScore": 2,
-      "awayHalfTimeScore": 0
-    },
-    {
       "id": 565855,
       "competition": "Bundesliga",
       "date": "2026-11-08T14:30:00Z",
@@ -5270,18 +5270,6 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 567351,
-      "competition": "Primeira Liga",
-      "date": "2026-11-08T15:30:00Z",
-      "status": "FINISHED",
-      "home": "CD Santa Clara",
-      "away": "Gil Vicente FC",
-      "homeScore": 1,
-      "awayScore": 2,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 0
-    },
-    {
       "id": 567352,
       "competition": "Primeira Liga",
       "date": "2026-11-08T15:30:00Z",
@@ -5294,16 +5282,16 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 558837,
-      "competition": "Eredivisie",
-      "date": "2026-11-08T15:45:00Z",
+      "id": 567351,
+      "competition": "Primeira Liga",
+      "date": "2026-11-08T15:30:00Z",
       "status": "FINISHED",
-      "home": "AZ",
-      "away": "FC Groningen",
-      "homeScore": 4,
-      "awayScore": 3,
+      "home": "CD Santa Clara",
+      "away": "Gil Vicente FC",
+      "homeScore": 1,
+      "awayScore": 2,
       "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 1
+      "awayHalfTimeScore": 0
     },
     {
       "id": 558842,
@@ -5318,27 +5306,15 @@
       "awayHalfTimeScore": 3
     },
     {
-      "id": 559633,
-      "competition": "Ligue 1",
-      "date": "2026-11-08T16:15:00Z",
+      "id": 558837,
+      "competition": "Eredivisie",
+      "date": "2026-11-08T15:45:00Z",
       "status": "FINISHED",
-      "home": "Le Havre AC",
-      "away": "FC Lorient",
-      "homeScore": 0,
-      "awayScore": 2,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 1
-    },
-    {
-      "id": 559631,
-      "competition": "Ligue 1",
-      "date": "2026-11-08T16:15:00Z",
-      "status": "FINISHED",
-      "home": "Le Mans FC",
-      "away": "AS Monaco FC",
-      "homeScore": 1,
-      "awayScore": 1,
-      "homeHalfTimeScore": 0,
+      "home": "AZ",
+      "away": "FC Groningen",
+      "homeScore": 4,
+      "awayScore": 3,
+      "homeHalfTimeScore": 1,
       "awayHalfTimeScore": 1
     },
     {
@@ -5366,16 +5342,28 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 560639,
-      "competition": "Premier League",
-      "date": "2026-11-08T16:30:00Z",
+      "id": 559633,
+      "competition": "Ligue 1",
+      "date": "2026-11-08T16:15:00Z",
       "status": "FINISHED",
-      "home": "Manchester United FC",
-      "away": "Aston Villa FC",
-      "homeScore": 4,
-      "awayScore": 4,
-      "homeHalfTimeScore": 2,
-      "awayHalfTimeScore": 2
+      "home": "Le Havre AC",
+      "away": "FC Lorient",
+      "homeScore": 0,
+      "awayScore": 2,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 1
+    },
+    {
+      "id": 559631,
+      "competition": "Ligue 1",
+      "date": "2026-11-08T16:15:00Z",
+      "status": "FINISHED",
+      "home": "Le Mans FC",
+      "away": "AS Monaco FC",
+      "homeScore": 1,
+      "awayScore": 1,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 1
     },
     {
       "id": 565854,
@@ -5390,6 +5378,18 @@
       "awayHalfTimeScore": 0
     },
     {
+      "id": 560639,
+      "competition": "Premier League",
+      "date": "2026-11-08T16:30:00Z",
+      "status": "FINISHED",
+      "home": "Manchester United FC",
+      "away": "Aston Villa FC",
+      "homeScore": 4,
+      "awayScore": 4,
+      "homeHalfTimeScore": 2,
+      "awayHalfTimeScore": 2
+    },
+    {
       "id": 558530,
       "competition": "Serie A",
       "date": "2026-11-08T17:00:00Z",
@@ -5402,18 +5402,6 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 564747,
-      "competition": "Primera Division",
-      "date": "2026-11-08T17:30:00Z",
-      "status": "FINISHED",
-      "home": "Villarreal CF",
-      "away": "Getafe CF",
-      "homeScore": 2,
-      "awayScore": 0,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 0
-    },
-    {
       "id": 564742,
       "competition": "Primera Division",
       "date": "2026-11-08T17:30:00Z",
@@ -5421,6 +5409,18 @@
       "home": "RC Celta de Vigo",
       "away": "Levante UD",
       "homeScore": 0,
+      "awayScore": 0,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 564747,
+      "competition": "Primera Division",
+      "date": "2026-11-08T17:30:00Z",
+      "status": "FINISHED",
+      "home": "Villarreal CF",
+      "away": "Getafe CF",
+      "homeScore": 2,
       "awayScore": 0,
       "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 0
@@ -5498,18 +5498,6 @@
       "awayHalfTimeScore": 1
     },
     {
-      "id": 567355,
-      "competition": "Primeira Liga",
-      "date": "2026-11-08T20:30:00Z",
-      "status": "FINISHED",
-      "home": "CF Estrela da Amadora",
-      "away": "Sport Lisboa e Benfica",
-      "homeScore": 2,
-      "awayScore": 3,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 1
-    },
-    {
       "id": 567354,
       "competition": "Primeira Liga",
       "date": "2026-11-08T20:30:00Z",
@@ -5520,6 +5508,18 @@
       "awayScore": 1,
       "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 0
+    },
+    {
+      "id": 567355,
+      "competition": "Primeira Liga",
+      "date": "2026-11-08T20:30:00Z",
+      "status": "FINISHED",
+      "home": "CF Estrela da Amadora",
+      "away": "Sport Lisboa e Benfica",
+      "homeScore": 2,
+      "awayScore": 3,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 1
     },
     {
       "id": 555085,
@@ -5570,18 +5570,6 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 555082,
-      "competition": "Campeonato Brasileiro Série A",
-      "date": "2026-11-18T23:30:00Z",
-      "status": "FINISHED",
-      "home": "Cruzeiro EC",
-      "away": "SE Palmeiras",
-      "homeScore": 2,
-      "awayScore": 1,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 0
-    },
-    {
       "id": 555083,
       "competition": "Campeonato Brasileiro Série A",
       "date": "2026-11-18T23:30:00Z",
@@ -5592,6 +5580,18 @@
       "awayScore": 1,
       "homeHalfTimeScore": 2,
       "awayHalfTimeScore": 1
+    },
+    {
+      "id": 555082,
+      "competition": "Campeonato Brasileiro Série A",
+      "date": "2026-11-18T23:30:00Z",
+      "status": "FINISHED",
+      "home": "Cruzeiro EC",
+      "away": "SE Palmeiras",
+      "homeScore": 2,
+      "awayScore": 1,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 0
     },
     {
       "id": 555084,
@@ -5618,18 +5618,6 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 555088,
-      "competition": "Campeonato Brasileiro Série A",
-      "date": "2026-11-19T22:30:00Z",
-      "status": "FINISHED",
-      "home": "CR Vasco da Gama",
-      "away": "SC Internacional",
-      "homeScore": 2,
-      "awayScore": 1,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 0
-    },
-    {
       "id": 555089,
       "competition": "Campeonato Brasileiro Série A",
       "date": "2026-11-19T22:30:00Z",
@@ -5639,6 +5627,18 @@
       "homeScore": 2,
       "awayScore": 1,
       "homeHalfTimeScore": 2,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 555088,
+      "competition": "Campeonato Brasileiro Série A",
+      "date": "2026-11-19T22:30:00Z",
+      "status": "FINISHED",
+      "home": "CR Vasco da Gama",
+      "away": "SC Internacional",
+      "homeScore": 2,
+      "awayScore": 1,
+      "homeHalfTimeScore": 1,
       "awayHalfTimeScore": 0
     },
     {
@@ -5690,16 +5690,16 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 560643,
-      "competition": "Premier League",
+      "id": 561944,
+      "competition": "Championship",
       "date": "2026-11-21T12:30:00Z",
       "status": "FINISHED",
-      "home": "Manchester City FC",
-      "away": "Fulham FC",
-      "homeScore": 1,
-      "awayScore": 1,
+      "home": "Southampton FC",
+      "away": "Derby County FC",
+      "homeScore": 2,
+      "awayScore": 0,
       "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 1
+      "awayHalfTimeScore": 0
     },
     {
       "id": 561950,
@@ -5726,16 +5726,16 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 561944,
-      "competition": "Championship",
+      "id": 560643,
+      "competition": "Premier League",
       "date": "2026-11-21T12:30:00Z",
       "status": "FINISHED",
-      "home": "Southampton FC",
-      "away": "Derby County FC",
-      "homeScore": 2,
-      "awayScore": 0,
+      "home": "Manchester City FC",
+      "away": "Fulham FC",
+      "homeScore": 1,
+      "awayScore": 1,
       "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 0
+      "awayHalfTimeScore": 1
     },
     {
       "id": 564755,
@@ -5750,18 +5750,6 @@
       "awayHalfTimeScore": 1
     },
     {
-      "id": 558528,
-      "competition": "Serie A",
-      "date": "2026-11-21T14:00:00Z",
-      "status": "FINISHED",
-      "home": "SS Lazio",
-      "away": "US Lecce",
-      "homeScore": 3,
-      "awayScore": 0,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 0
-    },
-    {
       "id": 558525,
       "competition": "Serie A",
       "date": "2026-11-21T14:00:00Z",
@@ -5774,27 +5762,27 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 565865,
-      "competition": "Bundesliga",
-      "date": "2026-11-21T14:30:00Z",
+      "id": 558528,
+      "competition": "Serie A",
+      "date": "2026-11-21T14:00:00Z",
       "status": "FINISHED",
-      "home": "Eintracht Frankfurt",
-      "away": "TSG 1899 Hoffenheim",
-      "homeScore": 1,
+      "home": "SS Lazio",
+      "away": "US Lecce",
+      "homeScore": 3,
       "awayScore": 0,
       "homeHalfTimeScore": 1,
       "awayHalfTimeScore": 0
     },
     {
-      "id": 565857,
+      "id": 565862,
       "competition": "Bundesliga",
       "date": "2026-11-21T14:30:00Z",
       "status": "FINISHED",
-      "home": "Bayer 04 Leverkusen",
-      "away": "SC Paderborn 07",
-      "homeScore": 4,
-      "awayScore": 0,
-      "homeHalfTimeScore": 1,
+      "home": "Borussia Mönchengladbach",
+      "away": "Borussia Dortmund",
+      "homeScore": 0,
+      "awayScore": 1,
+      "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 0
     },
     {
@@ -5822,12 +5810,108 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 565862,
+      "id": 565857,
       "competition": "Bundesliga",
       "date": "2026-11-21T14:30:00Z",
       "status": "FINISHED",
-      "home": "Borussia Mönchengladbach",
-      "away": "Borussia Dortmund",
+      "home": "Bayer 04 Leverkusen",
+      "away": "SC Paderborn 07",
+      "homeScore": 4,
+      "awayScore": 0,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 565865,
+      "competition": "Bundesliga",
+      "date": "2026-11-21T14:30:00Z",
+      "status": "FINISHED",
+      "home": "Eintracht Frankfurt",
+      "away": "TSG 1899 Hoffenheim",
+      "homeScore": 1,
+      "awayScore": 0,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 560642,
+      "competition": "Premier League",
+      "date": "2026-11-21T15:00:00Z",
+      "status": "FINISHED",
+      "home": "Chelsea FC",
+      "away": "Leeds United FC",
+      "homeScore": 1,
+      "awayScore": 4,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 1
+    },
+    {
+      "id": 561946,
+      "competition": "Championship",
+      "date": "2026-11-21T15:00:00Z",
+      "status": "FINISHED",
+      "home": "Stoke City FC",
+      "away": "Birmingham City FC",
+      "homeScore": 1,
+      "awayScore": 0,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 560648,
+      "competition": "Premier League",
+      "date": "2026-11-21T15:00:00Z",
+      "status": "FINISHED",
+      "home": "Tottenham Hotspur FC",
+      "away": "Ipswich Town FC",
+      "homeScore": 2,
+      "awayScore": 0,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 561942,
+      "competition": "Championship",
+      "date": "2026-11-21T15:00:00Z",
+      "status": "FINISHED",
+      "home": "Swansea City AFC",
+      "away": "West Bromwich Albion FC",
+      "homeScore": 2,
+      "awayScore": 2,
+      "homeHalfTimeScore": 2,
+      "awayHalfTimeScore": 2
+    },
+    {
+      "id": 561952,
+      "competition": "Championship",
+      "date": "2026-11-21T15:00:00Z",
+      "status": "FINISHED",
+      "home": "Wolverhampton Wanderers FC",
+      "away": "Charlton Athletic FC",
+      "homeScore": 2,
+      "awayScore": 1,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 560644,
+      "competition": "Premier League",
+      "date": "2026-11-21T15:00:00Z",
+      "status": "FINISHED",
+      "home": "Aston Villa FC",
+      "away": "Sunderland AFC",
+      "homeScore": 0,
+      "awayScore": 0,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 561949,
+      "competition": "Championship",
+      "date": "2026-11-21T15:00:00Z",
+      "status": "FINISHED",
+      "home": "Lincoln City FC",
+      "away": "Wrexham AFC",
       "homeScore": 0,
       "awayScore": 1,
       "homeHalfTimeScore": 0,
@@ -5906,90 +5990,6 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 561949,
-      "competition": "Championship",
-      "date": "2026-11-21T15:00:00Z",
-      "status": "FINISHED",
-      "home": "Lincoln City FC",
-      "away": "Wrexham AFC",
-      "homeScore": 0,
-      "awayScore": 1,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 0
-    },
-    {
-      "id": 560642,
-      "competition": "Premier League",
-      "date": "2026-11-21T15:00:00Z",
-      "status": "FINISHED",
-      "home": "Chelsea FC",
-      "away": "Leeds United FC",
-      "homeScore": 1,
-      "awayScore": 4,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 1
-    },
-    {
-      "id": 561946,
-      "competition": "Championship",
-      "date": "2026-11-21T15:00:00Z",
-      "status": "FINISHED",
-      "home": "Stoke City FC",
-      "away": "Birmingham City FC",
-      "homeScore": 1,
-      "awayScore": 0,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 0
-    },
-    {
-      "id": 560648,
-      "competition": "Premier League",
-      "date": "2026-11-21T15:00:00Z",
-      "status": "FINISHED",
-      "home": "Tottenham Hotspur FC",
-      "away": "Ipswich Town FC",
-      "homeScore": 2,
-      "awayScore": 0,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 0
-    },
-    {
-      "id": 561942,
-      "competition": "Championship",
-      "date": "2026-11-21T15:00:00Z",
-      "status": "FINISHED",
-      "home": "Swansea City AFC",
-      "away": "West Bromwich Albion FC",
-      "homeScore": 2,
-      "awayScore": 2,
-      "homeHalfTimeScore": 2,
-      "awayHalfTimeScore": 2
-    },
-    {
-      "id": 561952,
-      "competition": "Championship",
-      "date": "2026-11-21T15:00:00Z",
-      "status": "FINISHED",
-      "home": "Wolverhampton Wanderers FC",
-      "away": "Charlton Athletic FC",
-      "homeScore": 2,
-      "awayScore": 1,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 0
-    },
-    {
-      "id": 560644,
-      "competition": "Premier League",
-      "date": "2026-11-21T15:00:00Z",
-      "status": "FINISHED",
-      "home": "Aston Villa FC",
-      "away": "Sunderland AFC",
-      "homeScore": 0,
-      "awayScore": 0,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 0
-    },
-    {
       "id": 564751,
       "competition": "Primera Division",
       "date": "2026-11-21T15:15:00Z",
@@ -6038,6 +6038,18 @@
       "awayHalfTimeScore": 1
     },
     {
+      "id": 560651,
+      "competition": "Premier League",
+      "date": "2026-11-21T17:30:00Z",
+      "status": "FINISHED",
+      "home": "Newcastle United FC",
+      "away": "Arsenal FC",
+      "homeScore": 2,
+      "awayScore": 2,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 1
+    },
+    {
       "id": 564756,
       "competition": "Primera Division",
       "date": "2026-11-21T17:30:00Z",
@@ -6060,18 +6072,6 @@
       "awayScore": 0,
       "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 0
-    },
-    {
-      "id": 560651,
-      "competition": "Premier League",
-      "date": "2026-11-21T17:30:00Z",
-      "status": "FINISHED",
-      "home": "Newcastle United FC",
-      "away": "Arsenal FC",
-      "homeScore": 2,
-      "awayScore": 2,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 1
     },
     {
       "id": 558835,
@@ -6110,13 +6110,13 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 559624,
+      "id": 559623,
       "competition": "Ligue 1",
       "date": "2026-11-21T19:45:00Z",
       "status": "FINISHED",
-      "home": "Lille OSC",
-      "away": "Olympique Lyonnais",
-      "homeScore": 0,
+      "home": "Racing Club de Lens",
+      "away": "Toulouse FC",
+      "homeScore": 1,
       "awayScore": 1,
       "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 1
@@ -6158,26 +6158,26 @@
       "awayHalfTimeScore": 1
     },
     {
-      "id": 559623,
+      "id": 559624,
       "competition": "Ligue 1",
       "date": "2026-11-21T19:45:00Z",
       "status": "FINISHED",
-      "home": "Racing Club de Lens",
-      "away": "Toulouse FC",
-      "homeScore": 1,
+      "home": "Lille OSC",
+      "away": "Olympique Lyonnais",
+      "homeScore": 0,
       "awayScore": 1,
       "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 1
     },
     {
-      "id": 564754,
-      "competition": "Primera Division",
+      "id": 558834,
+      "competition": "Eredivisie",
       "date": "2026-11-21T20:00:00Z",
       "status": "FINISHED",
-      "home": "Real Madrid CF",
-      "away": "RC Celta de Vigo",
-      "homeScore": 2,
-      "awayScore": 1,
+      "home": "FC Groningen",
+      "away": "SC Heerenveen",
+      "homeScore": 1,
+      "awayScore": 3,
       "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 1
     },
@@ -6194,14 +6194,14 @@
       "awayHalfTimeScore": 2
     },
     {
-      "id": 558834,
-      "competition": "Eredivisie",
+      "id": 564754,
+      "competition": "Primera Division",
       "date": "2026-11-21T20:00:00Z",
       "status": "FINISHED",
-      "home": "FC Groningen",
-      "away": "SC Heerenveen",
-      "homeScore": 1,
-      "awayScore": 3,
+      "home": "Real Madrid CF",
+      "away": "RC Celta de Vigo",
+      "homeScore": 2,
+      "awayScore": 1,
       "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 1
     },
@@ -6302,30 +6302,6 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 558522,
-      "competition": "Serie A",
-      "date": "2026-11-22T14:00:00Z",
-      "status": "FINISHED",
-      "home": "Bologna FC 1909",
-      "away": "Udinese Calcio",
-      "homeScore": 1,
-      "awayScore": 1,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 0
-    },
-    {
-      "id": 558524,
-      "competition": "Serie A",
-      "date": "2026-11-22T14:00:00Z",
-      "status": "FINISHED",
-      "home": "US Sassuolo Calcio",
-      "away": "Genoa CFC",
-      "homeScore": 0,
-      "awayScore": 2,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 2
-    },
-    {
       "id": 560646,
       "competition": "Premier League",
       "date": "2026-11-22T14:00:00Z",
@@ -6348,6 +6324,30 @@
       "awayScore": 0,
       "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 0
+    },
+    {
+      "id": 558522,
+      "competition": "Serie A",
+      "date": "2026-11-22T14:00:00Z",
+      "status": "FINISHED",
+      "home": "Bologna FC 1909",
+      "away": "Udinese Calcio",
+      "homeScore": 1,
+      "awayScore": 1,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 558524,
+      "competition": "Serie A",
+      "date": "2026-11-22T14:00:00Z",
+      "status": "FINISHED",
+      "home": "US Sassuolo Calcio",
+      "away": "Genoa CFC",
+      "homeScore": 0,
+      "awayScore": 2,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 2
     },
     {
       "id": 565864,
@@ -6398,18 +6398,6 @@
       "awayHalfTimeScore": 1
     },
     {
-      "id": 565863,
-      "competition": "Bundesliga",
-      "date": "2026-11-22T16:30:00Z",
-      "status": "FINISHED",
-      "home": "SV Werder Bremen",
-      "away": "Hamburger SV",
-      "homeScore": 4,
-      "awayScore": 0,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 0
-    },
-    {
       "id": 560645,
       "competition": "Premier League",
       "date": "2026-11-22T16:30:00Z",
@@ -6419,6 +6407,18 @@
       "homeScore": 4,
       "awayScore": 0,
       "homeHalfTimeScore": 2,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 565863,
+      "competition": "Bundesliga",
+      "date": "2026-11-22T16:30:00Z",
+      "status": "FINISHED",
+      "home": "SV Werder Bremen",
+      "away": "Hamburger SV",
+      "homeScore": 4,
+      "awayScore": 0,
+      "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 0
     },
     {
@@ -6458,18 +6458,6 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 558520,
-      "competition": "Serie A",
-      "date": "2026-11-22T19:45:00Z",
-      "status": "FINISHED",
-      "home": "Atalanta BC",
-      "away": "FC Internazionale Milano",
-      "homeScore": 4,
-      "awayScore": 4,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 2
-    },
-    {
       "id": 559629,
       "competition": "Ligue 1",
       "date": "2026-11-22T19:45:00Z",
@@ -6480,6 +6468,18 @@
       "awayScore": 3,
       "homeHalfTimeScore": 2,
       "awayHalfTimeScore": 0
+    },
+    {
+      "id": 558520,
+      "competition": "Serie A",
+      "date": "2026-11-22T19:45:00Z",
+      "status": "FINISHED",
+      "home": "Atalanta BC",
+      "away": "FC Internazionale Milano",
+      "homeScore": 4,
+      "awayScore": 4,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 2
     },
     {
       "id": 564753,
@@ -6986,18 +6986,6 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 561968,
-      "competition": "Championship",
-      "date": "2026-11-27T20:00:00Z",
-      "status": "FINISHED",
-      "home": "Southampton FC",
-      "away": "Middlesbrough FC",
-      "homeScore": 2,
-      "awayScore": 0,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 0
-    },
-    {
       "id": 560658,
       "competition": "Premier League",
       "date": "2026-11-27T20:00:00Z",
@@ -7007,6 +6995,18 @@
       "homeScore": 3,
       "awayScore": 2,
       "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 561968,
+      "competition": "Championship",
+      "date": "2026-11-27T20:00:00Z",
+      "status": "FINISHED",
+      "home": "Southampton FC",
+      "away": "Middlesbrough FC",
+      "homeScore": 2,
+      "awayScore": 0,
+      "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 0
     },
     {
@@ -7190,16 +7190,16 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 560655,
+      "id": 560652,
       "competition": "Premier League",
       "date": "2026-11-28T15:00:00Z",
       "status": "FINISHED",
-      "home": "Manchester United FC",
-      "away": "Brentford FC",
-      "homeScore": 0,
-      "awayScore": 4,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 2
+      "home": "Leeds United FC",
+      "away": "Coventry City FC",
+      "homeScore": 3,
+      "awayScore": 0,
+      "homeHalfTimeScore": 2,
+      "awayHalfTimeScore": 0
     },
     {
       "id": 561974,
@@ -7238,16 +7238,16 @@
       "awayHalfTimeScore": 1
     },
     {
-      "id": 560652,
+      "id": 560655,
       "competition": "Premier League",
       "date": "2026-11-28T15:00:00Z",
       "status": "FINISHED",
-      "home": "Leeds United FC",
-      "away": "Coventry City FC",
-      "homeScore": 3,
-      "awayScore": 0,
-      "homeHalfTimeScore": 2,
-      "awayHalfTimeScore": 0
+      "home": "Manchester United FC",
+      "away": "Brentford FC",
+      "homeScore": 0,
+      "awayScore": 4,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 2
     },
     {
       "id": 564767,
@@ -7334,18 +7334,6 @@
       "awayHalfTimeScore": 3
     },
     {
-      "id": 560653,
-      "competition": "Premier League",
-      "date": "2026-11-28T17:30:00Z",
-      "status": "FINISHED",
-      "home": "Ipswich Town FC",
-      "away": "Aston Villa FC",
-      "homeScore": 2,
-      "awayScore": 2,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 2
-    },
-    {
       "id": 565870,
       "competition": "Bundesliga",
       "date": "2026-11-28T17:30:00Z",
@@ -7356,6 +7344,18 @@
       "awayScore": 2,
       "homeHalfTimeScore": 1,
       "awayHalfTimeScore": 1
+    },
+    {
+      "id": 560653,
+      "competition": "Premier League",
+      "date": "2026-11-28T17:30:00Z",
+      "status": "FINISHED",
+      "home": "Ipswich Town FC",
+      "away": "Aston Villa FC",
+      "homeScore": 2,
+      "awayScore": 2,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 2
     },
     {
       "id": 558826,
@@ -7454,18 +7454,6 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 564762,
-      "competition": "Primera Division",
-      "date": "2026-11-28T20:00:00Z",
-      "status": "FINISHED",
-      "home": "Real Madrid CF",
-      "away": "Deportivo Alavés",
-      "homeScore": 1,
-      "awayScore": 2,
-      "homeHalfTimeScore": 0,
-      "awayHalfTimeScore": 1
-    },
-    {
       "id": 576807,
       "competition": "Copa Libertadores",
       "date": "2026-11-28T20:00:00Z",
@@ -7476,6 +7464,18 @@
       "awayScore": 0,
       "homeHalfTimeScore": null,
       "awayHalfTimeScore": null
+    },
+    {
+      "id": 564762,
+      "competition": "Primera Division",
+      "date": "2026-11-28T20:00:00Z",
+      "status": "FINISHED",
+      "home": "Real Madrid CF",
+      "away": "Deportivo Alavés",
+      "homeScore": 1,
+      "awayScore": 2,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 1
     },
     {
       "id": 567356,
@@ -7526,18 +7526,6 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 561976,
-      "competition": "Championship",
-      "date": "2026-11-29T12:00:00Z",
-      "status": "FINISHED",
-      "home": "Swansea City AFC",
-      "away": "Cardiff City FC",
-      "homeScore": 3,
-      "awayScore": 0,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 0
-    },
-    {
       "id": 560656,
       "competition": "Premier League",
       "date": "2026-11-29T12:00:00Z",
@@ -7548,6 +7536,18 @@
       "awayScore": 1,
       "homeHalfTimeScore": 1,
       "awayHalfTimeScore": 1
+    },
+    {
+      "id": 561976,
+      "competition": "Championship",
+      "date": "2026-11-29T12:00:00Z",
+      "status": "FINISHED",
+      "home": "Swansea City AFC",
+      "away": "Cardiff City FC",
+      "homeScore": 3,
+      "awayScore": 0,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 0
     },
     {
       "id": 564761,
@@ -7610,6 +7610,18 @@
       "awayHalfTimeScore": 0
     },
     {
+      "id": 560660,
+      "competition": "Premier League",
+      "date": "2026-11-29T14:05:00Z",
+      "status": "FINISHED",
+      "home": "Sunderland AFC",
+      "away": "Tottenham Hotspur FC",
+      "homeScore": 0,
+      "awayScore": 2,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 1
+    },
+    {
       "id": 560659,
       "competition": "Premier League",
       "date": "2026-11-29T14:05:00Z",
@@ -7643,18 +7655,6 @@
       "homeScore": 1,
       "awayScore": 2,
       "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 1
-    },
-    {
-      "id": 560660,
-      "competition": "Premier League",
-      "date": "2026-11-29T14:05:00Z",
-      "status": "FINISHED",
-      "home": "Sunderland AFC",
-      "away": "Tottenham Hotspur FC",
-      "homeScore": 0,
-      "awayScore": 2,
-      "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 1
     },
     {
@@ -7994,18 +7994,6 @@
       "awayHalfTimeScore": 0
     },
     {
-      "id": 560664,
-      "competition": "Premier League",
-      "date": "2026-12-02T19:30:00Z",
-      "status": "FINISHED",
-      "home": "Hull City AFC",
-      "away": "Nottingham Forest FC",
-      "homeScore": 1,
-      "awayScore": 1,
-      "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 1
-    },
-    {
       "id": 560669,
       "competition": "Premier League",
       "date": "2026-12-02T19:30:00Z",
@@ -8042,27 +8030,15 @@
       "awayHalfTimeScore": 1
     },
     {
-      "id": 560670,
+      "id": 560664,
       "competition": "Premier League",
-      "date": "2026-12-02T20:15:00Z",
+      "date": "2026-12-02T19:30:00Z",
       "status": "FINISHED",
-      "home": "Newcastle United FC",
-      "away": "Manchester United FC",
-      "homeScore": 2,
+      "home": "Hull City AFC",
+      "away": "Nottingham Forest FC",
+      "homeScore": 1,
       "awayScore": 1,
       "homeHalfTimeScore": 1,
-      "awayHalfTimeScore": 0
-    },
-    {
-      "id": 560666,
-      "competition": "Premier League",
-      "date": "2026-12-02T20:15:00Z",
-      "status": "FINISHED",
-      "home": "Aston Villa FC",
-      "away": "Everton FC",
-      "homeScore": 2,
-      "awayScore": 1,
-      "homeHalfTimeScore": 0,
       "awayHalfTimeScore": 1
     },
     {
@@ -8090,6 +8066,30 @@
       "awayHalfTimeScore": 1
     },
     {
+      "id": 560670,
+      "competition": "Premier League",
+      "date": "2026-12-02T20:15:00Z",
+      "status": "FINISHED",
+      "home": "Newcastle United FC",
+      "away": "Manchester United FC",
+      "homeScore": 2,
+      "awayScore": 1,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 0
+    },
+    {
+      "id": 560666,
+      "competition": "Premier League",
+      "date": "2026-12-02T20:15:00Z",
+      "status": "FINISHED",
+      "home": "Aston Villa FC",
+      "away": "Everton FC",
+      "homeScore": 2,
+      "awayScore": 1,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 1
+    },
+    {
       "id": 564857,
       "competition": "Primera Division",
       "date": "2026-12-02T20:30:00Z",
@@ -8105,13 +8105,13 @@
       "id": 558812,
       "competition": "Eredivisie",
       "date": "2026-12-04T19:00:00Z",
-      "status": "TIMED",
+      "status": "IN_PLAY",
       "home": "Telstar 1963",
       "away": "FC Groningen",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
+      "homeScore": 0,
+      "awayScore": 1,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 1
     },
     {
       "id": 565882,
@@ -8126,38 +8126,26 @@
       "awayHalfTimeScore": null
     },
     {
-      "id": 558502,
-      "competition": "Serie A",
-      "date": "2026-12-04T19:45:00Z",
-      "status": "TIMED",
-      "home": "Bologna FC 1909",
-      "away": "AS Roma",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
-    },
-    {
       "id": 559609,
       "competition": "Ligue 1",
       "date": "2026-12-04T19:45:00Z",
-      "status": "TIMED",
+      "status": "IN_PLAY",
       "home": "Toulouse FC",
       "away": "Paris Saint-Germain FC",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 0,
+      "awayScore": 1,
       "homeHalfTimeScore": null,
       "awayHalfTimeScore": null
     },
     {
-      "id": 561979,
-      "competition": "Championship",
-      "date": "2026-12-04T20:00:00Z",
-      "status": "SCHEDULED",
-      "home": "Sheffield United FC",
-      "away": "West Ham United FC",
-      "homeScore": null,
-      "awayScore": null,
+      "id": 558502,
+      "competition": "Serie A",
+      "date": "2026-12-04T19:45:00Z",
+      "status": "IN_PLAY",
+      "home": "Bologna FC 1909",
+      "away": "AS Roma",
+      "homeScore": 0,
+      "awayScore": 0,
       "homeHalfTimeScore": null,
       "awayHalfTimeScore": null
     },
@@ -8165,11 +8153,23 @@
       "id": 564770,
       "competition": "Primera Division",
       "date": "2026-12-04T20:00:00Z",
-      "status": "TIMED",
+      "status": "IN_PLAY",
       "home": "Deportivo Alavés",
       "away": "RCD Espanyol de Barcelona",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 0,
+      "awayScore": 0,
+      "homeHalfTimeScore": null,
+      "awayHalfTimeScore": null
+    },
+    {
+      "id": 561979,
+      "competition": "Championship",
+      "date": "2026-12-04T20:00:00Z",
+      "status": "IN_PLAY",
+      "home": "Sheffield United FC",
+      "away": "West Ham United FC",
+      "homeScore": 0,
+      "awayScore": 0,
       "homeHalfTimeScore": null,
       "awayHalfTimeScore": null
     },
@@ -8186,24 +8186,12 @@
       "awayHalfTimeScore": null
     },
     {
-      "id": 561977,
+      "id": 561988,
       "competition": "Championship",
       "date": "2026-12-05T12:30:00Z",
       "status": "SCHEDULED",
-      "home": "Bristol City FC",
-      "away": "Swansea City AFC",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
-    },
-    {
-      "id": 561983,
-      "competition": "Championship",
-      "date": "2026-12-05T12:30:00Z",
-      "status": "SCHEDULED",
-      "home": "Bolton Wanderers FC",
-      "away": "Blackburn Rovers FC",
+      "home": "Middlesbrough FC",
+      "away": "Derby County FC",
       "homeScore": null,
       "awayScore": null,
       "homeHalfTimeScore": null,
@@ -8234,12 +8222,24 @@
       "awayHalfTimeScore": null
     },
     {
-      "id": 561988,
+      "id": 561983,
       "competition": "Championship",
       "date": "2026-12-05T12:30:00Z",
       "status": "SCHEDULED",
-      "home": "Middlesbrough FC",
-      "away": "Derby County FC",
+      "home": "Bolton Wanderers FC",
+      "away": "Blackburn Rovers FC",
+      "homeScore": null,
+      "awayScore": null,
+      "homeHalfTimeScore": null,
+      "awayHalfTimeScore": null
+    },
+    {
+      "id": 561977,
+      "competition": "Championship",
+      "date": "2026-12-05T12:30:00Z",
+      "status": "SCHEDULED",
+      "home": "Bristol City FC",
+      "away": "Swansea City AFC",
       "homeScore": null,
       "awayScore": null,
       "homeHalfTimeScore": null,
@@ -8264,6 +8264,18 @@
       "status": "TIMED",
       "home": "AC Monza",
       "away": "Como 1907",
+      "homeScore": null,
+      "awayScore": null,
+      "homeHalfTimeScore": null,
+      "awayHalfTimeScore": null
+    },
+    {
+      "id": 565877,
+      "competition": "Bundesliga",
+      "date": "2026-12-05T14:30:00Z",
+      "status": "TIMED",
+      "home": "Bayer 04 Leverkusen",
+      "away": "Borussia Mönchengladbach",
       "homeScore": null,
       "awayScore": null,
       "homeHalfTimeScore": null,
@@ -8318,60 +8330,12 @@
       "awayHalfTimeScore": null
     },
     {
-      "id": 565877,
-      "competition": "Bundesliga",
-      "date": "2026-12-05T14:30:00Z",
-      "status": "TIMED",
-      "home": "Bayer 04 Leverkusen",
-      "away": "Borussia Mönchengladbach",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
-    },
-    {
-      "id": 561985,
+      "id": 561978,
       "competition": "Championship",
       "date": "2026-12-05T15:00:00Z",
       "status": "SCHEDULED",
-      "home": "Portsmouth FC",
-      "away": "West Bromwich Albion FC",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
-    },
-    {
-      "id": 560673,
-      "competition": "Premier League",
-      "date": "2026-12-05T15:00:00Z",
-      "status": "TIMED",
-      "home": "Manchester United FC",
-      "away": "Coventry City FC",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
-    },
-    {
-      "id": 561981,
-      "competition": "Championship",
-      "date": "2026-12-05T15:00:00Z",
-      "status": "SCHEDULED",
-      "home": "Charlton Athletic FC",
-      "away": "Birmingham City FC",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
-    },
-    {
-      "id": 560679,
-      "competition": "Premier League",
-      "date": "2026-12-05T15:00:00Z",
-      "status": "TIMED",
-      "home": "Aston Villa FC",
-      "away": "Crystal Palace FC",
+      "home": "Cardiff City FC",
+      "away": "Lincoln City FC",
       "homeScore": null,
       "awayScore": null,
       "homeHalfTimeScore": null,
@@ -8438,12 +8402,48 @@
       "awayHalfTimeScore": null
     },
     {
-      "id": 561978,
+      "id": 561985,
       "competition": "Championship",
       "date": "2026-12-05T15:00:00Z",
       "status": "SCHEDULED",
-      "home": "Cardiff City FC",
-      "away": "Lincoln City FC",
+      "home": "Portsmouth FC",
+      "away": "West Bromwich Albion FC",
+      "homeScore": null,
+      "awayScore": null,
+      "homeHalfTimeScore": null,
+      "awayHalfTimeScore": null
+    },
+    {
+      "id": 560673,
+      "competition": "Premier League",
+      "date": "2026-12-05T15:00:00Z",
+      "status": "TIMED",
+      "home": "Manchester United FC",
+      "away": "Coventry City FC",
+      "homeScore": null,
+      "awayScore": null,
+      "homeHalfTimeScore": null,
+      "awayHalfTimeScore": null
+    },
+    {
+      "id": 561981,
+      "competition": "Championship",
+      "date": "2026-12-05T15:00:00Z",
+      "status": "SCHEDULED",
+      "home": "Charlton Athletic FC",
+      "away": "Birmingham City FC",
+      "homeScore": null,
+      "awayScore": null,
+      "homeHalfTimeScore": null,
+      "awayHalfTimeScore": null
+    },
+    {
+      "id": 560679,
+      "competition": "Premier League",
+      "date": "2026-12-05T15:00:00Z",
+      "status": "TIMED",
+      "home": "Aston Villa FC",
+      "away": "Crystal Palace FC",
       "homeScore": null,
       "awayScore": null,
       "homeHalfTimeScore": null,
@@ -8462,24 +8462,24 @@
       "awayHalfTimeScore": null
     },
     {
-      "id": 567369,
-      "competition": "Primeira Liga",
-      "date": "2026-12-05T15:30:00Z",
-      "status": "TIMED",
-      "home": "CD Nacional",
-      "away": "Sport Lisboa e Benfica",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
-    },
-    {
       "id": 558816,
       "competition": "Eredivisie",
       "date": "2026-12-05T15:30:00Z",
       "status": "TIMED",
       "home": "Willem II Tilburg",
       "away": "Feyenoord Rotterdam",
+      "homeScore": null,
+      "awayScore": null,
+      "homeHalfTimeScore": null,
+      "awayHalfTimeScore": null
+    },
+    {
+      "id": 567369,
+      "competition": "Primeira Liga",
+      "date": "2026-12-05T15:30:00Z",
+      "status": "TIMED",
+      "home": "CD Nacional",
+      "away": "Sport Lisboa e Benfica",
       "homeScore": null,
       "awayScore": null,
       "homeHalfTimeScore": null,
@@ -8510,18 +8510,6 @@
       "awayHalfTimeScore": null
     },
     {
-      "id": 564776,
-      "competition": "Primera Division",
-      "date": "2026-12-05T17:30:00Z",
-      "status": "TIMED",
-      "home": "Villarreal CF",
-      "away": "Real Sociedad de Fútbol",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
-    },
-    {
       "id": 560680,
       "competition": "Premier League",
       "date": "2026-12-05T17:30:00Z",
@@ -8540,6 +8528,18 @@
       "status": "TIMED",
       "home": "Eintracht Frankfurt",
       "away": "SV Werder Bremen",
+      "homeScore": null,
+      "awayScore": null,
+      "homeHalfTimeScore": null,
+      "awayHalfTimeScore": null
+    },
+    {
+      "id": 564776,
+      "competition": "Primera Division",
+      "date": "2026-12-05T17:30:00Z",
+      "status": "TIMED",
+      "home": "Villarreal CF",
+      "away": "Real Sociedad de Fútbol",
       "homeScore": null,
       "awayScore": null,
       "homeHalfTimeScore": null,
@@ -8582,6 +8582,30 @@
       "awayHalfTimeScore": null
     },
     {
+      "id": 559605,
+      "competition": "Ligue 1",
+      "date": "2026-12-05T19:45:00Z",
+      "status": "TIMED",
+      "home": "Racing Club de Lens",
+      "away": "Le Havre AC",
+      "homeScore": null,
+      "awayScore": null,
+      "homeHalfTimeScore": null,
+      "awayHalfTimeScore": null
+    },
+    {
+      "id": 559611,
+      "competition": "Ligue 1",
+      "date": "2026-12-05T19:45:00Z",
+      "status": "TIMED",
+      "home": "Paris FC",
+      "away": "Le Mans FC",
+      "homeScore": null,
+      "awayScore": null,
+      "homeHalfTimeScore": null,
+      "awayHalfTimeScore": null
+    },
+    {
       "id": 559604,
       "competition": "Ligue 1",
       "date": "2026-12-05T19:45:00Z",
@@ -8618,42 +8642,6 @@
       "awayHalfTimeScore": null
     },
     {
-      "id": 559605,
-      "competition": "Ligue 1",
-      "date": "2026-12-05T19:45:00Z",
-      "status": "TIMED",
-      "home": "Racing Club de Lens",
-      "away": "Le Havre AC",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
-    },
-    {
-      "id": 559611,
-      "competition": "Ligue 1",
-      "date": "2026-12-05T19:45:00Z",
-      "status": "TIMED",
-      "home": "Paris FC",
-      "away": "Le Mans FC",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
-    },
-    {
-      "id": 560677,
-      "competition": "Premier League",
-      "date": "2026-12-05T20:00:00Z",
-      "status": "TIMED",
-      "home": "Brentford FC",
-      "away": "Manchester City FC",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
-    },
-    {
       "id": 558813,
       "competition": "Eredivisie",
       "date": "2026-12-05T20:00:00Z",
@@ -8672,6 +8660,18 @@
       "status": "TIMED",
       "home": "FC Barcelona",
       "away": "RC Celta de Vigo",
+      "homeScore": null,
+      "awayScore": null,
+      "homeHalfTimeScore": null,
+      "awayHalfTimeScore": null
+    },
+    {
+      "id": 560677,
+      "competition": "Premier League",
+      "date": "2026-12-05T20:00:00Z",
+      "status": "TIMED",
+      "home": "Brentford FC",
+      "away": "Manchester City FC",
       "homeScore": null,
       "awayScore": null,
       "homeHalfTimeScore": null,
@@ -8738,6 +8738,18 @@
       "awayHalfTimeScore": null
     },
     {
+      "id": 558818,
+      "competition": "Eredivisie",
+      "date": "2026-12-06T13:30:00Z",
+      "status": "TIMED",
+      "home": "Go Ahead Eagles",
+      "away": "FC Twente '65",
+      "homeScore": null,
+      "awayScore": null,
+      "homeHalfTimeScore": null,
+      "awayHalfTimeScore": null
+    },
+    {
       "id": 558811,
       "competition": "Eredivisie",
       "date": "2026-12-06T13:30:00Z",
@@ -8750,12 +8762,24 @@
       "awayHalfTimeScore": null
     },
     {
-      "id": 558818,
-      "competition": "Eredivisie",
-      "date": "2026-12-06T13:30:00Z",
+      "id": 559603,
+      "competition": "Ligue 1",
+      "date": "2026-12-06T14:00:00Z",
       "status": "TIMED",
-      "home": "Go Ahead Eagles",
-      "away": "FC Twente '65",
+      "home": "ES Troyes AC",
+      "away": "Olympique Lyonnais",
+      "homeScore": null,
+      "awayScore": null,
+      "homeHalfTimeScore": null,
+      "awayHalfTimeScore": null
+    },
+    {
+      "id": 560675,
+      "competition": "Premier League",
+      "date": "2026-12-06T14:00:00Z",
+      "status": "TIMED",
+      "home": "Newcastle United FC",
+      "away": "Sunderland AFC",
       "homeScore": null,
       "awayScore": null,
       "homeHalfTimeScore": null,
@@ -8786,30 +8810,6 @@
       "awayHalfTimeScore": null
     },
     {
-      "id": 560675,
-      "competition": "Premier League",
-      "date": "2026-12-06T14:00:00Z",
-      "status": "TIMED",
-      "home": "Newcastle United FC",
-      "away": "Sunderland AFC",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
-    },
-    {
-      "id": 559603,
-      "competition": "Ligue 1",
-      "date": "2026-12-06T14:00:00Z",
-      "status": "TIMED",
-      "home": "ES Troyes AC",
-      "away": "Olympique Lyonnais",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
-    },
-    {
       "id": 565876,
       "competition": "Bundesliga",
       "date": "2026-12-06T14:30:00Z",
@@ -8834,24 +8834,24 @@
       "awayHalfTimeScore": null
     },
     {
-      "id": 567371,
-      "competition": "Primeira Liga",
-      "date": "2026-12-06T15:30:00Z",
-      "status": "TIMED",
-      "home": "Rio Ave FC",
-      "away": "Casa Pia AC",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
-    },
-    {
       "id": 567366,
       "competition": "Primeira Liga",
       "date": "2026-12-06T15:30:00Z",
       "status": "TIMED",
       "home": "CF Estrela da Amadora",
       "away": "Gil Vicente FC",
+      "homeScore": null,
+      "awayScore": null,
+      "homeHalfTimeScore": null,
+      "awayHalfTimeScore": null
+    },
+    {
+      "id": 567371,
+      "competition": "Primeira Liga",
+      "date": "2026-12-06T15:30:00Z",
+      "status": "TIMED",
+      "home": "Rio Ave FC",
+      "away": "Casa Pia AC",
       "homeScore": null,
       "awayScore": null,
       "homeHalfTimeScore": null,
@@ -9038,6 +9038,18 @@
       "awayHalfTimeScore": null
     },
     {
+      "id": 575413,
+      "competition": "UEFA Champions League",
+      "date": "2026-12-08T17:45:00Z",
+      "status": "TIMED",
+      "home": "Villarreal CF",
+      "away": "Sabah FK",
+      "homeScore": null,
+      "awayScore": null,
+      "homeHalfTimeScore": null,
+      "awayHalfTimeScore": null
+    },
+    {
       "id": 575414,
       "competition": "UEFA Champions League",
       "date": "2026-12-08T17:45:00Z",
@@ -9050,12 +9062,36 @@
       "awayHalfTimeScore": null
     },
     {
-      "id": 575413,
-      "competition": "UEFA Champions League",
-      "date": "2026-12-08T17:45:00Z",
-      "status": "TIMED",
-      "home": "Villarreal CF",
-      "away": "Sabah FK",
+      "id": 561992,
+      "competition": "Championship",
+      "date": "2026-12-08T19:45:00Z",
+      "status": "SCHEDULED",
+      "home": "Wrexham AFC",
+      "away": "Charlton Athletic FC",
+      "homeScore": null,
+      "awayScore": null,
+      "homeHalfTimeScore": null,
+      "awayHalfTimeScore": null
+    },
+    {
+      "id": 561994,
+      "competition": "Championship",
+      "date": "2026-12-08T19:45:00Z",
+      "status": "SCHEDULED",
+      "home": "Swansea City AFC",
+      "away": "Bolton Wanderers FC",
+      "homeScore": null,
+      "awayScore": null,
+      "homeHalfTimeScore": null,
+      "awayHalfTimeScore": null
+    },
+    {
+      "id": 561990,
+      "competition": "Championship",
+      "date": "2026-12-08T19:45:00Z",
+      "status": "SCHEDULED",
+      "home": "Blackburn Rovers FC",
+      "away": "Norwich City FC",
       "homeScore": null,
       "awayScore": null,
       "homeHalfTimeScore": null,
@@ -9098,84 +9134,12 @@
       "awayHalfTimeScore": null
     },
     {
-      "id": 561994,
-      "competition": "Championship",
-      "date": "2026-12-08T19:45:00Z",
-      "status": "SCHEDULED",
-      "home": "Swansea City AFC",
-      "away": "Bolton Wanderers FC",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
-    },
-    {
-      "id": 561990,
-      "competition": "Championship",
-      "date": "2026-12-08T19:45:00Z",
-      "status": "SCHEDULED",
-      "home": "Blackburn Rovers FC",
-      "away": "Norwich City FC",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
-    },
-    {
-      "id": 561992,
-      "competition": "Championship",
-      "date": "2026-12-08T19:45:00Z",
-      "status": "SCHEDULED",
-      "home": "Wrexham AFC",
-      "away": "Charlton Athletic FC",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
-    },
-    {
-      "id": 575418,
+      "id": 575417,
       "competition": "UEFA Champions League",
       "date": "2026-12-08T20:00:00Z",
       "status": "TIMED",
-      "home": "SSC Napoli",
-      "away": "Club Brugge KV",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
-    },
-    {
-      "id": 561989,
-      "competition": "Championship",
-      "date": "2026-12-08T20:00:00Z",
-      "status": "SCHEDULED",
-      "home": "West Ham United FC",
-      "away": "Middlesbrough FC",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
-    },
-    {
-      "id": 575420,
-      "competition": "UEFA Champions League",
-      "date": "2026-12-08T20:00:00Z",
-      "status": "TIMED",
-      "home": "Manchester United FC",
-      "away": "RB Leipzig",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
-    },
-    {
-      "id": 575416,
-      "competition": "UEFA Champions League",
-      "date": "2026-12-08T20:00:00Z",
-      "status": "TIMED",
-      "home": "Aston Villa FC",
-      "away": "Paris Saint-Germain FC",
+      "home": "FC Bayern München",
+      "away": "SK Slavia Praha",
       "homeScore": null,
       "awayScore": null,
       "homeHalfTimeScore": null,
@@ -9230,24 +9194,48 @@
       "awayHalfTimeScore": null
     },
     {
-      "id": 575417,
+      "id": 575418,
       "competition": "UEFA Champions League",
       "date": "2026-12-08T20:00:00Z",
       "status": "TIMED",
-      "home": "FC Bayern München",
-      "away": "SK Slavia Praha",
+      "home": "SSC Napoli",
+      "away": "Club Brugge KV",
       "homeScore": null,
       "awayScore": null,
       "homeHalfTimeScore": null,
       "awayHalfTimeScore": null
     },
     {
-      "id": 575422,
+      "id": 561989,
+      "competition": "Championship",
+      "date": "2026-12-08T20:00:00Z",
+      "status": "SCHEDULED",
+      "home": "West Ham United FC",
+      "away": "Middlesbrough FC",
+      "homeScore": null,
+      "awayScore": null,
+      "homeHalfTimeScore": null,
+      "awayHalfTimeScore": null
+    },
+    {
+      "id": 575420,
       "competition": "UEFA Champions League",
-      "date": "2026-12-09T17:45:00Z",
+      "date": "2026-12-08T20:00:00Z",
       "status": "TIMED",
-      "home": "Real Betis Balompié",
-      "away": "Como 1907",
+      "home": "Manchester United FC",
+      "away": "RB Leipzig",
+      "homeScore": null,
+      "awayScore": null,
+      "homeHalfTimeScore": null,
+      "awayHalfTimeScore": null
+    },
+    {
+      "id": 575416,
+      "competition": "UEFA Champions League",
+      "date": "2026-12-08T20:00:00Z",
+      "status": "TIMED",
+      "home": "Aston Villa FC",
+      "away": "Paris Saint-Germain FC",
       "homeScore": null,
       "awayScore": null,
       "homeHalfTimeScore": null,
@@ -9266,6 +9254,18 @@
       "awayHalfTimeScore": null
     },
     {
+      "id": 575422,
+      "competition": "UEFA Champions League",
+      "date": "2026-12-09T17:45:00Z",
+      "status": "TIMED",
+      "home": "Real Betis Balompié",
+      "away": "Como 1907",
+      "homeScore": null,
+      "awayScore": null,
+      "homeHalfTimeScore": null,
+      "awayHalfTimeScore": null
+    },
+    {
       "id": 564698,
       "competition": "Primera Division",
       "date": "2026-12-09T19:00:00Z",
@@ -9274,18 +9274,6 @@
       "away": "Athletic Club",
       "homeScore": 0,
       "awayScore": 0,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
-    },
-    {
-      "id": 561999,
-      "competition": "Championship",
-      "date": "2026-12-09T19:45:00Z",
-      "status": "SCHEDULED",
-      "home": "Lincoln City FC",
-      "away": "Stoke City FC",
-      "homeScore": null,
-      "awayScore": null,
       "homeHalfTimeScore": null,
       "awayHalfTimeScore": null
     },
@@ -9308,6 +9296,78 @@
       "status": "SCHEDULED",
       "home": "Derby County FC",
       "away": "Bristol City FC",
+      "homeScore": null,
+      "awayScore": null,
+      "homeHalfTimeScore": null,
+      "awayHalfTimeScore": null
+    },
+    {
+      "id": 561999,
+      "competition": "Championship",
+      "date": "2026-12-09T19:45:00Z",
+      "status": "SCHEDULED",
+      "home": "Lincoln City FC",
+      "away": "Stoke City FC",
+      "homeScore": null,
+      "awayScore": null,
+      "homeHalfTimeScore": null,
+      "awayHalfTimeScore": null
+    },
+    {
+      "id": 575286,
+      "competition": "UEFA Champions League",
+      "date": "2026-12-09T20:00:00Z",
+      "status": "TIMED",
+      "home": "Borussia Dortmund",
+      "away": "FC Internazionale Milano",
+      "homeScore": null,
+      "awayScore": null,
+      "homeHalfTimeScore": null,
+      "awayHalfTimeScore": null
+    },
+    {
+      "id": 575295,
+      "competition": "UEFA Champions League",
+      "date": "2026-12-09T20:00:00Z",
+      "status": "TIMED",
+      "home": "Liverpool FC",
+      "away": "FC Porto",
+      "homeScore": null,
+      "awayScore": null,
+      "homeHalfTimeScore": null,
+      "awayHalfTimeScore": null
+    },
+    {
+      "id": 575317,
+      "competition": "UEFA Champions League",
+      "date": "2026-12-09T20:00:00Z",
+      "status": "TIMED",
+      "home": "LASK Linz",
+      "away": "Fenerbahçe SK",
+      "homeScore": null,
+      "awayScore": null,
+      "homeHalfTimeScore": null,
+      "awayHalfTimeScore": null
+    },
+    {
+      "id": 561997,
+      "competition": "Championship",
+      "date": "2026-12-09T20:00:00Z",
+      "status": "SCHEDULED",
+      "home": "Southampton FC",
+      "away": "Burnley FC",
+      "homeScore": null,
+      "awayScore": null,
+      "homeHalfTimeScore": null,
+      "awayHalfTimeScore": null
+    },
+    {
+      "id": 575322,
+      "competition": "UEFA Champions League",
+      "date": "2026-12-09T20:00:00Z",
+      "status": "TIMED",
+      "home": "VfB Stuttgart",
+      "away": "Lille OSC",
       "homeScore": null,
       "awayScore": null,
       "homeHalfTimeScore": null,
@@ -9344,66 +9404,6 @@
       "status": "TIMED",
       "home": "Arsenal FC",
       "away": "Real Madrid CF",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
-    },
-    {
-      "id": 561997,
-      "competition": "Championship",
-      "date": "2026-12-09T20:00:00Z",
-      "status": "SCHEDULED",
-      "home": "Southampton FC",
-      "away": "Burnley FC",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
-    },
-    {
-      "id": 575322,
-      "competition": "UEFA Champions League",
-      "date": "2026-12-09T20:00:00Z",
-      "status": "TIMED",
-      "home": "VfB Stuttgart",
-      "away": "Lille OSC",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
-    },
-    {
-      "id": 575295,
-      "competition": "UEFA Champions League",
-      "date": "2026-12-09T20:00:00Z",
-      "status": "TIMED",
-      "home": "Liverpool FC",
-      "away": "FC Porto",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
-    },
-    {
-      "id": 575317,
-      "competition": "UEFA Champions League",
-      "date": "2026-12-09T20:00:00Z",
-      "status": "TIMED",
-      "home": "LASK Linz",
-      "away": "Fenerbahçe SK",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
-    },
-    {
-      "id": 575286,
-      "competition": "UEFA Champions League",
-      "date": "2026-12-09T20:00:00Z",
-      "status": "TIMED",
-      "home": "Borussia Dortmund",
-      "away": "FC Internazionale Milano",
       "homeScore": null,
       "awayScore": null,
       "homeHalfTimeScore": null,
