@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SCORE PREDICT</title>
+<title>SCORE PREDICT V2</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:18px;background:#0b1120;color:#e5e7eb;font-family:Arial,sans-serif}
@@ -14,18 +14,25 @@ h1{text-align:center;color:#60a5fa;margin-bottom:5px}
 .panel{background:#151f32;border:1px solid #26354d;border-radius:14px;padding:17px;margin-bottom:16px}
 h2{font-size:17px;margin:0 0 14px}
 label{display:block;font-size:13px;color:#aab8cc;margin:12px 0 7px}
-select,button{width:100%;padding:13px;border-radius:9px;border:1px solid #34445e;background:#0d1729;color:white;font-size:15px}
-button{background:#2563eb;border:0;font-weight:bold;margin-top:17px;cursor:pointer}
-.match{padding:13px 0;border-bottom:1px solid #29364a}
-.match:last-child{border:0}
-.matchleague{font-size:11px;color:#60a5fa;margin-bottom:7px}
-.matchteams{font-size:14px;font-weight:bold;line-height:1.6}
-.matchdate{font-size:12px;color:#94a3b8;margin-top:5px}
+input{width:100%;padding:12px;border-radius:9px;border:1px solid #34445e;background:#0d1729;color:white;font-size:15px}
+.match{padding:14px;margin-bottom:11px;background:#0d1729;border:1px solid #293b58;border-radius:11px}
+.league{font-size:11px;color:#60a5fa;margin-bottom:9px}
+.teams{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:bold}
+.vs{color:#94a3b8;font-size:12px}
+.matchdate{font-size:12px;color:#94a3b8;margin-top:9px}
+.status{font-size:11px;color:#a5b4fc;margin-top:6px}
+button{padding:11px;border:0;border-radius:8px;background:#2563eb;color:white;font-weight:bold;cursor:pointer}
+.match button{width:100%;margin-top:12px}
+button:active{opacity:.75}
+.periods{display:flex;gap:10px;margin-top:14px}
+.periods button{flex:1}
+.periods button.active{background:#0e7490;box-shadow:0 0 12px #0891b2}
 .muted{color:#94a3b8;font-size:13px;line-height:1.6}
-.notice{color:#fbbf24;font-size:13px;line-height:1.5}
+.notice{color:#fbbf24;font-size:13px;line-height:1.6}
 .result{text-align:center;padding:18px 8px}
 .score{font-size:42px;font-weight:bold;color:#60a5fa;margin:15px 0}
 .stat{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #29364a;font-size:13px}
+.hidden{display:none}
 footer{text-align:center;color:#64748b;font-size:12px;margin:25px 0}
 </style>
 </head>
@@ -37,136 +44,158 @@ footer{text-align:center;color:#64748b;font-size:12px;margin:25px 0}
 
 <div class="panel">
 <h2>Jadwal Pertandingan</h2>
-<div id="schedule" class="muted">Memuat jadwal pertandingan...</div>
+<label for="matchDate">Pilih tanggal pertandingan</label>
+<input type="date" id="matchDate">
+<p class="muted" id="scheduleInfo">Memuat data pertandingan...</p>
+<div id="schedule"></div>
 </div>
 
-<div class="panel">
-<h2>Prediksi Skor</h2>
-
-<label for="home">Tim kandang</label>
-<select id="home"><option value="">Memuat tim...</option></select>
-
-<label for="away">Tim tandang</label>
-<select id="away"><option value="">Pilih tim tandang</option></select>
-
-<label for="period">Jenis prediksi</label>
-<select id="period">
-<option value="FT">Full Time (90 menit)</option>
-<option value="HT">Babak Pertama (HT)</option>
-</select>
-
-<button id="predict">HITUNG PREDIKSI SKOR</button>
+<div class="panel hidden" id="analysis">
+<h2>Analisis Pertandingan</h2>
+<div id="selectedMatch"></div>
+<div class="periods">
+<button id="htButton" class="active">BABAK PERTAMA</button>
+<button id="ftButton">FULL TIME</button>
 </div>
-
-<div class="panel" id="output">
-<div class="muted">Pilih dua tim untuk memulai prediksi.</div>
+<div id="prediction" class="result">
+<p class="muted">Pilih jenis prediksi.</p>
 </div>
-
-<div class="panel" id="stats">
-<h2>Statistik Tim</h2>
-<p class="muted">Statistik akan muncul setelah tim dipilih.</p>
+<div id="statistics"></div>
 </div>
 
 <footer>
 Created by amar<br>
-Prediksi merupakan estimasi statistik, bukan hasil pasti.
+Prediksi adalah estimasi statistik, bukan hasil pasti.
 </footer>
 </div>
 
 <script>
 const DATA_URL="./data/matches.json";
 let matches=[];
+let selected=null;
+let period="HT";
 
-const homeSelect=document.getElementById("home");
-const awaySelect=document.getElementById("away");
-const output=document.getElementById("output");
-const statsBox=document.getElementById("stats");
-const scheduleBox=document.getElementById("schedule");
+const schedule=document.getElementById("schedule");
+const scheduleInfo=document.getElementById("scheduleInfo");
+const analysis=document.getElementById("analysis");
+const prediction=document.getElementById("prediction");
+const statistics=document.getElementById("statistics");
+const dateInput=document.getElementById("matchDate");
 
-function isFinished(m){
- return String(m.status||"").toUpperCase()==="FINISHED";
-}
-
-function fullScore(m){
- const h=m.homeScore??m.score?.fullTime?.home;
- const a=m.awayScore??m.score?.fullTime?.away;
- if(h==null||a==null||!Number.isFinite(Number(h))||!Number.isFinite(Number(a)))return null;
- return [Number(h),Number(a)];
-}
-
-function halfScore(m){
- const h=m.homeHalfTimeScore??m.score?.halfTime?.home;
- const a=m.awayHalfTimeScore??m.score?.halfTime?.away;
- if(h==null||a==null||!Number.isFinite(Number(h))||!Number.isFinite(Number(a)))return null;
- return [Number(h),Number(a)];
-}
-
-function showSchedule(){
- const now=Date.now();
-
- const upcoming=matches
- .filter(m=>{
-   const date=new Date(m.date).getTime();
-   const status=String(m.status||"").toUpperCase();
-   return Number.isFinite(date)&&date>now&&
-   ["SCHEDULED","TIMED"].includes(status)&&m.home&&m.away;
- })
- .sort((a,b)=>new Date(a.date)-new Date(b.date))
- .slice(0,15);
-
- if(!upcoming.length){
-  scheduleBox.innerHTML="<p class='muted'>Belum ada jadwal mendatang dalam data yang tersedia.</p>";
-  return;
- }
-
- scheduleBox.innerHTML=upcoming.map(m=>{
-  const date=new Date(m.date);
-  const dateText=date.toLocaleString("id-ID",{
-   weekday:"long",day:"numeric",month:"long",year:"numeric",
-   hour:"2-digit",minute:"2-digit"
-  });
-  return `<div class="match">
-   <div class="matchleague">${escapeHTML(m.competition||"Kompetisi")}</div>
-   <div class="matchteams">${escapeHTML(m.home)} <span style="color:#60a5fa">VS</span> ${escapeHTML(m.away)}</div>
-   <div class="matchdate">${dateText} WIB/ waktu lokal perangkat</div>
-  </div>`;
- }).join("");
+function localDate(date){
+ const d=new Date(date);
+ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 }
 
 function escapeHTML(value){
- return String(value).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
  }[c]));
 }
 
-function getTeamMatches(team,period){
+function scoreFor(m,p){
+ const h=p==="HT"
+  ?(m.homeHalfTimeScore??m.score?.halfTime?.home)
+  :(m.homeScore??m.score?.fullTime?.home);
+ const a=p==="HT"
+  ?(m.awayHalfTimeScore??m.score?.halfTime?.away)
+  :(m.awayScore??m.score?.fullTime?.away);
+
+ if(h==null||a==null||!Number.isFinite(Number(h))||!Number.isFinite(Number(a)))return null;
+ return [Number(h),Number(a)];
+}
+
+function statusText(status){
+ const s=String(status||"").toUpperCase();
+ const labels={
+ "SCHEDULED":"Belum dimulai",
+ "TIMED":"Terjadwal",
+ "IN_PLAY":"Sedang berlangsung",
+ "PAUSED":"Jeda pertandingan",
+ "FINISHED":"Selesai",
+ "POSTPONED":"Ditunda",
+ "CANCELLED":"Dibatalkan",
+ "SUSPENDED":"Ditangguhkan"
+ };
+ return labels[s]||s||"Status tidak tersedia";
+}
+
+function showSchedule(){
+ const day=dateInput.value;
+ if(!day)return;
+
+ const todays=matches
+ .filter(m=>m.date&&localDate(m.date)===day&&m.home&&m.away)
+ .sort((a,b)=>new Date(a.date)-new Date(b.date));
+
+ scheduleInfo.textContent=todays.length
+ ?todays.length+" pertandingan ditemukan dalam data."
+ :"Tidak ada pertandingan pada tanggal ini dalam data yang tersedia.";
+
+ if(!todays.length){
+  schedule.innerHTML="<p class='muted'>Jadwal belum tersedia. Coba tanggal lain.</p>";
+  return;
+ }
+
+ schedule.innerHTML=todays.map((m,i)=>{
+  const time=new Date(m.date).toLocaleTimeString("id-ID",{
+   hour:"2-digit",minute:"2-digit"
+  });
+  const result=scoreFor(m,"FT");
+  const scoreText=result?`${result[0]} - ${result[1]}`:"VS";
+
+  return `<div class="match">
+   <div class="league">${escapeHTML(m.competition||"Kompetisi tidak tersedia")}</div>
+   <div class="teams">
+    <span>${escapeHTML(m.home)}</span>
+    <span class="vs">${scoreText}</span>
+    <span>${escapeHTML(m.away)}</span>
+   </div>
+   <div class="matchdate">${time} · waktu lokal perangkat</div>
+   <div class="status">${escapeHTML(statusText(m.status))}</div>
+   <button data-index="${i}">PILIH PERTANDINGAN</button>
+  </div>`;
+ }).join("");
+
+ schedule.querySelectorAll("button").forEach(button=>{
+  button.addEventListener("click",()=>{
+   selected=todays[Number(button.dataset.index)];
+   period="HT";
+   document.getElementById("htButton").classList.add("active");
+   document.getElementById("ftButton").classList.remove("active");
+   showAnalysis();
+  });
+ });
+}
+
+function getVenueGames(team,venue,p){
  return matches.filter(m=>{
-  if(!isFinished(m))return false;
-  if(m.home!==team&&m.away!==team)return false;
-  return period==="HT"?halfScore(m)!==null:fullScore(m)!==null;
+  if(String(m.status||"").toUpperCase()!=="FINISHED")return false;
+  if(venue==="home"&&m.home!==team)return false;
+  if(venue==="away"&&m.away!==team)return false;
+  return scoreFor(m,p)!==null;
  }).sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,5);
 }
 
-function teamStats(team,period){
- const games=getTeamMatches(team,period);
- if(games.length<3)return null;
+function venueStats(team,venue,p){
+ const games=getVenueGames(team,venue,p);
+ if(games.length<5)return null;
 
- let scored=0,conceded=0,wins=0,draws=0,losses=0;
-
+ let scored=0,conceded=0;
  games.forEach(m=>{
-  const score=period==="HT"?halfScore(m):fullScore(m);
-  const home=m.home===team;
-  const gf=home?score[0]:score[1];
-  const ga=home?score[1]:score[0];
-  scored+=gf;
-  conceded+=ga;
-  if(gf>ga)wins++;
-  else if(gf===ga)draws++;
-  else losses++;
+  const s=scoreFor(m,p);
+  if(venue==="home"){
+   scored+=s[0];conceded+=s[1];
+  }else{
+   scored+=s[1];conceded+=s[0];
+  }
  });
 
- return {games:games.length,scored:scored/games.length,
- conceded:conceded/games.length,wins,draws,losses};
+ return {
+  count:games.length,
+  scored:scored/games.length,
+  conceded:conceded/games.length
+ };
 }
 
 function poisson(k,lambda){
@@ -177,103 +206,109 @@ function poisson(k,lambda){
 
 function bestGoal(lambda){
  let best=0,bestP=-1;
- for(let i=0;i<=7;i++){
-  const p=poisson(i,lambda);
-  if(p>bestP){bestP=p;best=i;}
+ for(let i=0;i<=8;i++){
+  const chance=poisson(i,lambda);
+  if(chance>bestP){bestP=chance;best=i;}
  }
  return best;
 }
 
-function showTeamStats(team,period){
- const s=teamStats(team,period);
- if(!s)return `<p class="notice">${escapeHTML(team)}: Data belum tersedia (minimal 3 pertandingan).</p>`;
- return `<b>${escapeHTML(team)}</b>
- <div class="stat"><span>Jumlah pertandingan</span><b>${s.games}</b></div>
- <div class="stat"><span>Rata-rata gol</span><b>${s.scored.toFixed(2)}</b></div>
- <div class="stat"><span>Rata-rata kebobolan</span><b>${s.conceded.toFixed(2)}</b></div>
- <div class="stat"><span>Menang / Seri / Kalah</span><b>${s.wins} / ${s.draws} / ${s.losses}</b></div>`;
+function showAnalysis(){
+ if(!selected)return;
+ analysis.classList.remove("hidden");
+
+ const time=new Date(selected.date).toLocaleString("id-ID",{
+  dateStyle:"medium",timeStyle:"short"
+ });
+
+ document.getElementById("selectedMatch").innerHTML=`
+ <div class="league">${escapeHTML(selected.competition||"Kompetisi tidak tersedia")}</div>
+ <div class="teams">
+ <span>${escapeHTML(selected.home)}</span>
+ <span class="vs">VS</span>
+ <span>${escapeHTML(selected.away)}</span>
+ </div>
+ <p class="muted">${time} · waktu lokal perangkat</p>`;
+
+ calculate();
+ analysis.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-function renderStats(){
- const h=homeSelect.value,a=awaySelect.value;
- const p=document.getElementById("period").value;
- if(!h||!a){
-  statsBox.innerHTML="<h2>Statistik Tim</h2><p class='muted'>Pilih dua tim terlebih dahulu.</p>";
-  return;
- }
- statsBox.innerHTML=`<h2>Statistik ${p}</h2>
- ${showTeamStats(h,p)}<br>${showTeamStats(a,p)}
- <p class="muted">Menggunakan maksimal 5 pertandingan terakhir yang memiliki skor tersedia.</p>`;
-}
+function calculate(){
+ if(!selected)return;
 
-function predict(){
- const h=homeSelect.value,a=awaySelect.value;
- const period=document.getElementById("period").value;
+ const h=selected.home;
+ const a=selected.away;
+ const hs=venueStats(h,"home",period);
+ const as=venueStats(a,"away",period);
 
- if(!h||!a){
-  output.innerHTML="<p class='notice'>Silakan pilih kedua tim.</p>";
-  return;
- }
- if(h===a){
-  output.innerHTML="<p class='notice'>Pilih dua tim yang berbeda.</p>";
-  return;
- }
-
- const hs=teamStats(h,period),as=teamStats(a,period);
  if(!hs||!as){
-  output.innerHTML=`<div class="result"><div class="notice">Data belum tersedia untuk prediksi ${period}.</div>
-  <p class="muted">Diperlukan minimal 3 pertandingan selesai dengan skor ${period} untuk masing-masing tim.</p></div>`;
-  renderStats();
+  prediction.innerHTML=`<div class="notice">
+  Data belum mencukupi untuk prediksi ${period}.<br><br>
+  Dibutuhkan minimal 5 pertandingan kandang terakhir ${escapeHTML(h)}
+  dan 5 pertandingan tandang terakhir ${escapeHTML(a)}
+  dengan skor ${period} tersedia.
+  </div>`;
+  statistics.innerHTML="";
   return;
  }
 
  const homeExpected=(hs.scored+as.conceded)/2;
  const awayExpected=(as.scored+hs.conceded)/2;
- const hg=bestGoal(homeExpected),ag=bestGoal(awayExpected);
+ const hg=bestGoal(homeExpected);
+ const ag=bestGoal(awayExpected);
 
- output.innerHTML=`<div class="result">
- <div class="muted">PREDIKSI ${period==="HT"?"BABAK PERTAMA":"FULL TIME"}</div>
- <div style="margin-top:12px">${escapeHTML(h)}</div>
+ prediction.innerHTML=`
+ <div class="muted">ESTIMASI ${period==="HT"?"BABAK PERTAMA":"FULL TIME"}</div>
  <div class="score">${hg} - ${ag}</div>
- <div>${escapeHTML(a)}</div>
- <p class="muted">Estimasi gol: ${homeExpected.toFixed(2)} - ${awayExpected.toFixed(2)}</p>
- <p class="muted">Perhitungan berdasarkan statistik maksimal 5 pertandingan terakhir.</p>
- </div>`;
- renderStats();
+ <p class="muted">Perkiraan gol berdasarkan rata-rata performa kandang dan tandang.</p>
+ <p class="muted">Sampel: 5 pertandingan kandang dan 5 pertandingan tandang.</p>`;
+
+ statistics.innerHTML=`
+ <h2>Data yang digunakan</h2>
+ <b>${escapeHTML(h)} · Kandang</b>
+ <div class="stat"><span>Rata-rata gol</span><b>${hs.scored.toFixed(2)}</b></div>
+ <div class="stat"><span>Rata-rata kebobolan</span><b>${hs.conceded.toFixed(2)}</b></div>
+ <br>
+ <b>${escapeHTML(a)} · Tandang</b>
+ <div class="stat"><span>Rata-rata gol</span><b>${as.scored.toFixed(2)}</b></div>
+ <div class="stat"><span>Rata-rata kebobolan</span><b>${as.conceded.toFixed(2)}</b></div>
+ <p class="muted">Model sederhana berbasis rata-rata gol. Hasil ini bukan jaminan skor pertandingan.</p>`;
 }
+
+document.getElementById("htButton").addEventListener("click",()=>{
+ period="HT";
+ document.getElementById("htButton").classList.add("active");
+ document.getElementById("ftButton").classList.remove("active");
+ calculate();
+});
+
+document.getElementById("ftButton").addEventListener("click",()=>{
+ period="FT";
+ document.getElementById("ftButton").classList.add("active");
+ document.getElementById("htButton").classList.remove("active");
+ calculate();
+});
+
+dateInput.addEventListener("change",showSchedule);
 
 async function loadData(){
  try{
   const response=await fetch(DATA_URL+"?t="+Date.now());
   if(!response.ok)throw new Error("Data tidak dapat diakses");
-
   const data=await response.json();
   matches=Array.isArray(data)?data:(data.matches||[]);
 
-  const teams=[...new Set(matches.flatMap(m=>[m.home,m.away]).filter(Boolean))]
-  .sort((a,b)=>a.localeCompare(b));
-
-  homeSelect.innerHTML='<option value="">Pilih tim kandang</option>';
-  awaySelect.innerHTML='<option value="">Pilih tim tandang</option>';
-
-  teams.forEach(team=>{
-   homeSelect.add(new Option(team,team));
-   awaySelect.add(new Option(team,team));
-  });
-
+  dateInput.value=localDate(new Date());
   showSchedule();
  }catch(error){
-  scheduleBox.innerHTML="<p class='notice'>Gagal memuat jadwal. Periksa koneksi dan file data pertandingan.</p>";
-  output.innerHTML="<p class='notice'>Data pertandingan belum dapat dimuat.</p>";
+  scheduleInfo.textContent="Data pertandingan gagal dimuat.";
+  schedule.innerHTML="<p class='notice'>Periksa koneksi dan file data/matches.json.</p>";
  }
 }
-
-document.getElementById("predict").addEventListener("click",predict);
-homeSelect.addEventListener("change",renderStats);
-awaySelect.addEventListener("change",renderStats);
-document.getElementById("period").addEventListener("change",renderStats);
 
 loadData();
 </script>
 </body>
-</html>
+ </html>
+ 
