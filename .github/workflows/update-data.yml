@@ -32,25 +32,21 @@ jobs:
             }
 
             const today = new Date();
-            const start = new Date(
-              today.getTime() - 60 * 86400000
-            );
-            const end = new Date(
-              today.getTime() + 7 * 86400000
-            );
+            const start = new Date(today.getTime() - 60 * 86400000);
+            const end = new Date(today.getTime() + 7 * 86400000);
 
             const allMatches = new Map();
-            let current = new Date(start);
+            let cursor = new Date(start);
 
-            while (current <= end) {
+            while (cursor <= end) {
               const chunkEnd = new Date(
                 Math.min(
-                  current.getTime() + 9 * 86400000,
+                  cursor.getTime() + 9 * 86400000,
                   end.getTime()
                 )
               );
 
-              const dateFrom = current.toISOString().slice(0, 10);
+              const dateFrom = cursor.toISOString().slice(0, 10);
               const dateTo = chunkEnd.toISOString().slice(0, 10);
 
               const url = new URL(
@@ -60,8 +56,6 @@ jobs:
               url.searchParams.set('dateFrom', dateFrom);
               url.searchParams.set('dateTo', dateTo);
 
-              console.log(`Mengambil data ${dateFrom} sampai ${dateTo}`);
-
               const response = await fetch(url, {
                 headers: {
                   'X-Auth-Token': process.env.API_TOKEN
@@ -69,9 +63,8 @@ jobs:
               });
 
               if (!response.ok) {
-                const errorText = await response.text();
                 throw new Error(
-                  `API error ${response.status}: ${errorText}`
+                  `API error ${response.status}: ${await response.text()}`
                 );
               }
 
@@ -86,22 +79,24 @@ jobs:
                   home: match.homeTeam?.name ?? null,
                   away: match.awayTeam?.name ?? null,
                   homeScore: match.score?.fullTime?.home ?? null,
-                  awayScore: match.score?.fullTime?.away ?? null
+                  awayScore: match.score?.fullTime?.away ?? null,
+                  homeHalfTimeScore: match.score?.halfTime?.home ?? null,
+                  awayHalfTimeScore: match.score?.halfTime?.away ?? null
                 });
               }
 
-              current = new Date(
+              cursor = new Date(
                 chunkEnd.getTime() + 86400000
               );
 
-              if (current <= end) {
+              if (cursor <= end) {
                 await sleep(6500);
               }
             }
 
             const output = {
               updatedAt: new Date().toISOString(),
-              matches: [...allMatches.values()]
+              matches: Array.from(allMatches.values())
             };
 
             fs.mkdirSync('data', { recursive: true });
@@ -127,7 +122,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/matches.json
           if ! git diff --cached --quiet; then
-            git commit -m "Update match data"
+            git commit -m "Update match data with halftime scores"
             git push
           fi
           
