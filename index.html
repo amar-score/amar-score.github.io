@@ -71,6 +71,122 @@ button:active{opacity:.75}
 .stat{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
 .hidden{display:none}
 footer{text-align:center;color:var(--muted);font-size:12px;margin:25px 0}
+
+/* ===== POLISHED NEON DASHBOARD ===== */
+body{
+ min-height:100vh;padding:22px 15px 30px;
+ background:
+  radial-gradient(ellipse at 12% 0%,rgba(14,165,233,.15),transparent 34%),
+  radial-gradient(ellipse at 92% 12%,rgba(139,92,246,.14),transparent 32%),
+  var(--bg);
+ font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+body[data-theme="light"]{
+ background:
+  radial-gradient(ellipse at 10% 0%,rgba(14,165,233,.11),transparent 35%),
+  radial-gradient(ellipse at 95% 10%,rgba(139,92,246,.09),transparent 32%),
+  var(--bg);
+}
+.container{max-width:720px}
+.dashboard{
+ padding:13px 15px;margin-bottom:23px;border-radius:16px;
+ background:linear-gradient(125deg,var(--panel),rgba(37,99,235,.09));
+ border-color:rgba(96,165,250,.27);
+ box-shadow:0 9px 28px rgba(0,0,0,.12),inset 0 1px rgba(255,255,255,.035);
+}
+.dashboard-title{font-size:10px;letter-spacing:1.8px;margin-bottom:8px}
+.lamps{gap:10px}
+.lamp{width:10px;height:10px}
+.theme-toggle{
+ border:1px solid rgba(255,255,255,.16);border-radius:999px;
+ padding:10px 15px;font-size:12px;letter-spacing:.2px;
+ box-shadow:0 5px 16px rgba(37,99,235,.25);
+ transition:transform .2s,filter .2s;
+}
+.theme-toggle:hover{filter:brightness(1.12);transform:translateY(-1px)}
+h1{
+ font-size:clamp(29px,7vw,39px);font-weight:900;letter-spacing:2.4px;
+ margin:5px 0 7px;
+ background:linear-gradient(95deg,#67e8f9 5%,#60a5fa 48%,#c084fc 95%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+ text-shadow:0 8px 28px rgba(59,130,246,.12);
+}
+.sub{
+ font-size:11px;letter-spacing:2px;text-transform:uppercase;
+ margin-bottom:27px;color:var(--muted);
+}
+.panel{
+ padding:20px;margin-bottom:17px;border-radius:18px;
+ border-color:rgba(148,163,184,.2);
+ box-shadow:0 12px 32px rgba(0,0,0,.10),inset 0 1px rgba(255,255,255,.025);
+}
+h2{font-size:16px;font-weight:800;letter-spacing:.2px;margin-bottom:16px}
+label{font-size:12px;font-weight:650;letter-spacing:.2px}
+input{
+ border-radius:11px;padding:13px 14px;outline:none;
+ transition:border-color .2s,box-shadow .2s;
+}
+input:focus{border-color:#60a5fa;box-shadow:0 0 0 3px rgba(96,165,250,.14)}
+.match{
+ padding:16px;margin:12px 0;border-radius:14px;
+ border-color:rgba(96,165,250,.19);
+ background:linear-gradient(135deg,var(--field),rgba(59,130,246,.045));
+ transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.match:hover{
+ transform:translateY(-2px);border-color:rgba(96,165,250,.55);
+ box-shadow:0 8px 22px rgba(37,99,235,.10);
+}
+.league{
+ display:inline-flex;align-items:center;gap:6px;
+ font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+ padding:5px 9px;border-radius:999px;
+ background:rgba(59,130,246,.11);margin-bottom:12px;
+}
+.teams{font-size:14px;line-height:1.45}
+.vs{font-weight:800;color:var(--blue);padding:0 5px}
+.matchdate{margin-top:11px;font-size:11px}
+.status{font-size:10px;letter-spacing:.2px}
+button{
+ border-radius:10px;font-size:12px;letter-spacing:.35px;
+ transition:transform .18s,filter .18s,box-shadow .18s;
+}
+button:hover{filter:brightness(1.12);box-shadow:0 5px 15px rgba(37,99,235,.2)}
+button:active{transform:scale(.985)}
+.match button{
+ padding:12px;margin-top:14px;
+ background:linear-gradient(100deg,#2563eb,#4f46e5);
+}
+.periods{gap:9px}
+.periods button{
+ min-height:43px;padding:10px 8px;font-size:11px;
+ background:var(--field);border:1px solid var(--field-border);color:var(--text);
+}
+.periods button.active{
+ color:#fff;border-color:transparent;
+ background:linear-gradient(100deg,#0891b2,#2563eb);
+ box-shadow:0 5px 17px rgba(8,145,178,.24);
+}
+.result{
+ margin-top:14px;border:1px solid var(--border);border-radius:14px;
+ background:rgba(59,130,246,.035);padding:20px 12px;
+}
+.score{
+ font-size:clamp(42px,12vw,54px);letter-spacing:3px;
+ background:linear-gradient(90deg,#38bdf8,#a78bfa);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.stat{padding:11px 2px}
+.notice{padding:14px;border:1px solid rgba(217,119,6,.25);border-radius:12px;background:rgba(217,119,6,.07)}
+footer{font-size:10px;letter-spacing:.5px;line-height:1.8;margin:28px 0 8px}
+@media(max-width:420px){
+ body{padding:15px 11px 24px}
+ .panel{padding:16px}
+ .dashboard{padding:12px}
+ .teams{font-size:12px}
+ .periods button{font-size:10px}
+}
+
 </style>
 </head>
 <body>
