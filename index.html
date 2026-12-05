@@ -526,4 +526,63 @@ function calculate(){
   </div>`;
   statistics.innerHTML="";
   return;
- 
+ }
+
+ const homeExpected=(hs.scored+as.conceded)/2;
+ const awayExpected=(as.scored+hs.conceded)/2;
+ const hg=bestGoal(homeExpected);
+ const ag=bestGoal(awayExpected);
+
+ prediction.innerHTML=`
+ <div class="muted">ESTIMASI ${period==="HT"?"BABAK PERTAMA":"FULL TIME"}</div>
+ <div class="score">${hg} - ${ag}</div>
+ <p class="muted">Perkiraan gol berdasarkan rata-rata performa kandang dan tandang.</p>
+ <p class="muted">Sampel aktual: ${hs.count} laga kandang dan ${as.count} laga tandang, semuanya sebelum jadwal ini.</p>`;
+
+ statistics.innerHTML=`
+ <h2>Data yang digunakan</h2>
+ <b>${escapeHTML(h)} · Kandang</b>
+ <div class="stat"><span>Rata-rata gol</span><b>${hs.scored.toFixed(2)}</b></div>
+ <div class="stat"><span>Rata-rata kebobolan</span><b>${hs.conceded.toFixed(2)}</b></div>
+ <br>
+ <b>${escapeHTML(a)} · Tandang</b>
+ <div class="stat"><span>Rata-rata gol</span><b>${as.scored.toFixed(2)}</b></div>
+ <div class="stat"><span>Rata-rata kebobolan</span><b>${as.conceded.toFixed(2)}</b></div>
+ <p class="muted">Model sederhana berbasis rata-rata gol. Hasil ini bukan jaminan skor pertandingan.</p>`;
+}
+
+document.getElementById("htButton").addEventListener("click",()=>{
+ period="HT";
+ document.getElementById("htButton").classList.add("active");
+ document.getElementById("ftButton").classList.remove("active");
+ calculate();
+});
+
+document.getElementById("ftButton").addEventListener("click",()=>{
+ period="FT";
+ document.getElementById("ftButton").classList.add("active");
+ document.getElementById("htButton").classList.remove("active");
+ calculate();
+});
+
+dateInput.addEventListener("change",showSchedule);
+
+async function loadData(){
+ try{
+  const response=await fetch(DATA_URL+"?t="+Date.now());
+  if(!response.ok)throw new Error("Data tidak dapat diakses");
+  const data=await response.json();
+  matches=Array.isArray(data)?data:(data.matches||[]);
+
+  dateInput.value=localDate(new Date());
+  showSchedule();
+ }catch(error){
+  scheduleInfo.textContent="Data pertandingan belum dapat dimuat. Coba lagi nanti.";
+  schedule.innerHTML="";
+ }
+}
+
+loadData();
+</script>
+</body>
+</html>
