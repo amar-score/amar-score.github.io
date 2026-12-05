@@ -438,12 +438,25 @@ function renderRecentHistory(){
     <div><div class="history-score">${own} - ${opp}</div><div class="history-result">${outcome}</div></div>
    </div>`;
   }).join("");
+  const averageText=games=>{
+   if(!games.length)return '<p class="history-meta">Rata-rata belum tersedia.</p>';
+   let scored=0,conceded=0;
+   games.forEach(m=>{
+    const s=scoreFor(m,"FT");
+    const isHome=m.home===team;
+    scored+=isHome?s[0]:s[1];
+    conceded+=isHome?s[1]:s[0];
+   });
+   return `<div class="history-meta">Rata-rata gol: ${(scored/games.length).toFixed(2)} · Rata-rata kebobolan: ${(conceded/games.length).toFixed(2)} (dari ${games.length} laga)</div>`;
+  };
   return `<section class="history-team"><h3>${escapeHTML(team)}</h3>
    <strong class="muted">Kandang · ${homeGames.length}/5</strong>
    ${renderRows(homeGames)||'<p class="muted">Belum ada riwayat kandang yang tersedia.</p>'}
+   ${averageText(homeGames)}
    <div style="height:10px"></div>
    <strong class="muted">Tandang · ${awayGames.length}/5</strong>
    ${renderRows(awayGames)||'<p class="muted">Belum ada riwayat tandang yang tersedia.</p>'}
+   ${averageText(awayGames)}
   </section>`;
  }).join("");
 }
