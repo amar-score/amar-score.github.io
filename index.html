@@ -403,12 +403,13 @@ function bestGoal(lambda){
  return best;
 }
 
-function getLastFiveMatches(team,fixtureDate){
+function getLastFiveMatches(team,venue,fixtureDate){
  const cutoff=new Date(fixtureDate).getTime();
  return matches.filter(m=>{
   if(String(m.status||"").toUpperCase()!=="FINISHED")return false;
   if(!m.date||!Number.isFinite(new Date(m.date).getTime())||new Date(m.date).getTime()>=cutoff)return false;
-  if(m.home!==team&&m.away!==team)return false;
+  if(venue==="home"&&m.home!==team)return false;
+  if(venue==="away"&&m.away!==team)return false;
   return scoreFor(m,"FT")!==null;
  }).sort((a,b)=>new Date(b.date)-new Date(a.date))
  .filter((m,i,arr)=>arr.findIndex(x=>String(x.id??"")===String(m.id??"")&&x.date===m.date&&x.home===m.home&&x.away===m.away)===i)
@@ -419,25 +420,30 @@ function renderRecentHistory(){
  const target=document.getElementById("recentHistory");
  if(!selected){target.innerHTML="";return;}
  const teams=[selected.home,selected.away];
- target.innerHTML="<h2>5 Pertandingan Terakhir</h2>"+teams.map(team=>{
-  const games=getLastFiveMatches(team,selected.date);
-  const rows=games.map(m=>{
+ target.innerHTML="<h2>Riwayat 5 Kandang & 5 Tandang</h2>"+teams.map(team=>{
+  const homeGames=getLastFiveMatches(team,"home",selected.date);
+  const awayGames=getLastFiveMatches(team,"away",selected.date);
+  const renderRows=games=>games.map(m=>{
    const s=scoreFor(m,"FT");
    const isHome=m.home===team;
    const own=isHome?s[0]:s[1];
    const opp=isHome?s[1]:s[0];
    const outcome=own>opp?"Menang":own<opp?"Kalah":"Seri";
+   const opponent=isHome?"vs "+m.away:"@ "+m.home;
    const date=new Date(m.date).toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"});
    return `<div class="history-row">
-    <div><strong>${escapeHTML(isHome?"vs "+m.away:"@ "+m.home)}</strong>
+    <div><strong>${escapeHTML(opponent)}</strong>
      <div class="history-meta">${date} · ${escapeHTML(m.competition||"Kompetisi tidak tersedia")}</div>
     </div>
     <div><div class="history-score">${own} - ${opp}</div><div class="history-result">${outcome}</div></div>
    </div>`;
   }).join("");
   return `<section class="history-team"><h3>${escapeHTML(team)}</h3>
-   ${rows||'<p class="muted">Belum ada data pertandingan selesai sebelum tanggal ini.</p>'}
-   <p class="history-meta">Menampilkan ${games.length} dari maksimal 5 pertandingan yang tersedia.</p>
+   <strong class="muted">Kandang · ${homeGames.length}/5</strong>
+   ${renderRows(homeGames)||'<p class="muted">Belum ada riwayat kandang yang tersedia.</p>'}
+   <div style="height:10px"></div>
+   <strong class="muted">Tandang · ${awayGames.length}/5</strong>
+   ${renderRows(awayGames)||'<p class="muted">Belum ada riwayat tandang yang tersedia.</p>'}
   </section>`;
  }).join("");
 }
