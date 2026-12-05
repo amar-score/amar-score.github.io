@@ -177,6 +177,15 @@ button:active{transform:scale(.985)}
  -webkit-background-clip:text;background-clip:text;color:transparent;
 }
 .stat{padding:11px 2px}
+.history-panel{margin:14px 0;padding:14px;border:1px solid var(--border);border-radius:14px;background:rgba(59,130,246,.035)}
+.history-team{margin-top:14px}
+.history-team:first-child{margin-top:0}
+.history-team h3{font-size:13px;margin:0 0 8px;color:var(--blue)}
+.history-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}
+.history-row:last-child{border-bottom:0}
+.history-score{font-weight:800;white-space:nowrap}
+.history-meta{color:var(--muted);font-size:10px;margin-top:3px}
+.history-result{font-size:10px;color:var(--muted);text-align:right;margin-top:3px}
 .notice{padding:14px;border:1px solid rgba(217,119,6,.25);border-radius:12px;background:rgba(217,119,6,.07)}
 footer{font-size:10px;letter-spacing:.5px;line-height:1.8;margin:28px 0 8px}
 @media(max-width:420px){
@@ -218,6 +227,7 @@ footer{font-size:10px;letter-spacing:.5px;line-height:1.8;margin:28px 0 8px}
 <div class="panel hidden" id="analysis">
 <h2>Analisis Pertandingan</h2>
 <div id="selectedMatch"></div>
+<div id="recentHistory" class="history-panel"></div>
 <div class="periods">
 <button id="htButton" class="active">BABAK PERTAMA</button>
 <button id="ftButton">FULL TIME</button>
@@ -393,6 +403,45 @@ function bestGoal(lambda){
  return best;
 }
 
+function getLastFiveMatches(team,fixtureDate){
+ const cutoff=new Date(fixtureDate).getTime();
+ return matches.filter(m=>{
+  if(String(m.status||"").toUpperCase()!=="FINISHED")return false;
+  if(!m.date||!Number.isFinite(new Date(m.date).getTime())||new Date(m.date).getTime()>=cutoff)return false;
+  if(m.home!==team&&m.away!==team)return false;
+  return scoreFor(m,"FT")!==null;
+ }).sort((a,b)=>new Date(b.date)-new Date(a.date))
+ .filter((m,i,arr)=>arr.findIndex(x=>String(x.id??"")===String(m.id??"")&&x.date===m.date&&x.home===m.home&&x.away===m.away)===i)
+ .slice(0,5);
+}
+
+function renderRecentHistory(){
+ const target=document.getElementById("recentHistory");
+ if(!selected){target.innerHTML="";return;}
+ const teams=[selected.home,selected.away];
+ target.innerHTML="<h2>5 Pertandingan Terakhir</h2>"+teams.map(team=>{
+  const games=getLastFiveMatches(team,selected.date);
+  const rows=games.map(m=>{
+   const s=scoreFor(m,"FT");
+   const isHome=m.home===team;
+   const own=isHome?s[0]:s[1];
+   const opp=isHome?s[1]:s[0];
+   const outcome=own>opp?"Menang":own<opp?"Kalah":"Seri";
+   const date=new Date(m.date).toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"});
+   return `<div class="history-row">
+    <div><strong>${escapeHTML(isHome?"vs "+m.away:"@ "+m.home)}</strong>
+     <div class="history-meta">${date} · ${escapeHTML(m.competition||"Kompetisi tidak tersedia")}</div>
+    </div>
+    <div><div class="history-score">${own} - ${opp}</div><div class="history-result">${outcome}</div></div>
+   </div>`;
+  }).join("");
+  return `<section class="history-team"><h3>${escapeHTML(team)}</h3>
+   ${rows||'<p class="muted">Belum ada data pertandingan selesai sebelum tanggal ini.</p>'}
+   <p class="history-meta">Menampilkan ${games.length} dari maksimal 5 pertandingan yang tersedia.</p>
+  </section>`;
+ }).join("");
+}
+
 function showAnalysis(){
  if(!selected)return;
  analysis.classList.remove("hidden");
@@ -410,6 +459,7 @@ function showAnalysis(){
  </div>
  <p class="muted">${time} · waktu lokal perangkat</p>`;
 
+ renderRecentHistory();
  calculate();
  analysis.scrollIntoView({behavior:"smooth",block:"start"});
 }
