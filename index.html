@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -196,6 +195,20 @@ footer{font-size:10px;letter-spacing:.5px;line-height:1.8;margin:28px 0 8px}
  .periods button{font-size:10px}
 }
 
+/* ===== LOGO KLUB ===== */
+.team{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0;flex:1}
+.team:last-child{align-items:flex-end;text-align:right}
+.team-head{display:flex;align-items:center;gap:8px;min-width:0}
+.team:last-child .team-head{flex-direction:row}
+.form{display:flex;flex-wrap:wrap;gap:3px}
+.team:last-child .form{justify-content:flex-end}
+.chip{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;color:#111;font-size:11px;font-weight:800}
+.chip-none{font-size:10px;font-weight:400;color:var(--muted)}
+@media(max-width:420px){.chip{width:18px;height:18px;font-size:10px}}
+.crest{width:24px;height:24px;object-fit:contain;flex-shrink:0}
+.history-team h3{display:flex;align-items:center;gap:7px}
+.history-team h3 .crest{width:18px;height:18px}
+
 </style>
 </head>
 <body>
@@ -282,6 +295,47 @@ function escapeHTML(value){
  }[c]));
 }
 
+/* ===== LOGO KLUB =====
+   Mencari URL logo di data pertandingan. Field yang didukung:
+   homeCrest / homeLogo / homeTeam.crest / homeTeam.logo (dan versi away).
+   Jika tidak ada atau gagal dimuat, hanya nama klub yang tampil. */
+function crestUrl(m,side){
+ if(side==="home")return m.homeCrest||m.homeLogo||m.homeTeam?.crest||m.homeTeam?.logo||"";
+ return m.awayCrest||m.awayLogo||m.awayTeam?.crest||m.awayTeam?.logo||"";
+}
+
+function crestImg(url){
+ if(!url)return "";
+ return `<img class="crest" src="${escapeHTML(url)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`;
+}
+
+function formChips(team,fixtureDate){
+ const games=getLastFiveMatches(team,fixtureDate);
+ if(!games.length)return '<span class="chip-none">Belum ada riwayat</span>';
+ return games.map(m=>{
+  const sc=scoreFor(m,"FT");
+  const isHome=m.home===team;
+  const own=isHome?sc[0]:sc[1];
+  const opp=isHome?sc[1]:sc[0];
+  const result=own>opp?"M":own<opp?"K":"S";
+  const color=own>opp?"#22c55e":own<opp?"#ef4444":"#eab308";
+  const label=own>opp?"Menang":own<opp?"Kalah":"Seri";
+  const opponent=isHome?m.away:m.home;
+  const venue=isHome?"Kandang":"Tandang";
+  const date=new Date(m.date).toLocaleDateString("id-ID",{day:"2-digit",month:"short"});
+  return `<span class="chip" style="background:${color}" title="${label} ${own}-${opp} vs ${escapeHTML(opponent)} · ${venue} · ${date}">${result}</span>`;
+ }).join("");
+}
+
+function teamHTML(m,side,withForm){
+ const name=side==="home"?m.home:m.away;
+ const img=crestImg(crestUrl(m,side));
+ const label=`<span>${escapeHTML(name)}</span>`;
+ const head=`<span class="team-head">${side==="home"?img+label:label+img}</span>`;
+ const form=withForm?`<span class="form">${formChips(name,m.date)}</span>`:"";
+ return `<span class="team">${head}${form}</span>`;
+}
+
 function scoreFor(m,p){
  const h=p==="HT"
   ?(m.homeHalfTimeScore??m.score?.halfTime?.home)
@@ -336,9 +390,9 @@ function showSchedule(){
   return `<div class="match">
    <div class="league">${escapeHTML(m.competition||"Kompetisi tidak tersedia")}</div>
    <div class="teams">
-    <span>${escapeHTML(m.home)}</span>
+    ${teamHTML(m,"home",true)}
     <span class="vs">${scoreText}</span>
-    <span>${escapeHTML(m.away)}</span>
+    ${teamHTML(m,"away",true)}
    </div>
    <div class="matchdate">${time} · waktu lokal perangkat</div>
    <div class="status">${escapeHTML(statusText(m.status))}</div>
@@ -418,25 +472,16 @@ function getLastFiveMatches(team,fixtureDate){
 function renderRecentHistory(){
  const target=document.getElementById("recentHistory");
  if(!selected){target.innerHTML="";return;}
- const teams=[selected.home,selected.away];
- target.innerHTML="<h2>5 Pertandingan Terakhir</h2>"+teams.map(team=>{
+ const teams=[
+  {name:selected.home,side:"home"},
+  {name:selected.away,side:"away"}
+ ];
+ target.innerHTML="<h2>5 Pertandingan Terakhir</h2>"+teams.map(({name:team,side})=>{
   const games=getLastFiveMatches(team,selected.date);
-  const strip=games.map(m=>{
-   const s=scoreFor(m,"FT");
-   const isHome=m.home===team;
-   const own=isHome?s[0]:s[1];
-   const opp=isHome?s[1]:s[0];
-   const result=own>opp?"M":own<opp?"K":"S";
-   const color=own>opp?"#22c55e":own<opp?"#ef4444":"#eab308";
-   const label=own>opp?"Menang":own<opp?"Kalah":"Seri";
-   const opponent=isHome?m.away:m.home;
-   const venue=isHome?"Kandang":"Tandang";
-   const date=new Date(m.date).toLocaleDateString("id-ID",{day:"2-digit",month:"short"});
-   return `<span title="${label} ${own}-${opp} vs ${escapeHTML(opponent)} · ${venue} · ${date}" style="display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:7px;background:${color};color:#111;font-size:12px;font-weight:800;margin:3px">${result}</span>`;
-  }).join("");
+  const strip=games.length?formChips(team,selected.date):"";
   return `<section class="history-team">
-   <h3 style="margin-bottom:4px">${escapeHTML(team)}</h3>
-   <div style="display:flex;align-items:center;flex-wrap:wrap;min-height:34px">${strip||'<span class="history-meta">Belum ada riwayat.</span>'}</div>
+   <h3 style="margin-bottom:4px">${crestImg(crestUrl(selected,side))}<span>${escapeHTML(team)}</span></h3>
+   <div class="form" style="min-height:24px;align-items:center">${strip||'<span class="history-meta">Belum ada riwayat.</span>'}</div>
    <div class="history-meta">Terbaru di sebelah kiri · ${games.length}/5 pertandingan</div>
   </section>`;
  }).join("");
@@ -453,9 +498,9 @@ function showAnalysis(){
  document.getElementById("selectedMatch").innerHTML=`
  <div class="league">${escapeHTML(selected.competition||"Kompetisi tidak tersedia")}</div>
  <div class="teams">
- <span>${escapeHTML(selected.home)}</span>
+ ${teamHTML(selected,"home")}
  <span class="vs">VS</span>
- <span>${escapeHTML(selected.away)}</span>
+ ${teamHTML(selected,"away")}
  </div>
  <p class="muted">${time} · waktu lokal perangkat</p>`;
 
@@ -481,64 +526,4 @@ function calculate(){
   </div>`;
   statistics.innerHTML="";
   return;
- }
-
- const homeExpected=(hs.scored+as.conceded)/2;
- const awayExpected=(as.scored+hs.conceded)/2;
- const hg=bestGoal(homeExpected);
- const ag=bestGoal(awayExpected);
-
- prediction.innerHTML=`
- <div class="muted">ESTIMASI ${period==="HT"?"BABAK PERTAMA":"FULL TIME"}</div>
- <div class="score">${hg} - ${ag}</div>
- <p class="muted">Perkiraan gol berdasarkan rata-rata performa kandang dan tandang.</p>
- <p class="muted">Sampel aktual: ${hs.count} laga kandang dan ${as.count} laga tandang, semuanya sebelum jadwal ini.</p>`;
-
- statistics.innerHTML=`
- <h2>Data yang digunakan</h2>
- <b>${escapeHTML(h)} · Kandang</b>
- <div class="stat"><span>Rata-rata gol</span><b>${hs.scored.toFixed(2)}</b></div>
- <div class="stat"><span>Rata-rata kebobolan</span><b>${hs.conceded.toFixed(2)}</b></div>
- <br>
- <b>${escapeHTML(a)} · Tandang</b>
- <div class="stat"><span>Rata-rata gol</span><b>${as.scored.toFixed(2)}</b></div>
- <div class="stat"><span>Rata-rata kebobolan</span><b>${as.conceded.toFixed(2)}</b></div>
- <p class="muted">Model sederhana berbasis rata-rata gol. Hasil ini bukan jaminan skor pertandingan.</p>`;
-}
-
-document.getElementById("htButton").addEventListener("click",()=>{
- period="HT";
- document.getElementById("htButton").classList.add("active");
- document.getElementById("ftButton").classList.remove("active");
- calculate();
-});
-
-document.getElementById("ftButton").addEventListener("click",()=>{
- period="FT";
- document.getElementById("ftButton").classList.add("active");
- document.getElementById("htButton").classList.remove("active");
- calculate();
-});
-
-dateInput.addEventListener("change",showSchedule);
-
-async function loadData(){
- try{
-  const response=await fetch(DATA_URL+"?t="+Date.now());
-  if(!response.ok)throw new Error("Data tidak dapat diakses");
-  const data=await response.json();
-  matches=Array.isArray(data)?data:(data.matches||[]);
-
-  dateInput.value=localDate(new Date());
-  showSchedule();
- }catch(error){
-  scheduleInfo.textContent="Data pertandingan gagal dimuat.";
-  schedule.innerHTML="<p class='notice'>Periksa koneksi dan file data/matches.json.</p>";
- }
-}
-
-loadData();
-</script>
-</body>
- </html>
  
