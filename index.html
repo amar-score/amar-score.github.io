@@ -6,38 +6,68 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SCORE PREDICT V2</title>
 <style>
+:root{
+ --bg:#0b1120;--text:#e5e7eb;--panel:#151f32;--border:#26354d;
+ --muted:#94a3b8;--label:#aab8cc;--field:#0d1729;--field-border:#34445e;
+ --match-border:#293b58;--line:#29364a;--blue:#60a5fa;--button:#2563eb;
+}
+body[data-theme="light"]{
+ --bg:#f1f5f9;--text:#172033;--panel:#ffffff;--border:#cbd5e1;
+ --muted:#64748b;--label:#475569;--field:#f8fafc;--field-border:#cbd5e1;
+ --match-border:#cbd5e1;--line:#e2e8f0;--blue:#2563eb;--button:#2563eb;
+}
 *{box-sizing:border-box}
-body{margin:0;padding:18px;background:#0b1120;color:#e5e7eb;font-family:Arial,sans-serif}
+body{margin:0;padding:18px;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;transition:background .2s,color .2s}
 .container{max-width:680px;margin:auto}
-h1{text-align:center;color:#60a5fa;margin-bottom:5px}
-.sub{text-align:center;color:#94a3b8;font-size:13px;margin-bottom:22px}
-.panel{background:#151f32;border:1px solid #26354d;border-radius:14px;padding:17px;margin-bottom:16px}
+.dashboard{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;margin-bottom:18px;background:var(--panel);border:1px solid var(--border);border-radius:13px}
+.dashboard-title{font-size:12px;font-weight:bold;letter-spacing:1px;color:var(--muted)}
+.lamps{display:flex;align-items:center;gap:9px}
+.lamp{width:12px;height:12px;border-radius:50%;display:inline-block}
+.lamp-red{background:#ff4d5e;box-shadow:0 0 9px #ff4d5e}
+.lamp-yellow{background:#ffd43b;box-shadow:0 0 9px #ffd43b}
+.lamp-green{background:#22c55e;box-shadow:0 0 9px #22c55e}
+.theme-toggle{padding:9px 12px;background:var(--button);color:#fff;font-size:12px}
+h1{text-align:center;color:var(--blue);margin-bottom:5px}
+.sub{text-align:center;color:var(--muted);font-size:13px;margin-bottom:22px}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:17px;margin-bottom:16px}
 h2{font-size:17px;margin:0 0 14px}
-label{display:block;font-size:13px;color:#aab8cc;margin:12px 0 7px}
-input{width:100%;padding:12px;border-radius:9px;border:1px solid #34445e;background:#0d1729;color:white;font-size:15px}
-.match{padding:14px;margin-bottom:11px;background:#0d1729;border:1px solid #293b58;border-radius:11px}
-.league{font-size:11px;color:#60a5fa;margin-bottom:9px}
+label{display:block;font-size:13px;color:var(--label);margin:12px 0 7px}
+input{width:100%;padding:12px;border-radius:9px;border:1px solid var(--field-border);background:var(--field);color:var(--text);font-size:15px}
+.match{padding:14px;margin-bottom:11px;background:var(--field);border:1px solid var(--match-border);border-radius:11px}
+.league{font-size:11px;color:var(--blue);margin-bottom:9px}
 .teams{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;font-weight:bold}
-.vs{color:#94a3b8;font-size:12px}
-.matchdate{font-size:12px;color:#94a3b8;margin-top:9px}
-.status{font-size:11px;color:#a5b4fc;margin-top:6px}
-button{padding:11px;border:0;border-radius:8px;background:#2563eb;color:white;font-weight:bold;cursor:pointer}
+.vs{color:var(--muted);font-size:12px}
+.matchdate{font-size:12px;color:var(--muted);margin-top:9px}
+.status{font-size:11px;color:#818cf8;margin-top:6px}
+button{padding:11px;border:0;border-radius:8px;background:var(--button);color:white;font-weight:bold;cursor:pointer}
 .match button{width:100%;margin-top:12px}
 button:active{opacity:.75}
 .periods{display:flex;gap:10px;margin-top:14px}
 .periods button{flex:1}
 .periods button.active{background:#0e7490;box-shadow:0 0 12px #0891b2}
-.muted{color:#94a3b8;font-size:13px;line-height:1.6}
-.notice{color:#fbbf24;font-size:13px;line-height:1.6}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.notice{color:#d97706;font-size:13px;line-height:1.6}
 .result{text-align:center;padding:18px 8px}
-.score{font-size:42px;font-weight:bold;color:#60a5fa;margin:15px 0}
-.stat{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #29364a;font-size:13px}
+.score{font-size:42px;font-weight:bold;color:var(--blue);margin:15px 0}
+.stat{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
 .hidden{display:none}
-footer{text-align:center;color:#64748b;font-size:12px;margin:25px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;margin:25px 0}
 </style>
 </head>
 <body>
 <div class="container">
+
+<div class="dashboard">
+ <div>
+  <div class="dashboard-title">DASHBOARD LIGHTS</div>
+  <div class="lamps" aria-label="Lampu dashboard">
+   <span class="lamp lamp-red" title="Merah"></span>
+   <span class="lamp lamp-yellow" title="Kuning"></span>
+   <span class="lamp lamp-green" title="Hijau"></span>
+  </div>
+ </div>
+ <button type="button" class="theme-toggle" id="themeToggle" aria-label="Ganti mode tampilan">☀️ Mode terang</button>
+</div>
 
 <h1>SCORE PREDICT</h1>
 <div class="sub">Football Statistics & Score Prediction</div>
@@ -81,6 +111,20 @@ const analysis=document.getElementById("analysis");
 const prediction=document.getElementById("prediction");
 const statistics=document.getElementById("statistics");
 const dateInput=document.getElementById("matchDate");
+const themeToggle=document.getElementById("themeToggle");
+
+function applyTheme(theme){
+ document.body.dataset.theme=theme;
+ themeToggle.textContent=theme==="light"?"🌙 Mode gelap":"☀️ Mode terang";
+ try{localStorage.setItem("scorePredictTheme",theme);}catch(error){}
+}
+
+let savedTheme="dark";
+try{savedTheme=localStorage.getItem("scorePredictTheme")||"dark";}catch(error){}
+applyTheme(savedTheme==="light"?"light":"dark");
+themeToggle.addEventListener("click",()=>{
+ applyTheme(document.body.dataset.theme==="dark"?"light":"dark");
+});
 
 function localDate(date){
  const d=new Date(date);
