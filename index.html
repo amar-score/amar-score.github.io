@@ -213,6 +213,14 @@ footer{font-size:10px;letter-spacing:.5px;line-height:1.8;margin:28px 0 8px}
 .history-team h3{display:flex;align-items:center;gap:7px}
 .history-team h3 .crest{width:18px;height:18px}
 
+/* ===== PROBABILITAS ===== */
+.probbar{display:flex;height:10px;border-radius:999px;overflow:hidden;margin:12px 0 7px;background:var(--line)}
+.probbar span{display:block;height:100%}
+.problabels{display:flex;justify-content:space-between;gap:6px;font-size:11px;color:var(--muted)}
+.problabels b{color:var(--text)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+.tag{font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(59,130,246,.12);color:var(--text)}
+
 </style>
 </head>
 <body>
@@ -414,36 +422,14 @@ function showSchedule(){
  });
 }
 
-function getVenueGames(team,venue,p,fixtureDate){
- return matches.filter(m=>{
-  if(String(m.status||"").toUpperCase()!=="FINISHED")return false;
-  if(!m.date||new Date(m.date)>=new Date(fixtureDate))return false;
-  if(venue==="home"&&m.home!==team)return false;
-  if(venue==="away"&&m.away!==team)return false;
-  return scoreFor(m,p)!==null;
- }).sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,3);
-}
-
-function venueStats(team,venue,p,fixtureDate){
- const games=getVenueGames(team,venue,p,fixtureDate);
- if(games.length<3)return null;
-
- let scored=0,conceded=0;
- games.forEach(m=>{
-  const s=scoreFor(m,p);
-  if(venue==="home"){
-   scored+=s[0];conceded+=s[1];
-  }else{
-   scored+=s[1];conceded+=s[0];
-  }
- });
-
- return {
-  count:games.length,
-  scored:scored/games.length,
-  conceded:conceded/games.length
- };
-}
+/* ===== MODEL PREDIKSI =====
+   Poisson dengan kekuatan serang/bertahan tiap tim:
+   - semua laga selesai sebelum jadwal dipakai (kandang dan tandang), bobot makin kecil untuk laga lama
+   - gol dibandingkan dengan rata-rata kompetisi (keunggulan kandang sudah masuk di rata-rata kandang vs tandang)
+   - kualitas lawan dikoreksi lewat iterasi rating
+   - tim dengan sedikit data ditarik ke rata-rata (shrinkage), agar tidak asal ekstrem
+   - peluang skor dihitung dari distribusi gabungan (koreksi Dixon-Coles untuk skor rendah) */
+const MODEL={halfLife:28,maxAgeDays:150,minGames:3,iterations:14,rho:-0.06};
 
 function poisson(k,lambda){
  let p=Math.exp(-lambda);
@@ -451,14 +437,145 @@ function poisson(k,lambda){
  return p;
 }
 
-function bestGoal(lambda){
- let best=0,bestP=-1;
- for(let i=0;i<=8;i++){
-  const chance=poisson(i,lambda);
-  if(chance>bestP){bestP=chance;best=i;}
+function modelMatches(p,fixtureDate){
+ const cutoff=new Date(fixtureDate).getTime();
+ const out=[];
+ for(const m of matches){
+  if(String(m.status||"").toUpperCase()!=="FINISHED")continue;
+  if(!m.date||!m.home||!m.away)continue;
+  const t=new Date(m.date).getTime();
+  if(!Number.isFinite(t)||t>=cutoff)continue;
+  const age=(cutoff-t)/86400000;
+  if(age>MODEL.maxAgeDays)continue;
+  const s=scoreFor(m,p);
+  if(!s)continue;
+  out.push({home:m.home,away:m.away,comp:m.competition||"",hg:s[0],ag:s[1],w:Math.pow(0.5,age/MODEL.halfLife)});
  }
- return best;
+ return out;
 }
+
+function buildRatings(ms,p){
+ const defH=p==="HT"?0.60:1.45;
+ const defA=p==="HT"?0.45:1.15;
+ let gh=0,ga=0;
+ ms.forEach(m=>{gh+=m.hg;ga+=m.ag;});
+ const globalH=ms.length?gh/ms.length:defH;
+ const globalA=ms.length?ga/ms.length:defA;
+
+ const compSum={};
+ ms.forEach(m=>{
+  const c=compSum[m.comp]||(compSum[m.comp]={h:0,a:0,n:0});
+  c.h+=m.hg;c.a+=m.ag;c.n++;
+ });
+ const baseCache={};
+ function baseFor(comp){
+  if(baseCache[comp])return baseCache[comp];
+  const c=compSum[comp]||{h:0,a:0,n:0};
+  const prior=10;
+  baseCache[comp]={
+   h:(c.h+prior*globalH)/(c.n+prior),
+   a:(c.a+prior*globalA)/(c.n+prior),
+   n:c.n
+  };
+  return baseCache[comp];
+ }
+
+ const teams=new Set();
+ const games={},weight={};
+ ms.forEach(m=>{
+  teams.add(m.home);teams.add(m.away);
+  games[m.home]=(games[m.home]||0)+1;
+  games[m.away]=(games[m.away]||0)+1;
+  weight[m.home]=(weight[m.home]||0)+m.w;
+  weight[m.away]=(weight[m.away]||0)+m.w;
+ });
+
+ const att={},def={};
+ teams.forEach(t=>{att[t]=1;def[t]=1;});
+ const k=p==="HT"?3:4;
+
+ for(let it=0;it<MODEL.iterations;it++){
+  const aN={},aD={},dN={},dD={};
+  teams.forEach(t=>{aN[t]=0;aD[t]=0;dN[t]=0;dD[t]=0;});
+  ms.forEach(m=>{
+   const b=baseFor(m.comp);
+   aN[m.home]+=m.w*m.hg;aD[m.home]+=m.w*b.h*def[m.away];
+   dN[m.home]+=m.w*m.ag;dD[m.home]+=m.w*b.a*att[m.away];
+   aN[m.away]+=m.w*m.ag;aD[m.away]+=m.w*b.a*def[m.home];
+   dN[m.away]+=m.w*m.hg;dD[m.away]+=m.w*b.h*att[m.home];
+  });
+  let sa=0,sd=0,n=0;
+  teams.forEach(t=>{
+   att[t]=(aN[t]+k)/(aD[t]+k);
+   def[t]=(dN[t]+k)/(dD[t]+k);
+   sa+=att[t];sd+=def[t];n++;
+  });
+  const ma=sa/n,md=sd/n;
+  teams.forEach(t=>{att[t]/=ma;def[t]/=md;});
+ }
+ return {att,def,games,weight,baseFor,globalH,globalA,total:ms.length};
+}
+
+function scoreMatrix(lh,la,maxG){
+ const ph=[],pa=[];
+ for(let i=0;i<=maxG;i++){ph.push(poisson(i,lh));pa.push(poisson(i,la));}
+ const rho=MODEL.rho;
+ const M=[];
+ let total=0;
+ for(let i=0;i<=maxG;i++){
+  M[i]=[];
+  for(let j=0;j<=maxG;j++){
+   let q=ph[i]*pa[j];
+   if(i===0&&j===0)q*=Math.max(0,1-lh*la*rho);
+   else if(i===0&&j===1)q*=Math.max(0,1+lh*rho);
+   else if(i===1&&j===0)q*=Math.max(0,1+la*rho);
+   else if(i===1&&j===1)q*=Math.max(0,1-rho);
+   M[i][j]=q;total+=q;
+  }
+ }
+ for(let i=0;i<=maxG;i++)for(let j=0;j<=maxG;j++)M[i][j]/=total;
+ return M;
+}
+
+function predictMatch(m,p){
+ const ms=modelMatches(p,m.date);
+ const r=buildRatings(ms,p);
+ const nh=r.games[m.home]||0;
+ const na=r.games[m.away]||0;
+ if(nh<MODEL.minGames||na<MODEL.minGames){
+  return {error:true,nh,na};
+ }
+ const b=r.baseFor(m.competition||"");
+ const clamp=v=>Math.min(4.2,Math.max(0.12,v));
+ const lh=clamp(b.h*r.att[m.home]*r.def[m.away]);
+ const la=clamp(b.a*r.att[m.away]*r.def[m.home]);
+ const maxG=p==="HT"?6:9;
+ const M=scoreMatrix(lh,la,maxG);
+
+ let pHome=0,pDraw=0,pAway=0,btts=0,over=0;
+ const line=p==="HT"?0.5:2.5;
+ const list=[];
+ for(let i=0;i<=maxG;i++)for(let j=0;j<=maxG;j++){
+  const q=M[i][j];
+  if(i>j)pHome+=q;else if(i===j)pDraw+=q;else pAway+=q;
+  if(i>0&&j>0)btts+=q;
+  if(i+j>line)over+=q;
+  list.push({h:i,a:j,p:q});
+ }
+ const outcome=pHome>=pDraw&&pHome>=pAway?"H":(pAway>=pDraw?"A":"D");
+ const inOutcome=list.filter(x=>outcome==="H"?x.h>x.a:outcome==="A"?x.h<x.a:x.h===x.a);
+ const best=inOutcome.reduce((x,y)=>y.p>x.p?y:x);
+ const top=list.slice().sort((x,y)=>y.p-x.p).slice(0,3);
+
+ const low=Math.min(nh,na);
+ const confidence=low>=8?"Tinggi":low>=5?"Sedang":"Rendah";
+ return {
+  lh,la,best,top,outcome,pHome,pDraw,pAway,btts,over,line,
+  attH:r.att[m.home],defH:r.def[m.home],attA:r.att[m.away],defA:r.def[m.away],
+  nh,na,confidence,baseH:b.h,baseA:b.a,baseN:b.n,totalGames:r.total
+ };
+}
+/* ===== END MODEL ===== */
 
 function getLastFiveMatches(team,fixtureDate){
  const cutoff=new Date(fixtureDate).getTime();
@@ -512,46 +629,69 @@ function showAnalysis(){
  analysis.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
+function pct(v){return Math.round(v*100)+"%";}
+
 function calculate(){
  if(!selected)return;
 
  const h=selected.home;
  const a=selected.away;
- const hs=venueStats(h,"home",period,selected.date);
- const as=venueStats(a,"away",period,selected.date);
+ const periodLabel=period==="HT"?"BABAK PERTAMA":"FULL TIME";
+ const r=predictMatch(selected,period);
 
- if(!hs||!as){
+ if(r.error){
   prediction.innerHTML=`<div class="notice">
   Data belum mencukupi untuk prediksi ${period}.<br><br>
-  Dibutuhkan minimal 3 pertandingan kandang terakhir ${escapeHTML(h)}
-  dan 3 pertandingan tandang terakhir ${escapeHTML(a)}
-  sebelum jadwal ini, dengan skor ${period} tersedia.
+  Dibutuhkan minimal ${MODEL.minGames} laga selesai (kandang atau tandang) untuk masing-masing tim sebelum jadwal ini.
+  Saat ini: ${escapeHTML(h)} ${r.nh} laga, ${escapeHTML(a)} ${r.na} laga.
   </div>`;
   statistics.innerHTML="";
   return;
  }
 
- const homeExpected=(hs.scored+as.conceded)/2;
- const awayExpected=(as.scored+hs.conceded)/2;
- const hg=bestGoal(homeExpected);
- const ag=bestGoal(awayExpected);
+ const outcomeText=r.outcome==="H"?"Menang "+escapeHTML(h):r.outcome==="A"?"Menang "+escapeHTML(a):"Seri";
+ const wH=r.pHome*100,wD=r.pDraw*100,wA=r.pAway*100;
+ const lineText=r.line===0.5?"Gol di babak pertama (Over 0.5)":"Over 2.5 gol";
+ const tops=r.top.map(x=>`<span class="tag">${x.h}-${x.a} · ${pct(x.p)}</span>`).join("");
 
  prediction.innerHTML=`
- <div class="muted">ESTIMASI ${period==="HT"?"BABAK PERTAMA":"FULL TIME"}</div>
- <div class="score">${hg} - ${ag}</div>
- <p class="muted">Perkiraan gol berdasarkan rata-rata performa kandang dan tandang.</p>
- <p class="muted">Sampel aktual: ${hs.count} laga kandang dan ${as.count} laga tandang, semuanya sebelum jadwal ini.</p>`;
+ <div class="muted">ESTIMASI ${periodLabel}</div>
+ <div class="score">${r.best.h} - ${r.best.a}</div>
+ <p class="muted">Hasil paling mungkin: <b>${outcomeText}</b></p>
+ <div class="probbar">
+  <span style="width:${wH}%;background:#22c55e"></span>
+  <span style="width:${wD}%;background:#eab308"></span>
+  <span style="width:${wA}%;background:#ef4444"></span>
+ </div>
+ <div class="problabels">
+  <span>Tuan rumah <b>${pct(r.pHome)}</b></span>
+  <span>Seri <b>${pct(r.pDraw)}</b></span>
+  <span>Tamu <b>${pct(r.pAway)}</b></span>
+ </div>
+ <div class="tags">
+  <span class="tag">${lineText} · ${pct(r.over)}</span>
+  <span class="tag">Kedua tim cetak gol · ${pct(r.btts)}</span>
+ </div>
+ <p class="muted" style="margin:14px 0 6px">Skor paling mungkin secara keseluruhan:</p>
+ <div class="tags" style="margin-top:0">${tops}</div>
+ <p class="muted" style="margin-top:14px">Keyakinan data: <b>${r.confidence}</b> (${r.nh} laga ${escapeHTML(h)}, ${r.na} laga ${escapeHTML(a)})</p>`;
 
+ const fmt=v=>v.toFixed(2);
  statistics.innerHTML=`
  <h2>Data yang digunakan</h2>
  <b>${escapeHTML(h)} · Kandang</b>
- <div class="stat"><span>Rata-rata gol</span><b>${hs.scored.toFixed(2)}</b></div>
- <div class="stat"><span>Rata-rata kebobolan</span><b>${hs.conceded.toFixed(2)}</b></div>
+ <div class="stat"><span>Perkiraan gol</span><b>${fmt(r.lh)}</b></div>
+ <div class="stat"><span>Kekuatan serang</span><b>${fmt(r.attH)}×</b></div>
+ <div class="stat"><span>Kebobolan relatif (kecil = bagus)</span><b>${fmt(r.defH)}×</b></div>
+ <div class="stat"><span>Laga dipakai</span><b>${r.nh}</b></div>
  <br>
  <b>${escapeHTML(a)} · Tandang</b>
- <div class="stat"><span>Rata-rata gol</span><b>${as.scored.toFixed(2)}</b></div>
- <div class="stat"><span>Rata-rata kebobolan</span><b>${as.conceded.toFixed(2)}</b></div>
- <p class="muted">Model sederhana berbasis rata-rata gol. Hasil ini bukan jaminan skor pertandingan.</p>`;
+ <div class="stat"><span>Perkiraan gol</span><b>${fmt(r.la)}</b></div>
+ <div class="stat"><span>Kekuatan serang</span><b>${fmt(r.attA)}×</b></div>
+ <div class="stat"><span>Kebobolan relatif (kecil = bagus)</span><b>${fmt(r.defA)}×</b></div>
+ <div class="stat"><span>Laga dipakai</span><b>${r.na}</b></div>
+ <p class="muted">1.00× berarti rata-rata kompetisi. Rata-rata gol kompetisi: ${fmt(r.baseH)} (kandang) dan ${fmt(r.baseA)} (tandang), dari ${r.totalGames} laga selesai dalam data.</p>
+ <p class="muted">Model: laga terbaru diberi bobot lebih besar, kekuatan lawan ikut dihitung, dan tim dengan sedikit data ditarik ke rata-rata. Ini estimasi statistik, bukan jaminan hasil.</p>`;
 }
 
 document.getElementById("htButton").addEventListener("click",()=>{
