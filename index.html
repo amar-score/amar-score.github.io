@@ -420,26 +420,21 @@ function renderRecentHistory(){
  const target=document.getElementById("recentHistory");
  if(!selected){target.innerHTML="";return;}
  const teams=[selected.home,selected.away];
- target.innerHTML="<h2>Riwayat 5 Kandang & 5 Tandang</h2>"+teams.map(team=>{
+ target.innerHTML="<h2>Form 5 Kandang & 5 Tandang</h2>"+teams.map(team=>{
   const homeGames=getLastFiveMatches(team,"home",selected.date);
   const awayGames=getLastFiveMatches(team,"away",selected.date);
-  const renderRows=games=>games.map(m=>{
+  const resultStrip=games=>games.map(m=>{
    const s=scoreFor(m,"FT");
    const isHome=m.home===team;
    const own=isHome?s[0]:s[1];
    const opp=isHome?s[1]:s[0];
-   const outcome=own>opp?"Menang":own<opp?"Kalah":"Seri";
-   const opponent=isHome?"vs "+m.away:"@ "+m.home;
-   const date=new Date(m.date).toLocaleDateString("id-ID",{day:"2-digit",month:"short",year:"numeric"});
-   return `<div class="history-row">
-    <div><strong>${escapeHTML(opponent)}</strong>
-     <div class="history-meta">${date} · ${escapeHTML(m.competition||"Kompetisi tidak tersedia")}</div>
-    </div>
-    <div><div class="history-score">${own} - ${opp}</div><div class="history-result">${outcome}</div></div>
-   </div>`;
+   const result=own>opp?"M":own<opp?"K":"S";
+   const color=own>opp?"#22c55e":own<opp?"#ef4444":"#eab308";
+   const label=own>opp?"Menang":own<opp?"Kalah":"Seri";
+   return `<span title="${label}: ${own}-${opp}" style="display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:7px;background:${color};color:#111;font-size:12px;font-weight:800;margin:3px">${result}</span>`;
   }).join("");
   const averageText=games=>{
-   if(!games.length)return '<p class="history-meta">Rata-rata belum tersedia.</p>';
+   if(!games.length)return '<span class="history-meta">Belum ada data.</span>';
    let scored=0,conceded=0;
    games.forEach(m=>{
     const s=scoreFor(m,"FT");
@@ -447,15 +442,16 @@ function renderRecentHistory(){
     scored+=isHome?s[0]:s[1];
     conceded+=isHome?s[1]:s[0];
    });
-   return `<div class="history-meta">Rata-rata gol: ${(scored/games.length).toFixed(2)} · Rata-rata kebobolan: ${(conceded/games.length).toFixed(2)} (dari ${games.length} laga)</div>`;
+   return `<div class="history-meta">Gol ${(scored/games.length).toFixed(2)} · Kebobolan ${(conceded/games.length).toFixed(2)}</div>`;
   };
-  return `<section class="history-team"><h3>${escapeHTML(team)}</h3>
-   <strong class="muted">Kandang · ${homeGames.length}/5</strong>
-   ${renderRows(homeGames)||'<p class="muted">Belum ada riwayat kandang yang tersedia.</p>'}
+  return `<section class="history-team">
+   <h3 style="margin-bottom:4px">${escapeHTML(team)}</h3>
+   <div class="history-meta">Kandang</div>
+   <div style="display:flex;align-items:center;flex-wrap:wrap;min-height:31px">${resultStrip(homeGames)||'<span class="history-meta">Belum ada</span>'}</div>
    ${averageText(homeGames)}
-   <div style="height:10px"></div>
-   <strong class="muted">Tandang · ${awayGames.length}/5</strong>
-   ${renderRows(awayGames)||'<p class="muted">Belum ada riwayat tandang yang tersedia.</p>'}
+   <div style="height:7px"></div>
+   <div class="history-meta">Tandang</div>
+   <div style="display:flex;align-items:center;flex-wrap:wrap;min-height:31px">${resultStrip(awayGames)||'<span class="history-meta">Belum ada</span>'}</div>
    ${averageText(awayGames)}
   </section>`;
  }).join("");
