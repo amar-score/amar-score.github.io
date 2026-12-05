@@ -403,13 +403,12 @@ function bestGoal(lambda){
  return best;
 }
 
-function getLastFiveMatches(team,venue,fixtureDate){
+function getLastFiveMatches(team,fixtureDate){
  const cutoff=new Date(fixtureDate).getTime();
  return matches.filter(m=>{
   if(String(m.status||"").toUpperCase()!=="FINISHED")return false;
   if(!m.date||!Number.isFinite(new Date(m.date).getTime())||new Date(m.date).getTime()>=cutoff)return false;
-  if(venue==="home"&&m.home!==team)return false;
-  if(venue==="away"&&m.away!==team)return false;
+  if(m.home!==team&&m.away!==team)return false;
   return scoreFor(m,"FT")!==null;
  }).sort((a,b)=>new Date(b.date)-new Date(a.date))
  .filter((m,i,arr)=>arr.findIndex(x=>String(x.id??"")===String(m.id??"")&&x.date===m.date&&x.home===m.home&&x.away===m.away)===i)
@@ -420,10 +419,9 @@ function renderRecentHistory(){
  const target=document.getElementById("recentHistory");
  if(!selected){target.innerHTML="";return;}
  const teams=[selected.home,selected.away];
- target.innerHTML="<h2>Form 5 Kandang & 5 Tandang</h2>"+teams.map(team=>{
-  const homeGames=getLastFiveMatches(team,"home",selected.date);
-  const awayGames=getLastFiveMatches(team,"away",selected.date);
-  const resultStrip=games=>games.map(m=>{
+ target.innerHTML="<h2>5 Pertandingan Terakhir</h2>"+teams.map(team=>{
+  const games=getLastFiveMatches(team,selected.date);
+  const strip=games.map(m=>{
    const s=scoreFor(m,"FT");
    const isHome=m.home===team;
    const own=isHome?s[0]:s[1];
@@ -431,28 +429,15 @@ function renderRecentHistory(){
    const result=own>opp?"M":own<opp?"K":"S";
    const color=own>opp?"#22c55e":own<opp?"#ef4444":"#eab308";
    const label=own>opp?"Menang":own<opp?"Kalah":"Seri";
-   return `<span title="${label}: ${own}-${opp}" style="display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:7px;background:${color};color:#111;font-size:12px;font-weight:800;margin:3px">${result}</span>`;
+   const opponent=isHome?m.away:m.home;
+   const venue=isHome?"Kandang":"Tandang";
+   const date=new Date(m.date).toLocaleDateString("id-ID",{day:"2-digit",month:"short"});
+   return `<span title="${label} ${own}-${opp} vs ${escapeHTML(opponent)} · ${venue} · ${date}" style="display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:7px;background:${color};color:#111;font-size:12px;font-weight:800;margin:3px">${result}</span>`;
   }).join("");
-  const averageText=games=>{
-   if(!games.length)return '<span class="history-meta">Belum ada data.</span>';
-   let scored=0,conceded=0;
-   games.forEach(m=>{
-    const s=scoreFor(m,"FT");
-    const isHome=m.home===team;
-    scored+=isHome?s[0]:s[1];
-    conceded+=isHome?s[1]:s[0];
-   });
-   return `<div class="history-meta">Gol ${(scored/games.length).toFixed(2)} · Kebobolan ${(conceded/games.length).toFixed(2)}</div>`;
-  };
   return `<section class="history-team">
    <h3 style="margin-bottom:4px">${escapeHTML(team)}</h3>
-   <div class="history-meta">Kandang</div>
-   <div style="display:flex;align-items:center;flex-wrap:wrap;min-height:31px">${resultStrip(homeGames)||'<span class="history-meta">Belum ada</span>'}</div>
-   ${averageText(homeGames)}
-   <div style="height:7px"></div>
-   <div class="history-meta">Tandang</div>
-   <div style="display:flex;align-items:center;flex-wrap:wrap;min-height:31px">${resultStrip(awayGames)||'<span class="history-meta">Belum ada</span>'}</div>
-   ${averageText(awayGames)}
+   <div style="display:flex;align-items:center;flex-wrap:wrap;min-height:34px">${strip||'<span class="history-meta">Belum ada riwayat.</span>'}</div>
+   <div class="history-meta">Terbaru di sebelah kiri · ${games.length}/5 pertandingan</div>
   </section>`;
  }).join("");
 }
