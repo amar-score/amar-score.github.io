@@ -254,6 +254,7 @@ footer{font-size:10px;letter-spacing:.5px;line-height:1.8;margin:28px 0 8px}
 .pick-main{font-size:20px;font-weight:900;margin:6px 0 4px;color:var(--text)}
 .pick-sub{font-size:12px;color:var(--muted)}
 
+.pick-note{font-size:10px;color:var(--muted);margin-top:8px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -667,12 +668,34 @@ function showAnalysis(){
 function pct(v){return Math.round(v*100)+"%";}
 
 /* ===== PILIHAN TUNGGAL (hasil paling mungkin) ===== */
-function pickFromResult(r,m){
- const probs=[r.pHome,r.pDraw,r.pAway].sort((a,b)=>b-a);
- const top=probs[0],margin=probs[0]-probs[1];
- const text=r.outcome==="H"?m.home+" menang":r.outcome==="A"?m.away+" menang":"Seri";
- const level=(top>=0.55&&margin>=0.2)?"Kuat":((top>=0.45&&margin>=0.1)?"Sedang":"Tipis");
- return {text,top,level};
+function pickCandidates(r,m,p){
+ const h=m.home,a=m.away;
+ const c=[
+  {label:h+" menang",prob:r.pHome},
+  {label:"Seri",prob:r.pDraw},
+  {label:a+" menang",prob:r.pAway},
+  {label:h+" atau seri",prob:r.pHome+r.pDraw},
+  {label:a+" atau seri",prob:r.pAway+r.pDraw},
+  {label:"Tidak seri ("+h+" atau "+a+")",prob:r.pHome+r.pAway}
+ ];
+ if(p!=="HT"){
+  c.push({label:"Kedua tim cetak gol: Ya",prob:r.btts});
+  c.push({label:"Kedua tim cetak gol: Tidak",prob:1-r.btts});
+ }
+ const lines=p==="HT"?[0.5,1.5]:[1.5,2.5,3.5];
+ lines.forEach(l=>{
+  const o=overDist(r.M,r.maxG,l).win;
+  c.push({label:"Over "+fmtLine(l)+" gol",prob:o});
+  c.push({label:"Under "+fmtLine(l)+" gol",prob:1-o});
+ });
+ return c;
+}
+
+/* pilihan tunggal = pilihan dengan peluang tertinggi dari semua kandidat di atas */
+function pickFromResult(r,m,p){
+ const best=pickCandidates(r,m,p).reduce((x,y)=>y.prob>x.prob?y:x);
+ const level=best.prob>=0.80?"Kuat":(best.prob>=0.65?"Sedang":"Tipis");
+ return {text:best.label,top:best.prob,level};
 }
 
 function pickLine(m){
@@ -680,7 +703,7 @@ function pickLine(m){
  try{
   const r=predictMatch(m,"FT");
   if(r.error)return '<div class="pick pick-none">Pilihan: data belum cukup</div>';
-  const k=pickFromResult(r,m);
+  const k=pickFromResult(r,m,"FT");
   return `<div class="pick">Pilihan: <b>${escapeHTML(k.text)}</b> · ${pct(k.top)} <span class="pick-level lvl-${k.level}">${k.level}</span></div>`;
  }catch(error){return "";}
 }
@@ -893,8 +916,7 @@ function calculate(){
  }
 
  lastPred=r;
- const pk=pickFromResult(r,selected);
- const outcomeText=r.outcome==="H"?"Menang "+escapeHTML(h):r.outcome==="A"?"Menang "+escapeHTML(a):"Seri";
+ const pk=pickFromResult(r,selected,period);
  const wH=r.pHome*100,wD=r.pDraw*100,wA=r.pAway*100;
  const lineText=r.line===0.5?"Gol di babak pertama (Over 0.5)":"Over 2.5 gol";
  const tops=r.top.map(x=>`<span class="tag">${x.h}-${x.a} · ${pct(x.p)}</span>`).join("");
@@ -904,8 +926,9 @@ function calculate(){
  <div class="score">${r.best.h} - ${r.best.a}</div>
  <div class="pick-box">
   <div class="pick-label">PILIHAN ${periodLabel}</div>
-  <div class="pick-main">${outcomeText}</div>
-  <div class="pick-sub">Peluang ${pct(pk.top)} · Kekuatan pilihan: <span class="pick-level lvl-${pk.level}">${pk.level}</span></div>
+  <div class="pick-main">${escapeHTML(pk.text)}</div>
+  <div class="pick-sub">Peluang ${pct(pk.top)} · Kekuatan: <span class="pick-level lvl-${pk.level}">${pk.level}</span></div>
+  <div class="pick-note">Hasil 1X2 paling mungkin: <b>${escapeHTML(r.outcome==="H"?h+" menang":r.outcome==="A"?a+" menang":"Seri")}</b> · ${pct(Math.max(r.pHome,r.pDraw,r.pAway))}<br>Pilihan di atas diambil dari 1X2, double chance, Over/Under${period==="HT"?"":", dan kedua tim cetak gol"} dengan peluang tertinggi.</div>
  </div>
  <div class="probbar">
   <span style="width:${wH}%;background:#22c55e"></span>
