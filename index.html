@@ -221,6 +221,39 @@ footer{font-size:10px;letter-spacing:.5px;line-height:1.8;margin:28px 0 8px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
 .tag{font-size:11px;padding:5px 10px;border-radius:999px;background:rgba(59,130,246,.12);color:var(--text)}
 
+/* ===== PASARAN LAIN ===== */
+.mk{margin-top:18px;padding-top:6px;border-top:1px solid var(--line)}
+.mk-tabs{display:flex;gap:6px;margin-bottom:12px}
+.mk-tabs button{flex:1;min-height:38px;padding:8px 4px;font-size:10px;background:var(--field);border:1px solid var(--field-border);color:var(--text)}
+.mk-tabs button.active{color:#fff;border-color:transparent;background:linear-gradient(100deg,#0891b2,#2563eb)}
+.mk-input{width:130px;text-align:center;font-weight:700}
+.chiprow{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.chip-btn{padding:7px 10px;font-size:11px;background:var(--field);border:1px solid var(--field-border);color:var(--text)}
+.chip-btn.on{color:#fff;border-color:transparent;background:linear-gradient(100deg,#0891b2,#2563eb)}
+.mk-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.mk-card{padding:12px;border:1px solid var(--border);border-radius:12px;background:rgba(59,130,246,.035)}
+.mk-title{font-size:12px;font-weight:800;color:var(--blue);line-height:1.35;word-break:break-word}
+.mk-big{font-size:26px;font-weight:900;margin-top:6px}
+.mk-cap{font-size:10px;color:var(--muted);margin-bottom:6px}
+.mk-card .stat{font-size:11px;padding:6px 0}
+.mk-sub{font-size:12px;font-weight:800;margin:16px 0 4px;color:var(--blue)}
+.mk-row{display:grid;grid-template-columns:1fr 1fr 1fr;padding:8px 2px;border-bottom:1px solid var(--line);font-size:13px}
+.mk-row b,.mk-row span:not(:first-child){text-align:right}
+.mk-head{font-size:11px;color:var(--muted)}
+
+/* ===== PILIHAN ===== */
+.pick{margin-top:10px;font-size:12px;padding:8px 10px;border-radius:10px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.22)}
+.pick-none{background:rgba(148,163,184,.08);border-color:rgba(148,163,184,.2);color:var(--muted)}
+.pick b{font-size:13px}
+.pick-level{font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;margin-left:4px}
+.lvl-Kuat{background:rgba(34,197,94,.18);color:#22c55e}
+.lvl-Sedang{background:rgba(234,179,8,.18);color:#eab308}
+.lvl-Tipis{background:rgba(239,68,68,.15);color:#f87171}
+.pick-box{margin:12px 0 4px;padding:14px 10px;border-radius:14px;border:1px solid rgba(96,165,250,.3);background:rgba(37,99,235,.08)}
+.pick-label{font-size:10px;letter-spacing:1.4px;color:var(--muted);font-weight:800}
+.pick-main{font-size:20px;font-weight:900;margin:6px 0 4px;color:var(--text)}
+.pick-sub{font-size:12px;color:var(--muted)}
+
 </style>
 </head>
 <body>
@@ -261,6 +294,7 @@ footer{font-size:10px;letter-spacing:.5px;line-height:1.8;margin:28px 0 8px}
 <p class="muted">Pilih jenis prediksi.</p>
 </div>
 <div id="statistics"></div>
+<div id="markets"></div>
 </div>
 
 <footer>
@@ -405,6 +439,7 @@ function showSchedule(){
     <span class="vs">${scoreText}</span>
     ${teamHTML(m,"away",true)}
    </div>
+   ${pickLine(m)}
    <div class="matchdate">${time} · waktu lokal perangkat</div>
    <div class="status">${escapeHTML(statusText(m.status))}</div>
    <button data-index="${i}">PILIH PERTANDINGAN</button>
@@ -570,7 +605,7 @@ function predictMatch(m,p){
  const low=Math.min(nh,na);
  const confidence=low>=8?"Tinggi":low>=5?"Sedang":"Rendah";
  return {
-  lh,la,best,top,outcome,pHome,pDraw,pAway,btts,over,line,
+  M,maxG,lh,la,best,top,outcome,pHome,pDraw,pAway,btts,over,line,
   attH:r.att[m.home],defH:r.def[m.home],attA:r.att[m.away],defA:r.def[m.away],
   nh,na,confidence,baseH:b.h,baseA:b.a,baseN:b.n,totalGames:r.total
  };
@@ -631,6 +666,212 @@ function showAnalysis(){
 
 function pct(v){return Math.round(v*100)+"%";}
 
+/* ===== PILIHAN TUNGGAL (hasil paling mungkin) ===== */
+function pickFromResult(r,m){
+ const probs=[r.pHome,r.pDraw,r.pAway].sort((a,b)=>b-a);
+ const top=probs[0],margin=probs[0]-probs[1];
+ const text=r.outcome==="H"?m.home+" menang":r.outcome==="A"?m.away+" menang":"Seri";
+ const level=(top>=0.55&&margin>=0.2)?"Kuat":((top>=0.45&&margin>=0.1)?"Sedang":"Tipis");
+ return {text,top,level};
+}
+
+function pickLine(m){
+ if(String(m.status||"").toUpperCase()==="FINISHED")return "";
+ try{
+  const r=predictMatch(m,"FT");
+  if(r.error)return '<div class="pick pick-none">Pilihan: data belum cukup</div>';
+  const k=pickFromResult(r,m);
+  return `<div class="pick">Pilihan: <b>${escapeHTML(k.text)}</b> · ${pct(k.top)} <span class="pick-level lvl-${k.level}">${k.level}</span></div>`;
+ }catch(error){return "";}
+}
+function pct1(v){return (v*100).toFixed(1)+"%";}
+
+/* ===== PASARAN LAIN (peluang dari model, bukan odds) ===== */
+/* PASARAN-PURE */
+function roundQuarter(v){return Math.round(v*4)/4;}
+function parseLine(str){
+ const v=parseFloat(String(str).replace(",",".").replace(/\s/g,""));
+ return Number.isFinite(v)?v:null;
+}
+function fmtLine(v,signed){
+ const r=roundQuarter(v);
+ const t=String(+r.toFixed(2));
+ return signed&&r>0?"+"+t:t;
+}
+/* garis Asia: garis .25/.75 dipecah jadi dua taruhan setengah-setengah */
+function asianValue(line,single){
+ const q=Math.round(line*4);
+ const parts=q%2!==0?[(q-1)/4,(q+1)/4]:[q/4];
+ return (i,j)=>parts.reduce((sum,l)=>sum+single(i,j,l),0)/parts.length;
+}
+function overSingle(i,j,l){const t=i+j;return t>l?1:(t===l?0:-1);}
+function homeHcpSingle(i,j,l){const d=i-j+l;return d>0?1:(d===0?0:-1);}
+function marketDist(M,maxG,valueFn){
+ const d={win:0,half:0,push:0,hl:0,loss:0};
+ for(let i=0;i<=maxG;i++)for(let j=0;j<=maxG;j++){
+  const q=M[i][j],v=valueFn(i,j);
+  if(v===1)d.win+=q;
+  else if(v===0.5)d.half+=q;
+  else if(v===0)d.push+=q;
+  else if(v===-0.5)d.hl+=q;
+  else d.loss+=q;
+ }
+ return d;
+}
+function flipDist(d){return {win:d.loss,half:d.hl,push:d.push,hl:d.half,loss:d.win};}
+function overDist(M,maxG,line){return marketDist(M,maxG,asianValue(line,overSingle));}
+function homeHcpDist(M,maxG,line){return marketDist(M,maxG,asianValue(line,homeHcpSingle));}
+/* END PASARAN-PURE */
+
+let lastPred=null;
+let mkTab="ou";
+let mkPeriod=null;
+let ouLine=2.5;
+let ahLine=0;
+
+function distCard(title,d){
+ const win=d.win+d.half;
+ const rows=[
+  ["Menang penuh",d.win],["Menang setengah",d.half],["Uang kembali",d.push],
+  ["Kalah setengah",d.hl],["Kalah penuh",d.loss]
+ ].filter(x=>x[1]>0.0005).map(x=>`<div class="stat"><span>${x[0]}</span><b>${pct1(x[1])}</b></div>`).join("");
+ return `<div class="mk-card"><div class="mk-title">${title}</div><div class="mk-big">${pct1(win)}</div><div class="mk-cap">peluang menang</div>${rows}</div>`;
+}
+
+function chipRow(id,values,current,signed){
+ return `<div class="chiprow" id="${id}">`+values.map(v=>
+  `<button type="button" class="chip-btn ${roundQuarter(current)===v?"on":""}" data-v="${v}">${fmtLine(v,signed)}</button>`
+ ).join("")+`</div>`;
+}
+
+function ouResult(){
+ const out=document.getElementById("mkResult");
+ const input=document.getElementById("ouInput");
+ const raw=parseLine(input.value);
+ if(raw===null||raw<0){out.innerHTML='<p class="muted">Masukkan angka garis, misalnya 2.25 atau 3.</p>';return;}
+ const line=Math.min(12,roundQuarter(raw));
+ ouLine=line;
+ const r=lastPred;
+ const o=overDist(r.M,r.maxG,line);
+ const u=flipDist(o);
+ const note=raw!==line?`<p class="muted">Garis dibulatkan ke ${fmtLine(line)} (kelipatan 0.25).</p>`:"";
+ out.innerHTML=note+`<div class="mk-grid">${distCard("Over "+fmtLine(line),o)}${distCard("Under "+fmtLine(line),u)}</div>`;
+ document.querySelectorAll("#ouChips .chip-btn").forEach(b=>b.classList.toggle("on",Number(b.dataset.v)===line));
+}
+
+function ahResult(){
+ const out=document.getElementById("mkResult");
+ const input=document.getElementById("ahInput");
+ const raw=parseLine(input.value);
+ if(raw===null){out.innerHTML='<p class="muted">Masukkan angka handicap, misalnya -0.75 atau +0.25.</p>';return;}
+ const line=Math.max(-8,Math.min(8,roundQuarter(raw)));
+ ahLine=line;
+ const r=lastPred;
+ const hd=homeHcpDist(r.M,r.maxG,line);
+ const ad=flipDist(hd);
+ const note=raw!==line?`<p class="muted">Handicap dibulatkan ke ${fmtLine(line,true)} (kelipatan 0.25).</p>`:"";
+ out.innerHTML=note+`<div class="mk-grid">${distCard(escapeHTML(selected.home)+" "+fmtLine(line,true),hd)}${distCard(escapeHTML(selected.away)+" "+fmtLine(-line,true),ad)}</div>`;
+ document.querySelectorAll("#ahChips .chip-btn").forEach(b=>b.classList.toggle("on",Number(b.dataset.v)===line));
+}
+
+function renderMarketBody(){
+ const body=document.getElementById("mkBody");
+ const r=lastPred;
+ if(!body||!r)return;
+
+ if(mkTab==="ou"){
+  const chips=period==="HT"?[0.5,0.75,1,1.25,1.5,2.5]:[1.5,2,2.25,2.5,2.75,3,3.25,3.5,4.5];
+  const std=period==="HT"?[0.5,1.5,2.5]:[0.5,1.5,2.5,3.5,4.5];
+  const rows=std.map(l=>{
+   const o=overDist(r.M,r.maxG,l).win;
+   return `<div class="mk-row"><span>${fmtLine(l)}</span><b>${pct1(o)}</b><b>${pct1(1-o)}</b></div>`;
+  }).join("");
+  body.innerHTML=`<label for="ouInput">Garis Over/Under (bebas, kelipatan 0.25)</label>
+   <input id="ouInput" class="mk-input" type="text" inputmode="decimal" value="${fmtLine(ouLine)}">
+   ${chipRow("ouChips",chips,ouLine,false)}
+   <div id="mkResult"></div>
+   <div class="mk-sub">Garis standar</div>
+   <div class="mk-row mk-head"><span>Garis</span><span>Over</span><span>Under</span></div>${rows}`;
+  document.getElementById("ouInput").addEventListener("input",ouResult);
+  document.querySelectorAll("#ouChips .chip-btn").forEach(b=>b.addEventListener("click",()=>{
+   document.getElementById("ouInput").value=fmtLine(Number(b.dataset.v));ouResult();
+  }));
+  ouResult();
+  return;
+ }
+
+ if(mkTab==="ah"){
+  const chips=[-1.5,-1,-0.75,-0.5,-0.25,0,0.25,0.5,0.75,1,1.5];
+  body.innerHTML=`<label for="ahInput">Handicap tuan rumah (bebas, kelipatan 0.25)</label>
+   <input id="ahInput" class="mk-input" type="text" inputmode="decimal" value="${fmtLine(ahLine,true)}">
+   ${chipRow("ahChips",chips,ahLine,true)}
+   <div id="mkResult"></div>
+   <p class="muted">Contoh: tuan rumah -0.5 artinya tuan rumah harus menang. Tamu +0.5 artinya tamu menang atau seri.</p>`;
+  document.getElementById("ahInput").addEventListener("input",ahResult);
+  document.querySelectorAll("#ahChips .chip-btn").forEach(b=>b.addEventListener("click",()=>{
+   document.getElementById("ahInput").value=fmtLine(Number(b.dataset.v),true);ahResult();
+  }));
+  ahResult();
+  return;
+ }
+
+ const M=r.M,G=r.maxG;
+ const h=escapeHTML(selected.home),a=escapeHTML(selected.away);
+ // M[i][j]: i = gol tuan rumah, j = gol tamu
+ const awayZero=M.reduce((sum,row)=>sum+row[0],0); // tamu 0 gol = tuan rumah clean sheet
+ const homeZero=M[0].reduce((sum,v)=>sum+v,0);      // tuan rumah 0 gol = tamu clean sheet
+ const totals=[];
+ for(let t=0;t<=5;t++){
+  let q=0;
+  for(let i=0;i<=G;i++)for(let j=0;j<=G;j++){
+   if(t<5?i+j===t:i+j>=5)q+=M[i][j];
+  }
+  totals.push([t<5?String(t):"5+",q]);
+ }
+ const scores=[];
+ for(let i=0;i<=G;i++)for(let j=0;j<=G;j++)scores.push({h:i,a:j,p:M[i][j]});
+ scores.sort((x,y)=>y.p-x.p);
+ const row=(l,v)=>`<div class="stat"><span>${l}</span><b>${pct1(v)}</b></div>`;
+ const nb=r.pHome+r.pAway;
+ body.innerHTML=`
+  <div class="mk-sub">Double chance</div>
+  ${row(h+" atau seri",r.pHome+r.pDraw)}${row(h+" atau "+a,nb)}${row(a+" atau seri",r.pAway+r.pDraw)}
+  <div class="mk-sub">Draw no bet (seri = uang kembali)</div>
+  ${row(h,nb>0?r.pHome/nb:0)}${row(a,nb>0?r.pAway/nb:0)}
+  <div class="mk-sub">Kedua tim cetak gol</div>
+  ${row("Ya",r.btts)}${row("Tidak",1-r.btts)}
+  <div class="mk-sub">Tidak kebobolan (clean sheet)</div>
+  ${row(h,awayZero)}${row(a,homeZero)}
+  <div class="mk-sub">Jumlah gol total</div>
+  ${totals.map(x=>row(x[0]+" gol",x[1])).join("")}
+  <div class="mk-sub">Skor tepat (6 teratas)</div>
+  ${scores.slice(0,6).map(x=>row(x.h+" - "+x.a,x.p)).join("")}`;
+}
+
+function renderMarkets(){
+ const box=document.getElementById("markets");
+ if(!box)return;
+ if(!lastPred){box.innerHTML="";return;}
+ if(mkPeriod!==period){
+  mkPeriod=period;
+  ouLine=period==="HT"?0.5:2.5;
+ }
+ box.innerHTML=`<div class="mk">
+  <h2>Pasaran Lain</h2>
+  <div class="mk-tabs">
+   <button type="button" data-tab="ou" class="${mkTab==="ou"?"active":""}">OVER / UNDER</button>
+   <button type="button" data-tab="ah" class="${mkTab==="ah"?"active":""}">HANDICAP</button>
+   <button type="button" data-tab="ot" class="${mkTab==="ot"?"active":""}">LAINNYA</button>
+  </div>
+  <div id="mkBody"></div>
+  <p class="muted">Angka di atas adalah peluang dari model untuk ${period==="HT"?"babak pertama":"full time"}, bukan odds dan bukan jaminan hasil.</p>
+ </div>`;
+ box.querySelectorAll(".mk-tabs button").forEach(b=>b.addEventListener("click",()=>{
+  mkTab=b.dataset.tab;renderMarkets();
+ }));
+ renderMarketBody();
+}
+
 function calculate(){
  if(!selected)return;
 
@@ -646,9 +887,13 @@ function calculate(){
   Saat ini: ${escapeHTML(h)} ${r.nh} laga, ${escapeHTML(a)} ${r.na} laga.
   </div>`;
   statistics.innerHTML="";
+  lastPred=null;
+  renderMarkets();
   return;
  }
 
+ lastPred=r;
+ const pk=pickFromResult(r,selected);
  const outcomeText=r.outcome==="H"?"Menang "+escapeHTML(h):r.outcome==="A"?"Menang "+escapeHTML(a):"Seri";
  const wH=r.pHome*100,wD=r.pDraw*100,wA=r.pAway*100;
  const lineText=r.line===0.5?"Gol di babak pertama (Over 0.5)":"Over 2.5 gol";
@@ -657,7 +902,11 @@ function calculate(){
  prediction.innerHTML=`
  <div class="muted">ESTIMASI ${periodLabel}</div>
  <div class="score">${r.best.h} - ${r.best.a}</div>
- <p class="muted">Hasil paling mungkin: <b>${outcomeText}</b></p>
+ <div class="pick-box">
+  <div class="pick-label">PILIHAN ${periodLabel}</div>
+  <div class="pick-main">${outcomeText}</div>
+  <div class="pick-sub">Peluang ${pct(pk.top)} · Kekuatan pilihan: <span class="pick-level lvl-${pk.level}">${pk.level}</span></div>
+ </div>
  <div class="probbar">
   <span style="width:${wH}%;background:#22c55e"></span>
   <span style="width:${wD}%;background:#eab308"></span>
@@ -674,7 +923,7 @@ function calculate(){
  </div>
  <p class="muted" style="margin:14px 0 6px">Skor paling mungkin secara keseluruhan:</p>
  <div class="tags" style="margin-top:0">${tops}</div>
- <p class="muted" style="margin-top:14px">Keyakinan data: <b>${r.confidence}</b> (${r.nh} laga ${escapeHTML(h)}, ${r.na} laga ${escapeHTML(a)})</p>`;
+ <p class="muted" style="margin-top:14px">Jumlah data: <b>${r.confidence==="Tinggi"?"Banyak":r.confidence==="Sedang"?"Cukup":"Sedikit"}</b> (${r.nh} laga ${escapeHTML(h)}, ${r.na} laga ${escapeHTML(a)})</p>`;
 
  const fmt=v=>v.toFixed(2);
  statistics.innerHTML=`
@@ -692,6 +941,7 @@ function calculate(){
  <div class="stat"><span>Laga dipakai</span><b>${r.na}</b></div>
  <p class="muted">1.00× berarti rata-rata kompetisi. Rata-rata gol kompetisi: ${fmt(r.baseH)} (kandang) dan ${fmt(r.baseA)} (tandang), dari ${r.totalGames} laga selesai dalam data.</p>
  <p class="muted">Model: laga terbaru diberi bobot lebih besar, kekuatan lawan ikut dihitung, dan tim dengan sedikit data ditarik ke rata-rata. Ini estimasi statistik, bukan jaminan hasil.</p>`;
+ renderMarkets();
 }
 
 document.getElementById("htButton").addEventListener("click",()=>{
