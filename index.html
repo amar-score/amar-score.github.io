@@ -20,6 +20,25 @@ body[data-theme="light"]{
 body{margin:0;padding:18px;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;transition:background .2s,color .2s}
 .container{max-width:680px;margin:auto}
 .dashboard{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;margin-bottom:18px;background:var(--panel);border:1px solid var(--border);border-radius:13px}
+/* Animasi aksen warna neon yang halus */
+.dashboard,.panel,.match{position:relative;overflow:hidden}
+.dashboard::before,.panel::before,.match::before{
+ content:"";position:absolute;top:0;left:-75%;width:55%;height:2px;
+ background:linear-gradient(90deg,transparent,#38bdf8,#8b5cf6,#ec4899,transparent);
+ animation:menuGlow 6s linear infinite;pointer-events:none
+}
+.panel::before{animation-duration:8s}
+.match::before{height:1px;animation-duration:7s}
+@keyframes menuGlow{
+ 0%{left:-75%;opacity:.25}
+ 35%{opacity:1}
+ 100%{left:125%;opacity:.25}
+}
+.dashboard{box-shadow:0 0 18px rgba(59,130,246,.08)}
+.panel{box-shadow:0 0 16px rgba(139,92,246,.045)}
+@media(prefers-reduced-motion:reduce){
+ .dashboard::before,.panel::before,.match::before{animation:none;left:22%;opacity:.65}
+}
 .dashboard-title{font-size:12px;font-weight:bold;letter-spacing:1px;color:var(--muted)}
 .lamps{display:flex;align-items:center;gap:9px}
 .lamp{width:12px;height:12px;border-radius:50%;display:inline-block}
