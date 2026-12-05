@@ -168,18 +168,19 @@ function showSchedule(){
  });
 }
 
-function getVenueGames(team,venue,p){
+function getVenueGames(team,venue,p,fixtureDate){
  return matches.filter(m=>{
   if(String(m.status||"").toUpperCase()!=="FINISHED")return false;
+  if(!m.date||new Date(m.date)>=new Date(fixtureDate))return false;
   if(venue==="home"&&m.home!==team)return false;
   if(venue==="away"&&m.away!==team)return false;
   return scoreFor(m,p)!==null;
- }).sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,5);
+ }).sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,3);
 }
 
-function venueStats(team,venue,p){
- const games=getVenueGames(team,venue,p);
- if(games.length<5)return null;
+function venueStats(team,venue,p,fixtureDate){
+ const games=getVenueGames(team,venue,p,fixtureDate);
+ if(games.length<3)return null;
 
  let scored=0,conceded=0;
  games.forEach(m=>{
@@ -239,15 +240,15 @@ function calculate(){
 
  const h=selected.home;
  const a=selected.away;
- const hs=venueStats(h,"home",period);
- const as=venueStats(a,"away",period);
+ const hs=venueStats(h,"home",period,selected.date);
+ const as=venueStats(a,"away",period,selected.date);
 
  if(!hs||!as){
   prediction.innerHTML=`<div class="notice">
   Data belum mencukupi untuk prediksi ${period}.<br><br>
-  Dibutuhkan minimal 5 pertandingan kandang terakhir ${escapeHTML(h)}
-  dan 5 pertandingan tandang terakhir ${escapeHTML(a)}
-  dengan skor ${period} tersedia.
+  Dibutuhkan minimal 3 pertandingan kandang terakhir ${escapeHTML(h)}
+  dan 3 pertandingan tandang terakhir ${escapeHTML(a)}
+  sebelum jadwal ini, dengan skor ${period} tersedia.
   </div>`;
   statistics.innerHTML="";
   return;
@@ -262,7 +263,7 @@ function calculate(){
  <div class="muted">ESTIMASI ${period==="HT"?"BABAK PERTAMA":"FULL TIME"}</div>
  <div class="score">${hg} - ${ag}</div>
  <p class="muted">Perkiraan gol berdasarkan rata-rata performa kandang dan tandang.</p>
- <p class="muted">Sampel: 5 pertandingan kandang dan 5 pertandingan tandang.</p>`;
+ <p class="muted">Sampel aktual: ${hs.count} laga kandang dan ${as.count} laga tandang, semuanya sebelum jadwal ini.</p>`;
 
  statistics.innerHTML=`
  <h2>Data yang digunakan</h2>
