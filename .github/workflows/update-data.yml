@@ -31,7 +31,7 @@ jobs:
             }
 
             const today = new Date();
-            const start = new Date(today.getTime() - 60 * 86400000);
+            const start = new Date(today.getTime() - 120 * 86400000);
             const end = new Date(today.getTime() + 7 * 86400000);
 
             const allMatches = new Map();
