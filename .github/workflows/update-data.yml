@@ -1,4 +1,3 @@
-
 name: Update Football Data
 
 on:
@@ -77,7 +76,9 @@ jobs:
                   date: match.utcDate,
                   status: match.status,
                   home: match.homeTeam?.name ?? null,
+                  homeCrest: match.homeTeam?.crest ?? null,
                   away: match.awayTeam?.name ?? null,
+                  awayCrest: match.awayTeam?.crest ?? null,
                   homeScore: match.score?.fullTime?.home ?? null,
                   awayScore: match.score?.fullTime?.away ?? null,
                   homeHalfTimeScore: match.score?.halfTime?.home ?? null,
@@ -125,4 +126,3 @@ jobs:
             git commit -m "Update match data with halftime scores"
             git push
           fi
-          
