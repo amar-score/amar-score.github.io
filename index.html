@@ -628,6 +628,24 @@ function scoreMatrix(lh,la,maxG){
  return M;
 }
 
+function htShare(m){
+ const day=String(m.date).slice(0,10),key="share|"+day;
+ if(ratingsCache[key]===undefined){
+  const cutoff=new Date(day+"T00:00:00Z").getTime();
+  let ht=0,ft=0;
+  for(const x of matches){
+   if(String(x.status||"").toUpperCase()!=="FINISHED")continue;
+   const t=new Date(x.date).getTime();
+   if(!Number.isFinite(t)||t>=cutoff||cutoff-t>MODEL.maxAgeDays*86400000)continue;
+   const a=scoreFor(x,"HT"),b=scoreFor(x,"FT");
+   if(!a||!b)continue;
+   ht+=a[0]+a[1];ft+=b[0]+b[1];
+  }
+  ratingsCache[key]=(ht+0.44*60)/(ft+60);
+ }
+ return ratingsCache[key];
+}
+
 function ratingsFor(m,p){
  const day=String(m.date).slice(0,10);
  const key=p+"|"+day;
@@ -638,7 +656,7 @@ function ratingsFor(m,p){
 }
 
 function predictMatch(m,p){
- const r=ratingsFor(m,p);
+ const r=ratingsFor(m,"FT");
  const nh=r.games[m.home]||0;
  const na=r.games[m.away]||0;
  if(nh<MODEL.minGames||na<MODEL.minGames){
@@ -646,8 +664,9 @@ function predictMatch(m,p){
  }
  const b=r.baseFor(m.competition||"");
  const clamp=v=>Math.min(4.2,Math.max(0.12,v));
- const lh=clamp(b.h*r.att[m.home]*r.def[m.away]);
- const la=clamp(b.a*r.att[m.away]*r.def[m.home]);
+ let lh=clamp(b.h*r.att[m.home]*r.def[m.away]);
+ let la=clamp(b.a*r.att[m.away]*r.def[m.home]);
+ if(p==="HT"){const sh=htShare(m);lh*=sh;la*=sh;}
  const maxG=p==="HT"?6:9;
  const M=scoreMatrix(lh,la,maxG);
 
@@ -734,24 +753,38 @@ function pct(v){return Math.round(v*100)+"%";}
 function pickCandidates(r,m,p){
  const h=m.home,a=m.away;
  const c=[
-  {label:h+" menang",prob:r.pHome},
-  {label:"Seri",prob:r.pDraw},
-  {label:a+" menang",prob:r.pAway},
-  {label:h+" atau seri",prob:r.pHome+r.pDraw},
-  {label:a+" atau seri",prob:r.pAway+r.pDraw},
-  {label:"Tidak seri ("+h+" atau "+a+")",prob:r.pHome+r.pAway}
+  {label:h+" menang",prob:r.pHome,t:(i,j)=>i>j},
+  {label:"Seri",prob:r.pDraw,t:(i,j)=>i===j},
+  {label:a+" menang",prob:r.pAway,t:(i,j)=>i<j},
+  {label:h+" atau seri",prob:r.pHome+r.pDraw,t:(i,j)=>i>=j},
+  {label:a+" atau seri",prob:r.pAway+r.pDraw,t:(i,j)=>i<=j},
+  {label:"Tidak seri ("+h+" atau "+a+")",prob:r.pHome+r.pAway,t:(i,j)=>i!==j}
  ];
  if(p!=="HT"){
-  c.push({label:"Kedua tim cetak gol: Ya",prob:r.btts});
-  c.push({label:"Kedua tim cetak gol: Tidak",prob:1-r.btts});
+  c.push({label:"Kedua tim cetak gol: Ya",prob:r.btts,t:(i,j)=>i>0&&j>0});
+  c.push({label:"Kedua tim cetak gol: Tidak",prob:1-r.btts,t:(i,j)=>i===0||j===0});
  }
  const lines=p==="HT"?[0.5,1.5]:[1.5,2.5,3.5];
  lines.forEach(l=>{
   const o=overDist(r.M,r.maxG,l).win;
-  c.push({label:"Over "+fmtLine(l)+" gol",prob:o});
-  c.push({label:"Under "+fmtLine(l)+" gol",prob:1-o});
+  c.push({label:"Over "+fmtLine(l)+" gol",prob:o,t:(i,j)=>i+j>l});
+  c.push({label:"Under "+fmtLine(l)+" gol",prob:1-o,t:(i,j)=>i+j<l});
  });
  return c;
+}
+
+/* skor utama dipilih yang paling mungkin DAN sesuai dengan pilihan (dan hasil 1X2 bila bisa) */
+function consistentScore(r,pk){
+ const inOutcome=(i,j)=>r.outcome==="H"?i>j:(r.outcome==="A"?i<j:i===j);
+ for(const strict of [true,false]){
+  let best=null;
+  for(let i=0;i<=r.maxG;i++)for(let j=0;j<=r.maxG;j++){
+   if(!pk.t(i,j)||(strict&&!inOutcome(i,j)))continue;
+   if(!best||r.M[i][j]>best.p)best={h:i,a:j,p:r.M[i][j]};
+  }
+  if(best)return best;
+ }
+ return r.best;
 }
 
 /* pilihan tunggal = peluang tertinggi di antara kandidat yang odds wajarnya (1 / peluang) >= minOdds */
@@ -763,7 +796,7 @@ function pickFromResult(r,m,p){
   ?pool.reduce((x,y)=>y.prob>x.prob?y:x)
   :cands.reduce((x,y)=>y.prob<x.prob?y:x);
  const level=best.prob>=0.50?"Kuat":(best.prob>=0.40?"Sedang":"Tipis");
- return {text:best.label,top:best.prob,level,odds:1/best.prob};
+ return {text:best.label,top:best.prob,level,odds:1/best.prob,t:best.t};
 }
 
 function pickLine(m){
@@ -985,13 +1018,14 @@ function calculate(){
 
  lastPred=r;
  const pk=pickFromResult(r,selected,period);
+ const sc=consistentScore(r,pk);
  const wH=r.pHome*100,wD=r.pDraw*100,wA=r.pAway*100;
  const lineText=r.line===0.5?"Gol di babak pertama (Over 0.5)":"Over 2.5 gol";
  const tops=r.top.map(x=>`<span class="tag">${x.h}-${x.a} · ${pct(x.p)}</span>`).join("");
 
  prediction.innerHTML=`
  <div class="muted">ESTIMASI ${periodLabel}</div>
- <div class="score">${r.best.h} - ${r.best.a}</div>
+ <div class="score">${sc.h} - ${sc.a}</div>
  <div class="pick-box">
   <div class="pick-label">PILIHAN ${periodLabel}</div>
   <div class="pick-main">${escapeHTML(pk.text)}</div>
