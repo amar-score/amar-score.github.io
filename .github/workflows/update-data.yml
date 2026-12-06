@@ -73,6 +73,7 @@ jobs:
                 allMatches.set(match.id, {
                   id: match.id,
                   competition: match.competition?.name ?? null,
+                  competitionEmblem: match.competition?.emblem ?? null,
                   date: match.utcDate,
                   status: match.status,
                   home: match.homeTeam?.name ?? null,
