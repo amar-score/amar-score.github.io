@@ -773,6 +773,15 @@ function pickCandidates(r,m,p){
  return c;
 }
 
+/* skor utama = pembulatan perkiraan gol, disesuaikan dengan hasil 1X2 yang paling mungkin */
+function headlineScore(r){
+ let h=Math.round(r.lh),a=Math.round(r.la);
+ if(r.outcome==="H"&&h<=a)h=a+1;
+ else if(r.outcome==="A"&&a<=h)a=h+1;
+ else if(r.outcome==="D"&&h!==a){h=a=Math.round((r.lh+r.la)/2);}
+ return {h,a};
+}
+
 /* skor utama dipilih yang paling mungkin DAN sesuai dengan pilihan (dan hasil 1X2 bila bisa) */
 function consistentScore(r,pk){
  const inOutcome=(i,j)=>r.outcome==="H"?i>j:(r.outcome==="A"?i<j:i===j);
@@ -789,7 +798,10 @@ function consistentScore(r,pk){
 
 /* pilihan tunggal = peluang tertinggi di antara kandidat yang odds wajarnya (1 / peluang) >= minOdds */
 function pickFromResult(r,m,p){
- const cands=pickCandidates(r,m,p).filter(c=>c.prob>0.02);
+ const hs=headlineScore(r);
+ const all=pickCandidates(r,m,p).filter(c=>c.prob>0.02);
+ const fit=all.filter(c=>c.t(hs.h,hs.a));
+ const cands=fit.length?fit:all;
  const ceiling=1/Math.max(1.05,minOdds);
  const pool=cands.filter(c=>c.prob<=ceiling);
  const best=pool.length
@@ -1018,7 +1030,7 @@ function calculate(){
 
  lastPred=r;
  const pk=pickFromResult(r,selected,period);
- const sc=consistentScore(r,pk);
+ const sc=headlineScore(r);
  const wH=r.pHome*100,wD=r.pDraw*100,wA=r.pAway*100;
  const lineText=r.line===0.5?"Gol di babak pertama (Over 0.5)":"Over 2.5 gol";
  const tops=r.top.map(x=>`<span class="tag">${x.h}-${x.a} · ${pct(x.p)}</span>`).join("");
