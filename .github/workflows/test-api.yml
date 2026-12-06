@@ -11,17 +11,24 @@ jobs:
         env:
           KEY: ${{ secrets.API_FOOTBALL_KEY }}
         run: |
-          if [ -z "$KEY" ]; then echo "Secret API_FOOTBALL_KEY belum diisi"; exit 1; fi
           D=$(date -u +%F)
           echo "Tanggal: $D"
-          curl -s -D /tmp/h.txt -H "x-apisports-key: $KEY" "https://v3.football.api-sports.io/fixtures?date=$D" -o /tmp/f.json
-          grep -i "x-ratelimit" /tmp/h.txt || true
-          echo "--- errors:"; jq -c '.errors' /tmp/f.json
-          echo "--- jumlah laga:"; jq '.results' /tmp/f.json
-          echo "--- 20 laga pertama:"
-          jq -r '.response[:20][] | "\(.fixture.id) | \(.league.name) | \(.teams.home.name) vs \(.teams.away.name)"' /tmp/f.json
-          ID=$(jq -r '.response[0].fixture.id // empty' /tmp/f.json)
-          if [ -n "$ID" ]; then
-            echo "--- prediksi untuk $ID:"
-            curl -s -H "x-apisports-key: $KEY" "https://v3.football.api-sports.io/predictions?fixture=$ID" | jq '{errors, results, prediksi: .response[0].predictions, perbandingan: .response[0].comparison}'
-          fi
+          for L in 39 135 88; do
+            echo "=== Liga $L ==="
+            curl -s -H "x-apisports-key: $KEY" "https://v3.football.api-sports.io/fixtures?date=$D&league=$L&season=2026" -o /tmp/f.json
+            echo "errors: $(jq -c '.errors' /tmp/f.json) | laga: $(jq '.results' /tmp/f.json)"
+            jq -r '.response[] | "\(.fixture.id) | \(.teams.home.name) vs \(.teams.away.name)"' /tmp/f.json
+            ID=$(jq -r '.response[0].fixture.id // empty' /tmp/f.json)
+            if [ -n "$ID" ]; then
+              sleep 7
+              echo "--- prediksi $ID:"
+              curl -s -w "HTTP %{http_code}\n" -H "x-apisports-key: $KEY" "https://v3.football.api-sports.io/predictions?fixture=$ID" -o /tmp/p.json
+              if jq . /tmp/p.json > /dev/null 2>&1; then
+                jq -c '{errors, results}' /tmp/p.json
+                jq '.response[0] | {predictions, comparison}' /tmp/p.json
+              else
+                head -c 800 /tmp/p.json
+              fi
+              sleep 7
+            fi
+          done
