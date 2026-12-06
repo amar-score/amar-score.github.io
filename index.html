@@ -255,6 +255,27 @@ footer{font-size:10px;letter-spacing:.5px;line-height:1.8;margin:28px 0 8px}
 .pick-sub{font-size:12px;color:var(--muted)}
 
 .pick-note{font-size:10px;color:var(--muted);margin-top:8px;line-height:1.5}
+/* ===== KARTU PERTANDINGAN V2 ===== */
+.match{padding:14px 14px 12px}
+.m-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
+.m-head .league{margin:0}
+.m-time{font-size:13px;font-weight:800}
+.badge{font-size:9px;font-weight:800;letter-spacing:.4px;padding:3px 8px;border-radius:999px;margin-left:4px;background:rgba(129,140,248,.15);color:#a5b4fc}
+.badge.live{background:rgba(239,68,68,.16);color:#f87171}
+.badge.done{background:rgba(148,163,184,.16);color:var(--muted)}
+.teams{align-items:flex-start}
+.team,.team:last-child{align-items:center;text-align:center;gap:9px}
+.team-head,.team:last-child .team-head{flex-direction:column;gap:7px;text-align:center}
+.team:last-child .team-head{flex-direction:column-reverse}
+.team-head span{font-size:13px;line-height:1.3}
+.crest{width:40px;height:40px}
+.team .form,.team:last-child .form{justify-content:center}
+.teams .vs{align-self:center;font-size:13px}
+.match .pick{margin-top:14px;text-align:center}
+.match button{margin-top:12px;padding:10px;font-size:11px}
+#compFilter{margin:4px 0 12px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
+#compFilter .chip-btn{white-space:nowrap;flex-shrink:0}
+
 </style>
 </head>
 <body>
@@ -279,7 +300,16 @@ footer{font-size:10px;letter-spacing:.5px;line-height:1.8;margin:28px 0 8px}
 <h2>Jadwal Pertandingan</h2>
 <label for="matchDate">Pilih tanggal pertandingan</label>
 <input type="date" id="matchDate">
+<label for="minOdds">Odds wajar minimal untuk pilihan</label>
+<input type="text" inputmode="decimal" id="minOdds" class="mk-input" value="1.80">
+<div class="chiprow" id="oddsChips">
+ <button type="button" class="chip-btn" data-v="1.5">1.50</button>
+ <button type="button" class="chip-btn on" data-v="1.8">1.80</button>
+ <button type="button" class="chip-btn" data-v="2">2.00</button>
+ <button type="button" class="chip-btn" data-v="2.5">2.50</button>
+</div>
 <p class="muted" id="scheduleInfo">Memuat data pertandingan...</p>
+<div class="chiprow" id="compFilter"></div>
 <div id="schedule"></div>
 </div>
 
@@ -308,6 +338,7 @@ const DATA_URL="./data/matches.json";
 let matches=[];
 let selected=null;
 let period="HT";
+let compFilter="all";
 
 const schedule=document.getElementById("schedule");
 const scheduleInfo=document.getElementById("scheduleInfo");
@@ -409,6 +440,11 @@ function statusText(status){
  return labels[s]||s||"Status tidak tersedia";
 }
 
+function badgeClass(status){
+ const t=String(status||"").toUpperCase();
+ return t==="IN_PLAY"||t==="PAUSED"?"live":(t==="FINISHED"?"done":"");
+}
+
 function showSchedule(){
  const day=dateInput.value;
  if(!day)return;
@@ -423,10 +459,18 @@ function showSchedule(){
 
  if(!todays.length){
   schedule.innerHTML="<p class='muted'>Jadwal belum tersedia. Coba tanggal lain.</p>";
+  document.getElementById("compFilter").innerHTML="";
   return;
  }
 
- schedule.innerHTML=todays.map((m,i)=>{
+ const comps=[...new Set(todays.map(m=>m.competition||"Lainnya"))];
+ if(compFilter!=="all"&&!comps.includes(compFilter))compFilter="all";
+ document.getElementById("compFilter").innerHTML=comps.length>1
+  ?['all',...comps].map(c=>`<button type="button" class="chip-btn ${c===compFilter?"on":""}" data-c="${escapeHTML(c)}">${c==="all"?"Semua":escapeHTML(c)}</button>`).join("")
+  :"";
+ document.querySelectorAll("#compFilter .chip-btn").forEach(b=>b.addEventListener("click",()=>{compFilter=b.dataset.c;showSchedule();}));
+ const list=compFilter==="all"?todays:todays.filter(m=>(m.competition||"Lainnya")===compFilter);
+ schedule.innerHTML=list.map((m,i)=>{
   const time=new Date(m.date).toLocaleTimeString("id-ID",{
    hour:"2-digit",minute:"2-digit"
   });
@@ -434,22 +478,21 @@ function showSchedule(){
   const scoreText=result?`${result[0]} - ${result[1]}`:"VS";
 
   return `<div class="match">
-   <div class="league">${escapeHTML(m.competition||"Kompetisi tidak tersedia")}</div>
+   <div class="m-head"><div class="league">${escapeHTML(m.competition||"Kompetisi tidak tersedia")}</div><div><span class="m-time">${time}</span> <span class="badge ${badgeClass(m.status)}">${escapeHTML(statusText(m.status))}</span></div></div>
    <div class="teams">
     ${teamHTML(m,"home",true)}
     <span class="vs">${scoreText}</span>
     ${teamHTML(m,"away",true)}
    </div>
    ${pickLine(m)}
-   <div class="matchdate">${time} · waktu lokal perangkat</div>
-   <div class="status">${escapeHTML(statusText(m.status))}</div>
-   <button data-index="${i}">PILIH PERTANDINGAN</button>
+   
+   <button data-index="${i}">LIHAT ANALISIS →</button>
   </div>`;
  }).join("");
 
  schedule.querySelectorAll("button").forEach(button=>{
   button.addEventListener("click",()=>{
-   selected=todays[Number(button.dataset.index)];
+   selected=list[Number(button.dataset.index)];
    period="HT";
    document.getElementById("htButton").classList.add("active");
    document.getElementById("ftButton").classList.remove("active");
@@ -466,6 +509,8 @@ function showSchedule(){
    - tim dengan sedikit data ditarik ke rata-rata (shrinkage), agar tidak asal ekstrem
    - peluang skor dihitung dari distribusi gabungan (koreksi Dixon-Coles untuk skor rendah) */
 const MODEL={halfLife:28,maxAgeDays:150,minGames:3,iterations:14,rho:-0.06};
+let minOdds=1.8;
+const ratingsCache={};
 
 function poisson(k,lambda){
  let p=Math.exp(-lambda);
@@ -573,9 +618,17 @@ function scoreMatrix(lh,la,maxG){
  return M;
 }
 
+function ratingsFor(m,p){
+ const day=String(m.date).slice(0,10);
+ const key=p+"|"+day;
+ if(!ratingsCache[key]){
+  ratingsCache[key]=buildRatings(modelMatches(p,day+"T00:00:00Z"),p);
+ }
+ return ratingsCache[key];
+}
+
 function predictMatch(m,p){
- const ms=modelMatches(p,m.date);
- const r=buildRatings(ms,p);
+ const r=ratingsFor(m,p);
  const nh=r.games[m.home]||0;
  const na=r.games[m.away]||0;
  if(nh<MODEL.minGames||na<MODEL.minGames){
@@ -691,11 +744,16 @@ function pickCandidates(r,m,p){
  return c;
 }
 
-/* pilihan tunggal = pilihan dengan peluang tertinggi dari semua kandidat di atas */
+/* pilihan tunggal = peluang tertinggi di antara kandidat yang odds wajarnya (1 / peluang) >= minOdds */
 function pickFromResult(r,m,p){
- const best=pickCandidates(r,m,p).reduce((x,y)=>y.prob>x.prob?y:x);
- const level=best.prob>=0.80?"Kuat":(best.prob>=0.65?"Sedang":"Tipis");
- return {text:best.label,top:best.prob,level};
+ const cands=pickCandidates(r,m,p).filter(c=>c.prob>0.02);
+ const ceiling=1/Math.max(1.05,minOdds);
+ const pool=cands.filter(c=>c.prob<=ceiling);
+ const best=pool.length
+  ?pool.reduce((x,y)=>y.prob>x.prob?y:x)
+  :cands.reduce((x,y)=>y.prob<x.prob?y:x);
+ const level=best.prob>=0.50?"Kuat":(best.prob>=0.40?"Sedang":"Tipis");
+ return {text:best.label,top:best.prob,level,odds:1/best.prob};
 }
 
 function pickLine(m){
@@ -704,7 +762,7 @@ function pickLine(m){
   const r=predictMatch(m,"FT");
   if(r.error)return '<div class="pick pick-none">Pilihan: data belum cukup</div>';
   const k=pickFromResult(r,m,"FT");
-  return `<div class="pick">Pilihan: <b>${escapeHTML(k.text)}</b> · ${pct(k.top)} <span class="pick-level lvl-${k.level}">${k.level}</span></div>`;
+  return `<div class="pick">Pilihan: <b>${escapeHTML(k.text)}</b> · ${pct(k.top)} · odds wajar ≈${k.odds.toFixed(2)} <span class="pick-level lvl-${k.level}">${k.level}</span></div>`;
  }catch(error){return "";}
 }
 function pct1(v){return (v*100).toFixed(1)+"%";}
@@ -927,8 +985,8 @@ function calculate(){
  <div class="pick-box">
   <div class="pick-label">PILIHAN ${periodLabel}</div>
   <div class="pick-main">${escapeHTML(pk.text)}</div>
-  <div class="pick-sub">Peluang ${pct(pk.top)} · Kekuatan: <span class="pick-level lvl-${pk.level}">${pk.level}</span></div>
-  <div class="pick-note">Hasil 1X2 paling mungkin: <b>${escapeHTML(r.outcome==="H"?h+" menang":r.outcome==="A"?a+" menang":"Seri")}</b> · ${pct(Math.max(r.pHome,r.pDraw,r.pAway))}<br>Pilihan di atas diambil dari 1X2, double chance, Over/Under${period==="HT"?"":", dan kedua tim cetak gol"} dengan peluang tertinggi.</div>
+  <div class="pick-sub">Peluang ${pct(pk.top)} · Odds wajar ≈${pk.odds.toFixed(2)} · Kekuatan: <span class="pick-level lvl-${pk.level}">${pk.level}</span></div>
+  <div class="pick-note">Hasil 1X2 paling mungkin: <b>${escapeHTML(r.outcome==="H"?h+" menang":r.outcome==="A"?a+" menang":"Seri")}</b> · ${pct(Math.max(r.pHome,r.pDraw,r.pAway))}<br>Pilihan = peluang tertinggi dengan odds wajar minimal ${minOdds.toFixed(2)}. Odds wajar = 1 ÷ peluang model, bukan odds bandar.</div>
  </div>
  <div class="probbar">
   <span style="width:${wH}%;background:#22c55e"></span>
@@ -980,6 +1038,31 @@ document.getElementById("ftButton").addEventListener("click",()=>{
  document.getElementById("htButton").classList.remove("active");
  calculate();
 });
+
+const minOddsInput=document.getElementById("minOdds");
+function applyMinOdds(v){
+ minOdds=v;
+ try{localStorage.setItem("scorePredictMinOdds",String(v));}catch(error){}
+ document.querySelectorAll("#oddsChips .chip-btn").forEach(b=>b.classList.toggle("on",Number(b.dataset.v)===v));
+ if(dateInput.value)showSchedule();
+ if(selected)calculate();
+}
+try{
+ const saved=parseFloat(localStorage.getItem("scorePredictMinOdds"));
+ if(Number.isFinite(saved)&&saved>=1.05&&saved<=20){
+  minOdds=saved;
+  minOddsInput.value=saved.toFixed(2);
+  document.querySelectorAll("#oddsChips .chip-btn").forEach(b=>b.classList.toggle("on",Number(b.dataset.v)===saved));
+ }
+}catch(error){}
+minOddsInput.addEventListener("input",()=>{
+ const v=parseLine(minOddsInput.value);
+ if(v!==null&&v>=1.05&&v<=20)applyMinOdds(Math.round(v*100)/100);
+});
+document.querySelectorAll("#oddsChips .chip-btn").forEach(b=>b.addEventListener("click",()=>{
+ minOddsInput.value=Number(b.dataset.v).toFixed(2);
+ applyMinOdds(Number(b.dataset.v));
+}));
 
 dateInput.addEventListener("change",showSchedule);
 
