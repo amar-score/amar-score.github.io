@@ -1,0 +1,133 @@
+name: Update API Predictions
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 4,16 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Get API predictions
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const KEY = process.env.API_FOOTBALL_KEY;
+          if (!KEY) throw new Error('API_FOOTBALL_KEY belum diisi');
+
+          const BASE = 'https://v3.football.api-sports.io';
+          const LEAGUES = new Set([39, 40, 135, 88, 140, 78, 61, 94, 71, 2]);
+          const MAX_PRED = 70;
+          const sleep = ms => new Promise(r => setTimeout(r, ms));
+          let remaining = 100;
+
+          async function api(path) {
+            const r = await fetch(BASE + path, { headers: { 'x-apisports-key': KEY } });
+            const rem = r.headers.get('x-ratelimit-requests-remaining');
+            if (rem !== null) remaining = Number(rem);
+            const j = await r.json();
+            await sleep(7000);
+            return j;
+          }
+
+          const norm = s => String(s || '').toLowerCase()
+            .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+            .replace(/[^a-z0-9 ]/g, ' ')
+            .replace(/\b(fc|cfc|afc|sc|ac|as|cd|ca|rc|rcd|fk|sk|sv|vfl|vfb|fsv|tsg|ssc|us|ud|club|de|the|1)\b/g, ' ')
+            .replace(/\s+/g, ' ').trim();
+          const toks = s => norm(s).split(' ').filter(Boolean);
+          function sim(a, b) {
+            const A = toks(a), B = toks(b);
+            if (!A.length || !B.length) return 0;
+            let hit = 0;
+            for (const x of A) {
+              if (B.some(y => y === x || (x.length >= 4 && (y.startsWith(x) || x.startsWith(y))))) hit++;
+            }
+            return hit / Math.min(A.length, B.length);
+          }
+
+          async function run() {
+            const fd = JSON.parse(fs.readFileSync('data/matches.json', 'utf8')).matches || [];
+            let store = { predictions: {} };
+            try { store = JSON.parse(fs.readFileSync('data/predictions.json', 'utf8')); } catch (e) {}
+            store.predictions = store.predictions || {};
+
+            const now = Date.now();
+            let fetched = 0;
+
+            for (const off of [0, 1, 2]) {
+              const day = new Date(now + off * 86400000).toISOString().slice(0, 10);
+              const f = await api(`/fixtures?date=${day}`);
+              const err = f.errors && !Array.isArray(f.errors) && Object.keys(f.errors).length;
+              if (err) { console.warn('fixtures', day, JSON.stringify(f.errors)); continue; }
+              console.log(day, 'total laga', f.results, '| sisa kuota', remaining);
+
+              for (const x of f.response || []) {
+                if (!LEAGUES.has(x.league.id) || x.fixture.status.short !== 'NS') continue;
+                const t = new Date(x.fixture.date).getTime();
+                const cand = fd
+                  .filter(m => m.home && m.away && Math.abs(new Date(m.date).getTime() - t) <= 30 * 60000)
+                  .map(m => ({ m, s: sim(x.teams.home.name, m.home) + sim(x.teams.away.name, m.away) }))
+                  .sort((a, b) => b.s - a.s)[0];
+                if (!cand || cand.s < 1) continue;
+
+                const id = String(cand.m.id);
+                if (store.predictions[id]) continue;
+                if (fetched >= MAX_PRED || remaining <= 5) continue;
+
+                const p = await api(`/predictions?fixture=${x.fixture.id}`);
+                fetched++;
+                const r = p.response && p.response[0] && p.response[0].predictions;
+                if (!r || !r.percent) continue;
+                const n = v => parseInt(String(v).replace('%', ''), 10) || 0;
+                store.predictions[id] = {
+                  apiId: x.fixture.id,
+                  kickoff: x.fixture.date,
+                  home: x.teams.home.name,
+                  away: x.teams.away.name,
+                  league: x.league.name,
+                  h: n(r.percent.home),
+                  d: n(r.percent.draw),
+                  a: n(r.percent.away),
+                  advice: r.advice || null,
+                  comment: (r.winner && r.winner.comment) || null,
+                  winner: (r.winner && r.winner.name) || null,
+                  underOver: r.under_over || null,
+                  savedAt: new Date().toISOString()
+                };
+              }
+            }
+
+            const cutoff = now - 150 * 86400000;
+            for (const [k, v] of Object.entries(store.predictions)) {
+              if (new Date(v.kickoff).getTime() < cutoff) delete store.predictions[k];
+            }
+
+            store.updatedAt = new Date().toISOString();
+            fs.writeFileSync('data/predictions.json', JSON.stringify(store, null, 2));
+            console.log('Prediksi baru:', fetched, '| total tersimpan:', Object.keys(store.predictions).length, '| sisa kuota', remaining);
+          }
+
+          run().catch(e => { console.error(e); process.exit(1); });
+          NODE
+
+      - name: Save data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/predictions.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update API predictions"
+            git pull --rebase origin main
+            git push
+          fi
