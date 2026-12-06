@@ -11,6 +11,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -25,13 +26,35 @@ jobs:
           const sleep = ms =>
             new Promise(resolve => setTimeout(resolve, ms));
 
+          async function getChunk(url) {
+            for (let attempt = 0; attempt < 2; attempt++) {
+              const response = await fetch(url, {
+                headers: { 'X-Auth-Token': process.env.API_TOKEN }
+              });
+
+              if (response.ok) return response.json();
+
+              if (response.status === 429 && attempt === 0) {
+                console.warn('Batas permintaan tercapai, menunggu 65 detik...');
+                await sleep(65000);
+                continue;
+              }
+
+              console.warn(
+                `Lewati ${url.searchParams.get('dateFrom')}: API ${response.status}`
+              );
+              return null;
+            }
+            return null;
+          }
+
           async function run() {
             if (!process.env.API_TOKEN) {
               throw new Error('API token tidak ditemukan.');
             }
 
             const today = new Date();
-            const start = new Date(today.getTime() - 120 * 86400000);
+            const start = new Date(today.getTime() - 400 * 86400000);
             const end = new Date(today.getTime() + 7 * 86400000);
 
             const allMatches = new Map();
@@ -45,31 +68,16 @@ jobs:
                 )
               );
 
-              const dateFrom = cursor.toISOString().slice(0, 10);
-              const dateTo = chunkEnd.toISOString().slice(0, 10);
-
               const url = new URL(
                 'https://api.football-data.org/v4/matches'
               );
 
-              url.searchParams.set('dateFrom', dateFrom);
-              url.searchParams.set('dateTo', dateTo);
+              url.searchParams.set('dateFrom', cursor.toISOString().slice(0, 10));
+              url.searchParams.set('dateTo', chunkEnd.toISOString().slice(0, 10));
 
-              const response = await fetch(url, {
-                headers: {
-                  'X-Auth-Token': process.env.API_TOKEN
-                }
-              });
+              const data = await getChunk(url);
 
-              if (!response.ok) {
-                throw new Error(
-                  `API error ${response.status}: ${await response.text()}`
-                );
-              }
-
-              const data = await response.json();
-
-              for (const match of data.matches || []) {
+              for (const match of (data && data.matches) || []) {
                 allMatches.set(match.id, {
                   id: match.id,
                   competition: match.competition?.name ?? null,
@@ -87,13 +95,15 @@ jobs:
                 });
               }
 
-              cursor = new Date(
-                chunkEnd.getTime() + 86400000
-              );
+              cursor = new Date(chunkEnd.getTime() + 86400000);
 
               if (cursor <= end) {
                 await sleep(6500);
               }
+            }
+
+            if (allMatches.size === 0) {
+              throw new Error('Tidak ada data pertandingan yang berhasil diambil.');
             }
 
             const output = {
