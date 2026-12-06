@@ -332,6 +332,8 @@ footer{font-size:10px;letter-spacing:.5px;line-height:1.8;margin:28px 0 8px}
 <div id="markets"></div>
 </div>
 
+<div class="panel" id="accPanel" style="display:none"></div>
+
 <footer>
 Created by amar
 </footer>
@@ -343,6 +345,7 @@ let matches=[];
 let selected=null;
 let period="HT";
 let compFilter="all";
+let apiPreds={};
 
 const schedule=document.getElementById("schedule");
 const scheduleInfo=document.getElementById("scheduleInfo");
@@ -775,10 +778,16 @@ function pickCandidates(r,m,p){
 
 /* skor utama = pembulatan perkiraan gol, disesuaikan dengan hasil 1X2 yang paling mungkin */
 function headlineScore(r){
- let h=Math.round(r.lh),a=Math.round(r.la);
- if(r.outcome==="H"&&h<=a)h=a+1;
- else if(r.outcome==="A"&&a<=h)a=h+1;
- else if(r.outcome==="D"&&h!==a){h=a=Math.round((r.lh+r.la)/2);}
+ let h=Math.floor(r.lh+0.4),a=Math.floor(r.la+0.4);
+ const P=(i,j)=>(r.M[i]&&r.M[i][j])||0;
+ const best=opts=>opts.reduce((x,y)=>P(y[0],y[1])>P(x[0],x[1])?y:x);
+ if(r.outcome==="H"&&h<=a){
+  [h,a]=best(a>0?[[a+1,a],[a,a-1]]:[[a+1,a]]);
+ }else if(r.outcome==="A"&&a<=h){
+  [h,a]=best(h>0?[[h,h+1],[h-1,h]]:[[h,h+1]]);
+ }else if(r.outcome==="D"&&h!==a){
+  h=a=Math.floor((r.lh+r.la)/2+0.4);
+ }
  return {h,a};
 }
 
@@ -1008,6 +1017,62 @@ function renderMarkets(){
  renderMarketBody();
 }
 
+/* ===== PREDIKSI API-FOOTBALL + AKURASI ===== */
+function apiFav(a){return a.h>=a.d&&a.h>=a.a?"H":(a.a>=a.d?"A":"D");}
+
+function apiBlock(m,r){
+ const a=apiPreds[m.id];
+ if(!a)return '<p class="pick-note" style="margin-top:14px">Prediksi API-Football belum tersedia untuk laga ini.</p>';
+ const fav=apiFav(a);
+ const txt=fav==="H"?m.home+" menang":(fav==="A"?m.away+" menang":"Seri");
+ const same=r.outcome===fav;
+ return `<div class="pick-box" style="margin-top:14px">
+  <div class="pick-label">PREDIKSI API-FOOTBALL (FULL TIME)</div>
+  <div class="probbar" style="margin-top:10px">
+   <span style="width:${a.h}%;background:#22c55e"></span>
+   <span style="width:${a.d}%;background:#eab308"></span>
+   <span style="width:${a.a}%;background:#ef4444"></span>
+  </div>
+  <div class="problabels">
+   <span>Tuan rumah <b>${a.h}%</b></span><span>Seri <b>${a.d}%</b></span><span>Tamu <b>${a.a}%</b></span>
+  </div>
+  <div class="pick-sub" style="margin-top:10px">${escapeHTML(a.advice||txt)}</div>
+  <div class="pick-note">${same?"Model sendiri dan API sepakat: "+escapeHTML(txt):"Model dan API berbeda pendapat. API: "+escapeHTML(txt)}.<br>Sumber API-Football, bukan hitungan model di atas.</div>
+ </div>`;
+}
+
+function renderAccuracy(){
+ const el=document.getElementById("accPanel");
+ if(!el||!Object.keys(apiPreds).length)return;
+ const byId=new Map(matches.map(m=>[String(m.id),m]));
+ let n=0,apiHit=0,modHit=0,agree=0,agreeHit=0;
+ for(const [id,a] of Object.entries(apiPreds)){
+  const m=byId.get(String(id));
+  if(!m||String(m.status||"").toUpperCase()!=="FINISHED")continue;
+  const sc=scoreFor(m,"FT");
+  if(!sc)continue;
+  const act=sc[0]>sc[1]?"H":(sc[0]<sc[1]?"A":"D");
+  let mo=null;
+  try{const r=predictMatch(m,"FT");if(!r.error)mo=r.outcome;}catch(error){}
+  if(!mo)continue;
+  const fav=apiFav(a);
+  n++;
+  if(fav===act)apiHit++;
+  if(mo===act)modHit++;
+  if(fav===mo){agree++;if(fav===act)agreeHit++;}
+ }
+ el.style.display="";
+ const pc=(x,t)=>t?Math.round(x/t*100)+"%":"-";
+ el.innerHTML=n<10
+  ?`<h2>Akurasi: Model vs API-Football</h2><p class="muted">Belum cukup data. Baru ${n} laga selesai yang punya prediksi API (butuh minimal 10). Angkanya terisi sendiri seiring pertandingan selesai.</p>`
+  :`<h2>Akurasi: Model vs API-Football</h2>
+   <div class="stat"><span>Laga yang dibandingkan</span><b>${n}</b></div>
+   <div class="stat"><span>API-Football benar</span><b>${pc(apiHit,n)}</b></div>
+   <div class="stat"><span>Model sendiri benar</span><b>${pc(modHit,n)}</b></div>
+   <div class="stat"><span>Saat keduanya sepakat (${agree} laga)</span><b>${pc(agreeHit,agree)}</b></div>
+   <p class="muted">Yang dinilai: tebakan hasil 1X2 (menang/seri/kalah) full time. Sampel kecil belum bisa dianggap pasti.</p>`;
+}
+
 function calculate(){
  if(!selected)return;
 
@@ -1078,6 +1143,7 @@ function calculate(){
  <div class="stat"><span>Laga dipakai</span><b>${r.na}</b></div>
  <p class="muted">1.00× berarti rata-rata kompetisi. Rata-rata gol kompetisi: ${fmt(r.baseH)} (kandang) dan ${fmt(r.baseA)} (tandang), dari ${r.totalGames} laga selesai dalam data.</p>
  <p class="muted">Model: laga terbaru diberi bobot lebih besar, kekuatan lawan ikut dihitung, dan tim dengan sedikit data ditarik ke rata-rata. Ini estimasi statistik, bukan jaminan hasil.</p>`;
+ if(period==="FT")prediction.insertAdjacentHTML("beforeend",apiBlock(selected,r));
  renderMarkets();
 }
 
@@ -1128,9 +1194,14 @@ async function loadData(){
   if(!response.ok)throw new Error("Data tidak dapat diakses");
   const data=await response.json();
   matches=Array.isArray(data)?data:(data.matches||[]);
+  try{
+   const pr=await fetch("./data/predictions.json?t="+Date.now());
+   if(pr.ok){const pj=await pr.json();apiPreds=pj.predictions||{};}
+  }catch(error){}
 
   dateInput.value=localDate(new Date());
   showSchedule();
+  try{renderAccuracy();}catch(error){}
  }catch(error){
   scheduleInfo.textContent="Data pertandingan belum dapat dimuat. Coba lagi nanti.";
   schedule.innerHTML="";
