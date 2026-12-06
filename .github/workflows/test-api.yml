@@ -11,20 +11,24 @@ jobs:
         env:
           KEY: ${{ secrets.API_FOOTBALL_KEY }}
         run: |
-          D=$(date -u +%F)
-          echo "Tanggal: $D"
-          for L in 39 135 88; do
-            echo "=== Liga $L ==="
-            curl -s -H "x-apisports-key: $KEY" "https://v3.football.api-sports.io/fixtures?date=$D&league=$L" -o /tmp/f.json
-            echo "errors: $(jq -c '.errors' /tmp/f.json) | laga: $(jq '.results' /tmp/f.json)"
-            jq -r '.response[] | "\(.fixture.id) | \(.teams.home.name) vs \(.teams.away.name)"' /tmp/f.json
-            ID=$(jq -r '.response[0].fixture.id // empty' /tmp/f.json)
-            if [ -n "$ID" ]; then
-              sleep 7
-              echo "--- prediksi $ID:"
-              curl -s -w "\nHTTP %{http_code}\n" -H "x-apisports-key: $KEY" "https://v3.football.api-sports.io/predictions?fixture=$ID" -o /tmp/p.json
-              head -c 1500 /tmp/p.json
-              echo
-              sleep 7
+          H="x-apisports-key: $KEY"
+          B="https://v3.football.api-sports.io"
+          IDS='[39,40,135,88,140,78]'
+          FIRST=""
+          for OFFSET in 0 1 -1; do
+            DAY=$(date -u -d "$OFFSET day" +%F)
+            curl -s -H "$H" "$B/fixtures?date=$DAY" -o /tmp/f.json
+            echo "=== $DAY | errors: $(jq -c '.errors' /tmp/f.json) | total laga: $(jq '.results' /tmp/f.json)"
+            jq -r --argjson ids "$IDS" '.response[] | select(.league.id as $i | $ids | index($i)) | "\(.fixture.id) | \(.league.name) | \(.teams.home.name) vs \(.teams.away.name) | \(.fixture.status.short) | skor \(.goals.home)-\(.goals.away) | HT \(.score.halftime.home)-\(.score.halftime.away)"' /tmp/f.json | head -8
+            if [ -z "$FIRST" ] && [ "$OFFSET" != "-1" ]; then
+              FIRST=$(jq -r --argjson ids "$IDS" '.response[] | select(.league.id as $i | $ids | index($i)) | .fixture.id' /tmp/f.json | head -1)
             fi
+            sleep 7
           done
+          if [ -n "$FIRST" ]; then
+            echo "--- prediksi $FIRST:"
+            curl -s -w "\nHTTP %{http_code}\n" -H "$H" "$B/predictions?fixture=$FIRST" -o /tmp/p.json
+            head -c 2000 /tmp/p.json
+          else
+            echo "Tidak ada laga liga utama hari ini atau besok"
+          fi
