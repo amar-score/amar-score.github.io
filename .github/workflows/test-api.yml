@@ -15,20 +15,16 @@ jobs:
           echo "Tanggal: $D"
           for L in 39 135 88; do
             echo "=== Liga $L ==="
-            curl -s -H "x-apisports-key: $KEY" "https://v3.football.api-sports.io/fixtures?date=$D&league=$L&season=2026" -o /tmp/f.json
+            curl -s -H "x-apisports-key: $KEY" "https://v3.football.api-sports.io/fixtures?date=$D&league=$L" -o /tmp/f.json
             echo "errors: $(jq -c '.errors' /tmp/f.json) | laga: $(jq '.results' /tmp/f.json)"
             jq -r '.response[] | "\(.fixture.id) | \(.teams.home.name) vs \(.teams.away.name)"' /tmp/f.json
             ID=$(jq -r '.response[0].fixture.id // empty' /tmp/f.json)
             if [ -n "$ID" ]; then
               sleep 7
               echo "--- prediksi $ID:"
-              curl -s -w "HTTP %{http_code}\n" -H "x-apisports-key: $KEY" "https://v3.football.api-sports.io/predictions?fixture=$ID" -o /tmp/p.json
-              if jq . /tmp/p.json > /dev/null 2>&1; then
-                jq -c '{errors, results}' /tmp/p.json
-                jq '.response[0] | {predictions, comparison}' /tmp/p.json
-              else
-                head -c 800 /tmp/p.json
-              fi
+              curl -s -w "\nHTTP %{http_code}\n" -H "x-apisports-key: $KEY" "https://v3.football.api-sports.io/predictions?fixture=$ID" -o /tmp/p.json
+              head -c 1500 /tmp/p.json
+              echo
               sleep 7
             fi
           done
