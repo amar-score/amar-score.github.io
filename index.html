@@ -276,6 +276,10 @@ footer{font-size:10px;letter-spacing:.5px;line-height:1.8;margin:28px 0 8px}
 #compFilter{margin:4px 0 12px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}
 #compFilter .chip-btn{white-space:nowrap;flex-shrink:0}
 
+/* ===== LOGO LIGA ===== */
+.league-logo{width:16px;height:16px;object-fit:contain;background:#fff;border-radius:4px;padding:1px;flex-shrink:0}
+.chip-btn{display:inline-flex;align-items:center;gap:6px}
+
 </style>
 </head>
 <body>
@@ -440,6 +444,10 @@ function statusText(status){
  return labels[s]||s||"Status tidak tersedia";
 }
 
+function leagueLogo(m){
+ return m.competitionEmblem?`<img class="league-logo" src="${escapeHTML(m.competitionEmblem)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
+}
+
 function badgeClass(status){
  const t=String(status||"").toUpperCase();
  return t==="IN_PLAY"||t==="PAUSED"?"live":(t==="FINISHED"?"done":"");
@@ -464,9 +472,11 @@ function showSchedule(){
  }
 
  const comps=[...new Set(todays.map(m=>m.competition||"Lainnya"))];
+ const emblem={};
+ todays.forEach(m=>{if(m.competitionEmblem)emblem[m.competition||"Lainnya"]=m.competitionEmblem;});
  if(compFilter!=="all"&&!comps.includes(compFilter))compFilter="all";
  document.getElementById("compFilter").innerHTML=comps.length>1
-  ?['all',...comps].map(c=>`<button type="button" class="chip-btn ${c===compFilter?"on":""}" data-c="${escapeHTML(c)}">${c==="all"?"Semua":escapeHTML(c)}</button>`).join("")
+  ?['all',...comps].map(c=>`<button type="button" class="chip-btn ${c===compFilter?"on":""}" data-c="${escapeHTML(c)}">${emblem[c]?`<img class="league-logo" src="${escapeHTML(emblem[c])}" alt="" onerror="this.remove()">`:""}${c==="all"?"Semua":escapeHTML(c)}</button>`).join("")
   :"";
  document.querySelectorAll("#compFilter .chip-btn").forEach(b=>b.addEventListener("click",()=>{compFilter=b.dataset.c;showSchedule();}));
  const list=compFilter==="all"?todays:todays.filter(m=>(m.competition||"Lainnya")===compFilter);
@@ -478,7 +488,7 @@ function showSchedule(){
   const scoreText=result?`${result[0]} - ${result[1]}`:"VS";
 
   return `<div class="match">
-   <div class="m-head"><div class="league">${escapeHTML(m.competition||"Kompetisi tidak tersedia")}</div><div><span class="m-time">${time}</span> <span class="badge ${badgeClass(m.status)}">${escapeHTML(statusText(m.status))}</span></div></div>
+   <div class="m-head"><div class="league">${leagueLogo(m)}${escapeHTML(m.competition||"Kompetisi tidak tersedia")}</div><div><span class="m-time">${time}</span> <span class="badge ${badgeClass(m.status)}">${escapeHTML(statusText(m.status))}</span></div></div>
    <div class="teams">
     ${teamHTML(m,"home",true)}
     <span class="vs">${scoreText}</span>
@@ -705,7 +715,7 @@ function showAnalysis(){
  });
 
  document.getElementById("selectedMatch").innerHTML=`
- <div class="league">${escapeHTML(selected.competition||"Kompetisi tidak tersedia")}</div>
+ <div class="league">${leagueLogo(selected)}${escapeHTML(selected.competition||"Kompetisi tidak tersedia")}</div>
  <div class="teams">
  ${teamHTML(selected,"home")}
  <span class="vs">VS</span>
