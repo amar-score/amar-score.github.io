@@ -1018,14 +1018,19 @@ function renderMarkets(){
 }
 
 /* ===== PREDIKSI API-FOOTBALL + AKURASI ===== */
-function apiFav(a){return a.h>=a.d&&a.h>=a.a?"H":(a.a>=a.d?"A":"D");}
+function apiFav(a){
+ const v=[["H",a.h],["D",a.d],["A",a.a]].sort((x,y)=>y[1]-x[1]);
+ return v[0][1]-v[1][1]>=10?v[0][0]:null;
+}
 
 function apiBlock(m,r){
  const a=apiPreds[m.id];
  if(!a)return '<p class="pick-note" style="margin-top:14px">Prediksi API-Football belum tersedia untuk laga ini.</p>';
  const fav=apiFav(a);
  const txt=fav==="H"?m.home+" menang":(fav==="A"?m.away+" menang":"Seri");
- const same=r.outcome===fav;
+ const note=fav===null
+  ?"API belum menjagokan satu hasil (dua peluang tertinggi hampir sama), jadi belum bisa dibandingkan langsung dengan model."
+  :(r.outcome===fav?"Model sendiri dan API sepakat: "+txt+".":"Model dan API berbeda pendapat. API: "+txt+".");
  return `<div class="pick-box" style="margin-top:14px">
   <div class="pick-label">PREDIKSI API-FOOTBALL (FULL TIME)</div>
   <div class="probbar" style="margin-top:10px">
@@ -1037,7 +1042,7 @@ function apiBlock(m,r){
    <span>Tuan rumah <b>${a.h}%</b></span><span>Seri <b>${a.d}%</b></span><span>Tamu <b>${a.a}%</b></span>
   </div>
   <div class="pick-sub" style="margin-top:10px">${escapeHTML(a.advice||txt)}</div>
-  <div class="pick-note">${same?"Model sendiri dan API sepakat: "+escapeHTML(txt):"Model dan API berbeda pendapat. API: "+escapeHTML(txt)}.<br>Sumber API-Football, bukan hitungan model di atas.</div>
+  <div class="pick-note">${escapeHTML(note)}<br>Sumber API-Football, bukan hitungan model di atas.</div>
  </div>`;
 }
 
@@ -1045,7 +1050,7 @@ function renderAccuracy(){
  const el=document.getElementById("accPanel");
  if(!el||!Object.keys(apiPreds).length)return;
  const byId=new Map(matches.map(m=>[String(m.id),m]));
- let n=0,apiHit=0,modHit=0,agree=0,agreeHit=0;
+ let n=0,skipped=0,apiHit=0,modHit=0,agree=0,agreeHit=0;
  for(const [id,a] of Object.entries(apiPreds)){
   const m=byId.get(String(id));
   if(!m||String(m.status||"").toUpperCase()!=="FINISHED")continue;
@@ -1056,6 +1061,7 @@ function renderAccuracy(){
   try{const r=predictMatch(m,"FT");if(!r.error)mo=r.outcome;}catch(error){}
   if(!mo)continue;
   const fav=apiFav(a);
+  if(!fav){skipped++;continue;}
   n++;
   if(fav===act)apiHit++;
   if(mo===act)modHit++;
@@ -1070,7 +1076,7 @@ function renderAccuracy(){
    <div class="stat"><span>API-Football benar</span><b>${pc(apiHit,n)}</b></div>
    <div class="stat"><span>Model sendiri benar</span><b>${pc(modHit,n)}</b></div>
    <div class="stat"><span>Saat keduanya sepakat (${agree} laga)</span><b>${pc(agreeHit,agree)}</b></div>
-   <p class="muted">Yang dinilai: tebakan hasil 1X2 (menang/seri/kalah) full time. Sampel kecil belum bisa dianggap pasti.</p>`;
+   <p class="muted">Yang dinilai: tebakan hasil 1X2 (menang/seri/kalah) full time, hanya untuk laga yang API punya favorit tegas (selisih 10 poin atau lebih). ${skipped} laga dilewati karena API ragu. Sampel kecil belum bisa dianggap pasti.</p>`;
 }
 
 function calculate(){
