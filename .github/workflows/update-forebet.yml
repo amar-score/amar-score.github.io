@@ -34,7 +34,9 @@ jobs:
             .replace(/[^a-z0-9 ]/g, ' ')
             .replace(/\b(fc|cfc|afc|sc|ac|as|cd|ca|rc|rcd|fk|sk|sv|vfl|vfb|fsv|tsg|ssc|us|ud|club|de|the|1)\b/g, ' ')
             .replace(/\s+/g, ' ').trim();
+            
           const toks = s => norm(s).split(' ').filter(Boolean);
+          
           function sim(a, b) {
             const X = toks(a), Y = toks(b);
             if (!X.length || !Y.length) return 0;
@@ -101,11 +103,30 @@ jobs:
               if (!x.prediction && !x.predictedScore && !x.underOver25Prediction && !x.asianHandicapPrediction && !x.doubleChancePrediction) continue;
               scheduled++;
               const t = new Date(x.kickoffDateTime).getTime();
+              
+              // --- PERBAIKAN 1: Waktu diperlebar jadi 24 jam (1 hari) ---
               const cand = open
-                .filter(m => Math.abs(new Date(m.date).getTime() - t) <= 4 * 3600000)
-                .map(m => ({ m, s: sim(x.homeTeam, m.home) + sim(x.awayTeam, m.away) }))
+                .filter(m => {
+                    const mDate = new Date(m.date).getTime();
+                    if (isNaN(mDate)) return true; 
+                    return Math.abs(mDate - t) <= 24 * 3600000; 
+                })
+                .map(m => {
+                    // --- PERBAIKAN 2: Skor nama tim dibuat lebih longgar ---
+                    let sHome = sim(x.homeTeam, m.home);
+                    let sAway = sim(x.awayTeam, m.away);
+                    
+                    // Jika salah satu nama mengandung nama lainnya, anggap cocok (skor 1)
+                    if (norm(m.home).includes(norm(x.homeTeam)) || norm(x.homeTeam).includes(norm(m.home))) sHome = 1;
+                    if (norm(m.away).includes(norm(x.awayTeam)) || norm(x.awayTeam).includes(norm(m.away))) sAway = 1;
+                    
+                    return { m, s: sHome + sAway };
+                })
                 .sort((a, b) => b.s - a.s)[0];
-              if (!cand || cand.s < 1) continue;
+              
+              // --- PERBAIKAN 3: Minimal skor diturunkan jadi 0.8 (sebelumnya 1) ---
+              if (!cand || cand.s < 0.8) continue;
+              
               matched++;
               store.predictions[String(cand.m.id)] = {
                 forebetId: x.matchId,
