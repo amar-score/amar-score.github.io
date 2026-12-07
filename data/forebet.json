@@ -15,8 +15,8 @@
       "ou": "",
       "pOver": null,
       "pUnder": null,
-      "ah": null,
-      "pAh": null,
+      "ah": "Cagliari 0.75",
+      "pAh": 51.8,
       "dc": null,
       "pDc": null,
       "savedAt": "2026-12-07T15:24:27.049Z"
@@ -29,10 +29,10 @@
       "away": "Sassuolo",
       "kickoff": "2026-12-07T17:30:00.0000000Z",
       "score": null,
-      "p1x2": null,
+      "p1x2": "Sassuolo",
       "pH": null,
       "pD": null,
-      "pA": null,
+      "pA": 29.8,
       "ou": "",
       "pOver": null,
       "pUnder": null,
@@ -148,5 +148,5 @@
       "savedAt": "2026-12-07T15:13:29.979Z"
     }
   },
-  "updatedAt": "2026-12-07T15:24:27.049Z"
+  "updatedAt": "2026-12-07T15:40:22.688Z"
 }
