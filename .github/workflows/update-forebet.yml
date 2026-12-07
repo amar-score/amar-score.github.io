@@ -22,15 +22,11 @@ jobs:
           const fs = require('fs');
           const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-          // Fungsi fetch dengan retry
           const j = async (u, retries = 3) => {
             for (let i = 0; i < retries; i++) {
               try {
                 const res = await fetch(u, {
-                  headers: {
-                    'User-Agent': 'amar-score-bot/1.0 (+https://github.com/amar-score)',
-                    'Accept': 'application/json'
-                  }
+                  headers: { 'User-Agent': 'amar-score-bot/1.0', 'Accept': 'application/json' }
                 });
                 if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 return await res.json();
@@ -79,8 +75,8 @@ jobs:
               console.log(`Mengambil data untuk ${lg.name}...`);
               try {
                 const data = await j(`https://betbetter.world/${lg.api}/picks?format=json`);
-                const picks = data.picks || [];
-                console.log(`  -> ${picks.length} picks ditemukan.`);
+                const picks = (data.picks || []).filter(p => !p.locked && p.selection); // Ambil yang TIDAK terkunci saja
+                console.log(`  -> ${picks.length} picks tersedia (tidak terkunci).`);
                 allPicks.push(...picks.map(p => ({ ...p, _leagueName: lg.name })));
               } catch (e) {
                 console.warn(`  -> Gagal mengambil ${lg.name}: ${e.message}`);
@@ -98,7 +94,6 @@ jobs:
             let scheduled = allPicks.length, matched = 0;
 
             for (const x of allPicks) {
-              // Format dari Bet Better biasanya: "Team A @ Team B"
               const gameStr = x.game || '';
               const parts = gameStr.split(' @ ');
               const awayTeam = parts[0] || '';
@@ -109,7 +104,6 @@ jobs:
 
               const t = new Date(kickoff).getTime();
               
-              // Toleransi waktu 24 jam
               const cand = open
                 .filter(m => {
                     const mDate = new Date(m.date).getTime();
@@ -119,10 +113,8 @@ jobs:
                 .map(m => {
                     let sHome = sim(homeTeam, m.home);
                     let sAway = sim(awayTeam, m.away);
-                    
                     if (norm(m.home).includes(norm(homeTeam)) || norm(homeTeam).includes(norm(m.home))) sHome = 1;
                     if (norm(m.away).includes(norm(awayTeam)) || norm(awayTeam).includes(norm(m.away))) sAway = 1;
-                    
                     return { m, s: sHome + sAway };
                 })
                 .sort((a, b) => b.s - a.s)[0];
@@ -130,27 +122,38 @@ jobs:
               if (!cand || cand.s < 0.8) continue;
               
               matched++;
-              store.predictions[String(cand.m.id)] = {
-                forebetId: x.game,
-                league: x._leagueName,
-                country: 'Europe',
-                home: homeTeam,
-                away: awayTeam,
-                kickoff: kickoff,
-                score: null,
-                p1x2: x.selection || null,
-                pH: x.modelProbabilityPct ? n(x.modelProbabilityPct) : null,
-                pD: null,
-                pA: null,
-                ou: x.market === 'Total Goals' ? x.selection : null,
-                pOver: x.market === 'Total Goals' ? n(x.modelProbabilityPct) : null,
-                pUnder: null,
-                ah: x.market === 'Spread' ? x.selection : null,
-                pAh: x.market === 'Spread' ? n(x.modelProbabilityPct) : null,
-                dc: null,
-                pDc: null,
-                savedAt: new Date().toISOString()
-              };
+              
+              // Simpan data sesuai dengan pasar yang tersedia
+              const predId = String(cand.m.id);
+              if (!store.predictions[predId]) {
+                  store.predictions[predId] = {
+                    league: x._leagueName,
+                    country: 'Europe',
+                    home: homeTeam,
+                    away: awayTeam,
+                    kickoff: kickoff,
+                    score: null,
+                    savedAt: new Date().toISOString()
+                  };
+              }
+              
+              // Isi data berdasarkan pasar
+              const prob = n(x.modelProbabilityPct);
+              if (x.market === 'Head to Head' || x.market === 'Head to Head 3-Way') {
+                  store.predictions[predId].p1x2 = x.selection;
+                  if (prob > 50) store.predictions[predId].pH = prob;
+                  else if (prob > 30) store.predictions[predId].pD = prob;
+                  else store.predictions[predId].pA = prob;
+              } else if (x.market === 'Total Goals') {
+                  store.predictions[predId].ou = x.selection;
+                  store.predictions[predId].pOver = prob;
+              } else if (x.market === 'Spread') {
+                  store.predictions[predId].ah = x.selection + ' ' + (x.line || '');
+                  store.predictions[predId].pAh = prob;
+              } else if (x.market === 'Draw No Bet' || x.market === 'Both Teams to Score') {
+                  store.predictions[predId].dc = x.selection;
+                  store.predictions[predId].pDc = prob;
+              }
             }
 
             const cutoff = Date.now() - 150 * 86400000;
