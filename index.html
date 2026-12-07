@@ -326,6 +326,8 @@ button:hover{filter:none;box-shadow:none}
 .cmp-bar{height:5px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:5px}
 .cmp-bar span{display:block;height:100%;background:var(--blue)}
 
+.fb-row b{text-align:right;max-width:62%}
+.fb-row span{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -384,6 +386,7 @@ let selected=null;
 let period="FT";
 let compFilter="all";
 let apiPreds={};
+let fbPreds={};
 
 const schedule=document.getElementById("schedule");
 const scheduleInfo=document.getElementById("scheduleInfo");
@@ -878,8 +881,13 @@ function pickFromResult(r,m,p){
 
 function pickLine(m){
  if(String(m.status||"").toUpperCase()==="FINISHED")return "";
+ const f=fbPreds[m.id];
+ if(f){
+  const w=f.p1x2==="1"?m.home+" menang":f.p1x2==="2"?m.away+" menang":f.p1x2==="X"?"Seri":"";
+  return `<div class="pick">Forebet: <b>${escapeHTML(f.score||"-")}</b>${w?" · "+escapeHTML(w):""}</div>`;
+ }
  const a=apiPreds[m.id];
- if(!a)return '<div class="pick pick-none">Belum ada prediksi dari API</div>';
+ if(!a)return '<div class="pick pick-none">Belum ada prediksi</div>';
  return `<div class="pick">API: <b>${escapeHTML(apiLabel(a,m))}</b> · ${a.h}% / ${a.d}% / ${a.a}%</div>`;
 }
 function pct1(v){return (v*100).toFixed(1)+"%";}
@@ -1144,32 +1152,61 @@ function apiPanel(m){
  <p class="pick-note" style="margin-top:14px">Angka diambil langsung dari API-Football dan tidak diubah di sini.</p>`;
 }
 
+function ahText(t,home,away){
+ const m=/^(Home|Away)\s*([+-]?[\d.]+)/i.exec(String(t||""));
+ if(!m)return escapeHTML(t);
+ return (m[1].toLowerCase()==="home"?home:away)+" "+m[2];
+}
+function dcText(t,home,away){
+ return t==="1X"?home+" atau seri":(t==="2X"?away+" atau seri":home+" atau "+away);
+}
+function fbPanel(m){
+ const f=fbPreds[m.id];
+ const home=escapeHTML(m.home),away=escapeHTML(m.away);
+ const win=f.p1x2==="1"?[home+" menang",f.pH]:f.p1x2==="2"?[away+" menang",f.pA]:f.p1x2==="X"?["Seri",f.pD]:null;
+ const ou=f.ou?[f.ou+" 2.5 gol",f.ou==="Over"?f.pOver:f.pUnder]:null;
+ const ah=f.ah?[ahText(f.ah,home,away),f.pAh]:null;
+ const dc=f.dc?[dcText(f.dc,home,away),f.pDc]:null;
+ const row=(l,v)=>`<div class="stat fb-row"><span>${l}</span><b>${v?v[0]+(v[1]!=null?" · "+v[1]+"%":""):"Tidak tersedia"}</b></div>`;
+ return `<div class="muted">PREDIKSI FULL TIME</div>
+ <div class="score">${escapeHTML(f.score||"-")}</div>
+ <div class="pick-box" style="text-align:left">
+  <div class="pick-label">DARI FOREBET · SATU PILIHAN PER PASARAN</div>
+  ${row("Menang",win)}${row("Over/Under",ou)}${row("Handicap",ah)}${row("Double chance",dc)}
+ </div>
+ <p class="pick-note" style="margin-top:14px">Semua pilihan dan angkanya dari Forebet, tidak diubah di sini. Pasaran yang kosong memang tidak diberikan Forebet untuk laga ini.</p>`;
+}
+
+function ahValue(t,h,a){
+ const m=/^(Home|Away)\s*([+-]?[\d.]+)/i.exec(String(t||""));
+ if(!m)return null;
+ const line=parseFloat(m[2]);
+ if(!Number.isFinite(line))return null;
+ return m[1].toLowerCase()==="home"?asianValue(line,homeHcpSingle)(h,a):-asianValue(-line,homeHcpSingle)(h,a);
+}
+
 function renderAccuracy(){
  const el=document.getElementById("accPanel");
- if(!el||!Object.keys(apiPreds).length)return;
+ if(!el||!Object.keys(fbPreds).length)return;
  const byId=new Map(matches.map(m=>[String(m.id),m]));
- let n=0,skipped=0,hit=0,homeWin=0;
- for(const [id,a] of Object.entries(apiPreds)){
+ const S={w:[0,0],ou:[0,0],ah:[0,0],dc:[0,0],sc:[0,0]};
+ for(const [id,f] of Object.entries(fbPreds)){
   const m=byId.get(String(id));
   if(!m||String(m.status||"").toUpperCase()!=="FINISHED")continue;
   const sc=scoreFor(m,"FT");
   if(!sc)continue;
-  const fav=apiFav(a);
-  if(!fav){skipped++;continue;}
-  const act=sc[0]>sc[1]?"H":(sc[0]<sc[1]?"A":"D");
-  n++;
-  if(fav===act)hit++;
-  if(act==="H")homeWin++;
+  const h=sc[0],a=sc[1];
+  if(f.p1x2){S.w[1]++;if((h>a?"1":h<a?"2":"X")===f.p1x2)S.w[0]++;}
+  if(f.ou){S.ou[1]++;if((f.ou==="Over"&&h+a>2.5)||(f.ou==="Under"&&h+a<2.5))S.ou[0]++;}
+  if(f.dc){S.dc[1]++;if(f.dc==="1X"?h>=a:(f.dc==="2X"?a>=h:h!==a))S.dc[0]++;}
+  if(f.ah){const v=ahValue(f.ah,h,a);if(v!==null&&v!==0){S.ah[1]++;if(v>0)S.ah[0]++;}}
+  if(f.score){S.sc[1]++;if(f.score.replace(/\s/g,"")===h+"-"+a)S.sc[0]++;}
  }
+ const line=(l,x)=>`<div class="stat"><span>${l}</span><b>${x[1]<10?"belum cukup ("+x[1]+" laga)":Math.round(x[0]/x[1]*100)+"% ("+x[0]+" dari "+x[1]+")"}</b></div>`;
  el.style.display="";
- const pc=(x,t)=>t?Math.round(x/t*100)+"%":"-";
- el.innerHTML=n<10
-  ?`<h2>Akurasi API-Football</h2><p class="muted">Belum cukup data: baru ${n} laga selesai yang punya prediksi dan jagoan jelas, minimal 10. Angkanya akan muncul sendiri seiring laga selesai.</p>`
-  :`<h2>Akurasi API-Football</h2>
-   <div class="stat"><span>Laga yang dinilai</span><b>${n}</b></div>
-   <div class="stat"><span>Tebakan API benar</span><b>${pc(hit,n)}</b></div>
-   <div class="stat"><span>Pembanding: selalu tebak tuan rumah menang</span><b>${pc(homeWin,n)}</b></div>
-   <p class="muted">Yang dinilai hanya tebakan menang/seri/kalah di full time, dan hanya laga yang jagoan API-nya jelas (selisih 10 poin atau lebih). ${skipped} laga dilewati karena API ragu. Kalau angkanya tidak jauh di atas pembanding, API-nya belum banyak membantu.</p>`;
+ el.innerHTML=`<h2>Akurasi Forebet</h2>
+  ${line("Menang/seri/kalah",S.w)}${line("Over/Under 2.5",S.ou)}${line("Handicap",S.ah)}${line("Double chance",S.dc)}${line("Skor tepat",S.sc)}
+  <p class="muted">Dihitung dari laga yang sudah selesai dan punya prediksi tersimpan sebelum main. Handicap yang hasilnya seri (uang kembali) tidak dihitung. Skor tepat memang jarang kena, jadi angka kecil di situ wajar. Minimal 10 laga per pasaran sebelum angkanya ditampilkan.</p>`;
 }
 
 function calculate(){
@@ -1182,7 +1219,7 @@ function calculate(){
   prediction.innerHTML=`<div class="notice">Prediksi babak pertama belum tersedia.<br><br>API yang dipakai belum menyediakannya. Untuk sekarang, pakai tab <b>Full Time</b>.</div>`;
   return;
  }
- prediction.innerHTML=apiPanel(selected);
+ prediction.innerHTML=fbPreds[selected.id]?fbPanel(selected):apiPanel(selected);
 }
 
 document.getElementById("htButton").addEventListener("click",()=>{
@@ -1211,6 +1248,10 @@ async function loadData(){
   try{
    const pr=await fetch("./data/predictions.json?t="+Date.now());
    if(pr.ok){const pj=await pr.json();apiPreds=pj.predictions||{};}
+  }catch(error){}
+  try{
+   const fr=await fetch("./data/forebet.json?t="+Date.now());
+   if(fr.ok){const fj=await fr.json();fbPreds=fj.predictions||{};}
   }catch(error){}
 
   dateInput.value=localDate(new Date());
