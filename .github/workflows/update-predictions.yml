@@ -82,12 +82,14 @@ jobs:
                 if (!cand || cand.s < 1) continue;
 
                 const id = String(cand.m.id);
-                if (store.predictions[id]) continue;
+                const old = store.predictions[id];
+                if (old && old.comparison !== undefined) continue;
                 if (fetched >= MAX_PRED || remaining <= 5) continue;
 
                 const p = await api(`/predictions?fixture=${x.fixture.id}`);
                 fetched++;
-                const r = p.response && p.response[0] && p.response[0].predictions;
+                const resp = p.response && p.response[0];
+                const r = resp && resp.predictions;
                 if (!r || !r.percent) continue;
                 const n = v => parseInt(String(v).replace('%', ''), 10) || 0;
                 store.predictions[id] = {
@@ -103,7 +105,9 @@ jobs:
                   comment: (r.winner && r.winner.comment) || null,
                   winner: (r.winner && r.winner.name) || null,
                   underOver: r.under_over || null,
-                  savedAt: new Date().toISOString()
+                  goals: r.goals || null,
+                  comparison: resp.comparison || null,
+                  savedAt: (old && old.savedAt) || new Date().toISOString()
                 };
               }
             }
@@ -115,7 +119,7 @@ jobs:
 
             store.updatedAt = new Date().toISOString();
             fs.writeFileSync('data/predictions.json', JSON.stringify(store, null, 2));
-            console.log('Prediksi baru:', fetched, '| total tersimpan:', Object.keys(store.predictions).length, '| sisa kuota', remaining);
+            console.log('Prediksi diambil:', fetched, '| total tersimpan:', Object.keys(store.predictions).length, '| sisa kuota', remaining);
           }
 
           run().catch(e => { console.error(e); process.exit(1); });
