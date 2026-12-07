@@ -1,0 +1,47 @@
+{
+  "predictions": {
+    "561995": {
+      "forebetId": 2507244,
+      "league": "Championship",
+      "country": "England",
+      "home": "QPR",
+      "away": "Wolverhampton",
+      "kickoff": "2026-12-08T20:45:00",
+      "score": null,
+      "p1x2": null,
+      "pH": null,
+      "pD": null,
+      "pA": null,
+      "ou": null,
+      "pOver": null,
+      "pUnder": null,
+      "ah": null,
+      "pAh": null,
+      "dc": "2X",
+      "pDc": 78,
+      "savedAt": "2026-12-07T09:37:59.084Z"
+    },
+    "575413": {
+      "forebetId": 2529730,
+      "league": "Premier League",
+      "country": "Uganda",
+      "home": "Villa SC",
+      "away": "NEC",
+      "kickoff": "2026-12-08T14:00:00",
+      "score": "1 - 2",
+      "p1x2": "2",
+      "pH": 29,
+      "pD": 27,
+      "pA": 44,
+      "ou": null,
+      "pOver": null,
+      "pUnder": null,
+      "ah": null,
+      "pAh": null,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-07T09:37:59.078Z"
+    }
+  },
+  "updatedAt": "2026-12-07T09:37:59.084Z"
+}
