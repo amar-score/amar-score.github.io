@@ -1,4 +1,4 @@
-name: Update Forebet Predictions
+name: Update Predictions (Bet Better)
 
 on:
   workflow_dispatch:
@@ -11,34 +11,33 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Ambil prediksi Forebet
-        env:
-          TOKEN: ${{ secrets.APIFY_TOKEN }}
+      - name: Ambil prediksi Bet Better
         run: |
           node <<'NODE'
           const fs = require('fs');
-          const TOKEN = process.env.TOKEN;
-          if (!TOKEN) throw new Error('APIFY_TOKEN belum diisi');
-          const A = 'https://api.apify.com/v2';
-          const ACT = 'solidcode~forebet-scraper';
           const sleep = ms => new Promise(r => setTimeout(r, ms));
-          
-          // --- PERBAIKAN ANTI-TIMEOUT (RETRY) ---
-          const j = async (u, o, retries = 3) => {
+
+          // Fungsi fetch dengan retry
+          const j = async (u, retries = 3) => {
             for (let i = 0; i < retries; i++) {
               try {
-                const res = await fetch(u, o);
-                if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+                const res = await fetch(u, {
+                  headers: {
+                    'User-Agent': 'amar-score-bot/1.0 (+https://github.com/amar-score)',
+                    'Accept': 'application/json'
+                  }
+                });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
                 return await res.json();
               } catch (e) {
-                console.warn(`Percobaan fetch gagal (${e.message}). Mencoba lagi dalam 10 detik...`);
+                console.warn(`Fetch gagal (${e.message}). Mencoba lagi (${i+1}/${retries})...`);
                 if (i === retries - 1) throw e;
-                await new Promise(r => setTimeout(r, 10000));
+                await sleep(5000);
               }
             }
           };
@@ -61,64 +60,56 @@ jobs:
             return hit / Math.min(X.length, Y.length);
           }
 
-          async function runOnce() {
-            const body = {
-              matchScope: 'byDate',
-              dateRange: 'todayAndTomorrow',
-              predictionMarkets: ['match1x2', 'underOver25', 'doubleChance', 'asianHandicap'],
-              maxResults: 1000
-            };
-            const s = await j(`${A}/acts/${ACT}/runs?token=${TOKEN}`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(body)
-            });
-            const id = s.data && s.data.id;
-            if (!id) { console.warn('Gagal mulai:', JSON.stringify(s).slice(0, 300)); return null; }
-            let st = '';
-            for (let i = 0; i < 48; i++) {
-              const r = await j(`${A}/actor-runs/${id}?token=${TOKEN}`);
-              st = r.data.status;
-              if (['SUCCEEDED', 'FAILED', 'ABORTED', 'TIMED-OUT'].includes(st)) break;
-              await sleep(15000);
-            }
-            if (st !== 'SUCCEEDED') {
-              if (st === 'RUNNING' || st === 'READY') {
-                await fetch(`${A}/actor-runs/${id}/abort?token=${TOKEN}`, { method: 'POST' });
-              }
-              console.warn('Status run:', st);
-              return null;
-            }
-            const items = await j(`${A}/datasets/${s.data.defaultDatasetId}/items?token=${TOKEN}&limit=2000`);
-            return Array.isArray(items) ? items : null;
-          }
-
           async function main() {
             const fd = JSON.parse(fs.readFileSync('data/matches.json', 'utf8')).matches || [];
             let store = { predictions: {} };
             try { store = JSON.parse(fs.readFileSync('data/forebet.json', 'utf8')); } catch (e) {}
             store.predictions = store.predictions || {};
 
-            let items = null;
-            for (let t = 1; t <= 3 && !items; t++) {
-              console.log('Percobaan', t);
-              const r = await runOnce();
-              if (r && r.filter(x => x.prediction || x.predictedScore).length >= 10) items = r;
-              else await sleep(60000);
+            const leagues = [
+              { api: 'soccer/epl', name: 'Premier League' },
+              { api: 'soccer/la-liga', name: 'La Liga' },
+              { api: 'soccer/serie-a', name: 'Serie A' },
+              { api: 'soccer/bundesliga', name: 'Bundesliga' },
+              { api: 'soccer/ligue-1', name: 'Ligue 1' }
+            ];
+
+            let allPicks = [];
+            for (const lg of leagues) {
+              console.log(`Mengambil data untuk ${lg.name}...`);
+              try {
+                const data = await j(`https://betbetter.world/${lg.api}/picks?format=json`);
+                const picks = data.picks || [];
+                console.log(`  -> ${picks.length} picks ditemukan.`);
+                allPicks.push(...picks.map(p => ({ ...p, _leagueName: lg.name })));
+              } catch (e) {
+                console.warn(`  -> Gagal mengambil ${lg.name}: ${e.message}`);
+              }
+              await sleep(1000); 
             }
-            if (!items) { console.warn('Forebet gagal, data lama dipertahankan'); return; }
+
+            if (allPicks.length === 0) {
+              console.warn('Tidak ada data prediksi yang bisa diambil. Data lama dipertahankan.');
+              return;
+            }
 
             const open = fd.filter(m => m.home && m.away && String(m.status).toUpperCase() !== 'FINISHED');
             const n = v => (v === null || v === undefined) ? null : Number(v);
-            let scheduled = 0, matched = 0;
+            let scheduled = allPicks.length, matched = 0;
 
-            for (const x of items) {
-              if (x.matchStatus !== 'scheduled') continue;
-              if (!x.prediction && !x.predictedScore && !x.underOver25Prediction && !x.asianHandicapPrediction && !x.doubleChancePrediction) continue;
-              scheduled++;
-              const t = new Date(x.kickoffDateTime).getTime();
+            for (const x of allPicks) {
+              // Format dari Bet Better biasanya: "Team A @ Team B"
+              const gameStr = x.game || '';
+              const parts = gameStr.split(' @ ');
+              const awayTeam = parts[0] || '';
+              const homeTeam = parts[1] || '';
+              const kickoff = x.gameTimeUtc;
+
+              if (!homeTeam || !awayTeam || !kickoff) continue;
+
+              const t = new Date(kickoff).getTime();
               
-              // --- PERBAIKAN 1: Waktu diperlebar jadi 24 jam (1 hari) ---
+              // Toleransi waktu 24 jam
               const cand = open
                 .filter(m => {
                     const mDate = new Date(m.date).getTime();
@@ -126,41 +117,38 @@ jobs:
                     return Math.abs(mDate - t) <= 24 * 3600000; 
                 })
                 .map(m => {
-                    // --- PERBAIKAN 2: Skor nama tim dibuat lebih longgar ---
-                    let sHome = sim(x.homeTeam, m.home);
-                    let sAway = sim(x.awayTeam, m.away);
+                    let sHome = sim(homeTeam, m.home);
+                    let sAway = sim(awayTeam, m.away);
                     
-                    // Jika salah satu nama mengandung nama lainnya, anggap cocok (skor 1)
-                    if (norm(m.home).includes(norm(x.homeTeam)) || norm(x.homeTeam).includes(norm(m.home))) sHome = 1;
-                    if (norm(m.away).includes(norm(x.awayTeam)) || norm(x.awayTeam).includes(norm(m.away))) sAway = 1;
+                    if (norm(m.home).includes(norm(homeTeam)) || norm(homeTeam).includes(norm(m.home))) sHome = 1;
+                    if (norm(m.away).includes(norm(awayTeam)) || norm(awayTeam).includes(norm(m.away))) sAway = 1;
                     
                     return { m, s: sHome + sAway };
                 })
                 .sort((a, b) => b.s - a.s)[0];
               
-              // --- PERBAIKAN 3: Minimal skor diturunkan jadi 0.8 (sebelumnya 1) ---
               if (!cand || cand.s < 0.8) continue;
               
               matched++;
               store.predictions[String(cand.m.id)] = {
-                forebetId: x.matchId,
-                league: x.league,
-                country: x.country,
-                home: x.homeTeam,
-                away: x.awayTeam,
-                kickoff: x.kickoffDateTime,
-                score: x.predictedScore || null,
-                p1x2: x.prediction || null,
-                pH: n(x.probabilityHome),
-                pD: n(x.probabilityDraw),
-                pA: n(x.probabilityAway),
-                ou: x.underOver25Prediction || null,
-                pOver: n(x.probabilityOver25),
-                pUnder: n(x.probabilityUnder25),
-                ah: x.asianHandicapPrediction || null,
-                pAh: n(x.probabilityAsianHandicap),
-                dc: x.doubleChancePrediction || null,
-                pDc: n(x.probabilityDoubleChance),
+                forebetId: x.game,
+                league: x._leagueName,
+                country: 'Europe',
+                home: homeTeam,
+                away: awayTeam,
+                kickoff: kickoff,
+                score: null,
+                p1x2: x.selection || null,
+                pH: x.modelProbabilityPct ? n(x.modelProbabilityPct) : null,
+                pD: null,
+                pA: null,
+                ou: x.market === 'Total Goals' ? x.selection : null,
+                pOver: x.market === 'Total Goals' ? n(x.modelProbabilityPct) : null,
+                pUnder: null,
+                ah: x.market === 'Spread' ? x.selection : null,
+                pAh: x.market === 'Spread' ? n(x.modelProbabilityPct) : null,
+                dc: null,
+                pDc: null,
                 savedAt: new Date().toISOString()
               };
             }
@@ -183,7 +171,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/forebet.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
-            git commit -m "Update Forebet predictions"
+            git commit -m "Update predictions from Bet Better"
             git pull --rebase origin main
             git push
           fi
