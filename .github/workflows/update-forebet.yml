@@ -27,7 +27,21 @@ jobs:
           const A = 'https://api.apify.com/v2';
           const ACT = 'solidcode~forebet-scraper';
           const sleep = ms => new Promise(r => setTimeout(r, ms));
-          const j = async (u, o) => (await fetch(u, o)).json();
+          
+          // --- PERBAIKAN ANTI-TIMEOUT (RETRY) ---
+          const j = async (u, o, retries = 3) => {
+            for (let i = 0; i < retries; i++) {
+              try {
+                const res = await fetch(u, o);
+                if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+                return await res.json();
+              } catch (e) {
+                console.warn(`Percobaan fetch gagal (${e.message}). Mencoba lagi dalam 10 detik...`);
+                if (i === retries - 1) throw e;
+                await new Promise(r => setTimeout(r, 10000));
+              }
+            }
+          };
 
           const norm = s => String(s || '').toLowerCase()
             .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
