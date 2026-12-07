@@ -319,6 +319,13 @@ button:hover{filter:none;box-shadow:none}
 .probbar span{opacity:.85}
 .notice{text-align:left;line-height:1.6}
 
+/* ===== PERBANDINGAN TIM (API) ===== */
+.cmp{margin:10px 0}
+.cmp-top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.cmp-top b{color:var(--text)}
+.cmp-bar{height:5px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:5px}
+.cmp-bar span{display:block;height:100%;background:var(--blue)}
+
 </style>
 </head>
 <body>
@@ -343,14 +350,6 @@ button:hover{filter:none;box-shadow:none}
 <h2>Jadwal Pertandingan</h2>
 <label for="matchDate">Pilih tanggal pertandingan</label>
 <input type="date" id="matchDate">
-<label for="minOdds">Odds wajar minimal untuk pilihan</label>
-<input type="text" inputmode="decimal" id="minOdds" class="mk-input" value="1.80">
-<div class="chiprow" id="oddsChips">
- <button type="button" class="chip-btn" data-v="1.5">1.50</button>
- <button type="button" class="chip-btn on" data-v="1.8">1.80</button>
- <button type="button" class="chip-btn" data-v="2">2.00</button>
- <button type="button" class="chip-btn" data-v="2.5">2.50</button>
-</div>
 <p class="muted" id="scheduleInfo">Memuat data pertandingan...</p>
 <div class="chiprow" id="compFilter"></div>
 <div id="schedule"></div>
@@ -879,12 +878,9 @@ function pickFromResult(r,m,p){
 
 function pickLine(m){
  if(String(m.status||"").toUpperCase()==="FINISHED")return "";
- try{
-  const r=predictMatch(m,"FT");
-  if(r.error)return '<div class="pick pick-none">Pilihan: data belum cukup</div>';
-  const k=pickFromResult(r,m,"FT");
-  return `<div class="pick">Pilihan: <b>${escapeHTML(k.text)}</b> · ${pct(k.top)} · odds wajar ≈${k.odds.toFixed(2)} <span class="pick-level lvl-${k.level}">${k.level}</span></div>`;
- }catch(error){return "";}
+ const a=apiPreds[m.id];
+ if(!a)return '<div class="pick pick-none">Belum ada prediksi dari API</div>';
+ return `<div class="pick">API: <b>${escapeHTML(apiLabel(a,m))}</b> · ${a.h}% / ${a.d}% / ${a.a}%</div>`;
 }
 function pct1(v){return (v*100).toFixed(1)+"%";}
 
@@ -1080,141 +1076,113 @@ function apiFav(a){
  return v[0][1]-v[1][1]>=10?v[0][0]:null;
 }
 
-function apiBlock(m,r){
+function idAdvice(t){
+ return String(t||"")
+  .replace(/Combo Double chance\s*:/i,"Kombinasi peluang ganda:")
+  .replace(/Double chance\s*:/i,"Peluang ganda:")
+  .replace(/Combo Winner\s*:/i,"Kombinasi pemenang:")
+  .replace(/Winner\s*:/i,"Pemenang:")
+  .replace(/\bor draw\b/gi,"atau seri").replace(/\bdraw or\b/gi,"seri atau")
+  .replace(/\band \+?(\d+(\.\d+)?) goals\b/gi,"dan lebih dari $1 gol")
+  .replace(/\band -(\d+(\.\d+)?) goals\b/gi,"dan kurang dari $1 gol")
+  .replace(/\+(\d+(\.\d+)?) goals\b/gi,"lebih dari $1 gol")
+  .replace(/-(\d+(\.\d+)?) goals\b/gi,"kurang dari $1 gol")
+  .replace(/\bor\b/gi,"atau").replace(/\band\b/gi,"dan");
+}
+
+function apiLabel(a,m){
+ const f=apiFav(a);
+ if(f==="H")return m.home+" menang";
+ if(f==="A")return m.away+" menang";
+ if(f==="D")return "Seri";
+ return idAdvice(a.advice)||"Belum ada jagoan tegas";
+}
+
+function ouText(v){
+ const t=String(v||"");
+ const n=t.replace(/[^0-9.]/g,"");
+ if(!n)return "";
+ return t.startsWith("-")?"Kurang dari "+n+" gol":"Lebih dari "+n+" gol";
+}
+
+const CMP=[["form","Performa terkini"],["att","Serangan"],["def","Pertahanan"],["h2h","Rekor pertemuan"],["goals","Gol"],["total","Keseluruhan"]];
+function cmpRows(c){
+ if(!c)return "";
+ return CMP.map(([k,l])=>{
+  const x=c[k];
+  if(!x||x.home==null||x.away==null)return "";
+  const h=parseInt(x.home,10),a=parseInt(x.away,10);
+  if(!Number.isFinite(h)||!Number.isFinite(a))return "";
+  return `<div class="cmp"><div class="cmp-top"><b>${h}%</b><span>${l}</span><b>${a}%</b></div><div class="cmp-bar"><span style="width:${h}%"></span></div></div>`;
+ }).join("");
+}
+
+function apiPanel(m){
  const a=apiPreds[m.id];
- if(!a)return '<p class="pick-note" style="margin-top:14px">Belum ada prediksi API-Football untuk laga ini.</p>';
+ if(!a)return '<div class="notice">Belum ada prediksi dari API untuk laga ini.<br><br>Prediksi hanya diambil untuk laga yang belum main dari liga besar, dan baru tersedia setelah data diperbarui.</div>';
  const fav=apiFav(a);
- const txt=fav==="H"?m.home+" menang":(fav==="A"?m.away+" menang":"Seri");
- const note=fav===null
-  ?"API belum menjagokan satu hasil karena dua peluang tertingginya hampir sama, jadi belum bisa langsung dibandingkan dengan model."
-  :(r.outcome===fav?"Model dan API sepakat: "+txt+".":"Model dan API berbeda. API menjagokan: "+txt+".");
- return `<div class="pick-box" style="margin-top:14px">
-  <div class="pick-label">PEMBANDING: API-FOOTBALL</div>
-  <div class="probbar" style="margin-top:10px">
-   <span style="width:${a.h}%;background:#22c55e"></span>
-   <span style="width:${a.d}%;background:#eab308"></span>
-   <span style="width:${a.a}%;background:#ef4444"></span>
-  </div>
-  <div class="problabels">
-   <span>Tuan rumah <b>${a.h}%</b></span><span>Seri <b>${a.d}%</b></span><span>Tamu <b>${a.a}%</b></span>
-  </div>
-  <div class="pick-sub" style="margin-top:10px">${escapeHTML(a.advice||txt)}</div>
-  <div class="pick-note">${escapeHTML(note)}<br>Angka ini dari API-Football, bukan dari hitungan model.</div>
- </div>`;
+ const main=apiLabel(a,m);
+ const sub=fav?(a.advice?idAdvice(a.advice):""):"Dua peluang tertinggi hampir sama";
+ const ou=ouText(a.underOver);
+ const cmp=cmpRows(a.comparison);
+ return `<div class="muted">PREDIKSI FULL TIME</div>
+ <div class="pick-box">
+  <div class="pick-label">DARI API-FOOTBALL</div>
+  <div class="pick-main">${escapeHTML(main)}</div>
+  ${sub?`<div class="pick-sub">${escapeHTML(sub)}</div>`:""}
+ </div>
+ <div class="probbar">
+  <span style="width:${a.h}%;background:#22c55e"></span>
+  <span style="width:${a.d}%;background:#eab308"></span>
+  <span style="width:${a.a}%;background:#ef4444"></span>
+ </div>
+ <div class="problabels">
+  <span>Tuan rumah <b>${a.h}%</b></span><span>Seri <b>${a.d}%</b></span><span>Tamu <b>${a.a}%</b></span>
+ </div>
+ ${ou?`<div class="tags"><span class="tag">${escapeHTML(ou)}</span></div>`:""}
+ ${cmp?`<div class="mk-sub" style="text-align:left">Perbandingan tim</div>${cmp}`:""}
+ <p class="pick-note" style="margin-top:14px">Angka diambil langsung dari API-Football dan tidak diubah di sini.</p>`;
 }
 
 function renderAccuracy(){
  const el=document.getElementById("accPanel");
  if(!el||!Object.keys(apiPreds).length)return;
  const byId=new Map(matches.map(m=>[String(m.id),m]));
- let n=0,skipped=0,apiHit=0,modHit=0,agree=0,agreeHit=0;
+ let n=0,skipped=0,hit=0,homeWin=0;
  for(const [id,a] of Object.entries(apiPreds)){
   const m=byId.get(String(id));
   if(!m||String(m.status||"").toUpperCase()!=="FINISHED")continue;
   const sc=scoreFor(m,"FT");
   if(!sc)continue;
-  const act=sc[0]>sc[1]?"H":(sc[0]<sc[1]?"A":"D");
-  let mo=null;
-  try{const r=predictMatch(m,"FT");if(!r.error)mo=r.outcome;}catch(error){}
-  if(!mo)continue;
   const fav=apiFav(a);
   if(!fav){skipped++;continue;}
+  const act=sc[0]>sc[1]?"H":(sc[0]<sc[1]?"A":"D");
   n++;
-  if(fav===act)apiHit++;
-  if(mo===act)modHit++;
-  if(fav===mo){agree++;if(fav===act)agreeHit++;}
+  if(fav===act)hit++;
+  if(act==="H")homeWin++;
  }
  el.style.display="";
  const pc=(x,t)=>t?Math.round(x/t*100)+"%":"-";
  el.innerHTML=n<10
-  ?`<h2>Akurasi: Model vs API-Football</h2><p class="muted">Belum cukup data: baru ${n} laga selesai yang punya prediksi API, minimal 10. Angkanya akan muncul sendiri seiring laga selesai.</p>`
-  :`<h2>Akurasi: Model vs API-Football</h2>
-   <div class="stat"><span>Laga yang dibandingkan</span><b>${n}</b></div>
-   <div class="stat"><span>Tebakan API benar</span><b>${pc(apiHit,n)}</b></div>
-   <div class="stat"><span>Tebakan model benar</span><b>${pc(modHit,n)}</b></div>
-   <div class="stat"><span>Kalau model dan API sepakat (${agree} laga)</span><b>${pc(agreeHit,agree)}</b></div>
-   <p class="muted">Yang dinilai hanya tebakan menang/seri/kalah di full time, dan hanya laga yang jagoan API-nya jelas (selisih 10 poin atau lebih). ${skipped} laga dilewati karena API ragu. Sampel masih kecil, jangan dianggap pasti.</p>`;
+  ?`<h2>Akurasi API-Football</h2><p class="muted">Belum cukup data: baru ${n} laga selesai yang punya prediksi dan jagoan jelas, minimal 10. Angkanya akan muncul sendiri seiring laga selesai.</p>`
+  :`<h2>Akurasi API-Football</h2>
+   <div class="stat"><span>Laga yang dinilai</span><b>${n}</b></div>
+   <div class="stat"><span>Tebakan API benar</span><b>${pc(hit,n)}</b></div>
+   <div class="stat"><span>Pembanding: selalu tebak tuan rumah menang</span><b>${pc(homeWin,n)}</b></div>
+   <p class="muted">Yang dinilai hanya tebakan menang/seri/kalah di full time, dan hanya laga yang jagoan API-nya jelas (selisih 10 poin atau lebih). ${skipped} laga dilewati karena API ragu. Kalau angkanya tidak jauh di atas pembanding, API-nya belum banyak membantu.</p>`;
 }
 
 function calculate(){
  if(!selected)return;
+ statistics.innerHTML="";
+ lastPred=null;
+ const mk=document.getElementById("markets");
+ if(mk)mk.innerHTML="";
  if(period==="HT"){
-  prediction.innerHTML=`<div class="notice">Prediksi babak pertama belum tersedia.<br><br>Datanya masih terlalu sedikit untuk dijadikan acuan. Untuk sekarang, pakai tab <b>Full Time</b>.</div>`;
-  statistics.innerHTML="";
-  lastPred=null;
-  renderMarkets();
+  prediction.innerHTML=`<div class="notice">Prediksi babak pertama belum tersedia.<br><br>API yang dipakai belum menyediakannya. Untuk sekarang, pakai tab <b>Full Time</b>.</div>`;
   return;
  }
-
- const h=selected.home;
- const a=selected.away;
- const periodLabel=period==="HT"?"BABAK PERTAMA":"FULL TIME";
- const r=predictMatch(selected,period);
-
- if(r.error){
-  prediction.innerHTML=`<div class="notice">
-  Datanya belum cukup untuk memprediksi laga ini.<br><br>
-  Masing-masing tim butuh minimal ${MODEL.minGames} laga selesai sebelum jadwal ini.
-  Saat ini: ${escapeHTML(h)} ${r.nh} laga, ${escapeHTML(a)} ${r.na} laga.
-  </div>`;
-  statistics.innerHTML="";
-  lastPred=null;
-  renderMarkets();
-  return;
- }
-
- lastPred=r;
- const pk=pickFromResult(r,selected,period);
- const sc=headlineScore(r);
- const wH=r.pHome*100,wD=r.pDraw*100,wA=r.pAway*100;
- const lineText=r.line===0.5?"Gol di babak pertama (Over 0.5)":"Over 2.5 gol";
- const tops=r.top.map(x=>`<span class="tag">${x.h}-${x.a} · ${pct(x.p)}</span>`).join("");
-
- prediction.innerHTML=`
- <div class="muted">ESTIMASI ${periodLabel}</div>
- <div class="score">${sc.h} - ${sc.a}</div>
- <div class="pick-box">
-  <div class="pick-label">PILIHAN ${periodLabel}</div>
-  <div class="pick-main">${escapeHTML(pk.text)}</div>
-  <div class="pick-sub">Peluang ${pct(pk.top)} · odds wajar ≈${pk.odds.toFixed(2)} <span class="pick-level lvl-${pk.level}">${pk.level}</span></div>
-  <div class="pick-note">Kalau lihat hasil akhirnya: <b>${escapeHTML(r.outcome==="H"?h+" menang":r.outcome==="A"?a+" menang":"Seri")}</b> · ${pct(Math.max(r.pHome,r.pDraw,r.pAway))}<br>Dipilih dari peluang tertinggi yang odds wajarnya minimal ${minOdds.toFixed(2)}. Odds wajar = 1 ÷ peluang, bukan odds bandar.</div>
- </div>
- <div class="probbar">
-  <span style="width:${wH}%;background:#22c55e"></span>
-  <span style="width:${wD}%;background:#eab308"></span>
-  <span style="width:${wA}%;background:#ef4444"></span>
- </div>
- <div class="problabels">
-  <span>Tuan rumah <b>${pct(r.pHome)}</b></span>
-  <span>Seri <b>${pct(r.pDraw)}</b></span>
-  <span>Tamu <b>${pct(r.pAway)}</b></span>
- </div>
- <div class="tags">
-  <span class="tag">${lineText} · ${pct(r.over)}</span>
-  <span class="tag">Kedua tim cetak gol · ${pct(r.btts)}</span>
- </div>
- <p class="muted" style="margin:14px 0 6px">Skor yang paling sering muncul:</p>
- <div class="tags" style="margin-top:0">${tops}</div>
- <p class="muted" style="margin-top:14px">Dianalisis dari ${r.nh} laga ${escapeHTML(h)} dan ${r.na} laga ${escapeHTML(a)} (data ${r.confidence==="Tinggi"?"banyak":r.confidence==="Sedang"?"cukup":"masih sedikit"})</p>`;
-
- const fmt=v=>v.toFixed(2);
- statistics.innerHTML=`
- <h2>Data yang digunakan</h2>
- <b>${escapeHTML(h)} · Kandang</b>
- <div class="stat"><span>Perkiraan gol</span><b>${fmt(r.lh)}</b></div>
- <div class="stat"><span>Kekuatan serang</span><b>${fmt(r.attH)}×</b></div>
- <div class="stat"><span>Kebobolan (makin kecil makin baik)</span><b>${fmt(r.defH)}×</b></div>
- <div class="stat"><span>Laga dianalisis</span><b>${r.nh}</b></div>
- <br>
- <b>${escapeHTML(a)} · Tandang</b>
- <div class="stat"><span>Perkiraan gol</span><b>${fmt(r.la)}</b></div>
- <div class="stat"><span>Kekuatan serang</span><b>${fmt(r.attA)}×</b></div>
- <div class="stat"><span>Kebobolan (makin kecil makin baik)</span><b>${fmt(r.defA)}×</b></div>
- <div class="stat"><span>Laga dianalisis</span><b>${r.na}</b></div>
- <p class="muted">Angka 1.00× sama dengan rata-rata liga. Rata-rata gol di liga ini: ${fmt(r.baseH)} (kandang) dan ${fmt(r.baseA)} (tandang), dari ${r.totalGames} laga yang sudah selesai.</p>
- <p class="muted">Cara hitungnya: laga terbaru dihitung lebih berat, kualitas lawan ikut diperhitungkan, dan tim dengan sedikit data tidak dibiarkan terlalu ekstrem. Hasilnya perkiraan, bukan jaminan.</p>`;
- if(period==="FT")prediction.insertAdjacentHTML("beforeend",apiBlock(selected,r));
- renderMarkets();
+ prediction.innerHTML=apiPanel(selected);
 }
 
 document.getElementById("htButton").addEventListener("click",()=>{
@@ -1230,31 +1198,6 @@ document.getElementById("ftButton").addEventListener("click",()=>{
  document.getElementById("htButton").classList.remove("active");
  calculate();
 });
-
-const minOddsInput=document.getElementById("minOdds");
-function applyMinOdds(v){
- minOdds=v;
- try{localStorage.setItem("scorePredictMinOdds",String(v));}catch(error){}
- document.querySelectorAll("#oddsChips .chip-btn").forEach(b=>b.classList.toggle("on",Number(b.dataset.v)===v));
- if(dateInput.value)showSchedule();
- if(selected)calculate();
-}
-try{
- const saved=parseFloat(localStorage.getItem("scorePredictMinOdds"));
- if(Number.isFinite(saved)&&saved>=1.05&&saved<=20){
-  minOdds=saved;
-  minOddsInput.value=saved.toFixed(2);
-  document.querySelectorAll("#oddsChips .chip-btn").forEach(b=>b.classList.toggle("on",Number(b.dataset.v)===saved));
- }
-}catch(error){}
-minOddsInput.addEventListener("input",()=>{
- const v=parseLine(minOddsInput.value);
- if(v!==null&&v>=1.05&&v<=20)applyMinOdds(Math.round(v*100)/100);
-});
-document.querySelectorAll("#oddsChips .chip-btn").forEach(b=>b.addEventListener("click",()=>{
- minOddsInput.value=Number(b.dataset.v).toFixed(2);
- applyMinOdds(Number(b.dataset.v));
-}));
 
 dateInput.addEventListener("change",showSchedule);
 
