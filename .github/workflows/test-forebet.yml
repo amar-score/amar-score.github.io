@@ -14,17 +14,11 @@ jobs:
         run: |
           if [ -z "$TOKEN" ]; then echo "APIFY_TOKEN belum diisi"; exit 1; fi
           A="https://api.apify.com/v2/acts/solidcode~forebet-scraper"
-          curl -s "$A/builds/default?token=$TOKEN" | jq -r '.data.inputSchema' > /tmp/schema.json
-          echo "--- pilihan pasaran:"; jq -c '.properties.predictionMarkets.items' /tmp/schema.json
-          echo "--- matchScope:"; jq -c '.properties.matchScope.enum // empty' /tmp/schema.json
-          echo "--- dateRange:"; jq -c '.properties.dateRange.enum // empty' /tmp/schema.json
-          BODY='{"matchScope":"byDate","dateRange":"today","predictionMarkets":["match1x2","underOver25","doubleChance","asianHandicap"],"maxResults":10}'
-          echo "--- input: $BODY"
+          BODY='{"matchScope":"byDate","dateRange":"tomorrow","predictionMarkets":["match1x2","underOver25","doubleChance","asianHandicap"],"maxResults":15}'
           RUN=$(curl -s -X POST -H "Content-Type: application/json" -d "$BODY" "$A/runs?token=$TOKEN")
           RID=$(echo "$RUN" | jq -r '.data.id // empty')
           DS=$(echo "$RUN" | jq -r '.data.defaultDatasetId // empty')
           if [ -z "$RID" ]; then echo "Gagal memulai:"; echo "$RUN" | head -c 1500; exit 1; fi
-          echo "run id: $RID"
           S=""
           for i in $(seq 1 36); do
             S=$(curl -s "https://api.apify.com/v2/actor-runs/$RID?token=$TOKEN" | jq -r '.data.status')
@@ -32,10 +26,8 @@ jobs:
             case "$S" in SUCCEEDED|FAILED|ABORTED|TIMED-OUT) break;; esac
             sleep 15
           done
-          case "$S" in SUCCEEDED|FAILED|ABORTED|TIMED-OUT) ;; *) echo "Terlalu lama, dihentikan"; curl -s -X POST "https://api.apify.com/v2/actor-runs/$RID/abort?token=$TOKEN" > /dev/null;; esac
-          echo "--- ringkasan run:"
+          case "$S" in SUCCEEDED|FAILED|ABORTED|TIMED-OUT) ;; *) curl -s -X POST "https://api.apify.com/v2/actor-runs/$RID/abort?token=$TOKEN" > /dev/null;; esac
           curl -s "https://api.apify.com/v2/actor-runs/$RID?token=$TOKEN" | jq -c '.data | {status, statusMessage, usageTotalUsd}'
-          curl -s "https://api.apify.com/v2/datasets/$DS/items?token=$TOKEN&limit=3" -o /tmp/r.json
-          echo "--- jumlah hasil (maks 3 diambil):"; jq 'if type=="array" then length else . end' /tmp/r.json | head -c 300
-          echo "--- kolom hasil pertama:"; jq -c '.[0] | keys' /tmp/r.json | head -c 1500
-          echo "--- contoh hasil pertama:"; jq '.[0]' /tmp/r.json | head -c 3500
+          curl -s "https://api.apify.com/v2/datasets/$DS/items?token=$TOKEN&limit=15" -o /tmp/r.json
+          echo "--- ringkas:"
+          jq -r '.[] | [.kickoffDateTime, .league, .matchName, .matchStatus, ("1X2="+(.prediction//"-")), ("skor="+(.predictedScore//"-")), ("OU="+(.underOver25Prediction//"-")), ("AH="+(.asianHandicapPrediction//"-")), ("DC="+(.doubleChancePrediction//"-"))] | join(" | ")' /tmp/r.json
