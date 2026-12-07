@@ -7,14 +7,21 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - name: Lihat isi actor
+      - name: Jalankan actor
         env:
           TOKEN: ${{ secrets.APIFY_TOKEN }}
         run: |
           if [ -z "$TOKEN" ]; then echo "APIFY_TOKEN belum diisi"; exit 1; fi
-          curl -s "https://api.apify.com/v2/acts/solidcode~forebet-scraper/builds/default?token=$TOKEN" -o /tmp/b.json
-          echo "--- status:"; jq -r '.data.status // .error.message' /tmp/b.json
-          echo "--- kolom input:"
-          jq -r '.data.inputSchema // empty' /tmp/b.json | jq -c '.properties | to_entries[] | {kolom: .key, tipe: .value.type, contoh: (.value.default // .value.prefill), arti: .value.title}'
-          echo "--- harga:"
-          curl -s "https://api.apify.com/v2/acts/solidcode~forebet-scraper?token=$TOKEN" | jq -c '.data.pricingInfos[-1] // .data.pricingInfo // empty'
+          A="https://api.apify.com/v2/acts/solidcode~forebet-scraper"
+          curl -s "$A/builds/default?token=$TOKEN" | jq -r '.data.inputSchema' > /tmp/schema.json
+          echo "--- pilihan pasaran:"
+          jq -c '.properties.predictionMarkets.items.enum // .properties.predictionMarkets.items' /tmp/schema.json
+          echo "--- pilihan matchScope:"; jq -c '.properties.matchScope.enum // empty' /tmp/schema.json
+          echo "--- pilihan dateRange:"; jq -c '.properties.dateRange.enum // empty' /tmp/schema.json
+          MARKETS=$(jq -c '.properties.predictionMarkets.items.enum // ["match1x2","underOver25","bothTeamsToScore"]' /tmp/schema.json)
+          BODY=$(jq -nc --argjson m "$MARKETS" '{matchScope:"byDate",dateRange:"today",predictionMarkets:$m,maxResults:30}')
+          echo "--- input yang dikirim: $BODY"
+          curl -s --max-time 280 -X POST -H "Content-Type: application/json" -d "$BODY" "$A/run-sync-get-dataset-items?token=$TOKEN" -o /tmp/r.json
+          echo "--- jumlah hasil:"; jq 'if type=="array" then length else . end' /tmp/r.json | head -c 300
+          echo "--- kolom hasil pertama:"; jq -c '.[0] | keys' /tmp/r.json | head -c 1500
+          echo "--- contoh hasil pertama:"; jq '.[0]' /tmp/r.json | head -c 3500
