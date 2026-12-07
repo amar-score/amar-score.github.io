@@ -1,0 +1,20 @@
+name: Test Forebet Apify
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lihat isi actor
+        env:
+          TOKEN: ${{ secrets.APIFY_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "APIFY_TOKEN belum diisi"; exit 1; fi
+          curl -s "https://api.apify.com/v2/acts/solidcode~forebet-scraper/builds/default?token=$TOKEN" -o /tmp/b.json
+          echo "--- status:"; jq -r '.data.status // .error.message' /tmp/b.json
+          echo "--- kolom input:"
+          jq -r '.data.inputSchema // empty' /tmp/b.json | jq -c '.properties | to_entries[] | {kolom: .key, tipe: .value.type, contoh: (.value.default // .value.prefill), arti: .value.title}'
+          echo "--- harga:"
+          curl -s "https://api.apify.com/v2/acts/solidcode~forebet-scraper?token=$TOKEN" | jq -c '.data.pricingInfos[-1] // .data.pricingInfo // empty'
