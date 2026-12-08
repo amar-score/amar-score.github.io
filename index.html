@@ -397,4 +397,939 @@ const dateInput=document.getElementById("matchDate");
 const themeToggle=document.getElementById("themeToggle");
 
 function applyTheme(theme){
- document.body.data
+ document.body.dataset.theme=theme;
+ themeToggle.textContent=theme==="light"?"Mode gelap":"Mode terang";
+ try{localStorage.setItem("scorePredictTheme",theme);}catch(error){}
+}
+
+let savedTheme="dark";
+try{savedTheme=localStorage.getItem("scorePredictTheme")||"dark";}catch(error){}
+applyTheme(savedTheme==="light"?"light":"dark");
+themeToggle.addEventListener("click",()=>{
+ applyTheme(document.body.dataset.theme==="dark"?"light":"dark");
+});
+
+function localDate(date){
+ const d=new Date(date);
+ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+
+function escapeHTML(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+/* ===== LOGO KLUB =====
+   Mencari URL logo di data pertandingan. Field yang didukung:
+   homeCrest / homeLogo / homeTeam.crest / homeTeam.logo (dan versi away).
+   Jika tidak ada atau gagal dimuat, hanya nama klub yang tampil. */
+function crestUrl(m,side){
+ if(side==="home")return m.homeCrest||m.homeLogo||m.homeTeam?.crest||m.homeTeam?.logo||"";
+ return m.awayCrest||m.awayLogo||m.awayTeam?.crest||m.awayTeam?.logo||"";
+}
+
+function crestImg(url){
+ if(!url)return "";
+ return `<img class="crest" src="${escapeHTML(url)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`;
+}
+
+function formChips(team,fixtureDate){
+ const games=getLastFiveMatches(team,fixtureDate);
+ if(!games.length)return '<span class="chip-none">Belum ada riwayat</span>';
+ return games.map(m=>{
+  const sc=scoreFor(m,"FT");
+  const isHome=m.home===team;
+  const own=isHome?sc[0]:sc[1];
+  const opp=isHome?sc[1]:sc[0];
+  const result=own>opp?"M":own<opp?"K":"S";
+  const color=own>opp?"#22c55e":own<opp?"#ef4444":"#eab308";
+  const label=own>opp?"Menang":own<opp?"Kalah":"Seri";
+  const opponent=isHome?m.away:m.home;
+  const venue=isHome?"Kandang":"Tandang";
+  const date=new Date(m.date).toLocaleDateString("id-ID",{day:"2-digit",month:"short"});
+  return `<span class="chip" style="background:${color}" title="${label} ${own}-${opp} vs ${escapeHTML(opponent)} · ${venue} · ${date}">${result}</span>`;
+ }).join("");
+}
+
+function teamHTML(m,side,withForm){
+ const name=side==="home"?m.home:m.away;
+ const img=crestImg(crestUrl(m,side));
+ const label=`<span>${escapeHTML(name)}</span>`;
+ const head=`<span class="team-head">${side==="home"?img+label:label+img}</span>`;
+ const form=withForm?`<span class="form">${formChips(name,m.date)}</span>`:"";
+ return `<span class="team">${head}${form}</span>`;
+}
+
+function scoreFor(m,p){
+ const h=p==="HT"
+  ?(m.homeHalfTimeScore??m.score?.halfTime?.home)
+  :(m.homeScore??m.score?.fullTime?.home);
+ const a=p==="HT"
+  ?(m.awayHalfTimeScore??m.score?.halfTime?.away)
+  :(m.awayScore??m.score?.fullTime?.away);
+
+ if(h==null||a==null||!Number.isFinite(Number(h))||!Number.isFinite(Number(a)))return null;
+ return [Number(h),Number(a)];
+}
+
+function statusText(status){
+ const s=String(status||"").toUpperCase();
+ const labels={
+ "SCHEDULED":"Belum dimulai",
+ "TIMED":"Terjadwal",
+ "IN_PLAY":"Sedang berlangsung",
+ "PAUSED":"Jeda pertandingan",
+ "FINISHED":"Selesai",
+ "POSTPONED":"Ditunda",
+ "CANCELLED":"Dibatalkan",
+ "SUSPENDED":"Ditangguhkan"
+ };
+ return labels[s]||s||"Status tidak tersedia";
+}
+
+function leagueLogo(m){
+ return m.competitionEmblem?`<img class="league-logo" src="${escapeHTML(m.competitionEmblem)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
+}
+
+function updateLed(updatedAt,failed){
+ const lamps={red:document.querySelector(".lamp-red"),yellow:document.querySelector(".lamp-yellow"),green:document.querySelector(".lamp-green")};
+ const label=document.querySelector(".dashboard-title");
+ let state="red",text="Data tidak dapat dimuat";
+ if(!failed){
+  const t=updatedAt?new Date(updatedAt).getTime():NaN;
+  if(!Number.isFinite(t)){state="yellow";text="Waktu pembaruan data tidak diketahui";}
+  else{
+   const h=(Date.now()-t)/3600000;
+   if(h<8){state="green";text=h<1?"Data diperbarui kurang dari 1 jam lalu":"Data diperbarui "+Math.floor(h)+" jam lalu";}
+   else if(h<24){state="yellow";text="Data diperbarui "+Math.floor(h)+" jam lalu";}
+   else{state="red";text="Data terakhir diperbarui "+Math.floor(h/24)+" hari lalu";}
+  }
+ }
+ for(const k in lamps)lamps[k].classList.toggle("on",k===state);
+ label.textContent=text;
+}
+
+function badgeClass(status){
+ const t=String(status||"").toUpperCase();
+ return t==="IN_PLAY"||t==="PAUSED"?"live":(t==="FINISHED"?"done":"");
+}
+
+function showSchedule(){
+ const day=dateInput.value;
+ if(!day)return;
+
+ const todays=matches
+ .filter(m=>m.date&&localDate(m.date)===day&&m.home&&m.away)
+ .sort((a,b)=>new Date(a.date)-new Date(b.date));
+
+ scheduleInfo.textContent=todays.length
+ ?todays.length+" pertandingan pada tanggal ini."
+ :"Tidak ada pertandingan di tanggal ini.";
+
+ if(!todays.length){
+  schedule.innerHTML="<p class='muted'>Coba pilih tanggal lain.</p>";
+  document.getElementById("compFilter").innerHTML="";
+  return;
+ }
+
+ const comps=[...new Set(todays.map(m=>m.competition||"Lainnya"))];
+ const emblem={};
+ todays.forEach(m=>{if(m.competitionEmblem)emblem[m.competition||"Lainnya"]=m.competitionEmblem;});
+ if(compFilter!=="all"&&!comps.includes(compFilter))compFilter="all";
+ document.getElementById("compFilter").innerHTML=comps.length>1
+  ?['all',...comps].map(c=>`<button type="button" class="chip-btn ${c===compFilter?"on":""}" data-c="${escapeHTML(c)}">${emblem[c]?`<img class="league-logo" src="${escapeHTML(emblem[c])}" alt="" onerror="this.remove()">`:""}${c==="all"?"Semua":escapeHTML(c)}</button>`).join("")
+  :"";
+ document.querySelectorAll("#compFilter .chip-btn").forEach(b=>b.addEventListener("click",()=>{compFilter=b.dataset.c;showSchedule();}));
+ const list=compFilter==="all"?todays:todays.filter(m=>(m.competition||"Lainnya")===compFilter);
+ schedule.innerHTML=list.map((m,i)=>{
+  const time=new Date(m.date).toLocaleTimeString("id-ID",{
+   hour:"2-digit",minute:"2-digit"
+  });
+  const result=scoreFor(m,"FT");
+  const scoreText=result?`${result[0]} - ${result[1]}`:"VS";
+
+  return `<div class="match">
+   <div class="m-head"><div class="league">${leagueLogo(m)}${escapeHTML(m.competition||"Kompetisi tidak tersedia")}</div><div><span class="m-time">${time}</span> <span class="badge ${badgeClass(m.status)}">${escapeHTML(statusText(m.status))}</span></div></div>
+   <div class="teams">
+    ${teamHTML(m,"home",true)}
+    <span class="vs">${scoreText}</span>
+    ${teamHTML(m,"away",true)}
+   </div>
+   ${pickLine(m)}
+   
+   <button data-index="${i}">LIHAT ANALISIS →</button>
+  </div>`;
+ }).join("");
+
+ schedule.querySelectorAll("button").forEach(button=>{
+  button.addEventListener("click",()=>{
+   selected=list[Number(button.dataset.index)];
+   period="FT";
+   document.getElementById("ftButton").classList.add("active");
+   document.getElementById("htButton").classList.remove("active");
+   showAnalysis();
+  });
+ });
+}
+
+/* ===== MODEL PREDIKSI =====
+   Poisson dengan kekuatan serang/bertahan tiap tim:
+   - semua laga selesai sebelum jadwal dipakai (kandang dan tandang), bobot makin kecil untuk laga lama
+   - gol dibandingkan dengan rata-rata kompetisi (keunggulan kandang sudah masuk di rata-rata kandang vs tandang)
+   - kualitas lawan dikoreksi lewat iterasi rating
+   - tim dengan sedikit data ditarik ke rata-rata (shrinkage), agar tidak asal ekstrem
+   - peluang skor dihitung dari distribusi gabungan (koreksi Dixon-Coles untuk skor rendah) */
+const MODEL={halfLife:60,maxAgeDays:420,minGames:3,iterations:14,rho:-0.06};
+let minOdds=1.8;
+const ratingsCache={};
+
+function poisson(k,lambda){
+ let p=Math.exp(-lambda);
+ for(let i=1;i<=k;i++)p*=lambda/i;
+ return p;
+}
+
+function modelMatches(p,fixtureDate){
+ const cutoff=new Date(fixtureDate).getTime();
+ const out=[];
+ for(const m of matches){
+  if(String(m.status||"").toUpperCase()!=="FINISHED")continue;
+  if(!m.date||!m.home||!m.away)continue;
+  const t=new Date(m.date).getTime();
+  if(!Number.isFinite(t)||t>=cutoff)continue;
+  const age=(cutoff-t)/86400000;
+  if(age>MODEL.maxAgeDays)continue;
+  const s=scoreFor(m,p);
+  if(!s)continue;
+  out.push({home:m.home,away:m.away,comp:m.competition||"",hg:s[0],ag:s[1],w:Math.pow(0.5,age/MODEL.halfLife)});
+ }
+ return out;
+}
+
+function buildRatings(ms,p){
+ const defH=p==="HT"?0.60:1.45;
+ const defA=p==="HT"?0.45:1.15;
+ let gh=0,ga=0;
+ ms.forEach(m=>{gh+=m.hg;ga+=m.ag;});
+ const globalH=ms.length?gh/ms.length:defH;
+ const globalA=ms.length?ga/ms.length:defA;
+
+ const compSum={};
+ ms.forEach(m=>{
+  const c=compSum[m.comp]||(compSum[m.comp]={h:0,a:0,n:0});
+  c.h+=m.hg;c.a+=m.ag;c.n++;
+ });
+ const baseCache={};
+ function baseFor(comp){
+  if(baseCache[comp])return baseCache[comp];
+  const c=compSum[comp]||{h:0,a:0,n:0};
+  const prior=10;
+  baseCache[comp]={
+   h:(c.h+prior*globalH)/(c.n+prior),
+   a:(c.a+prior*globalA)/(c.n+prior),
+   n:c.n
+  };
+  return baseCache[comp];
+ }
+
+ const teams=new Set();
+ const games={},weight={};
+ ms.forEach(m=>{
+  teams.add(m.home);teams.add(m.away);
+  games[m.home]=(games[m.home]||0)+1;
+  games[m.away]=(games[m.away]||0)+1;
+  weight[m.home]=(weight[m.home]||0)+m.w;
+  weight[m.away]=(weight[m.away]||0)+m.w;
+ });
+
+ const att={},def={};
+ teams.forEach(t=>{att[t]=1;def[t]=1;});
+ const k=p==="HT"?3:4;
+
+ for(let it=0;it<MODEL.iterations;it++){
+  const aN={},aD={},dN={},dD={};
+  teams.forEach(t=>{aN[t]=0;aD[t]=0;dN[t]=0;dD[t]=0;});
+  ms.forEach(m=>{
+   const b=baseFor(m.comp);
+   aN[m.home]+=m.w*m.hg;aD[m.home]+=m.w*b.h*def[m.away];
+   dN[m.home]+=m.w*m.ag;dD[m.home]+=m.w*b.a*att[m.away];
+   aN[m.away]+=m.w*m.ag;aD[m.away]+=m.w*b.a*def[m.home];
+   dN[m.away]+=m.w*m.hg;dD[m.away]+=m.w*b.h*att[m.home];
+  });
+  let sa=0,sd=0,n=0;
+  teams.forEach(t=>{
+   att[t]=(aN[t]+k)/(aD[t]+k);
+   def[t]=(dN[t]+k)/(dD[t]+k);
+   sa+=att[t];sd+=def[t];n++;
+  });
+  const ma=sa/n,md=sd/n;
+  teams.forEach(t=>{att[t]/=ma;def[t]/=md;});
+ }
+ return {att,def,games,weight,baseFor,globalH,globalA,total:ms.length};
+}
+
+function scoreMatrix(lh,la,maxG){
+ const ph=[],pa=[];
+ for(let i=0;i<=maxG;i++){ph.push(poisson(i,lh));pa.push(poisson(i,la));}
+ const rho=MODEL.rho;
+ const M=[];
+ let total=0;
+ for(let i=0;i<=maxG;i++){
+  M[i]=[];
+  for(let j=0;j<=maxG;j++){
+   let q=ph[i]*pa[j];
+   if(i===0&&j===0)q*=Math.max(0,1-lh*la*rho);
+   else if(i===0&&j===1)q*=Math.max(0,1+lh*rho);
+   else if(i===1&&j===0)q*=Math.max(0,1+la*rho);
+   else if(i===1&&j===1)q*=Math.max(0,1-rho);
+   M[i][j]=q;total+=q;
+  }
+ }
+ for(let i=0;i<=maxG;i++)for(let j=0;j<=maxG;j++)M[i][j]/=total;
+ return M;
+}
+
+function htShare(m){
+ const day=String(m.date).slice(0,10),key="share|"+day;
+ if(ratingsCache[key]===undefined){
+  const cutoff=new Date(day+"T00:00:00Z").getTime();
+  let ht=0,ft=0;
+  for(const x of matches){
+   if(String(x.status||"").toUpperCase()!=="FINISHED")continue;
+   const t=new Date(x.date).getTime();
+   if(!Number.isFinite(t)||t>=cutoff||cutoff-t>MODEL.maxAgeDays*86400000)continue;
+   const a=scoreFor(x,"HT"),b=scoreFor(x,"FT");
+   if(!a||!b)continue;
+   ht+=a[0]+a[1];ft+=b[0]+b[1];
+  }
+  ratingsCache[key]=(ht+0.44*60)/(ft+60);
+ }
+ return ratingsCache[key];
+}
+
+function ratingsFor(m,p){
+ const day=String(m.date).slice(0,10);
+ const key=p+"|"+day;
+ if(!ratingsCache[key]){
+  ratingsCache[key]=buildRatings(modelMatches(p,day+"T00:00:00Z"),p);
+ }
+ return ratingsCache[key];
+}
+
+function predictMatch(m,p){
+ const r=ratingsFor(m,"FT");
+ const nh=r.games[m.home]||0;
+ const na=r.games[m.away]||0;
+ if(nh<MODEL.minGames||na<MODEL.minGames){
+  return {error:true,nh,na};
+ }
+ const b=r.baseFor(m.competition||"");
+ const clamp=v=>Math.min(4.2,Math.max(0.12,v));
+ let lh=clamp(b.h*r.att[m.home]*r.def[m.away]);
+ let la=clamp(b.a*r.att[m.away]*r.def[m.home]);
+ if(p==="HT"){const sh=htShare(m);lh*=sh;la*=sh;}
+ const maxG=p==="HT"?6:9;
+ const M=scoreMatrix(lh,la,maxG);
+
+ let pHome=0,pDraw=0,pAway=0,btts=0,over=0;
+ const line=p==="HT"?0.5:2.5;
+ const list=[];
+ for(let i=0;i<=maxG;i++)for(let j=0;j<=maxG;j++){
+  const q=M[i][j];
+  if(i>j)pHome+=q;else if(i===j)pDraw+=q;else pAway+=q;
+  if(i>0&&j>0)btts+=q;
+  if(i+j>line)over+=q;
+  list.push({h:i,a:j,p:q});
+ }
+ const outcome=pHome>=pDraw&&pHome>=pAway?"H":(pAway>=pDraw?"A":"D");
+ const inOutcome=list.filter(x=>outcome==="H"?x.h>x.a:outcome==="A"?x.h<x.a:x.h===x.a);
+ const best=inOutcome.reduce((x,y)=>y.p>x.p?y:x);
+ const top=list.slice().sort((x,y)=>y.p-x.p).slice(0,3);
+
+ const low=Math.min(nh,na);
+ const confidence=low>=8?"Tinggi":low>=5?"Sedang":"Rendah";
+ return {
+  M,maxG,lh,la,best,top,outcome,pHome,pDraw,pAway,btts,over,line,
+  attH:r.att[m.home],defH:r.def[m.home],attA:r.att[m.away],defA:r.def[m.away],
+  nh,na,confidence,baseH:b.h,baseA:b.a,baseN:b.n,totalGames:r.total
+ };
+}
+/* ===== END MODEL ===== */
+
+function getLastFiveMatches(team,fixtureDate){
+ const cutoff=new Date(fixtureDate).getTime();
+ return matches.filter(m=>{
+  if(String(m.status||"").toUpperCase()!=="FINISHED")return false;
+  if(!m.date||!Number.isFinite(new Date(m.date).getTime())||new Date(m.date).getTime()>=cutoff)return false;
+  if(m.home!==team&&m.away!==team)return false;
+  return scoreFor(m,"FT")!==null;
+ }).sort((a,b)=>new Date(b.date)-new Date(a.date))
+ .filter((m,i,arr)=>arr.findIndex(x=>String(x.id??"")===String(m.id??"")&&x.date===m.date&&x.home===m.home&&x.away===m.away)===i)
+ .slice(0,5);
+}
+
+function renderRecentHistory(){
+ const target=document.getElementById("recentHistory");
+ if(!selected){target.innerHTML="";return;}
+ const teams=[
+  {name:selected.home,side:"home"},
+  {name:selected.away,side:"away"}
+ ];
+ target.innerHTML="<h2>5 Pertandingan Terakhir</h2>"+teams.map(({name:team,side})=>{
+  const games=getLastFiveMatches(team,selected.date);
+  const strip=games.length?formChips(team,selected.date):"";
+  return `<section class="history-team">
+   <h3 style="margin-bottom:4px">${crestImg(crestUrl(selected,side))}<span>${escapeHTML(team)}</span></h3>
+   <div class="form" style="min-height:24px;align-items:center">${strip||'<span class="history-meta">Belum ada riwayat.</span>'}</div>
+   <div class="history-meta">Terbaru di kiri · ${games.length} dari 5 laga</div>
+  </section>`;
+ }).join("");
+}
+
+function showAnalysis(){
+ if(!selected)return;
+ analysis.classList.remove("hidden");
+
+ const time=new Date(selected.date).toLocaleString("id-ID",{
+  dateStyle:"medium",timeStyle:"short"
+ });
+
+ document.getElementById("selectedMatch").innerHTML=`
+ <div class="league">${leagueLogo(selected)}${escapeHTML(selected.competition||"Kompetisi tidak tersedia")}</div>
+ <div class="teams">
+ ${teamHTML(selected,"home")}
+ <span class="vs">VS</span>
+ ${teamHTML(selected,"away")}
+ </div>
+ <p class="muted">${time} · waktu lokal perangkat</p>`;
+
+ renderRecentHistory();
+ calculate();
+ analysis.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function pct(v){return Math.round(v*100)+"%";}
+
+/* ===== PILIHAN TUNGGAL (hasil paling mungkin) ===== */
+function pickCandidates(r,m,p){
+ const h=m.home,a=m.away;
+ const c=[
+  {label:h+" menang",prob:r.pHome,t:(i,j)=>i>j},
+  {label:"Seri",prob:r.pDraw,t:(i,j)=>i===j},
+  {label:a+" menang",prob:r.pAway,t:(i,j)=>i<j},
+  {label:h+" atau seri",prob:r.pHome+r.pDraw,t:(i,j)=>i>=j},
+  {label:a+" atau seri",prob:r.pAway+r.pDraw,t:(i,j)=>i<=j},
+  {label:"Tidak seri ("+h+" atau "+a+")",prob:r.pHome+r.pAway,t:(i,j)=>i!==j}
+ ];
+ if(p!=="HT"){
+  c.push({label:"Kedua tim cetak gol: Ya",prob:r.btts,t:(i,j)=>i>0&&j>0});
+  c.push({label:"Kedua tim cetak gol: Tidak",prob:1-r.btts,t:(i,j)=>i===0||j===0});
+ }
+ const lines=p==="HT"?[0.5,1.5]:[1.5,2.5,3.5];
+ lines.forEach(l=>{
+  const o=overDist(r.M,r.maxG,l).win;
+  c.push({label:"Over "+fmtLine(l)+" gol",prob:o,t:(i,j)=>i+j>l});
+  c.push({label:"Under "+fmtLine(l)+" gol",prob:1-o,t:(i,j)=>i+j<l});
+ });
+ return c;
+}
+
+/* skor utama = pembulatan perkiraan gol, disesuaikan dengan hasil 1X2 yang paling mungkin */
+function headlineScore(r){
+ let h=Math.floor(r.lh+0.4),a=Math.floor(r.la+0.4);
+ const P=(i,j)=>(r.M[i]&&r.M[i][j])||0;
+ const best=opts=>opts.reduce((x,y)=>P(y[0],y[1])>P(x[0],x[1])?y:x);
+ if(r.outcome==="H"&&h<=a){
+  [h,a]=best(a>0?[[a+1,a],[a,a-1]]:[[a+1,a]]);
+ }else if(r.outcome==="A"&&a<=h){
+  [h,a]=best(h>0?[[h,h+1],[h-1,h]]:[[h,h+1]]);
+ }else if(r.outcome==="D"&&h!==a){
+  h=a=Math.floor((r.lh+r.la)/2+0.4);
+ }
+ return {h,a};
+}
+
+/* skor utama dipilih yang paling mungkin DAN sesuai dengan pilihan (dan hasil 1X2 bila bisa) */
+function consistentScore(r,pk){
+ const inOutcome=(i,j)=>r.outcome==="H"?i>j:(r.outcome==="A"?i<j:i===j);
+ for(const strict of [true,false]){
+  let best=null;
+  for(let i=0;i<=r.maxG;i++)for(let j=0;j<=r.maxG;j++){
+   if(!pk.t(i,j)||(strict&&!inOutcome(i,j)))continue;
+   if(!best||r.M[i][j]>best.p)best={h:i,a:j,p:r.M[i][j]};
+  }
+  if(best)return best;
+ }
+ return r.best;
+}
+
+/* pilihan tunggal = peluang tertinggi di antara kandidat yang odds wajarnya (1 / peluang) >= minOdds */
+function pickFromResult(r,m,p){
+ const hs=headlineScore(r);
+ const all=pickCandidates(r,m,p).filter(c=>c.prob>0.02);
+ const fit=all.filter(c=>c.t(hs.h,hs.a));
+ const cands=fit.length?fit:all;
+ const ceiling=1/Math.max(1.05,minOdds);
+ const pool=cands.filter(c=>c.prob<=ceiling);
+ const best=pool.length
+  ?pool.reduce((x,y)=>y.prob>x.prob?y:x)
+  :cands.reduce((x,y)=>y.prob<x.prob?y:x);
+ const level=best.prob>=0.50?"Kuat":(best.prob>=0.40?"Sedang":"Tipis");
+ return {text:best.label,top:best.prob,level,odds:1/best.prob,t:best.t};
+}
+
+function pickLine(m){
+ if(String(m.status||"").toUpperCase()==="FINISHED")return "";
+ const f=fbPreds[m.id];
+ if(f){
+  const w=fbWinner(f,m);
+  return `<div class="pick">Bet Better: <b>${escapeHTML(f.score||"-")}</b>${w?" · "+escapeHTML(w.label):""}</div>`;
+ }
+ const a=apiPreds[m.id];
+ if(!a)return '<div class="pick pick-none">Belum ada prediksi</div>';
+ return `<div class="pick">API: <b>${escapeHTML(apiLabel(a,m))}</b> · ${a.h}% / ${a.d}% / ${a.a}%</div>`;
+}
+function pct1(v){return (v*100).toFixed(1)+"%";}
+
+/* ===== PASARAN LAIN (peluang dari model, bukan odds) ===== */
+/* PASARAN-PURE */
+function roundQuarter(v){return Math.round(v*4)/4;}
+function parseLine(str){
+ const v=parseFloat(String(str).replace(",",".").replace(/\s/g,""));
+ return Number.isFinite(v)?v:null;
+}
+function fmtLine(v,signed){
+ const r=roundQuarter(v);
+ const t=String(+r.toFixed(2));
+ return signed&&r>0?"+"+t:t;
+}
+/* garis Asia: garis .25/.75 dipecah jadi dua taruhan setengah-setengah */
+function asianValue(line,single){
+ const q=Math.round(line*4);
+ const parts=q%2!==0?[(q-1)/4,(q+1)/4]:[q/4];
+ return (i,j)=>parts.reduce((sum,l)=>sum+single(i,j,l),0)/parts.length;
+}
+function overSingle(i,j,l){const t=i+j;return t>l?1:(t===l?0:-1);}
+function homeHcpSingle(i,j,l){const d=i-j+l;return d>0?1:(d===0?0:-1);}
+function marketDist(M,maxG,valueFn){
+ const d={win:0,half:0,push:0,hl:0,loss:0};
+ for(let i=0;i<=maxG;i++)for(let j=0;j<=maxG;j++){
+  const q=M[i][j],v=valueFn(i,j);
+  if(v===1)d.win+=q;
+  else if(v===0.5)d.half+=q;
+  else if(v===0)d.push+=q;
+  else if(v===-0.5)d.hl+=q;
+  else d.loss+=q;
+ }
+ return d;
+}
+function flipDist(d){return {win:d.loss,half:d.hl,push:d.push,hl:d.half,loss:d.win};}
+function overDist(M,maxG,line){return marketDist(M,maxG,asianValue(line,overSingle));}
+function homeHcpDist(M,maxG,line){return marketDist(M,maxG,asianValue(line,homeHcpSingle));}
+/* END PASARAN-PURE */
+
+let lastPred=null;
+let mkTab="ou";
+let mkPeriod=null;
+let ouLine=2.5;
+let ahLine=0;
+
+function distCard(title,d){
+ const win=d.win+d.half;
+ const rows=[
+  ["Menang",d.win],["Menang separuh",d.half],["Uang kembali",d.push],
+  ["Kalah separuh",d.hl],["Kalah",d.loss]
+ ].filter(x=>x[1]>0.0005).map(x=>`<div class="stat"><span>${x[0]}</span><b>${pct1(x[1])}</b></div>`).join("");
+ return `<div class="mk-card"><div class="mk-title">${title}</div><div class="mk-big">${pct1(win)}</div><div class="mk-cap">peluang menang</div>${rows}</div>`;
+}
+
+function chipRow(id,values,current,signed){
+ return `<div class="chiprow" id="${id}">`+values.map(v=>
+  `<button type="button" class="chip-btn ${roundQuarter(current)===v?"on":""}" data-v="${v}">${fmtLine(v,signed)}</button>`
+ ).join("")+`</div>`;
+}
+
+function ouResult(){
+ const out=document.getElementById("mkResult");
+ const input=document.getElementById("ouInput");
+ const raw=parseLine(input.value);
+ if(raw===null||raw<0){out.innerHTML='<p class="muted">Masukkan angka garis, misalnya 2.25 atau 3.</p>';return;}
+ const line=Math.min(12,roundQuarter(raw));
+ ouLine=line;
+ const r=lastPred;
+ const o=overDist(r.M,r.maxG,line);
+ const u=flipDist(o);
+ const note=raw!==line?`<p class="muted">Garis dibulatkan ke ${fmtLine(line)} (kelipatan 0.25).</p>`:"";
+ out.innerHTML=note+`<div class="mk-grid">${distCard("Over "+fmtLine(line),o)}${distCard("Under "+fmtLine(line),u)}</div>`;
+ document.querySelectorAll("#ouChips .chip-btn").forEach(b=>b.classList.toggle("on",Number(b.dataset.v)===line));
+}
+
+function ahResult(){
+ const out=document.getElementById("mkResult");
+ const input=document.getElementById("ahInput");
+ const raw=parseLine(input.value);
+ if(raw===null){out.innerHTML='<p class="muted">Masukkan angka handicap, misalnya -0.75 atau +0.25.</p>';return;}
+ const line=Math.max(-8,Math.min(8,roundQuarter(raw)));
+ ahLine=line;
+ const r=lastPred;
+ const hd=homeHcpDist(r.M,r.maxG,line);
+ const ad=flipDist(hd);
+ const note=raw!==line?`<p class="muted">Handicap dibulatkan ke ${fmtLine(line,true)} (kelipatan 0.25).</p>`:"";
+ out.innerHTML=note+`<div class="mk-grid">${distCard(escapeHTML(selected.home)+" "+fmtLine(line,true),hd)}${distCard(escapeHTML(selected.away)+" "+fmtLine(-line,true),ad)}</div>`;
+ document.querySelectorAll("#ahChips .chip-btn").forEach(b=>b.classList.toggle("on",Number(b.dataset.v)===line));
+}
+
+function renderMarketBody(){
+ const body=document.getElementById("mkBody");
+ const r=lastPred;
+ if(!body||!r)return;
+
+ if(mkTab==="ou"){
+  const chips=period==="HT"?[0.5,0.75,1,1.25,1.5,2.5]:[1.5,2,2.25,2.5,2.75,3,3.25,3.5,4.5];
+  const std=period==="HT"?[0.5,1.5,2.5]:[0.5,1.5,2.5,3.5,4.5];
+  const rows=std.map(l=>{
+   const o=overDist(r.M,r.maxG,l).win;
+   return `<div class="mk-row"><span>${fmtLine(l)}</span><b>${pct1(o)}</b><b>${pct1(1-o)}</b></div>`;
+  }).join("");
+  body.innerHTML=`<label for="ouInput">Garis Over/Under (isi sendiri, kelipatan 0.25)</label>
+   <input id="ouInput" class="mk-input" type="text" inputmode="decimal" value="${fmtLine(ouLine)}">
+   ${chipRow("ouChips",chips,ouLine,false)}
+   <div id="mkResult"></div>
+   <div class="mk-sub">Garis standar</div>
+   <div class="mk-row mk-head"><span>Garis</span><span>Over</span><span>Under</span></div>${rows}`;
+  document.getElementById("ouInput").addEventListener("input",ouResult);
+  document.querySelectorAll("#ouChips .chip-btn").forEach(b=>b.addEventListener("click",()=>{
+   document.getElementById("ouInput").value=fmtLine(Number(b.dataset.v));ouResult();
+  }));
+  ouResult();
+  return;
+ }
+
+ if(mkTab==="ah"){
+  const chips=[-1.5,-1,-0.75,-0.5,-0.25,0,0.25,0.5,0.75,1,1.5];
+  body.innerHTML=`<label for="ahInput">Handicap tuan rumah (isi sendiri, kelipatan 0.25)</label>
+   <input id="ahInput" class="mk-input" type="text" inputmode="decimal" value="${fmtLine(ahLine,true)}">
+   ${chipRow("ahChips",chips,ahLine,true)}
+   <div id="mkResult"></div>
+   <p class="muted">Contoh: tuan rumah -0.5 artinya tuan rumah harus menang. Tamu +0.5 artinya tamu menang atau seri.</p>`;
+  document.getElementById("ahInput").addEventListener("input",ahResult);
+  document.querySelectorAll("#ahChips .chip-btn").forEach(b=>b.addEventListener("click",()=>{
+   document.getElementById("ahInput").value=fmtLine(Number(b.dataset.v),true);ahResult();
+  }));
+  ahResult();
+  return;
+ }
+
+ const M=r.M,G=r.maxG;
+ const h=escapeHTML(selected.home),a=escapeHTML(selected.away);
+ // M[i][j]: i = gol tuan rumah, j = gol tamu
+ const awayZero=M.reduce((sum,row)=>sum+row[0],0); // tamu 0 gol = tuan rumah clean sheet
+ const homeZero=M[0].reduce((sum,v)=>sum+v,0);      // tuan rumah 0 gol = tamu clean sheet
+ const totals=[];
+ for(let t=0;t<=5;t++){
+  let q=0;
+  for(let i=0;i<=G;i++)for(let j=0;j<=G;j++){
+   if(t<5?i+j===t:i+j>=5)q+=M[i][j];
+  }
+  totals.push([t<5?String(t):"5+",q]);
+ }
+ const scores=[];
+ for(let i=0;i<=G;i++)for(let j=0;j<=G;j++)scores.push({h:i,a:j,p:M[i][j]});
+ scores.sort((x,y)=>y.p-x.p);
+ const row=(l,v)=>`<div class="stat"><span>${l}</span><b>${pct1(v)}</b></div>`;
+ const nb=r.pHome+r.pAway;
+ body.innerHTML=`
+  <div class="mk-sub">Double chance</div>
+  ${row(h+" atau seri",r.pHome+r.pDraw)}${row(h+" atau "+a,nb)}${row(a+" atau seri",r.pAway+r.pDraw)}
+  <div class="mk-sub">Draw no bet (seri = uang kembali)</div>
+  ${row(h,nb>0?r.pHome/nb:0)}${row(a,nb>0?r.pAway/nb:0)}
+  <div class="mk-sub">Kedua tim cetak gol</div>
+  ${row("Ya",r.btts)}${row("Tidak",1-r.btts)}
+  <div class="mk-sub">Tidak kebobolan (clean sheet)</div>
+  ${row(h,awayZero)}${row(a,homeZero)}
+  <div class="mk-sub">Jumlah gol total</div>
+  ${totals.map(x=>row(x[0]+" gol",x[1])).join("")}
+  <div class="mk-sub">Skor tepat (6 teratas)</div>
+  ${scores.slice(0,6).map(x=>row(x.h+" - "+x.a,x.p)).join("")}`;
+}
+
+function renderMarkets(){
+ const box=document.getElementById("markets");
+ if(!box)return;
+ if(!lastPred){box.innerHTML="";return;}
+ if(mkPeriod!==period){
+  mkPeriod=period;
+  ouLine=period==="HT"?0.5:2.5;
+ }
+ box.innerHTML=`<div class="mk">
+  <h2>Pasaran Lain</h2>
+  <div class="mk-tabs">
+   <button type="button" data-tab="ou" class="${mkTab==="ou"?"active":""}">OVER / UNDER</button>
+   <button type="button" data-tab="ah" class="${mkTab==="ah"?"active":""}">HANDICAP</button>
+   <button type="button" data-tab="ot" class="${mkTab==="ot"?"active":""}">LAINNYA</button>
+  </div>
+  <div id="mkBody"></div>
+  <p class="muted">Semua angka di sini adalah peluang dari model untuk full time, bukan odds dan bukan jaminan.</p>
+ </div>`;
+ box.querySelectorAll(".mk-tabs button").forEach(b=>b.addEventListener("click",()=>{
+  mkTab=b.dataset.tab;renderMarkets();
+ }));
+ renderMarketBody();
+}
+
+/* ===== PREDIKSI API-FOOTBALL + AKURASI ===== */
+function apiFav(a){
+ const v=[["H",a.h],["D",a.d],["A",a.a]].sort((x,y)=>y[1]-x[1]);
+ return v[0][1]-v[1][1]>=10?v[0][0]:null;
+}
+
+function idAdvice(t){
+ return String(t||"")
+  .replace(/Combo Double chance\s*:/i,"Kombinasi peluang ganda:")
+  .replace(/Double chance\s*:/i,"Peluang ganda:")
+  .replace(/Combo Winner\s*:/i,"Kombinasi pemenang:")
+  .replace(/Winner\s*:/i,"Pemenang:")
+  .replace(/\bor draw\b/gi,"atau seri").replace(/\bdraw or\b/gi,"seri atau")
+  .replace(/\band \+?(\d+(\.\d+)?) goals\b/gi,"dan lebih dari $1 gol")
+  .replace(/\band -(\d+(\.\d+)?) goals\b/gi,"dan kurang dari $1 gol")
+  .replace(/\+(\d+(\.\d+)?) goals\b/gi,"lebih dari $1 gol")
+  .replace(/-(\d+(\.\d+)?) goals\b/gi,"kurang dari $1 gol")
+  .replace(/\bor\b/gi,"atau").replace(/\band\b/gi,"dan");
+}
+
+function apiLabel(a,m){
+ const f=apiFav(a);
+ if(f==="H")return m.home+" menang";
+ if(f==="A")return m.away+" menang";
+ if(f==="D")return "Seri";
+ return idAdvice(a.advice)||"Belum ada jagoan tegas";
+}
+
+function ouText(v){
+ const t=String(v||"");
+ const n=t.replace(/[^0-9.]/g,"");
+ if(!n)return "";
+ return t.startsWith("-")?"Kurang dari "+n+" gol":"Lebih dari "+n+" gol";
+}
+
+const CMP=[["form","Performa terkini"],["att","Serangan"],["def","Pertahanan"],["h2h","Rekor pertemuan"],["goals","Gol"],["total","Keseluruhan"]];
+function cmpRows(c){
+ if(!c)return "";
+ return CMP.map(([k,l])=>{
+  const x=c[k];
+  if(!x||x.home==null||x.away==null)return "";
+  const h=parseInt(x.home,10),a=parseInt(x.away,10);
+  if(!Number.isFinite(h)||!Number.isFinite(a))return "";
+  return `<div class="cmp"><div class="cmp-top"><b>${h}%</b><span>${l}</span><b>${a}%</b></div><div class="cmp-bar"><span style="width:${h}%"></span></div></div>`;
+ }).join("");
+}
+
+function apiPanel(m){
+ const a=apiPreds[m.id];
+ if(!a)return '<div class="notice">Belum ada prediksi dari API untuk laga ini.<br><br>Prediksi hanya diambil untuk laga yang belum main dari liga besar, dan baru tersedia setelah data diperbarui.</div>';
+ const fav=apiFav(a);
+ const main=apiLabel(a,m);
+ const sub=fav?(a.advice?idAdvice(a.advice):""):"Dua peluang tertinggi hampir sama";
+ const ou=ouText(a.underOver);
+ const cmp=cmpRows(a.comparison);
+ return `<div class="muted">PREDIKSI FULL TIME</div>
+ <div class="pick-box">
+  <div class="pick-label">DARI API-FOOTBALL</div>
+  <div class="pick-main">${escapeHTML(main)}</div>
+  ${sub?`<div class="pick-sub">${escapeHTML(sub)}</div>`:""}
+ </div>
+ <div class="probbar">
+  <span style="width:${a.h}%;background:#22c55e"></span>
+  <span style="width:${a.d}%;background:#eab308"></span>
+  <span style="width:${a.a}%;background:#ef4444"></span>
+ </div>
+ <div class="problabels">
+  <span>Tuan rumah <b>${a.h}%</b></span><span>Seri <b>${a.d}%</b></span><span>Tamu <b>${a.a}%</b></span>
+ </div>
+ ${ou?`<div class="tags"><span class="tag">${escapeHTML(ou)}</span></div>`:""}
+ ${cmp?`<div class="mk-sub" style="text-align:left">Perbandingan tim</div>${cmp}`:""}
+ <p class="pick-note" style="margin-top:14px">Angka diambil langsung dari API-Football dan tidak diubah di sini.</p>`;
+}
+
+function nrm(t){
+ return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+  .replace(/[^a-z0-9 ]/g," ").replace(/\b(fc|cfc|afc|sc|ac|as|cd|ca|rc|us|ud|club|de|the)\b/g," ")
+  .replace(/\s+/g," ").trim();
+}
+function sameTeam(a,b){
+ const x=nrm(a),y=nrm(b);
+ if(!x||!y)return false;
+ if(x===y||x.includes(y)||y.includes(x))return true;
+ const ys=y.split(" ");
+ return x.split(" ").some(w=>w.length>=4&&ys.includes(w));
+}
+/* mengenali sisi dari kode lama (1/X/2, Home/Away) maupun nama tim */
+function fbSide(name,f,m){
+ const t=String(name||"").trim();
+ if(!t)return null;
+ if(t==="1"||/^home$/i.test(t))return "H";
+ if(t==="2"||/^away$/i.test(t))return "A";
+ if(/^(x|draw|seri|tie)$/i.test(t))return "D";
+ const h=sameTeam(t,f.home)||sameTeam(t,m.home);
+ const a=sameTeam(t,f.away)||sameTeam(t,m.away);
+ if(h&&!a)return "H";
+ if(a&&!h)return "A";
+ return null;
+}
+function fmtP(v){
+ if(v===null||v===undefined||v==="")return null;
+ const x=Number(v);
+ if(!Number.isFinite(x))return null;
+ return (Number.isInteger(x)?x:x.toFixed(1))+"%";
+}
+function fbWinner(f,m){
+ if(!f.p1x2)return null;
+ const side=fbSide(f.p1x2,f,m);
+ if(side==="H")return {side,label:m.home+" menang",p:f.pH};
+ if(side==="A")return {side,label:m.away+" menang",p:f.pA};
+ if(side==="D")return {side,label:"Seri",p:f.pD};
+ return {side:null,label:String(f.p1x2),p:null};
+}
+/* handicap: "Cagliari 0.75" atau "Home -0.75" -> sisi + garis (angka dipakai persis seperti dari sumber) */
+function ahParse(t,f,m){
+ const x=/^(.*?)\s*([+-]?\d+(?:\.\d+)?)\s*$/.exec(String(t||"").trim());
+ if(!x)return null;
+ const line=parseFloat(x[2]);
+ if(!Number.isFinite(line))return null;
+ return {side:fbSide(x[1],f,m),line,name:x[1].trim(),raw:x[2]};
+}
+function ahValue(t,f,m,h,a){
+ const q=ahParse(t,f,m);
+ if(!q||!q.side||q.side==="D")return null;
+ return q.side==="H"?asianValue(q.line,homeHcpSingle)(h,a):-asianValue(-q.line,homeHcpSingle)(h,a);
+}
+function fbPanel(m){
+ const f=fbPreds[m.id];
+ const E=escapeHTML;
+ const w=fbWinner(f,m);
+ const win=w?[E(w.label),fmtP(w.p)]:null;
+ let ou=null;
+ if(f.ou){
+  const o=/over/i.test(f.ou),u=/under/i.test(f.ou);
+  const lab=/^(over|under)$/i.test(String(f.ou).trim())?(o?"Over":"Under")+" 2.5 gol":String(f.ou);
+  ou=[E(lab),fmtP(o?f.pOver:(u?f.pUnder:f.pOu))];
+ }
+ let ah=null;
+ if(f.ah){
+  const q=ahParse(f.ah,f,m);
+  const lab=q&&/^(home|away)$/i.test(q.name)?(q.side==="H"?m.home:m.away)+" "+q.raw:String(f.ah);
+  ah=[E(lab),fmtP(f.pAh)];
+ }
+ let dc=null;
+ if(f.dc){
+  const t=String(f.dc).trim();
+  const lab=t==="1X"?m.home+" atau seri":(t==="2X"?m.away+" atau seri":(t==="12"?m.home+" atau "+m.away:t));
+  dc=[E(lab),fmtP(f.pDc)];
+ }
+ const row=(l,v)=>`<div class="stat fb-row"><span>${l}</span><b>${v?v[0]+(v[1]?" · "+v[1]:""):"Tidak tersedia"}</b></div>`;
+ return `<div class="muted">PREDIKSI FULL TIME</div>
+ <div class="score">${E(f.score||"-")}</div>
+ <div class="pick-box" style="text-align:left">
+  <div class="pick-label">DARI BET BETTER · SATU PILIHAN PER PASARAN</div>
+  ${row("Menang",win)}${row("Over/Under",ou)}${row("Handicap",ah)}${row("Double chance",dc)}
+ </div>
+ <p class="pick-note" style="margin-top:14px">Semua pilihan dan angkanya dari Bet Better, tidak diubah di sini. Pasaran yang kosong memang tidak diberikan untuk laga ini.</p>`;
+}
+
+function renderAccuracy(){
+ const el=document.getElementById("accPanel");
+ if(!el||!Object.keys(fbPreds).length)return;
+ const byId=new Map(matches.map(m=>[String(m.id),m]));
+ const S={w:[0,0],ou:[0,0],ah:[0,0],dc:[0,0],sc:[0,0]};
+ for(const [id,f] of Object.entries(fbPreds)){
+  const m=byId.get(String(id));
+  if(!m||String(m.status||"").toUpperCase()!=="FINISHED")continue;
+  const sc=scoreFor(m,"FT");
+  if(!sc)continue;
+  const h=sc[0],a=sc[1];
+  const act=h>a?"H":(h<a?"A":"D");
+  const side=fbSide(f.p1x2,f,m);
+  if(side){S.w[1]++;if(side===act)S.w[0]++;}
+  if(f.ou){
+   const L=parseFloat((String(f.ou).match(/\d+(?:\.\d+)?/)||["2.5"])[0]);
+   const o=/over/i.test(f.ou),u=/under/i.test(f.ou);
+   if(o||u){S.ou[1]++;if((o&&h+a>L)||(u&&h+a<L))S.ou[0]++;}
+  }
+  const dc=String(f.dc||"").trim();
+  if(dc==="1X"||dc==="2X"||dc==="12"){S.dc[1]++;if(dc==="1X"?h>=a:(dc==="2X"?a>=h:h!==a))S.dc[0]++;}
+  if(f.ah){const v=ahValue(f.ah,f,m,h,a);if(v!==null&&v!==0){S.ah[1]++;if(v>0)S.ah[0]++;}}
+  if(f.score){S.sc[1]++;if(String(f.score).replace(/\s/g,"")===h+"-"+a)S.sc[0]++;}
+ }
+ const line=(l,x)=>`<div class="stat"><span>${l}</span><b>${x[1]<10?"belum cukup ("+x[1]+" laga)":Math.round(x[0]/x[1]*100)+"% ("+x[0]+" dari "+x[1]+")"}</b></div>`;
+ el.style.display="";
+ el.innerHTML=`<h2>Akurasi Bet Better</h2>
+  ${line("Menang/seri/kalah",S.w)}${line("Over/Under",S.ou)}${line("Handicap",S.ah)}${line("Double chance",S.dc)}${line("Skor tepat",S.sc)}
+  <p class="muted">Dihitung dari laga yang sudah selesai dan punya prediksi tersimpan sebelum main. Handicap yang hasilnya seri (uang kembali) tidak dihitung. Skor tepat memang jarang kena, jadi angka kecil di situ wajar. Minimal 10 laga per pasaran sebelum angkanya ditampilkan.</p>`;
+}
+
+function calculate(){
+ if(!selected)return;
+ statistics.innerHTML="";
+ lastPred=null;
+ const mk=document.getElementById("markets");
+ if(mk)mk.innerHTML="";
+ if(period==="HT"){
+  prediction.innerHTML=`<div class="notice">Prediksi babak pertama belum tersedia.<br><br>API yang dipakai belum menyediakannya. Untuk sekarang, pakai tab <b>Full Time</b>.</div>`;
+  return;
+ }
+ prediction.innerHTML=fbPreds[selected.id]?fbPanel(selected):apiPanel(selected);
+}
+
+document.getElementById("htButton").addEventListener("click",()=>{
+ period="HT";
+ document.getElementById("htButton").classList.add("active");
+ document.getElementById("ftButton").classList.remove("active");
+ calculate();
+});
+
+document.getElementById("ftButton").addEventListener("click",()=>{
+ period="FT";
+ document.getElementById("ftButton").classList.add("active");
+ document.getElementById("htButton").classList.remove("active");
+ calculate();
+});
+
+dateInput.addEventListener("change",showSchedule);
+
+async function loadData(){
+ try{
+  const response=await fetch(DATA_URL+"?t="+Date.now());
+  if(!response.ok)throw new Error("Data tidak dapat diakses");
+  const data=await response.json();
+  matches=Array.isArray(data)?data:(data.matches||[]);
+  updateLed(data.updatedAt,false);
+  try{
+   const pr=await fetch("./data/predictions.json?t="+Date.now());
+   if(pr.ok){const pj=await pr.json();apiPreds=pj.predictions||{};}
+  }catch(error){}
+  try{
+   const fr=await fetch("./data/forebet.json?t="+Date.now());
+   if(fr.ok){const fj=await fr.json();fbPreds=fj.predictions||{};}
+  }catch(error){}
+
+  dateInput.value=localDate(new Date());
+  showSchedule();
+  try{renderAccuracy();}catch(error){}
+ }catch(error){
+  scheduleInfo.textContent="Data pertandingan belum dapat dimuat. Coba lagi nanti.";
+  updateLed(null,true);
+  schedule.innerHTML="";
+ }
+}
+
+loadData();
+
+if("serviceWorker" in navigator){
+ window.addEventListener("load",()=>{
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+ });
+}
+</script>
+</body>
+</html>
