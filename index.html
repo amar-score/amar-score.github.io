@@ -328,6 +328,9 @@ button:hover{filter:none;box-shadow:none}
 
 .fb-row b{text-align:right;max-width:62%}
 .fb-row span{color:var(--muted)}
+.raw{margin-top:10px;text-align:left;font-size:11px;color:var(--muted)}
+.raw summary{cursor:pointer}
+.raw pre{white-space:pre-wrap;word-break:break-word;margin:8px 0 0;font-size:11px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -1234,7 +1237,8 @@ function fbPanel(m){
   <div class="pick-label">DARI BET BETTER · SATU PILIHAN PER PASARAN</div>
   ${row("Menang",win)}${row("Over/Under",ou)}${row("Handicap",ah)}${row("Double chance",dc)}
  </div>
- <p class="pick-note" style="margin-top:14px">Semua pilihan dan angkanya dari Bet Better, tidak diubah di sini. Pasaran yang kosong memang tidak diberikan untuk laga ini.</p>`;
+ <p class="pick-note" style="margin-top:14px">Semua pilihan dan angkanya dari Bet Better, tidak diubah di sini. Pasaran yang kosong berarti kolomnya kosong di data.</p>
+ <details class="raw"><summary>Lihat data mentah</summary><pre>${E(JSON.stringify(f,null,1))}</pre></details>`;
 }
 
 function renderAccuracy(){
