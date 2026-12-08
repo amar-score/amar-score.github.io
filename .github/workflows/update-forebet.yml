@@ -1,4 +1,4 @@
-name: Update Predictions (Bet Better)
+name: Update Forebet Predictions
 
 on:
   workflow_dispatch:
@@ -11,41 +11,30 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Ambil prediksi Bet Better
+      - name: Ambil prediksi Forebet
+        env:
+          TOKEN: ${{ secrets.APIFY_TOKEN }}
         run: |
           node <<'NODE'
           const fs = require('fs');
+          const TOKEN = process.env.TOKEN;
+          if (!TOKEN) throw new Error('APIFY_TOKEN belum diisi');
+          const A = 'https://api.apify.com/v2';
+          const ACT = 'solidcode~forebet-scraper';
           const sleep = ms => new Promise(r => setTimeout(r, ms));
-
-          const j = async (u, retries = 3) => {
-            for (let i = 0; i < retries; i++) {
-              try {
-                const res = await fetch(u, {
-                  headers: { 'User-Agent': 'amar-score-bot/1.0', 'Accept': 'application/json' }
-                });
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                return await res.json();
-              } catch (e) {
-                console.warn(`Fetch gagal (${e.message}). Mencoba lagi (${i+1}/${retries})...`);
-                if (i === retries - 1) throw e;
-                await sleep(5000);
-              }
-            }
-          };
+          const j = async (u, o) => (await fetch(u, o)).json();
 
           const norm = s => String(s || '').toLowerCase()
             .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
             .replace(/[^a-z0-9 ]/g, ' ')
             .replace(/\b(fc|cfc|afc|sc|ac|as|cd|ca|rc|rcd|fk|sk|sv|vfl|vfb|fsv|tsg|ssc|us|ud|club|de|the|1)\b/g, ' ')
             .replace(/\s+/g, ' ').trim();
-            
           const toks = s => norm(s).split(' ').filter(Boolean);
-          
           function sim(a, b) {
             const X = toks(a), Y = toks(b);
             if (!X.length || !Y.length) return 0;
@@ -56,104 +45,89 @@ jobs:
             return hit / Math.min(X.length, Y.length);
           }
 
+          async function runOnce() {
+            const body = {
+              matchScope: 'byDate',
+              dateRange: 'todayAndTomorrow',
+              predictionMarkets: ['match1x2', 'underOver25', 'doubleChance', 'asianHandicap'],
+              maxResults: 1000
+            };
+            const s = await j(`${A}/acts/${ACT}/runs?token=${TOKEN}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(body)
+            });
+            const id = s.data && s.data.id;
+            if (!id) { console.warn('Gagal mulai:', JSON.stringify(s).slice(0, 300)); return null; }
+            let st = '';
+            for (let i = 0; i < 48; i++) {
+              const r = await j(`${A}/actor-runs/${id}?token=${TOKEN}`);
+              st = r.data.status;
+              if (['SUCCEEDED', 'FAILED', 'ABORTED', 'TIMED-OUT'].includes(st)) break;
+              await sleep(15000);
+            }
+            if (st !== 'SUCCEEDED') {
+              if (st === 'RUNNING' || st === 'READY') {
+                await fetch(`${A}/actor-runs/${id}/abort?token=${TOKEN}`, { method: 'POST' });
+              }
+              console.warn('Status run:', st);
+              return null;
+            }
+            const items = await j(`${A}/datasets/${s.data.defaultDatasetId}/items?token=${TOKEN}&limit=2000`);
+            return Array.isArray(items) ? items : null;
+          }
+
           async function main() {
             const fd = JSON.parse(fs.readFileSync('data/matches.json', 'utf8')).matches || [];
             let store = { predictions: {} };
             try { store = JSON.parse(fs.readFileSync('data/forebet.json', 'utf8')); } catch (e) {}
             store.predictions = store.predictions || {};
 
-            const leagues = [
-              { api: 'soccer/epl', name: 'Premier League' },
-              { api: 'soccer/la-liga', name: 'La Liga' },
-              { api: 'soccer/serie-a', name: 'Serie A' },
-              { api: 'soccer/bundesliga', name: 'Bundesliga' },
-              { api: 'soccer/ligue-1', name: 'Ligue 1' }
-            ];
-
-            let allPicks = [];
-            for (const lg of leagues) {
-              console.log(`Mengambil data untuk ${lg.name}...`);
-              try {
-                const data = await j(`https://betbetter.world/${lg.api}/picks?format=json`);
-                const picks = (data.picks || []).filter(p => !p.locked && p.selection); // Ambil yang TIDAK terkunci saja
-                console.log(`  -> ${picks.length} picks tersedia (tidak terkunci).`);
-                allPicks.push(...picks.map(p => ({ ...p, _leagueName: lg.name })));
-              } catch (e) {
-                console.warn(`  -> Gagal mengambil ${lg.name}: ${e.message}`);
-              }
-              await sleep(1000); 
+            let items = null;
+            for (let t = 1; t <= 3 && !items; t++) {
+              console.log('Percobaan', t);
+              const r = await runOnce();
+              if (r && r.filter(x => x.prediction || x.predictedScore).length >= 10) items = r;
+              else await sleep(60000);
             }
-
-            if (allPicks.length === 0) {
-              console.warn('Tidak ada data prediksi yang bisa diambil. Data lama dipertahankan.');
-              return;
-            }
+            if (!items) { console.warn('Forebet gagal, data lama dipertahankan'); return; }
 
             const open = fd.filter(m => m.home && m.away && String(m.status).toUpperCase() !== 'FINISHED');
             const n = v => (v === null || v === undefined) ? null : Number(v);
-            let scheduled = allPicks.length, matched = 0;
+            let scheduled = 0, matched = 0;
 
-            for (const x of allPicks) {
-              const gameStr = x.game || '';
-              const parts = gameStr.split(' @ ');
-              const awayTeam = parts[0] || '';
-              const homeTeam = parts[1] || '';
-              const kickoff = x.gameTimeUtc;
-
-              if (!homeTeam || !awayTeam || !kickoff) continue;
-
-              const t = new Date(kickoff).getTime();
-              
+            for (const x of items) {
+              if (x.matchStatus !== 'scheduled') continue;
+              if (!x.prediction && !x.predictedScore && !x.underOver25Prediction && !x.asianHandicapPrediction && !x.doubleChancePrediction) continue;
+              scheduled++;
+              const t = new Date(x.kickoffDateTime).getTime();
               const cand = open
-                .filter(m => {
-                    const mDate = new Date(m.date).getTime();
-                    if (isNaN(mDate)) return true; 
-                    return Math.abs(mDate - t) <= 24 * 3600000; 
-                })
-                .map(m => {
-                    let sHome = sim(homeTeam, m.home);
-                    let sAway = sim(awayTeam, m.away);
-                    if (norm(m.home).includes(norm(homeTeam)) || norm(homeTeam).includes(norm(m.home))) sHome = 1;
-                    if (norm(m.away).includes(norm(awayTeam)) || norm(awayTeam).includes(norm(m.away))) sAway = 1;
-                    return { m, s: sHome + sAway };
-                })
+                .filter(m => Math.abs(new Date(m.date).getTime() - t) <= 4 * 3600000)
+                .map(m => ({ m, s: sim(x.homeTeam, m.home) + sim(x.awayTeam, m.away) }))
                 .sort((a, b) => b.s - a.s)[0];
-              
-              if (!cand || cand.s < 0.8) continue;
-              
+              if (!cand || cand.s < 1) continue;
               matched++;
-              
-              // Simpan data sesuai dengan pasar yang tersedia
-              const predId = String(cand.m.id);
-              if (!store.predictions[predId]) {
-                  store.predictions[predId] = {
-                    league: x._leagueName,
-                    country: 'Europe',
-                    home: homeTeam,
-                    away: awayTeam,
-                    kickoff: kickoff,
-                    score: null,
-                    savedAt: new Date().toISOString()
-                  };
-              }
-              
-              // Isi data berdasarkan pasar
-              const prob = n(x.modelProbabilityPct);
-              if (x.market === 'Head to Head' || x.market === 'Head to Head 3-Way') {
-                  store.predictions[predId].p1x2 = x.selection;
-                  if (prob > 50) store.predictions[predId].pH = prob;
-                  else if (prob > 30) store.predictions[predId].pD = prob;
-                  else store.predictions[predId].pA = prob;
-              } else if (x.market === 'Total Goals') {
-                  store.predictions[predId].ou = x.selection;
-                  store.predictions[predId].pOver = prob;
-              } else if (x.market === 'Spread') {
-                  store.predictions[predId].ah = x.selection + ' ' + (x.line || '');
-                  store.predictions[predId].pAh = prob;
-              } else if (x.market === 'Draw No Bet' || x.market === 'Both Teams to Score') {
-                  store.predictions[predId].dc = x.selection;
-                  store.predictions[predId].pDc = prob;
-              }
+              store.predictions[String(cand.m.id)] = {
+                forebetId: x.matchId,
+                league: x.league,
+                country: x.country,
+                home: x.homeTeam,
+                away: x.awayTeam,
+                kickoff: x.kickoffDateTime,
+                score: x.predictedScore || null,
+                p1x2: x.prediction || null,
+                pH: n(x.probabilityHome),
+                pD: n(x.probabilityDraw),
+                pA: n(x.probabilityAway),
+                ou: x.underOver25Prediction || null,
+                pOver: n(x.probabilityOver25),
+                pUnder: n(x.probabilityUnder25),
+                ah: x.asianHandicapPrediction || null,
+                pAh: n(x.probabilityAsianHandicap),
+                dc: x.doubleChancePrediction || null,
+                pDc: n(x.probabilityDoubleChance),
+                savedAt: new Date().toISOString()
+              };
             }
 
             const cutoff = Date.now() - 150 * 86400000;
@@ -174,7 +148,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/forebet.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
-            git commit -m "Update predictions from Bet Better"
+            git commit -m "Update Forebet predictions"
             git pull --rebase origin main
             git push
           fi
