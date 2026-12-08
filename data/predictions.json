@@ -516,6 +516,251 @@
       },
       "savedAt": "2026-12-07T03:13:13.926Z"
     },
+    "561997": {
+      "apiId": 1563322,
+      "kickoff": "2026-12-09T20:00:00+00:00",
+      "home": "Southampton",
+      "away": "Burnley",
+      "league": "Championship",
+      "h": 45,
+      "d": 45,
+      "a": 10,
+      "advice": "Double chance : Southampton or draw",
+      "comment": "Win or draw",
+      "winner": "Southampton",
+      "underOver": null,
+      "goals": {
+        "home": "-3.5",
+        "away": "-2.5"
+      },
+      "comparison": {
+        "form": {
+          "home": "58%",
+          "away": "42%"
+        },
+        "att": {
+          "home": "43%",
+          "away": "57%"
+        },
+        "def": {
+          "home": "63%",
+          "away": "38%"
+        },
+        "poisson_distribution": {
+          "home": "84%",
+          "away": "16%"
+        },
+        "h2h": {
+          "home": "50%",
+          "away": "50%"
+        },
+        "goals": {
+          "home": "46%",
+          "away": "54%"
+        },
+        "total": {
+          "home": "57.3%",
+          "away": "42.8%"
+        }
+      },
+      "savedAt": "2026-12-08T05:20:23.745Z"
+    },
+    "561998": {
+      "apiId": 1563321,
+      "kickoff": "2026-12-09T19:45:00+00:00",
+      "home": "Preston",
+      "away": "Portsmouth",
+      "league": "Championship",
+      "h": 45,
+      "d": 45,
+      "a": 10,
+      "advice": "Combo Double chance : Preston or draw and -3.5 goals",
+      "comment": "Win or draw",
+      "winner": "Preston",
+      "underOver": "-3.5",
+      "goals": {
+        "home": "-2.5",
+        "away": "-1.5"
+      },
+      "comparison": {
+        "form": {
+          "home": "69%",
+          "away": "31%"
+        },
+        "att": {
+          "home": "73%",
+          "away": "27%"
+        },
+        "def": {
+          "home": "67%",
+          "away": "33%"
+        },
+        "poisson_distribution": {
+          "home": "33%",
+          "away": "67%"
+        },
+        "h2h": {
+          "home": "50%",
+          "away": "50%"
+        },
+        "goals": {
+          "home": "45%",
+          "away": "55%"
+        },
+        "total": {
+          "home": "56.2%",
+          "away": "43.8%"
+        }
+      },
+      "savedAt": "2026-12-08T05:20:16.525Z"
+    },
+    "561999": {
+      "apiId": 1563320,
+      "kickoff": "2026-12-09T19:45:00+00:00",
+      "home": "Lincoln",
+      "away": "Stoke City",
+      "league": "Championship",
+      "h": 0,
+      "d": 50,
+      "a": 50,
+      "advice": "Double chance : draw or Stoke City",
+      "comment": "Win or draw",
+      "winner": "Stoke City",
+      "underOver": null,
+      "goals": {
+        "home": "-1.5",
+        "away": "-2.5"
+      },
+      "comparison": {
+        "form": {
+          "home": "8%",
+          "away": "92%"
+        },
+        "att": {
+          "home": "33%",
+          "away": "67%"
+        },
+        "def": {
+          "home": "23%",
+          "away": "77%"
+        },
+        "poisson_distribution": {
+          "home": "28%",
+          "away": "72%"
+        },
+        "h2h": {
+          "home": "0%",
+          "away": "0%"
+        },
+        "goals": {
+          "home": "0%",
+          "away": "0%"
+        },
+        "total": {
+          "home": "23.0%",
+          "away": "77.0%"
+        }
+      },
+      "savedAt": "2026-12-08T05:20:09.304Z"
+    },
+    "562000": {
+      "apiId": 1563319,
+      "kickoff": "2026-12-09T19:45:00+00:00",
+      "home": "Derby",
+      "away": "Bristol City",
+      "league": "Championship",
+      "h": 45,
+      "d": 45,
+      "a": 10,
+      "advice": "Double chance : Derby or draw",
+      "comment": "Win or draw",
+      "winner": "Derby",
+      "underOver": null,
+      "goals": {
+        "home": "-1.5",
+        "away": "-2.5"
+      },
+      "comparison": {
+        "form": {
+          "home": "83%",
+          "away": "17%"
+        },
+        "att": {
+          "home": "57%",
+          "away": "43%"
+        },
+        "def": {
+          "home": "65%",
+          "away": "35%"
+        },
+        "poisson_distribution": {
+          "home": "30%",
+          "away": "70%"
+        },
+        "h2h": {
+          "home": "50%",
+          "away": "50%"
+        },
+        "goals": {
+          "home": "67%",
+          "away": "33%"
+        },
+        "total": {
+          "home": "58.7%",
+          "away": "41.3%"
+        }
+      },
+      "savedAt": "2026-12-08T05:20:02.092Z"
+    },
+    "564698": {
+      "apiId": 1570410,
+      "kickoff": "2026-12-09T19:00:00+00:00",
+      "home": "Rayo Vallecano",
+      "away": "Athletic Club",
+      "league": "La Liga",
+      "h": 10,
+      "d": 45,
+      "a": 45,
+      "advice": "Double chance : draw or Athletic Club",
+      "comment": "Win or draw",
+      "winner": "Athletic Club",
+      "underOver": null,
+      "goals": {
+        "home": "-2.5",
+        "away": "-2.5"
+      },
+      "comparison": {
+        "form": {
+          "home": "47%",
+          "away": "53%"
+        },
+        "att": {
+          "home": "60%",
+          "away": "40%"
+        },
+        "def": {
+          "home": "19%",
+          "away": "81%"
+        },
+        "poisson_distribution": {
+          "home": "54%",
+          "away": "46%"
+        },
+        "h2h": {
+          "home": "7%",
+          "away": "93%"
+        },
+        "goals": {
+          "home": "27%",
+          "away": "73%"
+        },
+        "total": {
+          "home": "35.7%",
+          "away": "64.3%"
+        }
+      },
+      "savedAt": "2026-12-08T05:19:54.888Z"
+    },
     "564769": {
       "apiId": 1570481,
       "kickoff": "2026-12-07T20:00:00+00:00",
@@ -748,6 +993,349 @@
       "winner": "Academico Viseu",
       "underOver": null,
       "savedAt": "2026-12-06T14:22:24.417Z"
+    },
+    "575280": {
+      "apiId": 1635610,
+      "kickoff": "2026-12-09T20:00:00+00:00",
+      "home": "Arsenal",
+      "away": "Real Madrid",
+      "league": "UEFA Champions League",
+      "h": 45,
+      "d": 45,
+      "a": 10,
+      "advice": "Combo Double chance : Arsenal or draw and +1.5 goals",
+      "comment": "Win or draw",
+      "winner": "Arsenal",
+      "underOver": "+1.5",
+      "goals": {
+        "home": "-3.5",
+        "away": "-3.5"
+      },
+      "comparison": {
+        "form": {
+          "home": "42%",
+          "away": "58%"
+        },
+        "att": {
+          "home": "33%",
+          "away": "67%"
+        },
+        "def": {
+          "home": "67%",
+          "away": "33%"
+        },
+        "poisson_distribution": {
+          "home": "67%",
+          "away": "33%"
+        },
+        "h2h": {
+          "home": "88%",
+          "away": "13%"
+        },
+        "goals": {
+          "home": "70%",
+          "away": "30%"
+        },
+        "total": {
+          "home": "61.2%",
+          "away": "39.0%"
+        }
+      },
+      "savedAt": "2026-12-08T05:20:30.946Z"
+    },
+    "575286": {
+      "apiId": 1635650,
+      "kickoff": "2026-12-09T20:00:00+00:00",
+      "home": "Borussia Dortmund",
+      "away": "Inter",
+      "league": "UEFA Champions League",
+      "h": 10,
+      "d": 45,
+      "a": 45,
+      "advice": "Double chance : draw or Inter",
+      "comment": "Win or draw",
+      "winner": "Inter",
+      "underOver": null,
+      "goals": {
+        "home": "-2.5",
+        "away": "-3.5"
+      },
+      "comparison": {
+        "form": {
+          "home": "53%",
+          "away": "47%"
+        },
+        "att": {
+          "home": "44%",
+          "away": "56%"
+        },
+        "def": {
+          "home": "50%",
+          "away": "50%"
+        },
+        "poisson_distribution": {
+          "home": "37%",
+          "away": "63%"
+        },
+        "h2h": {
+          "home": "33%",
+          "away": "67%"
+        },
+        "goals": {
+          "home": "33%",
+          "away": "67%"
+        },
+        "total": {
+          "home": "41.7%",
+          "away": "58.3%"
+        }
+      },
+      "savedAt": "2026-12-08T05:20:38.162Z"
+    },
+    "575290": {
+      "apiId": 1635706,
+      "kickoff": "2026-12-09T20:00:00+00:00",
+      "home": "PSV Eindhoven",
+      "away": "Atletico Madrid",
+      "league": "UEFA Champions League",
+      "h": 0,
+      "d": 50,
+      "a": 50,
+      "advice": "Double chance : draw or Atletico Madrid",
+      "comment": "Win or draw",
+      "winner": "Atletico Madrid",
+      "underOver": null,
+      "goals": {
+        "home": "-1.5",
+        "away": "-2.5"
+      },
+      "comparison": {
+        "form": {
+          "home": "36%",
+          "away": "64%"
+        },
+        "att": {
+          "home": "40%",
+          "away": "60%"
+        },
+        "def": {
+          "home": "36%",
+          "away": "64%"
+        },
+        "poisson_distribution": {
+          "home": "41%",
+          "away": "59%"
+        },
+        "h2h": {
+          "home": "15%",
+          "away": "85%"
+        },
+        "goals": {
+          "home": "25%",
+          "away": "75%"
+        },
+        "total": {
+          "home": "32.2%",
+          "away": "67.8%"
+        }
+      },
+      "savedAt": "2026-12-08T05:21:07.002Z"
+    },
+    "575295": {
+      "apiId": 1635687,
+      "kickoff": "2026-12-09T20:00:00+00:00",
+      "home": "Liverpool",
+      "away": "FC Porto",
+      "league": "UEFA Champions League",
+      "h": 45,
+      "d": 45,
+      "a": 10,
+      "advice": "Combo Double chance : Liverpool or draw and +1.5 goals",
+      "comment": "Win or draw",
+      "winner": "Liverpool",
+      "underOver": "+1.5",
+      "goals": {
+        "home": "-3.5",
+        "away": "-2.5"
+      },
+      "comparison": {
+        "form": {
+          "home": "67%",
+          "away": "33%"
+        },
+        "att": {
+          "home": "71%",
+          "away": "29%"
+        },
+        "def": {
+          "home": "41%",
+          "away": "59%"
+        },
+        "poisson_distribution": {
+          "home": "51%",
+          "away": "49%"
+        },
+        "h2h": {
+          "home": "93%",
+          "away": "7%"
+        },
+        "goals": {
+          "home": "87%",
+          "away": "13%"
+        },
+        "total": {
+          "home": "68.3%",
+          "away": "31.7%"
+        }
+      },
+      "savedAt": "2026-12-08T05:20:59.788Z"
+    },
+    "575315": {
+      "apiId": 1635680,
+      "kickoff": "2026-12-09T20:00:00+00:00",
+      "home": "Lens",
+      "away": "Bodo/Glimt",
+      "league": "UEFA Champions League",
+      "h": 10,
+      "d": 45,
+      "a": 45,
+      "advice": "Combo Winner : Bodo/Glimt and +2.5 goals",
+      "comment": null,
+      "winner": "Bodo/Glimt",
+      "underOver": "+2.5",
+      "goals": {
+        "home": "-1.5",
+        "away": "-5.5"
+      },
+      "comparison": {
+        "form": {
+          "home": "30%",
+          "away": "70%"
+        },
+        "att": {
+          "home": "50%",
+          "away": "50%"
+        },
+        "def": {
+          "home": "32%",
+          "away": "68%"
+        },
+        "poisson_distribution": {
+          "home": "8%",
+          "away": "92%"
+        },
+        "h2h": {
+          "home": "0%",
+          "away": "0%"
+        },
+        "goals": {
+          "home": "0%",
+          "away": "0%"
+        },
+        "total": {
+          "home": "30.0%",
+          "away": "70.0%"
+        }
+      },
+      "savedAt": "2026-12-08T05:20:52.575Z"
+    },
+    "575317": {
+      "apiId": 1635676,
+      "kickoff": "2026-12-09T20:00:00+00:00",
+      "home": "Lask Linz",
+      "away": "Fenerbahçe",
+      "league": "UEFA Champions League",
+      "h": 35,
+      "d": 35,
+      "a": 30,
+      "advice": "Combo Double chance : Lask Linz or draw and +1.5 goals",
+      "comment": "Win or draw",
+      "winner": "Lask Linz",
+      "underOver": "+1.5",
+      "goals": {
+        "home": "-3.5",
+        "away": "-2.5"
+      },
+      "comparison": {
+        "form": {
+          "home": "43%",
+          "away": "57%"
+        },
+        "att": {
+          "home": "59%",
+          "away": "41%"
+        },
+        "def": {
+          "home": "52%",
+          "away": "48%"
+        },
+        "poisson_distribution": {
+          "home": "66%",
+          "away": "34%"
+        },
+        "h2h": {
+          "home": "0%",
+          "away": "100%"
+        },
+        "goals": {
+          "home": "33%",
+          "away": "67%"
+        },
+        "total": {
+          "home": "50.6%",
+          "away": "49.4%"
+        }
+      },
+      "savedAt": "2026-12-08T05:20:45.360Z"
+    },
+    "575322": {
+      "apiId": 1635740,
+      "kickoff": "2026-12-09T20:00:00+00:00",
+      "home": "VfB Stuttgart",
+      "away": "Lille",
+      "league": "UEFA Champions League",
+      "h": 45,
+      "d": 45,
+      "a": 10,
+      "advice": "Double chance : VfB Stuttgart or draw",
+      "comment": "Win or draw",
+      "winner": "VfB Stuttgart",
+      "underOver": null,
+      "goals": {
+        "home": "-2.5",
+        "away": "-2.5"
+      },
+      "comparison": {
+        "form": {
+          "home": "64%",
+          "away": "36%"
+        },
+        "att": {
+          "home": "54%",
+          "away": "46%"
+        },
+        "def": {
+          "home": "65%",
+          "away": "35%"
+        },
+        "poisson_distribution": {
+          "home": "100%",
+          "away": "0%"
+        },
+        "h2h": {
+          "home": "0%",
+          "away": "0%"
+        },
+        "goals": {
+          "home": "0%",
+          "away": "0%"
+        },
+        "total": {
+          "home": "61.0%",
+          "away": "39.0%"
+        }
+      },
+      "savedAt": "2026-12-08T05:21:14.218Z"
     },
     "575413": {
       "apiId": 1635749,
@@ -1189,7 +1777,105 @@
         }
       },
       "savedAt": "2026-12-07T03:13:28.204Z"
+    },
+    "575422": {
+      "apiId": 1635637,
+      "kickoff": "2026-12-09T17:45:00+00:00",
+      "home": "Real Betis",
+      "away": "Como",
+      "league": "UEFA Champions League",
+      "h": 10,
+      "d": 45,
+      "a": 45,
+      "advice": "Combo Double chance : draw or Como and +1.5 goals",
+      "comment": "Win or draw",
+      "winner": "Como",
+      "underOver": "+1.5",
+      "goals": {
+        "home": "-3.5",
+        "away": "-4.5"
+      },
+      "comparison": {
+        "form": {
+          "home": "50%",
+          "away": "50%"
+        },
+        "att": {
+          "home": "33%",
+          "away": "67%"
+        },
+        "def": {
+          "home": "50%",
+          "away": "50%"
+        },
+        "poisson_distribution": {
+          "home": "34%",
+          "away": "66%"
+        },
+        "h2h": {
+          "home": "0%",
+          "away": "100%"
+        },
+        "goals": {
+          "home": "40%",
+          "away": "60%"
+        },
+        "total": {
+          "home": "41.4%",
+          "away": "58.6%"
+        }
+      },
+      "savedAt": "2026-12-08T05:19:40.461Z"
+    },
+    "575423": {
+      "apiId": 1635732,
+      "kickoff": "2026-12-09T17:45:00+00:00",
+      "home": "Slovan Bratislava",
+      "away": "Shakhtar Donetsk",
+      "league": "UEFA Champions League",
+      "h": 10,
+      "d": 45,
+      "a": 45,
+      "advice": "Double chance : draw or Shakhtar Donetsk",
+      "comment": "Win or draw",
+      "winner": "Shakhtar Donetsk",
+      "underOver": null,
+      "goals": {
+        "home": "-1.5",
+        "away": "-1.5"
+      },
+      "comparison": {
+        "form": {
+          "home": "0%",
+          "away": "100%"
+        },
+        "att": {
+          "home": "20%",
+          "away": "80%"
+        },
+        "def": {
+          "home": "21%",
+          "away": "79%"
+        },
+        "poisson_distribution": {
+          "home": "45%",
+          "away": "55%"
+        },
+        "h2h": {
+          "home": "0%",
+          "away": "0%"
+        },
+        "goals": {
+          "home": "0%",
+          "away": "0%"
+        },
+        "total": {
+          "home": "28.7%",
+          "away": "71.3%"
+        }
+      },
+      "savedAt": "2026-12-08T05:19:47.673Z"
     }
   },
-  "updatedAt": "2026-12-07T15:59:59.886Z"
+  "updatedAt": "2026-12-08T05:21:21.429Z"
 }
