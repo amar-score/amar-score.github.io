@@ -887,7 +887,7 @@ function pickLine(m){
  const f=fbPreds[m.id];
  if(f){
   const w=fbWinner(f,m);
-  return `<div class="pick">Bet Better: <b>${escapeHTML(f.score||"-")}</b>${w?" · "+escapeHTML(w.label):""}</div>`;
+  return `<div class="pick">Forebet: <b>${escapeHTML(f.score||"-")}</b>${w?" · "+escapeHTML(w.label):""}</div>`;
  }
  const a=apiPreds[m.id];
  if(!a)return '<div class="pick pick-none">Belum ada prediksi</div>';
@@ -1234,10 +1234,10 @@ function fbPanel(m){
  return `<div class="muted">PREDIKSI FULL TIME</div>
  <div class="score">${E(f.score||"-")}</div>
  <div class="pick-box" style="text-align:left">
-  <div class="pick-label">DARI BET BETTER · SATU PILIHAN PER PASARAN</div>
+  <div class="pick-label">DARI FOREBET · SATU PILIHAN PER PASARAN</div>
   ${row("Menang",win)}${row("Over/Under",ou)}${row("Handicap",ah)}${row("Double chance",dc)}
  </div>
- <p class="pick-note" style="margin-top:14px">Semua pilihan dan angkanya dari Bet Better, tidak diubah di sini. Pasaran yang kosong berarti kolomnya kosong di data.</p>
+ <p class="pick-note" style="margin-top:14px">Semua pilihan dan angkanya dari Forebet, tidak diubah di sini. Pasaran yang kosong berarti kolomnya kosong di data.</p>
  <details class="raw"><summary>Lihat data mentah</summary><pre>${E(JSON.stringify(f,null,1))}</pre></details>`;
 }
 
@@ -1267,7 +1267,7 @@ function renderAccuracy(){
  }
  const line=(l,x)=>`<div class="stat"><span>${l}</span><b>${x[1]<10?"belum cukup ("+x[1]+" laga)":Math.round(x[0]/x[1]*100)+"% ("+x[0]+" dari "+x[1]+")"}</b></div>`;
  el.style.display="";
- el.innerHTML=`<h2>Akurasi Bet Better</h2>
+ el.innerHTML=`<h2>Akurasi Forebet</h2>
   ${line("Menang/seri/kalah",S.w)}${line("Over/Under",S.ou)}${line("Handicap",S.ah)}${line("Double chance",S.dc)}${line("Skor tepat",S.sc)}
   <p class="muted">Dihitung dari laga yang sudah selesai dan punya prediksi tersimpan sebelum main. Handicap yang hasilnya seri (uang kembali) tidak dihitung. Skor tepat memang jarang kena, jadi angka kecil di situ wajar. Minimal 10 laga per pasaran sebelum angkanya ditampilkan.</p>`;
 }
