@@ -130,6 +130,21 @@ jobs:
               };
             }
 
+            const soon = Date.now() + 36 * 3600000;
+            const missing = open.filter(m => {
+              const t0 = new Date(m.date).getTime();
+              return t0 > Date.now() - 3 * 3600000 && t0 < soon && !store.predictions[String(m.id)];
+            });
+            console.log('Laga di datamu (36 jam ke depan) tanpa prediksi Forebet:', missing.length);
+            for (const m of missing.slice(0, 40)) {
+              const t0 = new Date(m.date).getTime();
+              const best = items
+                .filter(x => x.matchStatus === 'scheduled' && Math.abs(new Date(x.kickoffDateTime).getTime() - t0) <= 4 * 3600000)
+                .map(x => ({ x, s: sim(x.homeTeam, m.home) + sim(x.awayTeam, m.away) }))
+                .sort((a, b) => b.s - a.s)[0];
+              console.log(' -', m.date, '|', m.competition, '|', m.home, 'vs', m.away, '| terdekat:', best ? `${best.x.homeTeam} vs ${best.x.awayTeam} (skor ${best.s.toFixed(2)})` : 'tidak ada di Forebet');
+            }
+
             const cutoff = Date.now() - 150 * 86400000;
             for (const [k, v] of Object.entries(store.predictions)) {
               if (new Date(v.kickoff).getTime() < cutoff) delete store.predictions[k];
