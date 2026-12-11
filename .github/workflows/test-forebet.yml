@@ -6,35 +6,15 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
     steps:
-      - name: Jalankan actor
+      - name: Baca actor kedua
         env:
           TOKEN: ${{ secrets.APIFY_TOKEN }}
         run: |
-          if [ -z "$TOKEN" ]; then echo "APIFY_TOKEN belum diisi"; exit 1; fi
-          A="https://api.apify.com/v2/acts/solidcode~forebet-scraper"
-          curl -s "$A/builds/default?token=$TOKEN" | jq -r '.data.inputSchema' > /tmp/schema.json
-          echo "--- kolom leagues:"; jq -c '.properties.leagues | {type, description, editor, contoh: ((.items.enum // [])[:8])}' /tmp/schema.json | head -c 900
-          echo "--- kolom countries:"; jq -c '.properties.countries | {description, contoh: ((.items.enum // [])[:6])}' /tmp/schema.json | head -c 600
-          BODY='{"matchScope":"byDate","dateRange":"todayAndTomorrow","predictionMarkets":["match1x2","underOver25","doubleChance","asianHandicap"],"maxResults":500}'
-          RUN=$(curl -s -X POST -H "Content-Type: application/json" -d "$BODY" "$A/runs?token=$TOKEN")
-          RID=$(echo "$RUN" | jq -r '.data.id // empty')
-          DS=$(echo "$RUN" | jq -r '.data.defaultDatasetId // empty')
-          if [ -z "$RID" ]; then echo "Gagal memulai:"; echo "$RUN" | head -c 1500; exit 1; fi
-          S=""
-          for i in $(seq 1 60); do
-            S=$(curl -s "https://api.apify.com/v2/actor-runs/$RID?token=$TOKEN" | jq -r '.data.status')
-            echo "cek $i: $S"
-            case "$S" in SUCCEEDED|FAILED|ABORTED|TIMED-OUT) break;; esac
-            sleep 15
-          done
-          case "$S" in SUCCEEDED|FAILED|ABORTED|TIMED-OUT) ;; *) echo "Terlalu lama, dihentikan"; curl -s -X POST "https://api.apify.com/v2/actor-runs/$RID/abort?token=$TOKEN" > /dev/null;; esac
-          curl -s "https://api.apify.com/v2/actor-runs/$RID?token=$TOKEN" | jq -c '.data | {status, statusMessage, usageTotalUsd}'
-          curl -s "https://api.apify.com/v2/datasets/$DS/items?token=$TOKEN&limit=600" -o /tmp/r.json
-          echo "--- ringkasan isi:"
-          jq -r '"total=\(length) | 1X2=\([.[]|select(.prediction!=null)]|length) | skor=\([.[]|select(.predictedScore!=null)]|length) | OU=\([.[]|select(.underOver25Prediction!=null)]|length) | AH=\([.[]|select(.asianHandicapPrediction!=null)]|length) | DC=\([.[]|select(.doubleChancePrediction!=null)]|length)"' /tmp/r.json
-          echo "--- liga terbanyak:"
-          jq -r 'group_by(.league)|map({l:.[0].league,n:length})|sort_by(-.n)|.[:12][]|"\(.n) \(.l)"' /tmp/r.json
-          echo "--- laga liga besar:"
-          jq -r '.[]|select(.league|test("^(Premier League|Championship|Serie A|La Liga|Bundesliga|Ligue 1|Eredivisie|Primeira Liga|Champions League)$"))|[.kickoffDateTime,.league,.matchName,.matchStatus,("1X2="+(.prediction//"-")),("skor="+(.predictedScore//"-")),("OU="+(.underOver25Prediction//"-")),("AH="+(.asianHandicapPrediction//"-")),("DC="+(.doubleChancePrediction//"-"))]|join(" | ")' /tmp/r.json | head -40
+          A="https://api.apify.com/v2/acts/superapis~forebet"
+          echo "--- info actor:"
+          curl -s "$A?token=$TOKEN" | jq -c '.data | {name, title, deskripsi: ((.description // "") | .[0:300]), harga: (.pricingInfos[-1] // .pricingInfo // null)}' | head -c 1500
+          curl -s "$A/builds/default?token=$TOKEN" -o /tmp/b.json
+          echo "--- status build:"; jq -r '.data.status // .error.message' /tmp/b.json
+          echo "--- kolom input:"
+          jq -r '.data.inputSchema // empty' /tmp/b.json | jq -c '.properties | to_entries[] | {kolom: .key, tipe: .value.type, contoh: (.value.default // .value.prefill), arti: .value.title}'
