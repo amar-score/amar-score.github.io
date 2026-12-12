@@ -7,18 +7,19 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - name: Baca dokumentasi actor kedua
+      - name: Baca daftar endpoint
         env:
           TOKEN: ${{ secrets.APIFY_TOKEN }}
         run: |
           A="https://api.apify.com/v2/acts/superapis~forebet"
           curl -s "$A/builds/default?token=$TOKEN" -o /tmp/b.json
-          BID=$(jq -r '.data.id' /tmp/b.json)
-          echo "build: $BID"
-          echo "--- readme (awal):"
-          jq -r '.data.readme // .data.actorDefinition.readme // "tidak ada"' /tmp/b.json | head -c 4500
-          echo
-          echo "--- daftar endpoint:"
-          curl -s "https://api.apify.com/v2/actor-builds/$BID/openapi.json?token=$TOKEN" -o /tmp/o.json
-          jq -r '.paths // {} | to_entries[] | "\(.key) | \(.value | keys | join(","))"' /tmp/o.json | head -40
-          echo "--- server:"; jq -c '.servers' /tmp/o.json | head -c 400
+          echo "--- standby:"
+          curl -s "$A?token=$TOKEN" | jq -c '.data.actorStandby'
+          echo "--- endpoint dari webServerSchema:"
+          jq -r '(.data.actorDefinition.webServerSchema // empty) | if type=="string" then fromjson else . end | .paths // {} | to_entries[] | "\(.key) | param: \(.value.get.parameters // [] | map(.name) | join(","))"' /tmp/b.json | head -60
+          if [ -z "$(jq -r '.data.actorDefinition.webServerSchema // empty' /tmp/b.json)" ]; then
+            echo "--- webServerSchema kosong, coba ambil openapi dari alamat standby"
+            curl -s -H "Authorization: Bearer $TOKEN" "https://superapis--forebet.apify.actor/openapi.json" -o /tmp/s.json
+            jq -r '.paths // {} | to_entries[] | "\(.key) | param: \(.value.get.parameters // [] | map(.name) | join(","))"' /tmp/s.json | head -60
+            head -c 600 /tmp/s.json
+          fi
