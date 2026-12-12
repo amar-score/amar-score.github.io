@@ -371,6 +371,19 @@ h2{font-size:17px;margin-bottom:18px}
 
 .theme-toggle{white-space:nowrap}
 .dashboard-title{line-height:1.35}
+
+/* ===== SLOT IKLAN RESPONSIF (BELUM AKTIF) ===== */
+.ad-slot{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+ width:100%;min-height:92px;margin:16px 0;padding:14px 10px;
+ border:1px dashed var(--border);border-radius:12px;
+ background:var(--panel);color:var(--muted);text-align:center;
+}
+.ad-slot-label{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase}
+.ad-slot-note{font-size:11px;line-height:1.5}
+.ad-slot ins{display:block;width:100%;min-height:50px}
+@media(min-width:600px){.ad-slot{min-height:110px;margin:20px 0}}
+
 </style>
 </head>
 <body>
@@ -391,6 +404,13 @@ h2{font-size:17px;margin-bottom:18px}
 <h1>SCORE PREDICT</h1>
 <div class="sub">Football Statistics & Score Prediction</div>
 <div class="credit" id="credit"></div>
+
+<div class="ad-slot" aria-label="Slot iklan bagian atas">
+ <span class="ad-slot-label">Iklan</span>
+ <span class="ad-slot-note">Slot banner atas · belum aktif</span>
+ <!-- Tempel unit iklan resmi di sini setelah akun AdSense disetujui. -->
+</div>
+
 
 <div class="panel">
 <h2>Jadwal Pertandingan</h2>
@@ -420,6 +440,12 @@ h2{font-size:17px;margin-bottom:18px}
 </div>
 
 <div class="panel" id="accPanel" style="display:none"></div>
+
+<div class="ad-slot" aria-label="Slot iklan bagian bawah">
+ <span class="ad-slot-label">Iklan</span>
+ <span class="ad-slot-note">Slot banner bawah · belum aktif</span>
+ <!-- Tempel unit iklan resmi di sini setelah akun AdSense disetujui. -->
+</div>
 
 </div>
 
