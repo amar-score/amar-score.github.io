@@ -7,14 +7,18 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - name: Baca actor kedua
+      - name: Baca dokumentasi actor kedua
         env:
           TOKEN: ${{ secrets.APIFY_TOKEN }}
         run: |
           A="https://api.apify.com/v2/acts/superapis~forebet"
-          echo "--- info actor:"
-          curl -s "$A?token=$TOKEN" | jq -c '.data | {name, title, deskripsi: ((.description // "") | .[0:300]), harga: (.pricingInfos[-1] // .pricingInfo // null)}' | head -c 1500
           curl -s "$A/builds/default?token=$TOKEN" -o /tmp/b.json
-          echo "--- status build:"; jq -r '.data.status // .error.message' /tmp/b.json
-          echo "--- kolom input:"
-          jq -r '.data.inputSchema // empty' /tmp/b.json | jq -c '.properties | to_entries[] | {kolom: .key, tipe: .value.type, contoh: (.value.default // .value.prefill), arti: .value.title}'
+          BID=$(jq -r '.data.id' /tmp/b.json)
+          echo "build: $BID"
+          echo "--- readme (awal):"
+          jq -r '.data.readme // .data.actorDefinition.readme // "tidak ada"' /tmp/b.json | head -c 4500
+          echo
+          echo "--- daftar endpoint:"
+          curl -s "https://api.apify.com/v2/actor-builds/$BID/openapi.json?token=$TOKEN" -o /tmp/o.json
+          jq -r '.paths // {} | to_entries[] | "\(.key) | \(.value | keys | join(","))"' /tmp/o.json | head -40
+          echo "--- server:"; jq -c '.servers' /tmp/o.json | head -c 400
