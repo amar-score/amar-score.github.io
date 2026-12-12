@@ -6,20 +6,28 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Baca daftar endpoint
+      - name: Panggil endpoint prediksi
         env:
           TOKEN: ${{ secrets.APIFY_TOKEN }}
         run: |
           A="https://api.apify.com/v2/acts/superapis~forebet"
           curl -s "$A/builds/default?token=$TOKEN" -o /tmp/b.json
-          echo "--- standby:"
-          curl -s "$A?token=$TOKEN" | jq -c '.data.actorStandby'
-          echo "--- endpoint dari webServerSchema:"
-          jq -r '(.data.actorDefinition.webServerSchema // empty) | if type=="string" then fromjson else . end | .paths // {} | to_entries[] | "\(.key) | param: \(.value.get.parameters // [] | map(.name) | join(","))"' /tmp/b.json | head -60
-          if [ -z "$(jq -r '.data.actorDefinition.webServerSchema // empty' /tmp/b.json)" ]; then
-            echo "--- webServerSchema kosong, coba ambil openapi dari alamat standby"
-            curl -s -H "Authorization: Bearer $TOKEN" "https://superapis--forebet.apify.actor/openapi.json" -o /tmp/s.json
-            jq -r '.paths // {} | to_entries[] | "\(.key) | param: \(.value.get.parameters // [] | map(.name) | join(","))"' /tmp/s.json | head -60
-            head -c 600 /tmp/s.json
-          fi
+          echo "--- parameter /v1/prediction/list:"
+          jq -r '(.data.actorDefinition.webServerSchema | if type=="string" then fromjson else . end) | .paths["/v1/prediction/list"].get.parameters[] | "\(.name) | wajib=\(.required) | \(.description // "") | \(.schema|tostring)"' /tmp/b.json | head -c 2500
+          echo
+          H="Authorization: Bearer $TOKEN"
+          BASE="https://superapis--forebet.apify.actor"
+          for OFF in 0 -1; do
+            D=$(date -u -d "$OFF day" +%F)
+            echo "=== tanggal $D ==="
+            curl -s --max-time 150 -o /tmp/l.json -w "HTTP %{http_code} | %{time_total}s\n" -H "$H" "$BASE/v1/prediction/list?date=$D&timezone=UTC"
+            echo "bentuk teratas:"; jq -c 'if type=="object" then (keys) else {array: length} end' /tmp/l.json | head -c 400
+            echo
+            echo "sebutan laga besar:"
+            for N in Arsenal "Real Madrid" Liverpool Dortmund Porto Stoke Burnley; do echo -n "$N: "; grep -o -i "$N" /tmp/l.json | wc -l; done
+            echo "contoh isi:"
+            head -c 2800 /tmp/l.json
+            echo
+          done
