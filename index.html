@@ -331,6 +331,46 @@ button:hover{filter:none;box-shadow:none}
 .raw{margin-top:10px;text-align:left;font-size:11px;color:var(--muted)}
 .raw summary{cursor:pointer}
 .raw pre{white-space:pre-wrap;word-break:break-word;margin:8px 0 0;font-size:11px;line-height:1.5}
+/* ===== TAMPILAN V4: lega dan tenang ===== */
+:root{--bg:#0f1318;--panel:#151a21;--field:#12171d;--border:#232b35;--line:#1d242d;--muted:#8a94a3;--blue:#86a9e0}
+.container{max-width:640px}
+body{padding:16px 14px 44px}
+h1{font-size:26px;letter-spacing:2px;margin:20px 0 4px}
+.sub{font-size:12px;letter-spacing:.3px;text-transform:none;margin-bottom:6px}
+.credit{text-align:center;font-size:12px;color:var(--muted);margin-bottom:26px}
+.dashboard{margin-bottom:4px;border-radius:12px}
+.panel{padding:22px 18px;border-radius:12px;margin-bottom:18px}
+h2{font-size:17px;margin-bottom:18px}
+.daybar{margin-bottom:6px}
+.daybar-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;font-size:13px;color:var(--muted)}
+.ghost{background:transparent;border:1px solid var(--border);color:var(--text);padding:7px 12px;font-size:12px;font-weight:600;border-radius:8px;flex-shrink:0}
+.daystrip{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.daystrip::-webkit-scrollbar{display:none}
+.day{flex:0 0 auto;width:54px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 0;background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:10px;font-weight:500}
+.day b{font-size:17px;color:var(--text)}
+.day span{font-size:10px;text-transform:capitalize}
+.day.today{border-color:var(--blue)}
+.day.on{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.day.on b{color:var(--bg)}
+.datehidden{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;padding:0;border:0}
+#scheduleInfo{margin:6px 0 14px}
+.match{padding:18px 16px 14px;margin:14px 0;border-radius:12px}
+.m-head{margin-bottom:18px}
+.league{text-transform:none;letter-spacing:0;font-size:12px;font-weight:500;padding:5px 10px}
+.teams{gap:12px}
+.team,.team:last-child{gap:10px}
+.team-head span{font-size:14px;font-weight:600}
+.crest{width:44px;height:44px}
+.vs{font-size:12px;font-weight:600;color:var(--muted)}
+.match .pick{margin-top:18px;padding:2px 0 2px 12px;font-size:13px;line-height:1.5}
+.match button{margin-top:16px;padding:12px;font-size:12px;letter-spacing:.2px}
+.badge{text-transform:none;letter-spacing:0;font-size:11px;font-weight:600}
+.pick-label,.mk-sub{text-transform:none;letter-spacing:.2px;font-size:12px}
+.pick-box{padding:16px 14px}
+#compFilter{margin:2px 0 14px}
+
+.theme-toggle{white-space:nowrap}
+.dashboard-title{line-height:1.35}
 </style>
 </head>
 <body>
@@ -350,11 +390,15 @@ button:hover{filter:none;box-shadow:none}
 
 <h1>SCORE PREDICT</h1>
 <div class="sub">Football Statistics & Score Prediction</div>
+<div class="credit" id="credit"></div>
 
 <div class="panel">
 <h2>Jadwal Pertandingan</h2>
-<label for="matchDate">Pilih tanggal pertandingan</label>
-<input type="date" id="matchDate">
+<div class="daybar">
+ <div class="daybar-head"><span id="dayTitle">Pilih tanggal</span><button type="button" id="pickDate" class="ghost">Kalender</button></div>
+ <div class="daystrip" id="dayStrip"></div>
+</div>
+<input type="date" id="matchDate" class="datehidden" aria-label="Tanggal pertandingan">
 <p class="muted" id="scheduleInfo">Memuat data pertandingan...</p>
 <div class="chiprow" id="compFilter"></div>
 <div id="schedule"></div>
@@ -377,9 +421,6 @@ button:hover{filter:none;box-shadow:none}
 
 <div class="panel" id="accPanel" style="display:none"></div>
 
-<footer>
-Created by amar
-</footer>
 </div>
 
 <script>
@@ -495,6 +536,34 @@ function leagueLogo(m){
  return m.competitionEmblem?`<img class="league-logo" src="${escapeHTML(m.competitionEmblem)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:"";
 }
 
+let stripStart=null;
+function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function parseYmd(v){const x=v.split("-").map(Number);return new Date(x[0],x[1]-1,x[2]);}
+function renderDayStrip(){
+ const strip=document.getElementById("dayStrip");
+ if(!strip||!dateInput.value)return;
+ const sel=parseYmd(dateInput.value);
+ const today=new Date();today.setHours(0,0,0,0);
+ const end=stripStart?new Date(stripStart.getFullYear(),stripStart.getMonth(),stripStart.getDate()+13):null;
+ if(!stripStart||sel<stripStart||sel>end){stripStart=new Date(sel.getFullYear(),sel.getMonth(),sel.getDate()-3);}
+ let html="";
+ for(let i=0;i<14;i++){
+  const d=new Date(stripStart.getFullYear(),stripStart.getMonth(),stripStart.getDate()+i);
+  const v=ymd(d);
+  html+=`<button type="button" class="day${v===dateInput.value?" on":""}${d.getTime()===today.getTime()?" today":""}" data-d="${v}"><span>${d.toLocaleDateString("id-ID",{weekday:"short"})}</span><b>${d.getDate()}</b><span>${d.toLocaleDateString("id-ID",{month:"short"})}</span></button>`;
+ }
+ strip.innerHTML=html;
+ strip.querySelectorAll(".day").forEach(b=>b.addEventListener("click",()=>{
+  dateInput.value=b.dataset.d;
+  renderDayStrip();
+  showSchedule();
+ }));
+ const on=strip.querySelector(".on");
+ if(on)strip.scrollLeft=on.offsetLeft-strip.clientWidth/2+on.clientWidth/2;
+ const title=document.getElementById("dayTitle");
+ if(title)title.textContent=sel.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(sel.getTime()===today.getTime()?" · Hari ini":"");
+}
+
 function updateLed(updatedAt,failed){
  const lamps={red:document.querySelector(".lamp-red"),yellow:document.querySelector(".lamp-yellow"),green:document.querySelector(".lamp-green")};
  const label=document.querySelector(".dashboard-title");
@@ -561,7 +630,7 @@ function showSchedule(){
    </div>
    ${pickLine(m)}
    
-   <button data-index="${i}">LIHAT ANALISIS →</button>
+   <button data-index="${i}">Lihat analisis</button>
   </div>`;
  }).join("");
 
@@ -887,11 +956,11 @@ function pickLine(m){
  const f=fbPreds[m.id];
  if(f){
   const w=fbWinner(f,m);
-  return `<div class="pick">Forebet: <b>${escapeHTML(f.score||"-")}</b>${w?" · "+escapeHTML(w.label):""}</div>`;
+  return `<div class="pick">Prediksi: <b>${escapeHTML(f.score||"-")}</b>${w?" · "+escapeHTML(w.label):""}</div>`;
  }
  const a=apiPreds[m.id];
  if(!a)return '<div class="pick pick-none">Belum ada prediksi</div>';
- return `<div class="pick">API: <b>${escapeHTML(apiLabel(a,m))}</b> · ${a.h}% / ${a.d}% / ${a.a}%</div>`;
+ return `<div class="pick">Prediksi: <b>${escapeHTML(apiLabel(a,m))}</b> · ${a.h}% / ${a.d}% / ${a.a}%</div>`;
 }
 function pct1(v){return (v*100).toFixed(1)+"%";}
 
@@ -1130,7 +1199,7 @@ function cmpRows(c){
 
 function apiPanel(m){
  const a=apiPreds[m.id];
- if(!a)return '<div class="notice">Belum ada prediksi dari API untuk laga ini.<br><br>Prediksi hanya diambil untuk laga yang belum main dari liga besar, dan baru tersedia setelah data diperbarui.</div>';
+ if(!a)return '<div class="notice">Belum ada prediksi untuk laga ini.<br><br>Prediksi hanya tersedia untuk laga yang belum main dari liga besar, dan muncul setelah data diperbarui.</div>';
  const fav=apiFav(a);
  const main=apiLabel(a,m);
  const sub=fav?(a.advice?idAdvice(a.advice):""):"Dua peluang tertinggi hampir sama";
@@ -1138,7 +1207,7 @@ function apiPanel(m){
  const cmp=cmpRows(a.comparison);
  return `<div class="muted">PREDIKSI FULL TIME</div>
  <div class="pick-box">
-  <div class="pick-label">DARI API-FOOTBALL</div>
+  <div class="pick-label">Prediksi</div>
   <div class="pick-main">${escapeHTML(main)}</div>
   ${sub?`<div class="pick-sub">${escapeHTML(sub)}</div>`:""}
  </div>
@@ -1152,7 +1221,7 @@ function apiPanel(m){
  </div>
  ${ou?`<div class="tags"><span class="tag">${escapeHTML(ou)}</span></div>`:""}
  ${cmp?`<div class="mk-sub" style="text-align:left">Perbandingan tim</div>${cmp}`:""}
- <p class="pick-note" style="margin-top:14px">Angka diambil langsung dari API-Football dan tidak diubah di sini.</p>`;
+ <p class="pick-note" style="margin-top:14px">Angka apa adanya dari sumber data, tidak diubah di sini.</p>`;
 }
 
 function nrm(t){
@@ -1234,11 +1303,10 @@ function fbPanel(m){
  return `<div class="muted">PREDIKSI FULL TIME</div>
  <div class="score">${E(f.score||"-")}</div>
  <div class="pick-box" style="text-align:left">
-  <div class="pick-label">DARI FOREBET · SATU PILIHAN PER PASARAN</div>
+  <div class="pick-label">Satu pilihan per pasaran</div>
   ${row("Menang",win)}${row("Over/Under",ou)}${row("Handicap",ah)}${row("Double chance",dc)}
  </div>
- <p class="pick-note" style="margin-top:14px">Semua pilihan dan angkanya dari Forebet, tidak diubah di sini. Pasaran yang kosong berarti kolomnya kosong di data.</p>
- <details class="raw"><summary>Lihat data mentah</summary><pre>${E(JSON.stringify(f,null,1))}</pre></details>`;
+ <p class="pick-note" style="margin-top:14px">Pilihan dan angkanya apa adanya dari sumber data, tidak diubah di sini. Pasaran yang kosong memang tidak tersedia untuk laga ini.</p>`;
 }
 
 function renderAccuracy(){
@@ -1267,7 +1335,7 @@ function renderAccuracy(){
  }
  const line=(l,x)=>`<div class="stat"><span>${l}</span><b>${x[1]<10?"belum cukup ("+x[1]+" laga)":Math.round(x[0]/x[1]*100)+"% ("+x[0]+" dari "+x[1]+")"}</b></div>`;
  el.style.display="";
- el.innerHTML=`<h2>Akurasi Forebet</h2>
+ el.innerHTML=`<h2>Akurasi prediksi</h2>
   ${line("Menang/seri/kalah",S.w)}${line("Over/Under",S.ou)}${line("Handicap",S.ah)}${line("Double chance",S.dc)}${line("Skor tepat",S.sc)}
   <p class="muted">Dihitung dari laga yang sudah selesai dan punya prediksi tersimpan sebelum main. Handicap yang hasilnya seri (uang kembali) tidak dihitung. Skor tepat memang jarang kena, jadi angka kecil di situ wajar. Minimal 10 laga per pasaran sebelum angkanya ditampilkan.</p>`;
 }
@@ -1279,7 +1347,7 @@ function calculate(){
  const mk=document.getElementById("markets");
  if(mk)mk.innerHTML="";
  if(period==="HT"){
-  prediction.innerHTML=`<div class="notice">Prediksi babak pertama belum tersedia.<br><br>API yang dipakai belum menyediakannya. Untuk sekarang, pakai tab <b>Full Time</b>.</div>`;
+  prediction.innerHTML=`<div class="notice">Prediksi babak pertama belum tersedia.<br><br>Sumber datanya belum menyediakannya. Untuk sekarang, pakai tab <b>Full Time</b>.</div>`;
   return;
  }
  prediction.innerHTML=fbPreds[selected.id]?fbPanel(selected):apiPanel(selected);
@@ -1299,7 +1367,12 @@ document.getElementById("ftButton").addEventListener("click",()=>{
  calculate();
 });
 
-dateInput.addEventListener("change",showSchedule);
+dateInput.addEventListener("change",()=>{renderDayStrip();showSchedule();});
+document.getElementById("pickDate").addEventListener("click",()=>{
+ if(dateInput.showPicker){try{dateInput.showPicker();return;}catch(error){}}
+ dateInput.focus();dateInput.click();
+});
+document.getElementById("credit").textContent="© "+new Date().getFullYear()+" · Created by amar";
 
 async function loadData(){
  try{
@@ -1318,6 +1391,7 @@ async function loadData(){
   }catch(error){}
 
   dateInput.value=localDate(new Date());
+  renderDayStrip();
   showSchedule();
   try{renderAccuracy();}catch(error){}
  }catch(error){
