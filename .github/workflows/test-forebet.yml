@@ -6,28 +6,32 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - name: Panggil endpoint prediksi
+      - name: Contoh tipe lain dan akurasi
         env:
           TOKEN: ${{ secrets.APIFY_TOKEN }}
         run: |
-          A="https://api.apify.com/v2/acts/superapis~forebet"
-          curl -s "$A/builds/default?token=$TOKEN" -o /tmp/b.json
-          echo "--- parameter /v1/prediction/list:"
-          jq -r '(.data.actorDefinition.webServerSchema | if type=="string" then fromjson else . end) | .paths["/v1/prediction/list"].get.parameters[] | "\(.name) | wajib=\(.required) | \(.description // "") | \(.schema|tostring)"' /tmp/b.json | head -c 2500
-          echo
           H="Authorization: Bearer $TOKEN"
           BASE="https://superapis--forebet.apify.actor"
-          for OFF in 0 -1; do
-            D=$(date -u -d "$OFF day" +%F)
-            echo "=== tanggal $D ==="
-            curl -s --max-time 150 -o /tmp/l.json -w "HTTP %{http_code} | %{time_total}s\n" -H "$H" "$BASE/v1/prediction/list?date=$D&timezone=UTC"
-            echo "bentuk teratas:"; jq -c 'if type=="object" then (keys) else {array: length} end' /tmp/l.json | head -c 400
-            echo
-            echo "sebutan laga besar:"
-            for N in Arsenal "Real Madrid" Liverpool Dortmund Porto Stoke Burnley; do echo -n "$N: "; grep -o -i "$N" /tmp/l.json | wc -l; done
-            echo "contoh isi:"
-            head -c 2800 /tmp/l.json
+          TODAY=$(date -u +%F)
+          for TYPE in under-over double-chance asian-handicap both-to-score; do
+            echo "=== contoh tipe $TYPE ($TODAY) ==="
+            curl -s --max-time 120 -H "$H" "$BASE/v1/prediction/list?date=$TODAY&timezone=UTC&type=$TYPE" -o /tmp/t.json
+            jq -c '{count, contoh: (.matches | map(select(.league.country=="England")) | .[0] // .matches[0] | {liga: .league.name, home: .homeTeam.name, away: .awayTeam.name, prediction})}' /tmp/t.json | head -c 900
             echo
           done
+          echo "=== backtest 1x2, 8 hari terakhir ==="
+          for OFF in 1 2 3 4 5 6 7 8; do
+            D=$(date -u -d "$OFF day ago" +%F)
+            curl -s --max-time 120 -H "$H" "$BASE/v1/prediction/list?date=$D&timezone=UTC&type=1x2" -o "/tmp/d$OFF.json"
+            echo "$D: $(jq '.count' /tmp/d$OFF.json) laga"
+          done
+          jq -s '
+            [ .[] | .matches[]? ] | map(select(.status=="finished" and .score.home!=null and .score.away!=null and .prediction.pick!=null)) as $m
+            | def act: if .score.home>.score.away then "1" elif .score.home<.score.away then "2" else "X" end;
+            def big: ((.league.country|IN("England","Spain","Italy","Germany","France","Netherlands","Portugal","Brazil")) or (.league.name|test("Champions League")));
+            def summ(f): ($m|map(select(f))) as $x | {laga:($x|length), pilihanBenar:($x|map(select(.prediction.pick==act))|length), tuanRumahMenang:($x|map(select(act=="1"))|length), skorTepatBenar:($x|map(select(.prediction.correctScore!=null and .prediction.correctScore.home==.score.home and .prediction.correctScore.away==.score.away))|length)};
+            {semuaLiga: summ(true), ligaBesar: summ(big), liga_champions: summ(.league.name|test("Champions League"))}' /tmp/d?.json
+          echo "=== contoh Arsenal / Real Madrid ==="
+          jq -s -c '[ .[] | .matches[]? ] | map(select((.homeTeam.name|test("Arsenal|Real Madrid")) or (.awayTeam.name|test("Arsenal|Real Madrid")))) | .[:3][] | {tgl: .startTimestamp, liga: .league.name, home: .homeTeam.name, away: .awayTeam.name, status, skor: .score.home, skorTamu: .score.away, prediction: .prediction}' /tmp/d?.json | head -c 1800
