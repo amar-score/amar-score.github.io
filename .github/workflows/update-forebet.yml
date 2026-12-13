@@ -1,4 +1,4 @@
-name: Update Forebet Predictions
+name: Update Predictions
 
 on:
   workflow_dispatch:
@@ -11,12 +11,12 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Ambil prediksi Forebet
+      - name: Ambil prediksi
         env:
           TOKEN: ${{ secrets.APIFY_TOKEN }}
         run: |
@@ -24,10 +24,25 @@ jobs:
           const fs = require('fs');
           const TOKEN = process.env.TOKEN;
           if (!TOKEN) throw new Error('APIFY_TOKEN belum diisi');
-          const A = 'https://api.apify.com/v2';
-          const ACT = 'solidcode~forebet-scraper';
+          const BASE = 'https://superapis--forebet.apify.actor';
           const sleep = ms => new Promise(r => setTimeout(r, ms));
-          const j = async (u, o) => (await fetch(u, o)).json();
+
+          async function get(path) {
+            for (let i = 1; i <= 3; i++) {
+              try {
+                const r = await fetch(BASE + path, {
+                  headers: { Authorization: `Bearer ${TOKEN}` },
+                  signal: AbortSignal.timeout(120000)
+                });
+                if (r.ok) return await r.json();
+                console.warn('HTTP', r.status, path);
+              } catch (e) {
+                console.warn('Gagal', path, e.message);
+              }
+              await sleep(10000 * i);
+            }
+            return null;
+          }
 
           const norm = s => String(s || '').toLowerCase()
             .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -44,42 +59,8 @@ jobs:
             }
             return hit / Math.min(X.length, Y.length);
           }
-          const richItem = x => [x.prediction, x.predictedScore, x.underOver25Prediction, x.asianHandicapPrediction, x.doubleChancePrediction].filter(Boolean).length;
-          const richStored = v => [v.p1x2, v.score, v.ou, v.ah, v.dc].filter(Boolean).length;
-
-          async function runOnce(label) {
-            const body = {
-              matchScope: 'byDate',
-              dateRange: 'todayAndTomorrow',
-              predictionMarkets: ['match1x2', 'underOver25', 'doubleChance', 'asianHandicap'],
-              maxResults: 1000
-            };
-            const s = await j(`${A}/acts/${ACT}/runs?token=${TOKEN}`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(body)
-            });
-            const id = s.data && s.data.id;
-            if (!id) { console.warn('Gagal mulai:', JSON.stringify(s).slice(0, 300)); return null; }
-            let st = '', info = null;
-            for (let i = 0; i < 48; i++) {
-              info = await j(`${A}/actor-runs/${id}?token=${TOKEN}`);
-              st = info.data.status;
-              if (['SUCCEEDED', 'FAILED', 'ABORTED', 'TIMED-OUT'].includes(st)) break;
-              await sleep(15000);
-            }
-            const msg = (info && info.data && info.data.statusMessage) || '';
-            const cost = info && info.data && info.data.usageTotalUsd;
-            console.log(`Proses ${label}: ${st} | ${msg} | biaya $${cost}`);
-            if (st !== 'SUCCEEDED') {
-              if (st === 'RUNNING' || st === 'READY') {
-                await fetch(`${A}/actor-runs/${id}/abort?token=${TOKEN}`, { method: 'POST' });
-              }
-              return null;
-            }
-            const items = await j(`${A}/datasets/${s.data.defaultDatasetId}/items?token=${TOKEN}&limit=2000`);
-            return { items: Array.isArray(items) ? items : [], partial: /partial/i.test(msg) };
-          }
+          const num = v => (v === null || v === undefined || v === '') ? null : Number(v);
+          const sign = v => { const x = v === 0 ? 0 : v; return (x > 0 ? '+' : '') + x; };
 
           async function main() {
             const fd = JSON.parse(fs.readFileSync('data/matches.json', 'utf8')).matches || [];
@@ -87,64 +68,82 @@ jobs:
             try { store = JSON.parse(fs.readFileSync('data/forebet.json', 'utf8')); } catch (e) {}
             store.predictions = store.predictions || {};
 
+            const TYPES = ['1x2', 'under-over', 'double-chance', 'asian-handicap'];
             const byId = new Map();
-            for (let t = 1; t <= 2; t++) {
-              const r = await runOnce(t);
-              if (r) {
-                for (const x of r.items) {
-                  const key = String(x.matchId || x.matchUrl || x.matchName);
-                  const old = byId.get(key);
-                  if (!old || richItem(x) > richItem(old)) byId.set(key, x);
+            for (const off of [0, 1, 2]) {
+              const day = new Date(Date.now() + off * 86400000).toISOString().slice(0, 10);
+              for (const type of TYPES) {
+                const d = await get(`/v1/prediction/list?date=${day}&timezone=UTC&type=${type}`);
+                if (!d || !Array.isArray(d.matches)) { console.warn('Kosong:', day, type); continue; }
+                console.log(day, type, 'laga:', d.matches.length);
+                for (const m of d.matches) {
+                  let e = byId.get(m.id);
+                  if (!e) {
+                    e = {
+                      id: m.id, ts: m.startTimestamp,
+                      home: m.homeTeam && m.homeTeam.name, away: m.awayTeam && m.awayTeam.name,
+                      league: m.league && m.league.name, country: m.league && m.league.country
+                    };
+                    byId.set(m.id, e);
+                  }
+                  e[type] = m.prediction || null;
                 }
-                const have = [...byId.values()].filter(x => richItem(x) > 0).length;
-                console.log('Terkumpul:', byId.size, 'laga | dengan prediksi:', have);
-                if (!r.partial && have >= 10) break;
               }
-              if (t < 2) await sleep(60000);
             }
-            const items = [...byId.values()];
-            if (items.filter(x => richItem(x) > 0).length < 10) {
-              console.warn('Forebet gagal, data lama dipertahankan');
+
+            const all = [...byId.values()];
+            if (all.filter(e => e['1x2']).length < 10) {
+              console.warn('Data sumber tidak lengkap, data lama dipertahankan');
               return;
             }
 
             const open = fd.filter(m => m.home && m.away && String(m.status).toUpperCase() !== 'FINISHED');
-            const n = v => (v === null || v === undefined) ? null : Number(v);
-            let scheduled = 0, matched = 0;
+            let seen = 0, matched = 0;
 
-            for (const x of items) {
-              if (x.matchStatus !== 'scheduled') continue;
-              if (richItem(x) === 0) continue;
-              scheduled++;
-              const t = new Date(x.kickoffDateTime).getTime();
+            for (const e of all) {
+              if (!e.ts || e.ts * 1000 < Date.now()) continue;
+              const p1 = e['1x2'], ou = e['under-over'], dc = e['double-chance'], ah = e['asian-handicap'];
+              if (!p1 && !ou && !dc && !ah) continue;
+              seen++;
+              const t = e.ts * 1000;
               const cand = open
-                .filter(m => Math.abs(new Date(m.date).getTime() - t) <= 4 * 3600000)
-                .map(m => ({ m, s: sim(x.homeTeam, m.home) + sim(x.awayTeam, m.away) }))
+                .filter(m => Math.abs(new Date(m.date).getTime() - t) <= 90 * 60000)
+                .map(m => ({ m, s: sim(e.home, m.home) + sim(e.away, m.away) }))
                 .sort((a, b) => b.s - a.s)[0];
               if (!cand || cand.s < 1) continue;
-              const id = String(cand.m.id);
-              const old = store.predictions[id];
-              if (old && richStored(old) > richItem(x)) continue;
               matched++;
+              const id = String(cand.m.id);
+              const old = store.predictions[id] || {};
+              const pick = (nv, ov) => (nv !== null && nv !== undefined) ? nv : (ov === undefined ? null : ov);
+
+              const cs = (p1 && p1.correctScore) || (ou && ou.correctScore) || null;
+              let ahText = old.ah || null, pAh = old.pAh === undefined ? null : old.pAh;
+              if (ah && ah.pick && ah.handicap !== null && ah.handicap !== undefined) {
+                // garis dari sumber sudah dari sudut pandang tim yang dipilih
+                ahText = `${ah.pick === 'home' ? 'Home' : 'Away'} ${sign(Number(ah.handicap))}`;
+                pAh = num(ah.probability);
+              }
+              const dcMap = { '1X': '1X', 'X2': '2X', '12': '12' };
+
               store.predictions[id] = {
-                forebetId: x.matchId,
-                league: x.league,
-                country: x.country,
-                home: x.homeTeam,
-                away: x.awayTeam,
-                kickoff: x.kickoffDateTime,
-                score: x.predictedScore || null,
-                p1x2: x.prediction || null,
-                pH: n(x.probabilityHome),
-                pD: n(x.probabilityDraw),
-                pA: n(x.probabilityAway),
-                ou: x.underOver25Prediction || null,
-                pOver: n(x.probabilityOver25),
-                pUnder: n(x.probabilityUnder25),
-                ah: x.asianHandicapPrediction || null,
-                pAh: n(x.probabilityAsianHandicap),
-                dc: x.doubleChancePrediction || null,
-                pDc: n(x.probabilityDoubleChance),
+                forebetId: e.id,
+                league: e.league,
+                country: e.country,
+                home: e.home,
+                away: e.away,
+                kickoff: new Date(t).toISOString(),
+                score: (cs && cs.home !== null && cs.home !== undefined) ? `${cs.home} - ${cs.away}` : pick(null, old.score),
+                p1x2: pick(p1 && p1.pick ? String(p1.pick).toUpperCase() : null, old.p1x2),
+                pH: pick(p1 && p1.probabilities ? num(p1.probabilities.home) : null, old.pH),
+                pD: pick(p1 && p1.probabilities ? num(p1.probabilities.draw) : null, old.pD),
+                pA: pick(p1 && p1.probabilities ? num(p1.probabilities.away) : null, old.pA),
+                ou: pick(ou && ou.pick ? (String(ou.pick).toLowerCase() === 'over' ? 'Over' : 'Under') : null, old.ou),
+                pOver: pick(ou && ou.probabilities ? num(ou.probabilities.over) : null, old.pOver),
+                pUnder: pick(ou && ou.probabilities ? num(ou.probabilities.under) : null, old.pUnder),
+                ah: ahText,
+                pAh: pAh,
+                dc: pick(dc && dc.pick ? (dcMap[String(dc.pick).toUpperCase()] || String(dc.pick)) : null, old.dc),
+                pDc: pick(dc ? num(dc.probability) : null, old.pDc),
                 savedAt: new Date().toISOString()
               };
             }
@@ -154,14 +153,14 @@ jobs:
               const t0 = new Date(m.date).getTime();
               return t0 > Date.now() - 3 * 3600000 && t0 < soon && !store.predictions[String(m.id)];
             });
-            console.log('Laga di datamu (36 jam ke depan) tanpa prediksi Forebet:', missing.length);
-            for (const m of missing.slice(0, 40)) {
+            console.log('Laga di datamu (36 jam ke depan) tanpa prediksi:', missing.length);
+            for (const m of missing.slice(0, 30)) {
               const t0 = new Date(m.date).getTime();
-              const best = items
-                .filter(x => x.matchStatus === 'scheduled' && Math.abs(new Date(x.kickoffDateTime).getTime() - t0) <= 4 * 3600000)
-                .map(x => ({ x, s: sim(x.homeTeam, m.home) + sim(x.awayTeam, m.away) }))
+              const best = all
+                .filter(e => e.ts && Math.abs(e.ts * 1000 - t0) <= 3 * 3600000)
+                .map(e => ({ e, s: sim(e.home, m.home) + sim(e.away, m.away) }))
                 .sort((a, b) => b.s - a.s)[0];
-              console.log(' -', m.date, '|', m.competition, '|', m.home, 'vs', m.away, '| terdekat:', best ? `${best.x.homeTeam} vs ${best.x.awayTeam} (skor ${best.s.toFixed(2)})` : 'tidak ada di Forebet');
+              console.log(' -', m.date, '|', m.competition, '|', m.home, 'vs', m.away, '| terdekat:', best ? `${best.e.home} vs ${best.e.away} (skor ${best.s.toFixed(2)})` : 'tidak ada di sumber');
             }
 
             const cutoff = Date.now() - 150 * 86400000;
@@ -170,7 +169,7 @@ jobs:
             }
             store.updatedAt = new Date().toISOString();
             fs.writeFileSync('data/forebet.json', JSON.stringify(store, null, 2));
-            console.log('Laga dengan prediksi:', scheduled, '| diperbarui:', matched, '| total tersimpan:', Object.keys(store.predictions).length);
+            console.log('Laga dengan prediksi:', seen, '| cocok dengan datamu:', matched, '| total tersimpan:', Object.keys(store.predictions).length);
           }
 
           main().catch(e => { console.error(e); process.exit(1); });
@@ -182,7 +181,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/forebet.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
-            git commit -m "Update Forebet predictions"
+            git commit -m "Update predictions"
             git pull --rebase origin main
             git push
           fi
