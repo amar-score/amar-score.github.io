@@ -15,11 +15,11 @@
       "ou": "Over",
       "pOver": 67,
       "pUnder": 33,
-      "ah": "Away +0.75",
+      "ah": "Away -0.75",
       "pAh": 53,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-16T01:05:28.992Z"
+      "savedAt": "2026-12-16T01:15:58.645Z"
     },
     "558486": {
       "forebetId": 2496643,
@@ -36,11 +36,11 @@
       "ou": "Over",
       "pOver": 76,
       "pUnder": 24,
-      "ah": "Away +1.5",
+      "ah": "Away -1.5",
       "pAh": 52,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-16T01:05:28.994Z"
+      "savedAt": "2026-12-16T01:15:58.648Z"
     },
     "558489": {
       "forebetId": 2496630,
@@ -183,11 +183,11 @@
       "ou": "Over",
       "pOver": 64,
       "pUnder": 36,
-      "ah": "Away -0.5",
+      "ah": "Away +0.5",
       "pAh": 66,
       "dc": "1X",
       "pDc": 75,
-      "savedAt": "2026-12-16T01:05:28.992Z"
+      "savedAt": "2026-12-16T01:15:58.645Z"
     },
     "558801": {
       "forebetId": 2492144,
@@ -519,11 +519,11 @@
       "ou": "Under",
       "pOver": 45,
       "pUnder": 55,
-      "ah": "Away -0.25",
+      "ah": "Away +0.25",
       "pAh": 72,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-16T01:05:28.995Z"
+      "savedAt": "2026-12-16T01:15:58.649Z"
     },
     "564778": {
       "forebetId": 2495321,
@@ -712,7 +712,7 @@
       "pAh": 53,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-16T01:05:28.994Z"
+      "savedAt": "2026-12-16T01:15:58.647Z"
     },
     "567377": {
       "forebetId": 2494372,
@@ -820,5 +820,5 @@
       "savedAt": "2026-12-13T19:58:29.208Z"
     }
   },
-  "updatedAt": "2026-12-16T01:05:28.995Z"
+  "updatedAt": "2026-12-16T01:15:58.649Z"
 }
