@@ -1,5 +1,47 @@
 {
   "predictions": {
+    "558482": {
+      "forebetId": 2496645,
+      "league": "Serie A",
+      "country": "Italy",
+      "home": "Frosinone",
+      "away": "Lazio",
+      "kickoff": "2026-12-18T17:30:00.000Z",
+      "score": "1 - 2",
+      "p1x2": "2",
+      "pH": 16,
+      "pD": 30,
+      "pA": 53,
+      "ou": "Over",
+      "pOver": 67,
+      "pUnder": 33,
+      "ah": "Away +0.75",
+      "pAh": 53,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-16T01:05:28.992Z"
+    },
+    "558486": {
+      "forebetId": 2496643,
+      "league": "Serie A",
+      "country": "Italy",
+      "home": "Lecce",
+      "away": "Inter",
+      "kickoff": "2026-12-18T19:45:00.000Z",
+      "score": "1 - 3",
+      "p1x2": "2",
+      "pH": 10,
+      "pD": 27,
+      "pA": 63,
+      "ou": "Over",
+      "pOver": 76,
+      "pUnder": 24,
+      "ah": "Away +1.5",
+      "pAh": 52,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-16T01:05:28.994Z"
+    },
     "558489": {
       "forebetId": 2496630,
       "league": "Serie A",
@@ -125,6 +167,27 @@
       "dc": null,
       "pDc": null,
       "savedAt": "2026-12-13T04:28:23.698Z"
+    },
+    "558794": {
+      "forebetId": 2492145,
+      "league": "Eredivisie",
+      "country": "Netherlands",
+      "home": "SC Telstar",
+      "away": "Willem II Tilburg",
+      "kickoff": "2026-12-18T19:00:00.000Z",
+      "score": "2 - 2",
+      "p1x2": "X",
+      "pH": 34,
+      "pD": 41,
+      "pA": 25,
+      "ou": "Over",
+      "pOver": 64,
+      "pUnder": 36,
+      "ah": "Away -0.5",
+      "pAh": 66,
+      "dc": "1X",
+      "pDc": 75,
+      "savedAt": "2026-12-16T01:05:28.992Z"
     },
     "558801": {
       "forebetId": 2492144,
@@ -441,6 +504,27 @@
       "pDc": 86,
       "savedAt": "2026-12-13T04:28:23.710Z"
     },
+    "562021": {
+      "forebetId": 2507265,
+      "league": "Championship",
+      "country": "England",
+      "home": "West Bromwich",
+      "away": "Sheffield United",
+      "kickoff": "2026-12-18T20:00:00.000Z",
+      "score": "1 - 1",
+      "p1x2": "X",
+      "pH": 28,
+      "pD": 47,
+      "pA": 25,
+      "ou": "Under",
+      "pOver": 45,
+      "pUnder": 55,
+      "ah": "Away -0.25",
+      "pAh": 72,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-16T01:05:28.995Z"
+    },
     "564778": {
       "forebetId": 2495321,
       "league": "La Liga",
@@ -609,6 +693,27 @@
       "pDc": null,
       "savedAt": "2026-12-13T04:28:23.720Z"
     },
+    "565894": {
+      "forebetId": 2523673,
+      "league": "Bundesliga",
+      "country": "Germany",
+      "home": "Bayern Munich",
+      "away": "Werder Bremen",
+      "kickoff": "2026-12-18T19:30:00.000Z",
+      "score": "2 - 1",
+      "p1x2": "1",
+      "pH": 53,
+      "pD": 33,
+      "pA": 14,
+      "ou": "Over",
+      "pOver": 55,
+      "pUnder": 45,
+      "ah": "Home -0.75",
+      "pAh": 53,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-16T01:05:28.994Z"
+    },
     "567377": {
       "forebetId": 2494372,
       "league": "Liga Portugal",
@@ -715,5 +820,5 @@
       "savedAt": "2026-12-13T19:58:29.208Z"
     }
   },
-  "updatedAt": "2026-12-14T22:45:35.664Z"
+  "updatedAt": "2026-12-16T01:05:28.995Z"
 }
