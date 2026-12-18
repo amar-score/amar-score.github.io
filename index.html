@@ -496,6 +496,197 @@ h1{font-size:22px;letter-spacing:1.5px;margin:12px 0 2px}
 .ad-slot{min-height:72px;margin:12px 0}
 
 
+
+/* ===== REDESIGN: card + tip layout (todays-style) ===== */
+:root{
+  --bg:#f2f4f7;--panel:#ffffff;--field:#ffffff;--border:#e6eaf0;--line:#eef1f5;
+  --text:#152033;--muted:#6b7280;--label:#4b5563;--blue:#1d4ed8;--button:#1d4ed8;
+  --match-border:#e6eaf0;--tip:#16a34a;--tip-bg:#e8f8ee;--soft:#f7f9fc;
+}
+body[data-theme="dark"], body:not([data-theme="light"]){
+  --bg:#0f1318;--panel:#151a21;--field:#12171d;--border:#232b35;--line:#1d242d;
+  --text:#e6e9ef;--muted:#8a94a3;--label:#9aa4b5;--blue:#86a9e0;--button:#2b3a55;
+  --match-border:#252d3d;--tip:#4ade80;--tip-bg:rgba(34,197,94,.12);--soft:#0e131c;
+}
+body{
+  background:var(--bg)!important;
+  padding:12px 12px 88px!important;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;
+}
+.container{max-width:480px;margin:0 auto}
+.dashboard{display:none}
+.topnav{display:none!important}
+h1{
+  font-size:22px!important;font-weight:800!important;letter-spacing:.2px!important;
+  color:var(--text)!important;background:none!important;-webkit-background-clip:initial!important;
+  text-align:left!important;margin:4px 0 2px!important;
+}
+.sub{text-align:left!important;font-size:13px!important;text-transform:none!important;letter-spacing:0!important;margin:0 0 2px!important;color:var(--muted)!important}
+.credit{text-align:left!important;margin:0 0 14px!important;font-size:11px!important}
+.ad-slot{min-height:64px;margin:10px 0;border-radius:14px}
+.panel{
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  padding:0!important;margin:0 0 12px!important;
+}
+.panel h2{font-size:18px;font-weight:800;margin:0 0 6px;color:var(--text)}
+.daybar-head{margin-bottom:10px}
+.daybar-head span{font-size:13px;color:var(--muted);font-weight:600}
+.ghost{
+  background:var(--panel);border:1px solid var(--border);color:var(--text);
+  border-radius:10px;padding:8px 12px;font-size:12px;font-weight:600;
+}
+
+/* date strip like reference */
+.daystrip{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.daystrip::-webkit-scrollbar{display:none}
+.day{
+  flex:0 0 auto;width:58px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  padding:8px 4px;background:var(--panel);border:1px dashed var(--border);color:var(--muted);
+  border-radius:14px;font-weight:600;cursor:pointer;
+}
+.day b{font-size:16px;color:var(--text);font-variant-numeric:tabular-nums}
+.day span{font-size:10px;text-transform:uppercase;letter-spacing:.3px}
+.day.today{border-color:#f59e0b}
+.day.on{background:#fff5f5;border:2px dashed #ef4444;color:#b91c1c}
+body:not([data-theme="light"]) .day.on{background:rgba(239,68,68,.12);color:#fca5a5}
+.day.on b{color:inherit}
+
+#compFilter{margin:4px 0 12px;gap:8px}
+.chip-btn{
+  background:var(--panel);border:1px solid var(--border);color:var(--muted);
+  border-radius:999px;padding:8px 12px;font-size:11px;font-weight:700;
+}
+.chip-btn.on{background:var(--text);border-color:var(--text);color:var(--bg)}
+body:not([data-theme="light"]) .chip-btn.on{background:var(--blue);border-color:var(--blue);color:#0f1318}
+
+#scheduleInfo{font-size:12px;margin:0 0 10px}
+
+/* MATCH CARD with TIP column */
+.match{
+  display:grid;grid-template-columns:1fr 108px;gap:0;
+  background:var(--panel)!important;border:1px solid var(--border)!important;
+  border-radius:16px!important;padding:0!important;margin:0 0 12px!important;
+  overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,.04);
+}
+.match:hover{transform:none!important;border-color:var(--border)!important;box-shadow:0 4px 14px rgba(16,24,40,.06)}
+.match-main{padding:12px 12px 12px 14px;min-width:0}
+.match-tip{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  padding:12px 8px;border-left:1px dashed var(--border);background:var(--soft);text-align:center;
+}
+.m-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.league{
+  display:inline-flex;align-items:center;gap:6px;margin:0!important;padding:0!important;
+  background:transparent!important;border:0!important;color:var(--muted)!important;
+  font-size:10px!important;font-weight:800!important;letter-spacing:.4px!important;text-transform:uppercase!important;
+}
+.m-time-wrap{
+  display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;
+  color:var(--muted);background:var(--soft);border:1px solid var(--border);
+  border-radius:8px;padding:4px 8px;
+}
+.m-time{font-size:11px;font-weight:700;color:var(--text)}
+.badge{display:none}
+
+/* vertical teams */
+.teams-col{display:flex;flex-direction:column;gap:10px}
+.team-row{display:flex;align-items:center;gap:10px;min-width:0}
+.team-row .crest{width:28px;height:28px;object-fit:contain;flex-shrink:0}
+.team-row .tname{font-size:13px;font-weight:700;color:var(--text);line-height:1.25;min-width:0}
+.form-inline{display:flex;gap:3px;margin-left:auto;flex-shrink:0}
+.form-dot{
+  width:14px;height:14px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  font-size:9px;font-weight:900;line-height:1;
+}
+.form-dot.w{background:#dcfce7;color:#16a34a}
+.form-dot.d{background:#f3f4f6;color:#9ca3af}
+.form-dot.l{background:#fee2e2;color:#ef4444}
+body:not([data-theme="light"]) .form-dot.w{background:rgba(34,197,94,.18);color:#4ade80}
+body:not([data-theme="light"]) .form-dot.d{background:rgba(148,163,184,.15);color:#94a3b8}
+body:not([data-theme="light"]) .form-dot.l{background:rgba(239,68,68,.18);color:#f87171}
+
+.tip-label{font-size:9px;font-weight:800;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.tip-box{
+  background:var(--tip);color:#fff;border-radius:10px;padding:8px 8px;min-width:86px;
+  font-size:11px;font-weight:800;line-height:1.25;
+}
+.tip-odds{font-size:11px;font-weight:700;color:var(--muted)}
+.tip-empty{font-size:11px;color:var(--muted);font-weight:600;padding:6px}
+
+.match .pick{display:none}
+.match > button, .match .open-analysis{
+  grid-column:1 / -1;margin:0!important;border:0!important;border-top:1px solid var(--border)!important;
+  border-radius:0!important;background:transparent!important;color:var(--muted)!important;
+  font-size:11px!important;font-weight:700!important;padding:10px!important;
+}
+.match > button:hover, .match .open-analysis:hover{color:var(--blue)!important}
+
+/* bottom navigation */
+.bottomnav{
+  position:fixed;left:0;right:0;bottom:0;z-index:80;
+  background:rgba(15,15,15,.96);border-top:1px solid rgba(255,255,255,.06);
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+  display:flex;justify-content:center;
+}
+body[data-theme="light"] .bottomnav{background:rgba(255,255,255,.96);border-top-color:var(--border)}
+.bottomnav-inner{width:100%;max-width:480px;display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.bnav{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  padding:8px 4px;border:0;background:transparent;color:#9ca3af;font-size:10px;font-weight:700;
+  border-radius:12px;cursor:pointer;
+}
+.bnav svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8}
+.bnav.active{color:#fff;background:#e11d48}
+body[data-theme="light"] .bnav.active{color:#fff}
+.bnav .bnav-count{
+  position:absolute;margin-top:-18px;margin-left:16px;background:#ef4444;color:#fff;
+  font-size:9px;font-weight:800;min-width:14px;height:14px;border-radius:999px;
+  display:inline-flex;align-items:center;justify-content:center;padding:0 3px;
+}
+.bnav-wrap{position:relative;display:flex;flex-direction:column;align-items:center}
+
+/* theme toggle floating */
+.theme-fab{
+  position:fixed;right:14px;bottom:78px;z-index:70;
+  width:42px;height:42px;border-radius:999px;border:1px solid var(--border);
+  background:var(--panel);color:var(--text);box-shadow:0 6px 18px rgba(0,0,0,.12);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;
+}
+
+/* live banner */
+.live-banner{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;margin-bottom:12px;border-radius:12px;
+  border:1px solid var(--border);background:var(--panel);font-size:12px;color:var(--muted);
+}
+.live-banner strong{color:var(--text)}
+.live-banner .refresh-btn{
+  border:1px solid var(--border);background:var(--soft);color:var(--text);
+  border-radius:8px;padding:7px 10px;font-size:11px;font-weight:700;
+}
+.section-label{font-size:11px;font-weight:800;color:var(--muted);margin:8px 0 10px;text-transform:uppercase;letter-spacing:.4px}
+
+/* analysis / other panels readable on new bg */
+#analysis.panel, #accPanel.panel, #viewLive.panel, #viewTentang.panel, #viewJadwal.panel{
+  background:transparent!important;
+}
+#analysis.panel.active, #accPanel.panel.active, #viewTentang.panel.active{
+  background:var(--panel)!important;border:1px solid var(--border)!important;
+  border-radius:16px!important;padding:16px!important;
+}
+#viewLive.panel.active{background:transparent!important;border:0!important;padding:0!important}
+.periods{background:var(--soft);border:1px solid var(--border);border-radius:12px;padding:3px}
+.periods button{color:var(--muted)}
+.periods button.active{background:var(--panel);color:var(--text)}
+.pick-box{background:var(--soft);border:1px solid var(--border)}
+.result{background:var(--soft);border:1px solid var(--border);border-radius:14px}
+.history-panel{background:var(--soft);border:1px solid var(--border)}
+
+@media(min-width:720px){
+  .container{max-width:520px}
+  body{padding-top:18px!important}
+}
+
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7357569151664857"
      crossorigin="anonymous"></script>
@@ -516,18 +707,8 @@ h1{font-size:22px;letter-spacing:1.5px;margin:12px 0 2px}
 </div>
 
 
-<nav class="topnav" aria-label="Menu utama">
-  <div class="topnav-inner">
-    <button type="button" class="nav-item active" data-view="jadwal">Jadwal</button>
-    <button type="button" class="nav-item live-nav" data-view="live">Live <span class="nav-count" id="liveCount">0</span></button>
-    <button type="button" class="nav-item" data-view="prediksi">Prediksi</button>
-    <button type="button" class="nav-item" data-view="akurasi">Akurasi</button>
-    <button type="button" class="nav-item" data-view="tentang">Tentang</button>
-  </div>
-</nav>
-
-<h1>SCORE PREDICT</h1>
-<div class="sub">Football Statistics & Score Prediction</div>
+<h1>Free Football Predictions</h1>
+<div class="sub" id="headerDate">—</div>
 <div class="credit" id="credit"></div>
 
 <div class="ad-slot" aria-label="Slot iklan bagian atas">
@@ -613,12 +794,14 @@ const themeToggle=document.getElementById("themeToggle");
 
 function applyTheme(theme){
  document.body.dataset.theme=theme;
- themeToggle.textContent=theme==="light"?"Mode gelap":"Mode terang";
+ if(themeToggle) themeToggle.textContent=theme==="light"?"Mode gelap":"Mode terang";
+ const fab=document.getElementById("themeFab");
+ if(fab) fab.textContent=theme==="light"?"☾":"☀";
  try{localStorage.setItem("scorePredictTheme",theme);}catch(error){}
 }
 
-let savedTheme="dark";
-try{savedTheme=localStorage.getItem("scorePredictTheme")||"dark";}catch(error){}
+let savedTheme="light";
+try{savedTheme=localStorage.getItem("scorePredictTheme")||"light";}catch(error){}
 applyTheme(savedTheme==="light"?"light":"dark");
 themeToggle.addEventListener("click",()=>{
  applyTheme(document.body.dataset.theme==="dark"?"light":"dark");
@@ -647,6 +830,57 @@ function crestUrl(m,side){
 function crestImg(url){
  if(!url)return "";
  return `<img class="crest" src="${escapeHTML(url)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`;
+}
+
+
+function formDots(team, fixtureDate){
+  const games=getLastFiveMatches(team, fixtureDate);
+  if(!games.length) return '';
+  return `<span class="form-inline">`+games.map(m=>{
+    const sc=scoreFor(m,"FT");
+    const isHome=m.home===team;
+    const own=isHome?sc[0]:sc[1];
+    const opp=isHome?sc[1]:sc[0];
+    const cls=own>opp?"w":own<opp?"l":"d";
+    const mark=own>opp?"✓":own<opp?"✕":"—";
+    return `<span class="form-dot ${cls}">${mark}</span>`;
+  }).join("")+`</span>`;
+}
+function teamRowHTML(m, side){
+  const name=side==="home"?m.home:m.away;
+  const img=crestImg(crestUrl(m,side));
+  return `<div class="team-row">${img}<span class="tname">${escapeHTML(name)}</span>${formDots(name,m.date)}</div>`;
+}
+function tipPanelHTML(m){
+  if(String(m.status||"").toUpperCase()==="FINISHED"){
+    const sc=scoreFor(m,"FT");
+    return `<div class="tip-label">SKOR</div><div class="tip-box" style="background:#64748b">${sc?sc[0]+" - "+sc[1]:"—"}</div>`;
+  }
+  const f=fbPreds[m.id];
+  if(f){
+    let tip="—", odds="";
+    const w=fbWinner(f,m);
+    if(w&&w.label) tip=w.label;
+    else if(f.score) tip=f.score;
+    if(w&&w.p!=null&&w.p!=="") {
+      const p=Number(w.p);
+      if(Number.isFinite(p)&&p>0&&p<=100) odds=(100/p).toFixed(2);
+    }
+    if(f.ou && (!w || tip==="—")){
+      tip=String(f.ou);
+    }
+    return `<div class="tip-label">TIP</div><div class="tip-box">${escapeHTML(tip)}</div>${odds?`<div class="tip-odds">ODDS ${odds}</div>`:``}`;
+  }
+  const a=apiPreds[m.id];
+  if(a){
+    const tip=apiLabel(a,m);
+    let odds="";
+    const fav=apiFav(a);
+    const pct=fav==="H"?a.h:(fav==="A"?a.a:(fav==="D"?a.d:null));
+    if(pct!=null && Number(pct)>0) odds=(100/Number(pct)).toFixed(2);
+    return `<div class="tip-label">TIP</div><div class="tip-box">${escapeHTML(tip)}</div>${odds?`<div class="tip-odds">ODDS ${odds}</div>`:`<div class="tip-odds">${a.h||0}% / ${a.d||0}% / ${a.a||0}%</div>`}`;
+  }
+  return `<div class="tip-label">TIP</div><div class="tip-empty">Belum ada</div>`;
 }
 
 function formChips(team,fixtureDate){
@@ -733,6 +967,8 @@ function renderDayStrip(){
  if(on)strip.scrollLeft=on.offsetLeft-strip.clientWidth/2+on.clientWidth/2;
  const title=document.getElementById("dayTitle");
  if(title)title.textContent=sel.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(sel.getTime()===today.getTime()?" · Hari ini":"");
+ const hd=document.getElementById("headerDate");
+ if(hd) hd.textContent=sel.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 }
 
 function updateLed(updatedAt,failed){
@@ -795,14 +1031,17 @@ function showSchedule(){
   const scoreText=result?`${result[0]} - ${result[1]}`:"VS";
 
   return `<div class="match">
-   <div class="m-head"><div class="league">${leagueLogo(m)}${escapeHTML(leagueLabel(m.competition||"Kompetisi tidak tersedia"))}</div><div><span class="m-time">${time}</span> <span class="badge ${badgeClass(m.status)}">${escapeHTML(statusText(m.status))}</span></div></div>
-   <div class="teams">
-    ${teamHTML(m,"home",true)}
-    <span class="vs">${scoreText}</span>
-    ${teamHTML(m,"away",true)}
+   <div class="match-main">
+    <div class="m-head">
+      <div class="league">${leagueLogo(m)}${escapeHTML(leagueLabel(m.competition||""))}</div>
+      <div class="m-time-wrap"><span class="m-time">${time}</span></div>
+    </div>
+    <div class="teams-col">
+      ${teamRowHTML(m,"home")}
+      ${teamRowHTML(m,"away")}
+    </div>
    </div>
-   ${pickLine(m)}
-   
+   <div class="match-tip">${tipPanelHTML(m)}</div>
    <button data-index="${i}">Lihat analisis</button>
   </div>`;
  }).join("");
@@ -1614,7 +1853,7 @@ let lastDataAt = null;
 
 function switchView(view){
   currentView = view;
-  document.querySelectorAll('.nav-item').forEach(b=>{
+  document.querySelectorAll('.bnav').forEach(b=>{
     b.classList.toggle('active', b.dataset.view === view);
   });
   const map = {
@@ -1654,9 +1893,11 @@ function switchView(view){
   }
 }
 
-document.querySelectorAll('.nav-item').forEach(btn=>{
+document.querySelectorAll('.bnav').forEach(btn=>{
   btn.addEventListener('click', ()=> switchView(btn.dataset.view));
 });
+const themeFab=document.getElementById('themeFab');
+if(themeFab){themeFab.addEventListener('click',()=>applyTheme(document.body.dataset.theme==='dark'?'light':'dark'));}
 
 function isLiveStatus(s){
   const t = String(s||'').toUpperCase();
@@ -1697,39 +1938,21 @@ function matchCardHTML(m, opts){
   opts = opts || {};
   const time = formatKick(m);
   const live = isLiveStatus(m.status);
-  const sc = (m.homeScore!=null && m.awayScore!=null)
-    ? `${m.homeScore} - ${m.awayScore}`
-    : (live ? '0 - 0' : 'VS');
-  const badge = live
-    ? '<span class="badge live">LIVE</span>'
-    : `<span class="badge ${badgeClass(m.status)}">${escapeHTML(statusText(m.status))}</span>`;
-  const mid = live
-    ? `<span class="score-live">${sc}</span>`
-    : `<span class="vs">${sc}</span>`;
-  const pred = opts.showPred ? predSnippet(m) : '';
-  const mins = minutesUntil(m.date);
-  let soon = '';
-  if(!live && mins!=null && mins>=-5 && mins<=180){
-    if(mins>0) soon = `<span class="meta-pill">kick-off ${Math.round(mins)} mnt</span>`;
-    else soon = `<span class="meta-pill warn">baru kick-off</span>`;
-  }
-  const q = hasQualityPred(m);
-  const qPill = q ? '<span class="meta-pill ok">ada prediksi</span>' : '';
-  const cls = live ? 'match is-live' : (mins!=null && mins<=180 ? 'match soon' : 'match');
-  return `<div class="${cls}" data-id="${escapeHTML(String(m.id||''))}">
-    <div class="m-head"><div class="league">${leagueLogo(m)}${escapeHTML(leagueLabel(m.competition||''))}</div>
-    <div><span class="m-time">${time}</span> ${badge}</div></div>
-    <div class="teams">
-      ${teamHTML(m,'home',true)}
-      ${mid}
-      ${teamHTML(m,'away',true)}
+  return `<div class="match ${live?'is-live':''}" data-id="${escapeHTML(String(m.id||''))}">
+    <div class="match-main">
+      <div class="m-head">
+        <div class="league">${leagueLogo(m)}${escapeHTML(leagueLabel(m.competition||''))}</div>
+        <div class="m-time-wrap"><span class="m-time">${time}</span>${live?' · LIVE':''}</div>
+      </div>
+      <div class="teams-col">
+        ${teamRowHTML(m,'home')}
+        ${teamRowHTML(m,'away')}
+      </div>
     </div>
-    <div class="meta-row">${soon}${qPill}</div>
-    ${pred}
+    <div class="match-tip">${tipPanelHTML(m)}</div>
     <button type="button" class="open-analysis">Lihat analisis</button>
   </div>`;
 }
-
 function bindAnalysisButtons(container, list){
   if(!container) return;
   container.querySelectorAll('.open-analysis').forEach((btn, idx)=>{
@@ -1768,7 +1991,7 @@ function renderLive(){
   }).sort((a,b)=>new Date(a.date)-new Date(b.date));
 
   const lc = document.getElementById('liveCount');
-  if(lc) lc.textContent = String(live.length);
+  if(lc){ lc.textContent=String(live.length); lc.style.display=live.length?"":"none"; }
 
   const age = dataAgeText();
   if(info){
@@ -1815,7 +2038,7 @@ async function refreshMatchData(silent){
     }catch(e){}
     const n = (matches||[]).filter(m=>isLiveStatus(m.status)).length;
     const lc = document.getElementById('liveCount');
-    if(lc) lc.textContent = String(n);
+    if(lc){ lc.textContent=String(n); lc.style.display=n?"":"none"; }
     if(currentView === 'live') renderLive();
     if(currentView === 'jadwal' || currentView === 'prediksi'){
       try{ showSchedule(); }catch(e){}
@@ -1855,5 +2078,35 @@ if("serviceWorker" in navigator){
  });
 }
 </script>
+
+<nav class="bottomnav" aria-label="Menu bawah">
+  <div class="bottomnav-inner">
+    <button type="button" class="bnav active" data-view="jadwal" aria-label="Home">
+      <svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5z"/></svg>
+      Home
+    </button>
+    <button type="button" class="bnav" data-view="live" aria-label="Live">
+      <span class="bnav-wrap">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg>
+        <span class="bnav-count" id="liveCount" style="display:none">0</span>
+      </span>
+      Live
+    </button>
+    <button type="button" class="bnav" data-view="prediksi" aria-label="Top Picks">
+      <svg viewBox="0 0 24 24"><path d="m12 3 2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.9 7.2 18l.9-5.4L4.2 8.7l5.4-.8L12 3z"/></svg>
+      Top Picks
+    </button>
+    <button type="button" class="bnav" data-view="akurasi" aria-label="Scores">
+      <svg viewBox="0 0 24 24"><path d="M5 19V9m7 10V5m7 14v-7"/></svg>
+      Akurasi
+    </button>
+    <button type="button" class="bnav" data-view="tentang" aria-label="More">
+      <svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>
+      More
+    </button>
+  </div>
+</nav>
+<button type="button" class="theme-fab" id="themeFab" aria-label="Ganti tema">☾</button>
+
 </body>
 </html>
