@@ -622,8 +622,8 @@ body:not([data-theme="light"]) .form-dot.l{background:rgba(239,68,68,.18);color:
 .match > button:hover, .match .open-analysis:hover{color:var(--blue)!important}
 
 /* bottom navigation */
-.bottomnav{
-  position:fixed;left:0;right:0;bottom:0;z-index:80;
+.bottomnav{pointer-events:auto;
+  position:fixed;left:0;right:0;bottom:0;z-index:999;
   background:rgba(15,15,15,.96);border-top:1px solid rgba(255,255,255,.06);
   padding:8px 10px calc(8px + env(safe-area-inset-bottom));
   display:flex;justify-content:center;
@@ -646,8 +646,8 @@ body[data-theme="light"] .bnav.active{color:#fff}
 .bnav-wrap{position:relative;display:flex;flex-direction:column;align-items:center}
 
 /* theme toggle floating */
-.theme-fab{
-  position:fixed;right:14px;bottom:78px;z-index:70;
+.theme-fab{pointer-events:auto;
+  position:fixed;right:14px;bottom:78px;z-index:998;
   width:42px;height:42px;border-radius:999px;border:1px solid var(--border);
   background:var(--panel);color:var(--text);box-shadow:0 6px 18px rgba(0,0,0,.12);
   display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;
@@ -775,6 +775,35 @@ body[data-theme="light"] .bnav.active{color:#fff}
 
 </div>
 
+<nav class="bottomnav" aria-label="Menu bawah">
+  <div class="bottomnav-inner">
+    <button type="button" class="bnav active" data-view="jadwal" aria-label="Home">
+      <svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5z"/></svg>
+      Home
+    </button>
+    <button type="button" class="bnav" data-view="live" aria-label="Live">
+      <span class="bnav-wrap">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg>
+        <span class="bnav-count" id="liveCount" style="display:none">0</span>
+      </span>
+      Live
+    </button>
+    <button type="button" class="bnav" data-view="prediksi" aria-label="Top Picks">
+      <svg viewBox="0 0 24 24"><path d="m12 3 2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.9 7.2 18l.9-5.4L4.2 8.7l5.4-.8L12 3z"/></svg>
+      Top Picks
+    </button>
+    <button type="button" class="bnav" data-view="akurasi" aria-label="Scores">
+      <svg viewBox="0 0 24 24"><path d="M5 19V9m7 10V5m7 14v-7"/></svg>
+      Akurasi
+    </button>
+    <button type="button" class="bnav" data-view="tentang" aria-label="More">
+      <svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>
+      More
+    </button>
+  </div>
+</nav>
+<button type="button" class="theme-fab" id="themeFab" aria-label="Ganti tema">☾</button>
+
 <script>
 const DATA_URL="./data/matches.json";
 let matches=[];
@@ -803,9 +832,9 @@ function applyTheme(theme){
 let savedTheme="light";
 try{savedTheme=localStorage.getItem("scorePredictTheme")||"light";}catch(error){}
 applyTheme(savedTheme==="light"?"light":"dark");
-themeToggle.addEventListener("click",()=>{
+if(themeToggle){themeToggle.addEventListener("click",()=>{
  applyTheme(document.body.dataset.theme==="dark"?"light":"dark");
-});
+});}
 
 function localDate(date){
  const d=new Date(date);
@@ -1893,11 +1922,25 @@ function switchView(view){
   }
 }
 
-document.querySelectorAll('.bnav').forEach(btn=>{
-  btn.addEventListener('click', ()=> switchView(btn.dataset.view));
+// Event delegation: menu & tema tetap jalan
+document.addEventListener('click', (e)=>{
+  const navBtn = e.target.closest && e.target.closest('.bnav');
+  if(navBtn && navBtn.dataset.view){
+    e.preventDefault();
+    switchView(navBtn.dataset.view);
+    return;
+  }
+  if(e.target.closest && e.target.closest('#themeFab')){
+    e.preventDefault();
+    applyTheme(document.body.dataset.theme==='dark'?'light':'dark');
+    return;
+  }
+  if(e.target.closest && e.target.closest('#themeToggle')){
+    e.preventDefault();
+    applyTheme(document.body.dataset.theme==='dark'?'light':'dark');
+    return;
+  }
 });
-const themeFab=document.getElementById('themeFab');
-if(themeFab){themeFab.addEventListener('click',()=>applyTheme(document.body.dataset.theme==='dark'?'light':'dark'));}
 
 function isLiveStatus(s){
   const t = String(s||'').toUpperCase();
@@ -2079,34 +2122,7 @@ if("serviceWorker" in navigator){
 }
 </script>
 
-<nav class="bottomnav" aria-label="Menu bawah">
-  <div class="bottomnav-inner">
-    <button type="button" class="bnav active" data-view="jadwal" aria-label="Home">
-      <svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5z"/></svg>
-      Home
-    </button>
-    <button type="button" class="bnav" data-view="live" aria-label="Live">
-      <span class="bnav-wrap">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg>
-        <span class="bnav-count" id="liveCount" style="display:none">0</span>
-      </span>
-      Live
-    </button>
-    <button type="button" class="bnav" data-view="prediksi" aria-label="Top Picks">
-      <svg viewBox="0 0 24 24"><path d="m12 3 2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.9 7.2 18l.9-5.4L4.2 8.7l5.4-.8L12 3z"/></svg>
-      Top Picks
-    </button>
-    <button type="button" class="bnav" data-view="akurasi" aria-label="Scores">
-      <svg viewBox="0 0 24 24"><path d="M5 19V9m7 10V5m7 14v-7"/></svg>
-      Akurasi
-    </button>
-    <button type="button" class="bnav" data-view="tentang" aria-label="More">
-      <svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>
-      More
-    </button>
-  </div>
-</nav>
-<button type="button" class="theme-fab" id="themeFab" aria-label="Ganti tema">☾</button>
+
 
 </body>
 </html>
