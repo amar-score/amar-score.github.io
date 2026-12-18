@@ -19,7 +19,7 @@
       "pAh": 49,
       "dc": "1X",
       "pDc": 79,
-      "savedAt": "2026-12-17T21:16:19.251Z"
+      "savedAt": "2026-12-18T11:14:42.267Z"
     },
     "558480": {
       "forebetId": 2496640,
@@ -40,7 +40,7 @@
       "pAh": 44,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-17T21:16:19.220Z"
+      "savedAt": "2026-12-18T11:14:42.249Z"
     },
     "558481": {
       "forebetId": 2496641,
@@ -61,7 +61,7 @@
       "pAh": 40,
       "dc": "1X",
       "pDc": 73,
-      "savedAt": "2026-12-17T21:16:19.254Z"
+      "savedAt": "2026-12-18T11:14:42.269Z"
     },
     "558482": {
       "forebetId": 2496645,
@@ -78,11 +78,74 @@
       "ou": "Over",
       "pOver": 67,
       "pUnder": 33,
-      "ah": "Away -0.75",
+      "ah": "Away +0.75",
       "pAh": 53,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-17T21:16:19.198Z"
+      "savedAt": "2026-12-18T11:14:42.234Z"
+    },
+    "558483": {
+      "forebetId": 2496647,
+      "league": "Serie A",
+      "country": "Italy",
+      "home": "Atalanta",
+      "away": "Napoli",
+      "kickoff": "2026-12-20T19:45:00.000Z",
+      "score": "2 - 2",
+      "p1x2": "X",
+      "pH": 31,
+      "pD": 44,
+      "pA": 26,
+      "ou": "Over",
+      "pOver": 65,
+      "pUnder": 35,
+      "ah": "Away -0.25",
+      "pAh": 70,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-18T11:14:42.289Z"
+    },
+    "558484": {
+      "forebetId": 2496646,
+      "league": "Serie A",
+      "country": "Italy",
+      "home": "Fiorentina",
+      "away": "Bologna",
+      "kickoff": "2026-12-20T11:30:00.000Z",
+      "score": "0 - 2",
+      "p1x2": "2",
+      "pH": 25,
+      "pD": 35,
+      "pA": 39,
+      "ou": "Under",
+      "pOver": 46,
+      "pUnder": 54,
+      "ah": "Away +0.75",
+      "pAh": 39,
+      "dc": "2X",
+      "pDc": 74,
+      "savedAt": "2026-12-18T11:14:42.271Z"
+    },
+    "558485": {
+      "forebetId": 2496644,
+      "league": "Serie A",
+      "country": "Italy",
+      "home": "Genoa",
+      "away": "Udinese",
+      "kickoff": "2026-12-20T17:00:00.000Z",
+      "score": "2 - 1",
+      "p1x2": "1",
+      "pH": 48,
+      "pD": 29,
+      "pA": 23,
+      "ou": "Over",
+      "pOver": 60,
+      "pUnder": 40,
+      "ah": "Home -0.5",
+      "pAh": 48,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-18T11:14:42.288Z"
     },
     "558486": {
       "forebetId": 2496643,
@@ -99,11 +162,53 @@
       "ou": "Over",
       "pOver": 76,
       "pUnder": 24,
-      "ah": "Away -1.5",
+      "ah": "Away +1.5",
       "pAh": 52,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-17T21:16:19.201Z"
+      "savedAt": "2026-12-18T11:14:42.237Z"
+    },
+    "558487": {
+      "forebetId": 2496639,
+      "league": "Serie A",
+      "country": "Italy",
+      "home": "Torino",
+      "away": "Cagliari",
+      "kickoff": "2026-12-20T14:00:00.000Z",
+      "score": "2 - 1",
+      "p1x2": "1",
+      "pH": 40,
+      "pD": 32,
+      "pA": 28,
+      "ou": "Over",
+      "pOver": 56,
+      "pUnder": 44,
+      "ah": "Home 0",
+      "pAh": 40,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-18T11:14:42.278Z"
+    },
+    "558488": {
+      "forebetId": 2521059,
+      "league": "Primavera 1",
+      "country": "Italy",
+      "home": "Como U19",
+      "away": "Monza U19",
+      "kickoff": "2026-12-20T14:00:00.000Z",
+      "score": "2 - 1",
+      "p1x2": "1",
+      "pH": 44,
+      "pD": 27,
+      "pA": 29,
+      "ou": "Over",
+      "pOver": 60,
+      "pUnder": 40,
+      "ah": "Home -0.5",
+      "pAh": 44,
+      "dc": "12",
+      "pDc": 75,
+      "savedAt": "2026-12-18T11:14:42.279Z"
     },
     "558489": {
       "forebetId": 2496630,
@@ -231,6 +336,27 @@
       "pDc": null,
       "savedAt": "2026-12-13T04:28:23.698Z"
     },
+    "558792": {
+      "forebetId": 2492146,
+      "league": "Eredivisie",
+      "country": "Netherlands",
+      "home": "Cambuur",
+      "away": "Groningen",
+      "kickoff": "2026-12-20T13:30:00.000Z",
+      "score": "2 - 2",
+      "p1x2": "X",
+      "pH": 30,
+      "pD": 36,
+      "pA": 34,
+      "ou": "Over",
+      "pOver": 61,
+      "pUnder": 39,
+      "ah": "Home +0.25",
+      "pAh": 66,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-18T11:14:42.275Z"
+    },
     "558793": {
       "forebetId": 2492150,
       "league": "Eredivisie",
@@ -250,7 +376,7 @@
       "pAh": 42,
       "dc": "1X",
       "pDc": 77,
-      "savedAt": "2026-12-17T21:16:19.253Z"
+      "savedAt": "2026-12-18T11:14:42.268Z"
     },
     "558794": {
       "forebetId": 2492145,
@@ -267,11 +393,95 @@
       "ou": "Over",
       "pOver": 64,
       "pUnder": 36,
-      "ah": "Away +0.5",
+      "ah": "Away -0.5",
       "pAh": 66,
       "dc": "1X",
       "pDc": 75,
-      "savedAt": "2026-12-17T21:16:19.199Z"
+      "savedAt": "2026-12-18T11:14:42.234Z"
+    },
+    "558795": {
+      "forebetId": 2492147,
+      "league": "Eredivisie",
+      "country": "Netherlands",
+      "home": "PSV Eindhoven",
+      "away": "PEC Zwolle",
+      "kickoff": "2026-12-20T19:00:00.000Z",
+      "score": "4 - 1",
+      "p1x2": "1",
+      "pH": 58,
+      "pD": 29,
+      "pA": 13,
+      "ou": "Over",
+      "pOver": 75,
+      "pUnder": 25,
+      "ah": "Home -1.75",
+      "pAh": 54,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-18T11:14:42.289Z"
+    },
+    "558796": {
+      "forebetId": 2492149,
+      "league": "Eredivisie",
+      "country": "Netherlands",
+      "home": "Go Ahead Eagles",
+      "away": "Ajax",
+      "kickoff": "2026-12-20T15:45:00.000Z",
+      "score": "1 - 2",
+      "p1x2": "2",
+      "pH": 12,
+      "pD": 35,
+      "pA": 53,
+      "ou": "Over",
+      "pOver": 57,
+      "pUnder": 43,
+      "ah": "Away +0.75",
+      "pAh": 53,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-18T11:14:42.286Z"
+    },
+    "558797": {
+      "forebetId": 2492151,
+      "league": "Eredivisie",
+      "country": "Netherlands",
+      "home": "Feyenoord",
+      "away": "Twente",
+      "kickoff": "2026-12-20T13:30:00.000Z",
+      "score": "2 - 2",
+      "p1x2": "X",
+      "pH": 28,
+      "pD": 39,
+      "pA": 33,
+      "ou": "Over",
+      "pOver": 63,
+      "pUnder": 37,
+      "ah": "Home +0.25",
+      "pAh": 67,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-18T11:14:42.275Z"
+    },
+    "558798": {
+      "forebetId": 2492148,
+      "league": "Eredivisie",
+      "country": "Netherlands",
+      "home": "Nijmegen",
+      "away": "ADO Den Haag",
+      "kickoff": "2026-12-20T11:15:00.000Z",
+      "score": "2 - 1",
+      "p1x2": "1",
+      "pH": 43,
+      "pD": 34,
+      "pA": 23,
+      "ou": "Over",
+      "pOver": 50,
+      "pUnder": 50,
+      "ah": "Home -0.5",
+      "pAh": 43,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-18T11:14:42.271Z"
     },
     "558799": {
       "forebetId": 2492152,
@@ -288,11 +498,11 @@
       "ou": "Over",
       "pOver": 64,
       "pUnder": 36,
-      "ah": "Away -0.75",
+      "ah": "Away +0.75",
       "pAh": 58,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-17T21:16:19.255Z"
+      "savedAt": "2026-12-18T11:14:42.269Z"
     },
     "558800": {
       "forebetId": 2492153,
@@ -309,11 +519,11 @@
       "ou": "Over",
       "pOver": 64,
       "pUnder": 36,
-      "ah": "Away -1",
+      "ah": "Away +1",
       "pAh": 37,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-17T21:16:19.245Z"
+      "savedAt": "2026-12-18T11:14:42.263Z"
     },
     "558801": {
       "forebetId": 2492144,
@@ -624,11 +834,53 @@
       "ou": "Under",
       "pOver": 44,
       "pUnder": 56,
-      "ah": "Away +1",
+      "ah": "Away -1",
       "pAh": 61,
       "dc": "1X",
       "pDc": 85,
-      "savedAt": "2026-12-17T21:16:19.227Z"
+      "savedAt": "2026-12-18T11:14:42.253Z"
+    },
+    "560693": {
+      "forebetId": 2495702,
+      "league": "Premier League",
+      "country": "England",
+      "home": "Brighton",
+      "away": "Ipswich Town",
+      "kickoff": "2026-12-20T14:00:00.000Z",
+      "score": "2 - 0",
+      "p1x2": "1",
+      "pH": 65,
+      "pD": 22,
+      "pA": 13,
+      "ou": "Under",
+      "pOver": 46,
+      "pUnder": 54,
+      "ah": "Home -1.5",
+      "pAh": 51,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-18T11:14:42.277Z"
+    },
+    "560694": {
+      "forebetId": 2495697,
+      "league": "Premier League",
+      "country": "England",
+      "home": "Nottingham Forest",
+      "away": "Everton",
+      "kickoff": "2026-12-20T14:00:00.000Z",
+      "score": "0 - 0",
+      "p1x2": "X",
+      "pH": 31,
+      "pD": 44,
+      "pA": 25,
+      "ou": "Under",
+      "pOver": 49,
+      "pUnder": 51,
+      "ah": "Away -0.5",
+      "pAh": 69,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-18T11:14:42.277Z"
     },
     "560695": {
       "forebetId": 2516477,
@@ -649,7 +901,7 @@
       "pAh": 67,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-17T21:16:19.222Z"
+      "savedAt": "2026-12-18T11:14:42.250Z"
     },
     "560696": {
       "forebetId": 2495698,
@@ -670,7 +922,28 @@
       "pAh": 36,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-17T21:16:19.227Z"
+      "savedAt": "2026-12-18T11:14:42.253Z"
+    },
+    "560697": {
+      "forebetId": 2529994,
+      "league": "Women’s Super League",
+      "country": "England",
+      "home": "Liverpool W",
+      "away": "Crystal Palace W",
+      "kickoff": "2026-12-20T14:00:00.000Z",
+      "score": "2 - 0",
+      "p1x2": "1",
+      "pH": 45,
+      "pD": 42,
+      "pA": 12,
+      "ou": "Under",
+      "pOver": 48,
+      "pUnder": 52,
+      "ah": "Home -1",
+      "pAh": 39,
+      "dc": "1X",
+      "pDc": 87,
+      "savedAt": "2026-12-18T11:14:42.278Z"
     },
     "560698": {
       "forebetId": 2495705,
@@ -691,7 +964,28 @@
       "pAh": 51,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-17T21:16:19.227Z"
+      "savedAt": "2026-12-18T11:14:42.253Z"
+    },
+    "560699": {
+      "forebetId": 2495704,
+      "league": "Premier League",
+      "country": "England",
+      "home": "Arsenal",
+      "away": "Manchester United",
+      "kickoff": "2026-12-20T16:30:00.000Z",
+      "score": "3 - 0",
+      "p1x2": "1",
+      "pH": 68,
+      "pD": 17,
+      "pA": 15,
+      "ou": "Over",
+      "pOver": 65,
+      "pUnder": 35,
+      "ah": "Home -2",
+      "pAh": 31,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-18T11:14:42.287Z"
     },
     "560700": {
       "forebetId": 2495699,
@@ -712,7 +1006,7 @@
       "pAh": 40,
       "dc": "1X",
       "pDc": 77,
-      "savedAt": "2026-12-17T21:16:19.252Z"
+      "savedAt": "2026-12-18T11:14:42.268Z"
     },
     "562007": {
       "forebetId": 2507261,
@@ -750,11 +1044,11 @@
       "ou": "Under",
       "pOver": 32,
       "pUnder": 68,
-      "ah": "Away +1",
+      "ah": "Away -1",
       "pAh": 63,
       "dc": "1X",
       "pDc": 76,
-      "savedAt": "2026-12-17T21:16:19.251Z"
+      "savedAt": "2026-12-18T11:14:42.267Z"
     },
     "562014": {
       "forebetId": 2507269,
@@ -775,7 +1069,7 @@
       "pAh": 36,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-17T21:16:19.208Z"
+      "savedAt": "2026-12-18T11:14:42.241Z"
     },
     "562015": {
       "forebetId": 2507273,
@@ -792,11 +1086,11 @@
       "ou": "Under",
       "pOver": 37,
       "pUnder": 63,
-      "ah": "Away -0.5",
+      "ah": "Away +0.5",
       "pAh": 46,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-17T21:16:19.227Z"
+      "savedAt": "2026-12-18T11:14:42.254Z"
     },
     "562016": {
       "forebetId": 2507268,
@@ -813,11 +1107,11 @@
       "ou": "Under",
       "pOver": 43,
       "pUnder": 57,
-      "ah": "Away +1",
+      "ah": "Away -1",
       "pAh": 61,
       "dc": "1X",
       "pDc": 80,
-      "savedAt": "2026-12-17T21:16:19.208Z"
+      "savedAt": "2026-12-18T11:14:42.241Z"
     },
     "562017": {
       "forebetId": 2507276,
@@ -834,11 +1128,11 @@
       "ou": "Under",
       "pOver": 32,
       "pUnder": 68,
-      "ah": "Away -0.5",
+      "ah": "Away +0.5",
       "pAh": 50,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-17T21:16:19.228Z"
+      "savedAt": "2026-12-18T11:14:42.254Z"
     },
     "562018": {
       "forebetId": 2507275,
@@ -855,11 +1149,11 @@
       "ou": "Under",
       "pOver": 46,
       "pUnder": 54,
-      "ah": "Away +0.5",
+      "ah": "Away -0.5",
       "pAh": 66,
       "dc": "1X",
       "pDc": 74,
-      "savedAt": "2026-12-17T21:16:19.228Z"
+      "savedAt": "2026-12-18T11:14:42.254Z"
     },
     "562019": {
       "forebetId": 2507271,
@@ -876,11 +1170,11 @@
       "ou": "Under",
       "pOver": 42,
       "pUnder": 58,
-      "ah": "Away +0.25",
+      "ah": "Away -0.25",
       "pAh": 67,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-17T21:16:19.227Z"
+      "savedAt": "2026-12-18T11:14:42.253Z"
     },
     "562020": {
       "forebetId": 2481523,
@@ -901,7 +1195,7 @@
       "pAh": 47,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-17T21:16:19.235Z"
+      "savedAt": "2026-12-18T11:14:42.258Z"
     },
     "562021": {
       "forebetId": 2507265,
@@ -918,11 +1212,11 @@
       "ou": "Under",
       "pOver": 45,
       "pUnder": 55,
-      "ah": "Away +0.25",
+      "ah": "Away -0.25",
       "pAh": 72,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-17T21:16:19.202Z"
+      "savedAt": "2026-12-18T11:14:42.237Z"
     },
     "562022": {
       "forebetId": 2507270,
@@ -939,11 +1233,11 @@
       "ou": "Over",
       "pOver": 74,
       "pUnder": 26,
-      "ah": "Away +0.25",
+      "ah": "Away -0.25",
       "pAh": 68,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-17T21:16:19.208Z"
+      "savedAt": "2026-12-18T11:14:42.241Z"
     },
     "562023": {
       "forebetId": 2507267,
@@ -964,7 +1258,7 @@
       "pAh": 56,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-17T21:16:19.208Z"
+      "savedAt": "2026-12-18T11:14:42.241Z"
     },
     "562024": {
       "forebetId": 2507266,
@@ -981,11 +1275,11 @@
       "ou": "Over",
       "pOver": 67,
       "pUnder": 33,
-      "ah": "Away -0.75",
+      "ah": "Away +0.75",
       "pAh": 56,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-17T21:16:19.207Z"
+      "savedAt": "2026-12-18T11:14:42.241Z"
     },
     "564778": {
       "forebetId": 2495321,
@@ -1092,6 +1386,48 @@
       "pDc": null,
       "savedAt": "2026-12-13T04:28:23.702Z"
     },
+    "564789": {
+      "forebetId": 2495330,
+      "league": "La Liga",
+      "country": "Spain",
+      "home": "Getafe",
+      "away": "Levante",
+      "kickoff": "2026-12-20T17:30:00.000Z",
+      "score": "1 - 1",
+      "p1x2": "X",
+      "pH": 30,
+      "pD": 52,
+      "pA": 17,
+      "ou": "Under",
+      "pOver": 44,
+      "pUnder": 56,
+      "ah": "Away -1",
+      "pAh": 69,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-18T11:14:42.288Z"
+    },
+    "564790": {
+      "forebetId": 2495335,
+      "league": "La Liga",
+      "country": "Spain",
+      "home": "Deportivo Alavés",
+      "away": "Elche",
+      "kickoff": "2026-12-20T17:30:00.000Z",
+      "score": "2 - 1",
+      "p1x2": "1",
+      "pH": 47,
+      "pD": 34,
+      "pA": 18,
+      "ou": "Over",
+      "pOver": 51,
+      "pUnder": 49,
+      "ah": "Home -0.5",
+      "pAh": 47,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-18T11:14:42.288Z"
+    },
     "564791": {
       "forebetId": 2495326,
       "league": "La Liga",
@@ -1111,7 +1447,7 @@
       "pAh": 67,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-17T21:16:19.244Z"
+      "savedAt": "2026-12-18T11:14:42.263Z"
     },
     "564792": {
       "forebetId": 2495329,
@@ -1132,7 +1468,7 @@
       "pAh": 40,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-17T21:16:19.252Z"
+      "savedAt": "2026-12-18T11:14:42.268Z"
     },
     "564793": {
       "forebetId": 2495331,
@@ -1153,7 +1489,70 @@
       "pAh": 57,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-17T21:16:19.255Z"
+      "savedAt": "2026-12-18T11:14:42.269Z"
+    },
+    "564794": {
+      "forebetId": 2495333,
+      "league": "La Liga",
+      "country": "Spain",
+      "home": "Celta Vigo",
+      "away": "Atlético Madrid",
+      "kickoff": "2026-12-20T15:15:00.000Z",
+      "score": "0 - 3",
+      "p1x2": "2",
+      "pH": 25,
+      "pD": 24,
+      "pA": 52,
+      "ou": "Over",
+      "pOver": 60,
+      "pUnder": 40,
+      "ah": "Away +1.75",
+      "pAh": 39,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-18T11:14:42.284Z"
+    },
+    "564795": {
+      "forebetId": 2495328,
+      "league": "La Liga",
+      "country": "Spain",
+      "home": "Rayo Vallecano",
+      "away": "Málaga CF",
+      "kickoff": "2026-12-20T13:00:00.000Z",
+      "score": "2 - 1",
+      "p1x2": "1",
+      "pH": 57,
+      "pD": 27,
+      "pA": 16,
+      "ou": "Over",
+      "pOver": 64,
+      "pUnder": 36,
+      "ah": "Home -0.75",
+      "pAh": 57,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-18T11:14:42.273Z"
+    },
+    "564796": {
+      "forebetId": 2495332,
+      "league": "La Liga",
+      "country": "Spain",
+      "home": "Deportivo La Coruña",
+      "away": "Real Madrid",
+      "kickoff": "2026-12-20T20:00:00.000Z",
+      "score": "1 - 3",
+      "p1x2": "2",
+      "pH": 19,
+      "pD": 25,
+      "pA": 57,
+      "ou": "Over",
+      "pOver": 71,
+      "pUnder": 29,
+      "ah": "Away +1.5",
+      "pAh": 43,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-18T11:14:42.289Z"
     },
     "564797": {
       "forebetId": 2495327,
@@ -1174,7 +1573,7 @@
       "pAh": 40,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-17T21:16:19.213Z"
+      "savedAt": "2026-12-18T11:14:42.243Z"
     },
     "565885": {
       "forebetId": 2523657,
@@ -1239,6 +1638,27 @@
       "pDc": null,
       "savedAt": "2026-12-13T04:28:23.720Z"
     },
+    "565893": {
+      "forebetId": 2523666,
+      "league": "Bundesliga",
+      "country": "Germany",
+      "home": "Schalke 04",
+      "away": "Borussia M'gladbach",
+      "kickoff": "2026-12-20T18:30:00.000Z",
+      "score": "1 - 1",
+      "p1x2": "X",
+      "pH": 35,
+      "pD": 42,
+      "pA": 23,
+      "ou": "Under",
+      "pOver": 48,
+      "pUnder": 52,
+      "ah": "Away -1",
+      "pAh": 65,
+      "dc": "1X",
+      "pDc": 77,
+      "savedAt": "2026-12-18T11:14:42.289Z"
+    },
     "565894": {
       "forebetId": 2523673,
       "league": "Bundesliga",
@@ -1258,7 +1678,7 @@
       "pAh": 53,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-17T21:16:19.200Z"
+      "savedAt": "2026-12-18T11:14:42.236Z"
     },
     "565895": {
       "forebetId": 2523665,
@@ -1279,7 +1699,7 @@
       "pAh": 44,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-17T21:16:19.224Z"
+      "savedAt": "2026-12-18T11:14:42.251Z"
     },
     "565896": {
       "forebetId": 2523671,
@@ -1300,7 +1720,28 @@
       "pAh": 40,
       "dc": "1X",
       "pDc": 77,
-      "savedAt": "2026-12-17T21:16:19.225Z"
+      "savedAt": "2026-12-18T11:14:42.252Z"
+    },
+    "565897": {
+      "forebetId": 2523670,
+      "league": "Bundesliga",
+      "country": "Germany",
+      "home": "Freiburg",
+      "away": "Stuttgart",
+      "kickoff": "2026-12-20T14:30:00.000Z",
+      "score": "2 - 1",
+      "p1x2": "1",
+      "pH": 42,
+      "pD": 30,
+      "pA": 28,
+      "ou": "Over",
+      "pOver": 63,
+      "pUnder": 37,
+      "ah": "Home -0.5",
+      "pAh": 42,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-18T11:14:42.279Z"
     },
     "565898": {
       "forebetId": 2523672,
@@ -1317,11 +1758,11 @@
       "ou": "Over",
       "pOver": 54,
       "pUnder": 46,
-      "ah": "Away -0.5",
+      "ah": "Away +0.5",
       "pAh": 44,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-17T21:16:19.252Z"
+      "savedAt": "2026-12-18T11:14:42.268Z"
     },
     "565899": {
       "forebetId": 2523668,
@@ -1338,11 +1779,32 @@
       "ou": "Under",
       "pOver": 48,
       "pUnder": 52,
-      "ah": "Away +0.25",
+      "ah": "Away -0.25",
       "pAh": 67,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-17T21:16:19.224Z"
+      "savedAt": "2026-12-18T11:14:42.251Z"
+    },
+    "565900": {
+      "forebetId": 2523667,
+      "league": "Bundesliga",
+      "country": "Germany",
+      "home": "Union Berlin",
+      "away": "Hoffenheim",
+      "kickoff": "2026-12-20T16:30:00.000Z",
+      "score": "1 - 3",
+      "p1x2": "2",
+      "pH": 33,
+      "pD": 31,
+      "pA": 36,
+      "ou": "Over",
+      "pOver": 65,
+      "pUnder": 35,
+      "ah": "Away +0.75",
+      "pAh": 36,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-18T11:14:42.287Z"
     },
     "565901": {
       "forebetId": 2523669,
@@ -1363,7 +1825,7 @@
       "pAh": 40,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-17T21:16:19.224Z"
+      "savedAt": "2026-12-18T11:14:42.251Z"
     },
     "567377": {
       "forebetId": 2494372,
@@ -1470,6 +1932,27 @@
       "pDc": null,
       "savedAt": "2026-12-13T19:58:29.208Z"
     },
+    "567386": {
+      "forebetId": 2494381,
+      "league": "Liga Portugal",
+      "country": "Portugal",
+      "home": "Estrela Amadora",
+      "away": "Marítimo",
+      "kickoff": "2026-12-20T18:00:00.000Z",
+      "score": "2 - 0",
+      "p1x2": "1",
+      "pH": 48,
+      "pD": 28,
+      "pA": 24,
+      "ou": "Under",
+      "pOver": 45,
+      "pUnder": 55,
+      "ah": "Home -1",
+      "pAh": 32,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-18T11:14:42.288Z"
+    },
     "567388": {
       "forebetId": 2494382,
       "league": "Liga Portugal",
@@ -1489,7 +1972,49 @@
       "pAh": null,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-17T21:16:19.253Z"
+      "savedAt": "2026-12-18T11:14:42.268Z"
+    },
+    "567389": {
+      "forebetId": 2494375,
+      "league": "Liga Portugal",
+      "country": "Portugal",
+      "home": "Santa Clara",
+      "away": "Vitória",
+      "kickoff": "2026-12-20T20:30:00.000Z",
+      "score": "2 - 0",
+      "p1x2": "1",
+      "pH": 43,
+      "pD": 35,
+      "pA": 23,
+      "ou": "Under",
+      "pOver": 43,
+      "pUnder": 57,
+      "ah": "Home -1",
+      "pAh": 29,
+      "dc": "1X",
+      "pDc": 78,
+      "savedAt": "2026-12-18T11:14:42.289Z"
+    },
+    "567390": {
+      "forebetId": 2494377,
+      "league": "Liga Portugal",
+      "country": "Portugal",
+      "home": "Nacional Madeira",
+      "away": "Moreirense FC",
+      "kickoff": "2026-12-20T15:30:00.000Z",
+      "score": "2 - 1",
+      "p1x2": "1",
+      "pH": 35,
+      "pD": 31,
+      "pA": 34,
+      "ou": "Over",
+      "pOver": 58,
+      "pUnder": 42,
+      "ah": "Home 0",
+      "pAh": 35,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-18T11:14:42.284Z"
     },
     "567391": {
       "forebetId": 2494380,
@@ -1510,8 +2035,8 @@
       "pAh": 43,
       "dc": "1X",
       "pDc": 80,
-      "savedAt": "2026-12-17T21:16:19.255Z"
+      "savedAt": "2026-12-18T11:14:42.270Z"
     }
   },
-  "updatedAt": "2026-12-17T21:16:19.255Z"
+  "updatedAt": "2026-12-18T11:14:42.290Z"
 }
