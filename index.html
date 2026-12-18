@@ -384,6 +384,80 @@ h2{font-size:17px;margin-bottom:18px}
 .ad-slot ins{display:block;width:100%;min-height:50px}
 @media(min-width:600px){.ad-slot{min-height:110px;margin:20px 0}}
 
+
+/* ===== TOP NAV MENU (premium) ===== */
+.topnav{
+  position:sticky;top:0;z-index:50;margin:0 0 14px;
+  padding:8px 0 10px;backdrop-filter:blur(14px);
+  background:linear-gradient(180deg,rgba(15,19,24,.96),rgba(15,19,24,.88));
+  border-bottom:1px solid rgba(148,163,184,.10);
+}
+body[data-theme="light"] .topnav{
+  background:linear-gradient(180deg,rgba(243,244,246,.97),rgba(243,244,246,.90));
+  border-bottom-color:rgba(15,23,42,.08);
+}
+.topnav-inner{
+  max-width:640px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;
+  padding:2px 2px 4px;scrollbar-width:none;
+}
+.topnav-inner::-webkit-scrollbar{display:none}
+.nav-item{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;
+  padding:10px 14px;border-radius:999px;border:1px solid transparent;
+  background:transparent;color:var(--muted);font-size:12px;font-weight:700;
+  letter-spacing:.2px;cursor:pointer;transition:all .18s ease;white-space:nowrap;
+}
+.nav-item:hover{color:var(--text);background:rgba(134,169,224,.10)}
+.nav-item.active{
+  color:#0f1318;border-color:transparent;background:var(--blue);
+  box-shadow:0 4px 14px rgba(134,169,224,.28);
+}
+body[data-theme="dark"] .nav-item.active,
+body:not([data-theme="light"]) .nav-item.active{color:#0f1318}
+.nav-item .dot{
+  width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.35;
+}
+.nav-item.active .dot{background:#16a34a;opacity:1;box-shadow:0 0 8px #4ade80}
+.nav-item.live-nav.active .dot{background:#dc2626;box-shadow:0 0 8px #ef4444}
+.nav-count{
+  font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;
+  background:rgba(148,163,184,.15);color:var(--muted);
+}
+.nav-item.active .nav-count{background:rgba(15,19,24,.18);color:inherit}
+
+/* improved day strip polish */
+.daystrip{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.daystrip::-webkit-scrollbar{display:none}
+.day{
+  flex:0 0 auto;width:56px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:10px 0;background:var(--field);border:1px solid var(--border);color:var(--muted);
+  border-radius:12px;font-weight:500;cursor:pointer;transition:border-color .15s,background .15s,color .15s;
+}
+.day b{font-size:17px;color:var(--text)}
+.day span{font-size:10px;text-transform:capitalize}
+.day:hover{border-color:var(--blue)}
+.day.today{border-color:var(--blue)}
+.day.on{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.day.on b{color:var(--bg)}
+
+/* improved league chips */
+#compFilter{margin:4px 0 14px;display:flex;gap:7px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+#compFilter::-webkit-scrollbar{display:none}
+.chip-btn{
+  display:inline-flex;align-items:center;gap:7px;flex-shrink:0;
+  padding:9px 13px;border-radius:999px;font-size:11px;font-weight:700;
+  background:var(--field);border:1px solid var(--border);color:var(--muted);
+  cursor:pointer;transition:all .15s ease;white-space:nowrap;
+}
+.chip-btn:hover{border-color:var(--blue);color:var(--text)}
+.chip-btn.on{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.chip-btn .cnt{font-size:10px;opacity:.75;font-weight:800}
+
+/* section visibility */
+.view-panel{display:none !important}
+.view-panel.active{display:block !important}
+.view-panel.active.hidden{display:none !important}
+
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7357569151664857"
      crossorigin="anonymous"></script>
@@ -403,6 +477,17 @@ h2{font-size:17px;margin-bottom:18px}
  <button type="button" class="theme-toggle" id="themeToggle" aria-label="Ganti mode tampilan">Mode terang</button>
 </div>
 
+
+<nav class="topnav" aria-label="Menu utama">
+  <div class="topnav-inner">
+    <button type="button" class="nav-item active" data-view="jadwal"><span class="dot"></span>Jadwal</button>
+    <button type="button" class="nav-item live-nav" data-view="live"><span class="dot"></span>Live <span class="nav-count" id="liveCount">0</span></button>
+    <button type="button" class="nav-item" data-view="prediksi"><span class="dot"></span>Prediksi</button>
+    <button type="button" class="nav-item" data-view="akurasi"><span class="dot"></span>Akurasi</button>
+    <button type="button" class="nav-item" data-view="tentang"><span class="dot"></span>Tentang</button>
+  </div>
+</nav>
+
 <h1>SCORE PREDICT</h1>
 <div class="sub">Football Statistics & Score Prediction</div>
 <div class="credit" id="credit"></div>
@@ -414,7 +499,7 @@ h2{font-size:17px;margin-bottom:18px}
 </div>
 
 
-<div class="panel">
+<div class="panel view-panel active" id="viewJadwal">
 <h2>Jadwal Pertandingan</h2>
 <div class="daybar">
  <div class="daybar-head"><span id="dayTitle">Pilih tanggal</span><button type="button" id="pickDate" class="ghost">Kalender</button></div>
@@ -426,7 +511,7 @@ h2{font-size:17px;margin-bottom:18px}
 <div id="schedule"></div>
 </div>
 
-<div class="panel hidden" id="analysis">
+<div class="panel hidden view-panel" id="analysis">
 <h2>Analisis Pertandingan</h2>
 <div id="selectedMatch"></div>
 <div id="recentHistory" class="history-panel"></div>
@@ -441,7 +526,23 @@ h2{font-size:17px;margin-bottom:18px}
 <div id="markets"></div>
 </div>
 
-<div class="panel" id="accPanel" style="display:none"></div>
+<div class="panel view-panel" id="viewLive">
+<h2>Pertandingan Live</h2>
+<p class="muted" id="liveInfo">Memuat status live...</p>
+<div id="liveList"></div>
+</div>
+
+<div class="panel view-panel" id="accPanel"></div>
+
+<div class="panel view-panel" id="viewTentang">
+<h2>Tentang Score Predict</h2>
+<p class="muted" style="margin:0 0 12px">Aplikasi prediksi skor sepak bola berbasis statistik. Data pertandingan dan prediksi diperbarui otomatis.</p>
+<div class="stat"><span>Fitur utama</span><b>Jadwal · Live · Prediksi · Akurasi</b></div>
+<div class="stat"><span>Liga unggulan</span><b>PL · La Liga · Serie A · Bundesliga · Ligue 1 · UCL</b></div>
+<div class="stat"><span>Model</span><b>Poisson + data pasar</b></div>
+<p class="muted" style="margin-top:14px">Dibuat oleh amar · Hosted on GitHub Pages</p>
+</div>
+
 
 <div class="ad-slot" aria-label="Slot iklan bagian bawah">
  <span class="ad-slot-label">Iklan</span>
@@ -633,12 +734,14 @@ function showSchedule(){
   return;
  }
 
- const comps=[...new Set(todays.map(m=>m.competition||"Lainnya"))];
+ const counts={};
+ todays.forEach(m=>{const c=m.competition||"Lainnya";counts[c]=(counts[c]||0)+1;});
+ const comps=[...new Set(todays.map(m=>m.competition||"Lainnya"))].sort((a,b)=>leagueRank(a)-leagueRank(b)||(counts[b]-counts[a]));
  const emblem={};
  todays.forEach(m=>{if(m.competitionEmblem)emblem[m.competition||"Lainnya"]=m.competitionEmblem;});
  if(compFilter!=="all"&&!comps.includes(compFilter))compFilter="all";
  document.getElementById("compFilter").innerHTML=comps.length>1
-  ?['all',...comps].map(c=>`<button type="button" class="chip-btn ${c===compFilter?"on":""}" data-c="${escapeHTML(c)}">${emblem[c]?`<img class="league-logo" src="${escapeHTML(emblem[c])}" alt="" onerror="this.remove()">`:""}${c==="all"?"Semua":escapeHTML(c)}</button>`).join("")
+  ?['all',...comps].map(c=>`<button type="button" class="chip-btn ${c===compFilter?"on":""}" data-c="${escapeHTML(c)}">${emblem[c]?`<img class="league-logo" src="${escapeHTML(emblem[c])}" alt="" onerror="this.remove()">`:""}${c==="all"?"Semua":escapeHTML(leagueLabel(c))}${c!=="all"?` <span class="cnt">${counts[c]||0}</span>`:""}</button>`).join("")
   :"";
  document.querySelectorAll("#compFilter .chip-btn").forEach(b=>b.addEventListener("click",()=>{compFilter=b.dataset.c;showSchedule();}));
  const list=compFilter==="all"?todays:todays.filter(m=>(m.competition||"Lainnya")===compFilter);
@@ -650,7 +753,7 @@ function showSchedule(){
   const scoreText=result?`${result[0]} - ${result[1]}`:"VS";
 
   return `<div class="match">
-   <div class="m-head"><div class="league">${leagueLogo(m)}${escapeHTML(m.competition||"Kompetisi tidak tersedia")}</div><div><span class="m-time">${time}</span> <span class="badge ${badgeClass(m.status)}">${escapeHTML(statusText(m.status))}</span></div></div>
+   <div class="m-head"><div class="league">${leagueLogo(m)}${escapeHTML(leagueLabel(m.competition||"Kompetisi tidak tersedia"))}</div><div><span class="m-time">${time}</span> <span class="badge ${badgeClass(m.status)}">${escapeHTML(statusText(m.status))}</span></div></div>
    <div class="teams">
     ${teamHTML(m,"home",true)}
     <span class="vs">${scoreText}</span>
@@ -890,13 +993,15 @@ function renderRecentHistory(){
 function showAnalysis(){
  if(!selected)return;
  analysis.classList.remove("hidden");
+ analysis.classList.add("active");
+ analysis.style.display="";
 
  const time=new Date(selected.date).toLocaleString("id-ID",{
   dateStyle:"medium",timeStyle:"short"
  });
 
  document.getElementById("selectedMatch").innerHTML=`
- <div class="league">${leagueLogo(selected)}${escapeHTML(selected.competition||"Kompetisi tidak tersedia")}</div>
+ <div class="league">${leagueLogo(selected)}${escapeHTML(leagueLabel(selected.competition||"Kompetisi tidak tersedia"))}</div>
  <div class="teams">
  ${teamHTML(selected,"home")}
  <span class="vs">VS</span>
@@ -1422,12 +1527,128 @@ async function loadData(){
   renderDayStrip();
   showSchedule();
   try{renderAccuracy();}catch(error){}
+  try{const n=(matches||[]).filter(m=>isLiveStatus(m.status)).length;const lc=document.getElementById("liveCount");if(lc)lc.textContent=String(n);}catch(e){}
  }catch(error){
   scheduleInfo.textContent="Data pertandingan belum dapat dimuat. Coba lagi nanti.";
   updateLed(null,true);
   schedule.innerHTML="";
  }
 }
+
+
+/* ===== MENU & FILTER QUALITY UPGRADE ===== */
+const LEAGUE_PRIORITY = [
+  "Premier League","Primera Division","Serie A","Bundesliga","Ligue 1",
+  "UEFA Champions League","Championship","Eredivisie","Primeira Liga",
+  "Campeonato Brasileiro Série A","Copa Libertadores","FIFA World Cup"
+];
+const LEAGUE_SHORT = {
+  "Premier League":"Premier League",
+  "Primera Division":"La Liga",
+  "Serie A":"Serie A",
+  "Bundesliga":"Bundesliga",
+  "Ligue 1":"Ligue 1",
+  "UEFA Champions League":"Champions League",
+  "Championship":"Championship",
+  "Eredivisie":"Eredivisie",
+  "Primeira Liga":"Liga Portugal",
+  "Campeonato Brasileiro Série A":"Brasileirão",
+  "Copa Libertadores":"Libertadores",
+  "FIFA World Cup":"World Cup"
+};
+function leagueRank(name){
+  const i = LEAGUE_PRIORITY.indexOf(name);
+  return i === -1 ? 900 : i;
+}
+function leagueLabel(name){
+  return LEAGUE_SHORT[name] || name;
+}
+
+function switchView(view){
+  document.querySelectorAll('.nav-item').forEach(b=>{
+    b.classList.toggle('active', b.dataset.view === view);
+  });
+  const map = {
+    jadwal: ['viewJadwal'],
+    live: ['viewLive'],
+    prediksi: ['viewJadwal','analysis'],
+    akurasi: ['accPanel'],
+    tentang: ['viewTentang']
+  };
+  document.querySelectorAll('.view-panel').forEach(p=>{
+    p.classList.remove('active');
+  });
+  const show = map[view] || ['viewJadwal'];
+  show.forEach(id=>{
+    const el = document.getElementById(id);
+    if(!el) return;
+    if(id === 'analysis'){
+      if(selected){ el.classList.remove('hidden'); el.classList.add('active'); }
+      else { el.classList.add('hidden'); el.classList.remove('active'); }
+    } else {
+      el.classList.add('active');
+      if(id === 'accPanel') el.style.display = '';
+    }
+  });
+  if(view === 'live') renderLive();
+  if(view === 'akurasi'){
+    try{ renderAccuracy(); }catch(e){}
+    const ap = document.getElementById('accPanel');
+    if(ap){ ap.style.display = ''; ap.classList.add('active'); }
+  }
+  if(view === 'jadwal'){
+    const j = document.getElementById('viewJadwal');
+    if(j) j.classList.add('active');
+  }
+}
+
+document.querySelectorAll('.nav-item').forEach(btn=>{
+  btn.addEventListener('click', ()=> switchView(btn.dataset.view));
+});
+
+function isLiveStatus(s){
+  const t = String(s||'').toUpperCase();
+  return t==='IN_PLAY' || t==='PAUSED' || t==='LIVE';
+}
+function renderLive(){
+  const box = document.getElementById('liveList');
+  const info = document.getElementById('liveInfo');
+  if(!box) return;
+  const live = (matches||[]).filter(m=>isLiveStatus(m.status)).sort((a,b)=>new Date(a.date)-new Date(b.date));
+  const lc = document.getElementById('liveCount');
+  if(lc) lc.textContent = String(live.length);
+  if(!live.length){
+    if(info) info.textContent = 'Tidak ada pertandingan yang sedang berlangsung.';
+    box.innerHTML = '<p class="muted">Cek lagi saat jam liga Eropa malam hari, atau buka tab Jadwal.</p>';
+    return;
+  }
+  if(info) info.textContent = live.length + ' pertandingan sedang berlangsung.';
+  box.innerHTML = live.map((m,i)=>{
+    const time = new Date(m.date).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+    const sc = (m.homeScore!=null && m.awayScore!=null) ? (m.homeScore + ' - ' + m.awayScore) : 'LIVE';
+    return `<div class="match">
+      <div class="m-head"><div class="league">${m.competitionEmblem?`<img class="league-logo" src="${escapeHTML(m.competitionEmblem)}" alt="" onerror="this.remove()">`:''}${escapeHTML(leagueLabel(m.competition||''))}</div>
+      <div><span class="m-time">${time}</span> <span class="badge live">LIVE</span></div></div>
+      <div class="teams">
+        <span class="team"><span class="team-head">${m.homeCrest?`<img class="crest" src="${escapeHTML(m.homeCrest)}" alt="" onerror="this.remove()">`:''}<span>${escapeHTML(m.home)}</span></span></span>
+        <span class="vs" style="font-size:16px;font-weight:800;color:var(--blue)">${sc}</span>
+        <span class="team"><span class="team-head"><span>${escapeHTML(m.away)}</span>${m.awayCrest?`<img class="crest" src="${escapeHTML(m.awayCrest)}" alt="" onerror="this.remove()">`:''}</span></span>
+      </div>
+      <button type="button" data-index="${i}" class="live-open">Lihat analisis</button>
+    </div>`;
+  }).join('');
+  box.querySelectorAll('.live-open').forEach((button,idx)=>{
+    button.addEventListener('click',()=>{
+      selected = live[idx];
+      period = 'FT';
+      document.getElementById('ftButton').classList.add('active');
+      document.getElementById('htButton').classList.remove('active');
+      switchView('prediksi');
+      showAnalysis();
+    });
+  });
+}
+
 
 loadData();
 
