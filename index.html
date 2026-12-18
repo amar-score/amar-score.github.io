@@ -385,78 +385,116 @@ h2{font-size:17px;margin-bottom:18px}
 @media(min-width:600px){.ad-slot{min-height:110px;margin:20px 0}}
 
 
-/* ===== TOP NAV MENU (premium) ===== */
+/* ===== NAV & LAYOUT (clean pro) ===== */
 .topnav{
-  position:sticky;top:0;z-index:50;margin:0 0 14px;
-  padding:8px 0 10px;backdrop-filter:blur(14px);
-  background:linear-gradient(180deg,rgba(15,19,24,.96),rgba(15,19,24,.88));
-  border-bottom:1px solid rgba(148,163,184,.10);
+  position:sticky;top:0;z-index:50;margin:0 0 12px;
+  padding:6px 0 8px;
+  background:rgba(15,19,24,.92);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(12px);
 }
 body[data-theme="light"] .topnav{
-  background:linear-gradient(180deg,rgba(243,244,246,.97),rgba(243,244,246,.90));
-  border-bottom-color:rgba(15,23,42,.08);
+  background:rgba(243,244,246,.94);
 }
 .topnav-inner{
-  max-width:640px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;
-  padding:2px 2px 4px;scrollbar-width:none;
+  max-width:640px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;
+  padding:2px 0;scrollbar-width:none;
 }
 .topnav-inner::-webkit-scrollbar{display:none}
 .nav-item{
-  flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;
-  padding:10px 14px;border-radius:999px;border:1px solid transparent;
-  background:transparent;color:var(--muted);font-size:12px;font-weight:700;
-  letter-spacing:.2px;cursor:pointer;transition:all .18s ease;white-space:nowrap;
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+  padding:8px 12px;border-radius:8px;border:1px solid transparent;
+  background:transparent;color:var(--muted);font-size:12px;font-weight:600;
+  cursor:pointer;transition:background .15s,color .15s,border-color .15s;
+  white-space:nowrap;
 }
-.nav-item:hover{color:var(--text);background:rgba(134,169,224,.10)}
+.nav-item:hover{color:var(--text);background:rgba(134,169,224,.08)}
 .nav-item.active{
-  color:#0f1318;border-color:transparent;background:var(--blue);
-  box-shadow:0 4px 14px rgba(134,169,224,.28);
+  color:var(--text);background:var(--field);border-color:var(--border);
 }
-body[data-theme="dark"] .nav-item.active,
-body:not([data-theme="light"]) .nav-item.active{color:#0f1318}
-.nav-item .dot{
-  width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.35;
-}
-.nav-item.active .dot{background:#16a34a;opacity:1;box-shadow:0 0 8px #4ade80}
-.nav-item.live-nav.active .dot{background:#dc2626;box-shadow:0 0 8px #ef4444}
+.nav-item .dot{display:none}
 .nav-count{
-  font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;
-  background:rgba(148,163,184,.15);color:var(--muted);
+  font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;
+  background:var(--border);color:var(--muted);min-width:1.4em;text-align:center;
 }
-.nav-item.active .nav-count{background:rgba(15,19,24,.18);color:inherit}
+.nav-item.active .nav-count{background:var(--blue);color:var(--bg)}
+.nav-item.live-nav .nav-count:not(:empty){ }
+.live-pulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ef4444;margin-right:2px;box-shadow:0 0 0 0 rgba(239,68,68,.5);animation:lp 1.6s infinite}
+@keyframes lp{0%{box-shadow:0 0 0 0 rgba(239,68,68,.45)}70%{box-shadow:0 0 0 8px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
 
-/* improved day strip polish */
-.daystrip{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+/* day strip */
+.daystrip{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
 .daystrip::-webkit-scrollbar{display:none}
 .day{
-  flex:0 0 auto;width:56px;display:flex;flex-direction:column;align-items:center;gap:2px;
-  padding:10px 0;background:var(--field);border:1px solid var(--border);color:var(--muted);
-  border-radius:12px;font-weight:500;cursor:pointer;transition:border-color .15s,background .15s,color .15s;
+  flex:0 0 auto;width:52px;display:flex;flex-direction:column;align-items:center;gap:1px;
+  padding:8px 0;background:transparent;border:1px solid var(--border);color:var(--muted);
+  border-radius:10px;font-weight:500;cursor:pointer;
 }
-.day b{font-size:17px;color:var(--text)}
+.day b{font-size:16px;color:var(--text);font-variant-numeric:tabular-nums}
 .day span{font-size:10px;text-transform:capitalize}
-.day:hover{border-color:var(--blue)}
-.day.today{border-color:var(--blue)}
+.day.today{border-color:rgba(134,169,224,.55)}
 .day.on{background:var(--blue);border-color:var(--blue);color:var(--bg)}
 .day.on b{color:var(--bg)}
 
-/* improved league chips */
-#compFilter{margin:4px 0 14px;display:flex;gap:7px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+/* league chips */
+#compFilter{margin:2px 0 12px;display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 #compFilter::-webkit-scrollbar{display:none}
 .chip-btn{
-  display:inline-flex;align-items:center;gap:7px;flex-shrink:0;
-  padding:9px 13px;border-radius:999px;font-size:11px;font-weight:700;
-  background:var(--field);border:1px solid var(--border);color:var(--muted);
-  cursor:pointer;transition:all .15s ease;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:6px;flex-shrink:0;
+  padding:7px 11px;border-radius:8px;font-size:11px;font-weight:600;
+  background:transparent;border:1px solid var(--border);color:var(--muted);
+  cursor:pointer;white-space:nowrap;
 }
 .chip-btn:hover{border-color:var(--blue);color:var(--text)}
 .chip-btn.on{background:var(--blue);border-color:var(--blue);color:var(--bg)}
-.chip-btn .cnt{font-size:10px;opacity:.75;font-weight:800}
+.chip-btn .cnt{font-size:10px;opacity:.8;font-weight:700}
 
-/* section visibility */
+/* views */
 .view-panel{display:none !important}
 .view-panel.active{display:block !important}
 .view-panel.active.hidden{display:none !important}
+
+/* live / status helpers */
+.live-banner{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:10px 12px;margin-bottom:12px;border-radius:10px;
+  border:1px solid var(--border);background:var(--field);font-size:12px;color:var(--muted);
+}
+.live-banner strong{color:var(--text);font-weight:700}
+.live-banner .refresh-btn{
+  flex-shrink:0;padding:6px 10px;font-size:11px;font-weight:600;
+  background:transparent;border:1px solid var(--border);color:var(--text);border-radius:7px;
+}
+.section-label{
+  font-size:11px;font-weight:700;color:var(--muted);margin:14px 0 8px;
+  letter-spacing:.3px;text-transform:uppercase;
+}
+.match.soon{border-left:2px solid var(--blue)}
+.match.is-live{border-left:2px solid #ef4444}
+.score-live{font-size:18px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;letter-spacing:.5px}
+.meta-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.meta-pill{
+  font-size:10px;font-weight:600;padding:3px 8px;border-radius:6px;
+  border:1px solid var(--border);color:var(--muted);background:transparent;
+}
+.meta-pill.ok{border-color:rgba(34,197,94,.35);color:#4ade80}
+.meta-pill.warn{border-color:rgba(234,179,8,.35);color:#eab308}
+
+/* denser match card */
+.match{padding:14px 14px 12px}
+.m-head{margin-bottom:12px}
+.team-head span{font-size:13px;font-weight:600}
+.crest{width:36px;height:36px}
+.match .pick{margin-top:12px;font-size:12px}
+.match button{margin-top:12px;padding:10px;font-size:11px}
+
+/* header compact */
+h1{font-size:22px;letter-spacing:1.5px;margin:12px 0 2px}
+.sub{margin-bottom:2px}
+.credit{margin-bottom:16px}
+.dashboard{margin-bottom:8px}
+.ad-slot{min-height:72px;margin:12px 0}
+
 
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7357569151664857"
@@ -480,11 +518,11 @@ body:not([data-theme="light"]) .nav-item.active{color:#0f1318}
 
 <nav class="topnav" aria-label="Menu utama">
   <div class="topnav-inner">
-    <button type="button" class="nav-item active" data-view="jadwal"><span class="dot"></span>Jadwal</button>
-    <button type="button" class="nav-item live-nav" data-view="live"><span class="dot"></span>Live <span class="nav-count" id="liveCount">0</span></button>
-    <button type="button" class="nav-item" data-view="prediksi"><span class="dot"></span>Prediksi</button>
-    <button type="button" class="nav-item" data-view="akurasi"><span class="dot"></span>Akurasi</button>
-    <button type="button" class="nav-item" data-view="tentang"><span class="dot"></span>Tentang</button>
+    <button type="button" class="nav-item active" data-view="jadwal">Jadwal</button>
+    <button type="button" class="nav-item live-nav" data-view="live">Live <span class="nav-count" id="liveCount">0</span></button>
+    <button type="button" class="nav-item" data-view="prediksi">Prediksi</button>
+    <button type="button" class="nav-item" data-view="akurasi">Akurasi</button>
+    <button type="button" class="nav-item" data-view="tentang">Tentang</button>
   </div>
 </nav>
 
@@ -527,20 +565,24 @@ body:not([data-theme="light"]) .nav-item.active{color:#0f1318}
 </div>
 
 <div class="panel view-panel" id="viewLive">
-<h2>Pertandingan Live</h2>
-<p class="muted" id="liveInfo">Memuat status live...</p>
+<h2>Live &amp; Segera</h2>
+<div class="live-banner" id="liveBanner">
+  <span id="liveInfo">Memuat status...</span>
+  <button type="button" class="refresh-btn" id="liveRefresh">Perbarui</button>
+</div>
 <div id="liveList"></div>
 </div>
 
 <div class="panel view-panel" id="accPanel"></div>
 
 <div class="panel view-panel" id="viewTentang">
-<h2>Tentang Score Predict</h2>
-<p class="muted" style="margin:0 0 12px">Aplikasi prediksi skor sepak bola berbasis statistik. Data pertandingan dan prediksi diperbarui otomatis.</p>
-<div class="stat"><span>Fitur utama</span><b>Jadwal · Live · Prediksi · Akurasi</b></div>
-<div class="stat"><span>Liga unggulan</span><b>PL · La Liga · Serie A · Bundesliga · Ligue 1 · UCL</b></div>
-<div class="stat"><span>Model</span><b>Poisson + data pasar</b></div>
-<p class="muted" style="margin-top:14px">Dibuat oleh amar · Hosted on GitHub Pages</p>
+<h2>Tentang</h2>
+<p class="muted" style="margin:0 0 14px">Score Predict menampilkan jadwal, statistik singkat, dan prediksi skor dari sumber data yang tersedia. Prediksi ditampilkan apa adanya; bukan jaminan hasil.</p>
+<div class="stat"><span>Jadwal</span><b>Liga Eropa &amp; internasional</b></div>
+<div class="stat"><span>Prediksi</span><b>Hanya jika data prediksi tersedia</b></div>
+<div class="stat"><span>Akurasi</span><b>Dihitung dari laga yang sudah selesai</b></div>
+<div class="stat"><span>Pembaruan data</span><b>Otomatis lewat server</b></div>
+<p class="muted" style="margin-top:14px">© <span id="aboutYear"></span> · amar</p>
 </div>
 
 
@@ -1092,7 +1134,7 @@ function pickLine(m){
   return `<div class="pick">Prediksi: <b>${escapeHTML(f.score||"-")}</b>${w?" · "+escapeHTML(w.label):""}</div>`;
  }
  const a=apiPreds[m.id];
- if(!a)return '<div class="pick pick-none">Belum ada prediksi</div>';
+ if(!a)return '<div class="pick pick-none">Prediksi belum tersedia untuk laga ini</div>';
  return `<div class="pick">Prediksi: <b>${escapeHTML(apiLabel(a,m))}</b> · ${a.h}% / ${a.d}% / ${a.a}%</div>`;
 }
 function pct1(v){return (v*100).toFixed(1)+"%";}
@@ -1332,7 +1374,7 @@ function cmpRows(c){
 
 function apiPanel(m){
  const a=apiPreds[m.id];
- if(!a)return '<div class="notice">Belum ada prediksi untuk laga ini.<br><br>Prediksi hanya tersedia untuk laga yang belum main dari liga besar, dan muncul setelah data diperbarui.</div>';
+ if(!a)return '<div class="notice">Prediksi belum tersedia untuk laga ini.<br><br>Hanya laga dengan data prediksi dari sumber yang terhubung yang ditampilkan. Coba lagi setelah data diperbarui.</div>';
  const fav=apiFav(a);
  const main=apiLabel(a,m);
  const sub=fav?(a.advice?idAdvice(a.advice):""):"Dua peluang tertinggi hampir sama";
@@ -1513,6 +1555,7 @@ async function loadData(){
   if(!response.ok)throw new Error("Data tidak dapat diakses");
   const data=await response.json();
   matches=Array.isArray(data)?data:(data.matches||[]);
+  if(data.updatedAt)lastDataAt=new Date(data.updatedAt).getTime();
   updateLed(data.updatedAt,false);
   try{
    const pr=await fetch("./data/predictions.json?t="+Date.now());
@@ -1536,7 +1579,8 @@ async function loadData(){
 }
 
 
-/* ===== MENU & FILTER QUALITY UPGRADE ===== */
+
+/* ===== MENU, LIVE, FILTER ===== */
 const LEAGUE_PRIORITY = [
   "Premier League","Primera Division","Serie A","Bundesliga","Ligue 1",
   "UEFA Champions League","Championship","Eredivisie","Primeira Liga",
@@ -1564,7 +1608,12 @@ function leagueLabel(name){
   return LEAGUE_SHORT[name] || name;
 }
 
+let currentView = "jadwal";
+let liveTimer = null;
+let lastDataAt = null;
+
 function switchView(view){
+  currentView = view;
   document.querySelectorAll('.nav-item').forEach(b=>{
     b.classList.toggle('active', b.dataset.view === view);
   });
@@ -1575,9 +1624,7 @@ function switchView(view){
     akurasi: ['accPanel'],
     tentang: ['viewTentang']
   };
-  document.querySelectorAll('.view-panel').forEach(p=>{
-    p.classList.remove('active');
-  });
+  document.querySelectorAll('.view-panel').forEach(p=>p.classList.remove('active'));
   const show = map[view] || ['viewJadwal'];
   show.forEach(id=>{
     const el = document.getElementById(id);
@@ -1590,15 +1637,20 @@ function switchView(view){
       if(id === 'accPanel') el.style.display = '';
     }
   });
-  if(view === 'live') renderLive();
+  if(view === 'live'){
+    renderLive();
+    startLivePolling();
+  } else {
+    stopLivePolling();
+  }
   if(view === 'akurasi'){
     try{ renderAccuracy(); }catch(e){}
     const ap = document.getElementById('accPanel');
     if(ap){ ap.style.display = ''; ap.classList.add('active'); }
   }
-  if(view === 'jadwal'){
-    const j = document.getElementById('viewJadwal');
-    if(j) j.classList.add('active');
+  if(view === 'tentang'){
+    const y = document.getElementById('aboutYear');
+    if(y) y.textContent = String(new Date().getFullYear());
   }
 }
 
@@ -1610,45 +1662,190 @@ function isLiveStatus(s){
   const t = String(s||'').toUpperCase();
   return t==='IN_PLAY' || t==='PAUSED' || t==='LIVE';
 }
-function renderLive(){
-  const box = document.getElementById('liveList');
-  const info = document.getElementById('liveInfo');
-  if(!box) return;
-  const live = (matches||[]).filter(m=>isLiveStatus(m.status)).sort((a,b)=>new Date(a.date)-new Date(b.date));
-  const lc = document.getElementById('liveCount');
-  if(lc) lc.textContent = String(live.length);
-  if(!live.length){
-    if(info) info.textContent = 'Tidak ada pertandingan yang sedang berlangsung.';
-    box.innerHTML = '<p class="muted">Cek lagi saat jam liga Eropa malam hari, atau buka tab Jadwal.</p>';
-    return;
+function isUpcomingStatus(s){
+  const t = String(s||'').toUpperCase();
+  return t==='TIMED' || t==='SCHEDULED' || t==='NS';
+}
+function minutesUntil(dateStr){
+  const t = new Date(dateStr).getTime();
+  if(!Number.isFinite(t)) return null;
+  return (t - Date.now()) / 60000;
+}
+function formatKick(m){
+  return new Date(m.date).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+}
+function hasQualityPred(m){
+  // Only treat as quality if forebet or api prediction exists for this match id
+  if(fbPreds && fbPreds[m.id]) return 'forebet';
+  if(apiPreds && apiPreds[m.id]) return 'api';
+  return null;
+}
+function predSnippet(m){
+  const f = fbPreds[m.id];
+  if(f && f.score){
+    const w = typeof fbWinner==='function' ? fbWinner(f,m) : null;
+    return `<div class="pick">Prediksi: <b>${escapeHTML(f.score)}</b>${w?" · "+escapeHTML(w.label):""}</div>`;
   }
-  if(info) info.textContent = live.length + ' pertandingan sedang berlangsung.';
-  box.innerHTML = live.map((m,i)=>{
-    const time = new Date(m.date).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
-    const sc = (m.homeScore!=null && m.awayScore!=null) ? (m.homeScore + ' - ' + m.awayScore) : 'LIVE';
-    return `<div class="match">
-      <div class="m-head"><div class="league">${m.competitionEmblem?`<img class="league-logo" src="${escapeHTML(m.competitionEmblem)}" alt="" onerror="this.remove()">`:''}${escapeHTML(leagueLabel(m.competition||''))}</div>
-      <div><span class="m-time">${time}</span> <span class="badge live">LIVE</span></div></div>
-      <div class="teams">
-        <span class="team"><span class="team-head">${m.homeCrest?`<img class="crest" src="${escapeHTML(m.homeCrest)}" alt="" onerror="this.remove()">`:''}<span>${escapeHTML(m.home)}</span></span></span>
-        <span class="vs" style="font-size:16px;font-weight:800;color:var(--blue)">${sc}</span>
-        <span class="team"><span class="team-head"><span>${escapeHTML(m.away)}</span>${m.awayCrest?`<img class="crest" src="${escapeHTML(m.awayCrest)}" alt="" onerror="this.remove()">`:''}</span></span>
-      </div>
-      <button type="button" data-index="${i}" class="live-open">Lihat analisis</button>
-    </div>`;
-  }).join('');
-  box.querySelectorAll('.live-open').forEach((button,idx)=>{
-    button.addEventListener('click',()=>{
-      selected = live[idx];
+  const a = apiPreds[m.id];
+  if(a && (a.h!=null||a.advice)){
+    return `<div class="pick">Prediksi: <b>${escapeHTML(apiLabel(a,m))}</b>${a.h!=null?` · ${a.h}/${a.d}/${a.a}%`:''}</div>`;
+  }
+  return '<div class="pick pick-none">Prediksi belum tersedia</div>';
+}
+
+function matchCardHTML(m, opts){
+  opts = opts || {};
+  const time = formatKick(m);
+  const live = isLiveStatus(m.status);
+  const sc = (m.homeScore!=null && m.awayScore!=null)
+    ? `${m.homeScore} - ${m.awayScore}`
+    : (live ? '0 - 0' : 'VS');
+  const badge = live
+    ? '<span class="badge live">LIVE</span>'
+    : `<span class="badge ${badgeClass(m.status)}">${escapeHTML(statusText(m.status))}</span>`;
+  const mid = live
+    ? `<span class="score-live">${sc}</span>`
+    : `<span class="vs">${sc}</span>`;
+  const pred = opts.showPred ? predSnippet(m) : '';
+  const mins = minutesUntil(m.date);
+  let soon = '';
+  if(!live && mins!=null && mins>=-5 && mins<=180){
+    if(mins>0) soon = `<span class="meta-pill">kick-off ${Math.round(mins)} mnt</span>`;
+    else soon = `<span class="meta-pill warn">baru kick-off</span>`;
+  }
+  const q = hasQualityPred(m);
+  const qPill = q ? '<span class="meta-pill ok">ada prediksi</span>' : '';
+  const cls = live ? 'match is-live' : (mins!=null && mins<=180 ? 'match soon' : 'match');
+  return `<div class="${cls}" data-id="${escapeHTML(String(m.id||''))}">
+    <div class="m-head"><div class="league">${leagueLogo(m)}${escapeHTML(leagueLabel(m.competition||''))}</div>
+    <div><span class="m-time">${time}</span> ${badge}</div></div>
+    <div class="teams">
+      ${teamHTML(m,'home',true)}
+      ${mid}
+      ${teamHTML(m,'away',true)}
+    </div>
+    <div class="meta-row">${soon}${qPill}</div>
+    ${pred}
+    <button type="button" class="open-analysis">Lihat analisis</button>
+  </div>`;
+}
+
+function bindAnalysisButtons(container, list){
+  if(!container) return;
+  container.querySelectorAll('.open-analysis').forEach((btn, idx)=>{
+    btn.addEventListener('click', ()=>{
+      selected = list[idx];
       period = 'FT';
-      document.getElementById('ftButton').classList.add('active');
-      document.getElementById('htButton').classList.remove('active');
+      const ft=document.getElementById('ftButton'), ht=document.getElementById('htButton');
+      if(ft) ft.classList.add('active');
+      if(ht) ht.classList.remove('active');
       switchView('prediksi');
       showAnalysis();
     });
   });
 }
 
+function dataAgeText(){
+  if(!lastDataAt) return 'Waktu data tidak diketahui';
+  const h = (Date.now() - lastDataAt) / 3600000;
+  if(h < 1) return 'Data < 1 jam lalu';
+  if(h < 24) return 'Data '+Math.floor(h)+' jam lalu';
+  return 'Data '+Math.floor(h/24)+' hari lalu';
+}
+
+function renderLive(){
+  const box = document.getElementById('liveList');
+  const info = document.getElementById('liveInfo');
+  if(!box) return;
+
+  const live = (matches||[]).filter(m=>isLiveStatus(m.status))
+    .sort((a,b)=>new Date(a.date)-new Date(b.date));
+  // upcoming in next 3 hours
+  const soon = (matches||[]).filter(m=>{
+    if(!isUpcomingStatus(m.status)) return false;
+    const mins = minutesUntil(m.date);
+    return mins!=null && mins>=-10 && mins<=180;
+  }).sort((a,b)=>new Date(a.date)-new Date(b.date));
+
+  const lc = document.getElementById('liveCount');
+  if(lc) lc.textContent = String(live.length);
+
+  const age = dataAgeText();
+  if(info){
+    if(live.length){
+      info.innerHTML = `<strong>${live.length} live</strong> · ${soon.length} segera · ${escapeHTML(age)}`;
+    } else {
+      info.innerHTML = `<strong>Tidak ada live</strong> · ${soon.length} segera kick-off · ${escapeHTML(age)}`;
+    }
+  }
+
+  let html = '';
+  if(live.length){
+    html += '<div class="section-label">Berlangsung</div>';
+    html += live.map(m=>matchCardHTML(m,{showPred:true})).join('');
+  }
+  if(soon.length){
+    html += '<div class="section-label">Segera kick-off (≤ 3 jam)</div>';
+    html += soon.map(m=>matchCardHTML(m,{showPred:true})).join('');
+  }
+  if(!live.length && !soon.length){
+    html = '<p class="muted">Tidak ada pertandingan live atau yang kick-off dalam 3 jam ke depan.<br><br>Data live mengikuti jadwal pembaruan server. Tekan <b>Perbarui</b> untuk mengambil data terbaru, atau buka tab Jadwal.</p>';
+  }
+  box.innerHTML = html;
+  const bound = [...live, ...soon];
+  bindAnalysisButtons(box, bound);
+}
+
+async function refreshMatchData(silent){
+  try{
+    const response = await fetch(DATA_URL+"?t="+Date.now());
+    if(!response.ok) throw new Error('fail');
+    const data = await response.json();
+    matches = Array.isArray(data) ? data : (data.matches||[]);
+    if(data.updatedAt) lastDataAt = new Date(data.updatedAt).getTime();
+    updateLed(data.updatedAt, false);
+    // refresh predictions lightly
+    try{
+      const fr = await fetch("./data/forebet.json?t="+Date.now());
+      if(fr.ok){ const fj = await fr.json(); fbPreds = fj.predictions||{}; }
+    }catch(e){}
+    try{
+      const pr = await fetch("./data/predictions.json?t="+Date.now());
+      if(pr.ok){ const pj = await pr.json(); apiPreds = pj.predictions||{}; }
+    }catch(e){}
+    const n = (matches||[]).filter(m=>isLiveStatus(m.status)).length;
+    const lc = document.getElementById('liveCount');
+    if(lc) lc.textContent = String(n);
+    if(currentView === 'live') renderLive();
+    if(currentView === 'jadwal' || currentView === 'prediksi'){
+      try{ showSchedule(); }catch(e){}
+    }
+  }catch(e){
+    if(!silent){
+      const info = document.getElementById('liveInfo');
+      if(info) info.textContent = 'Gagal memperbarui data. Coba lagi.';
+    }
+  }
+}
+
+function startLivePolling(){
+  stopLivePolling();
+  liveTimer = setInterval(()=> refreshMatchData(true), 90000);
+}
+function stopLivePolling(){
+  if(liveTimer){ clearInterval(liveTimer); liveTimer = null; }
+}
+
+document.addEventListener('click', (e)=>{
+  if(e.target && e.target.id === 'liveRefresh'){
+    e.target.disabled = true;
+    e.target.textContent = 'Memuat...';
+    refreshMatchData(false).finally(()=>{
+      e.target.disabled = false;
+      e.target.textContent = 'Perbarui';
+    });
+  }
+});
 
 loadData();
 
