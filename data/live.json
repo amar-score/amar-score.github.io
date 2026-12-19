@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-18T20:48:13.907Z",
+ "updatedAt": "2026-12-19T00:01:44.627Z",
  "matches": {
   "558482": {
    "state": "finished",
@@ -12,18 +12,18 @@
    "ts": "2026-12-18T17:30:00.000Z"
   },
   "558486": {
-   "state": "ht",
-   "short": "HT",
-   "minute": 45,
-   "home": 0,
-   "away": 3,
+   "state": "finished",
+   "short": "FT",
+   "minute": 90,
+   "home": 1,
+   "away": 5,
    "htHome": 0,
    "htAway": 3,
    "ts": "2026-12-18T19:45:00.000Z"
   },
   "558794": {
-   "state": "live",
-   "short": "2H",
+   "state": "finished",
+   "short": "FT",
    "minute": 90,
    "home": 2,
    "away": 0,
@@ -32,20 +32,20 @@
    "ts": "2026-12-18T19:00:00.000Z"
   },
   "562021": {
-   "state": "live",
-   "short": "1H",
-   "minute": 45,
-   "home": 1,
+   "state": "finished",
+   "short": "FT",
+   "minute": 90,
+   "home": 2,
    "away": 0,
    "htHome": 1,
    "htAway": 0,
    "ts": "2026-12-18T20:00:00.000Z"
   },
   "565894": {
-   "state": "live",
-   "short": "2H",
-   "minute": 58,
-   "home": 1,
+   "state": "finished",
+   "short": "FT",
+   "minute": 90,
+   "home": 2,
    "away": 0,
    "htHome": 1,
    "htAway": 0,
