@@ -687,6 +687,67 @@ body[data-theme="light"] .bnav.active{color:#fff}
   body{padding-top:18px!important}
 }
 
+
+/* ===== TodaysPredict-like polish ===== */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap');
+body{
+  font-family:"DM Sans",Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;
+  letter-spacing:-0.01em;
+}
+h1,h2,.tip-box,.tname,.bnav{font-family:inherit}
+h1{font-weight:700!important;letter-spacing:-0.02em!important}
+.panel h2{font-weight:700;letter-spacing:-0.02em}
+
+/* Top picks header */
+.tp-head{margin:0 0 12px}
+.tp-head h2{margin:0 0 4px}
+.tp-sub{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.45}
+.tp-empty{padding:28px 16px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6;background:var(--panel);border:1px solid var(--border);border-radius:16px}
+
+/* More sheet */
+.more-backdrop{
+  position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.45);
+  opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.more-backdrop.open{opacity:1;pointer-events:auto}
+.more-sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:1001;
+  background:var(--panel);border-radius:18px 18px 0 0;
+  border:1px solid var(--border);border-bottom:0;
+  padding:10px 14px calc(18px + env(safe-area-inset-bottom));
+  transform:translateY(110%);transition:transform .22s ease;
+  max-width:480px;margin:0 auto;box-shadow:0 -8px 30px rgba(0,0,0,.2);
+}
+.more-sheet.open{transform:translateY(0)}
+.more-handle{width:40px;height:4px;border-radius:999px;background:var(--border);margin:4px auto 14px}
+.more-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.more-item{
+  display:flex;flex-direction:column;align-items:flex-start;gap:8px;
+  padding:14px;border-radius:14px;border:1px solid var(--border);
+  background:var(--soft);color:var(--text);font-size:13px;font-weight:700;
+  text-align:left;cursor:pointer;
+}
+.more-item span{font-size:18px;line-height:1}
+.more-item.wide{grid-column:1 / -1;flex-direction:row;align-items:center;justify-content:space-between}
+.more-close{margin-top:12px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:transparent;color:var(--text);font-weight:700;font-size:13px}
+
+/* bottom nav closer to reference */
+.bottomnav{
+  background:#0a0a0a!important;border-top:1px solid rgba(255,255,255,.06)!important;
+}
+body[data-theme="light"] .bottomnav{background:#111!important}
+.bnav{color:#9ca3af!important;font-size:10px!important;font-weight:700!important;gap:4px!important}
+.bnav.active{background:#e11d48!important;color:#fff!important;border-radius:14px!important}
+.bnav svg{width:22px;height:22px}
+
+/* tip box polish */
+.tip-box{font-size:11px!important;font-weight:800!important;line-height:1.3!important;padding:9px 8px!important;border-radius:10px!important}
+.tip-label{font-size:9px!important;letter-spacing:1.2px!important}
+.tip-odds{font-size:11px!important;font-weight:700!important}
+
+/* hide legacy analysis entry from top-picks list clutter */
+#viewTopPicks .match > button{display:none}
+
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7357569151664857"
      crossorigin="anonymous"></script>
@@ -754,6 +815,14 @@ body[data-theme="light"] .bnav.active{color:#fff}
 <div id="liveList"></div>
 </div>
 
+<div class="panel view-panel" id="viewTopPicks">
+<div class="tp-head">
+  <h2>Top Picks</h2>
+  <p class="tp-sub">Prediksi terkuat hari ini &amp; besok, diurutkan dari peluang tertinggi (sumber API).</p>
+</div>
+<div id="topPicksList"></div>
+</div>
+
 <div class="panel view-panel" id="accPanel"></div>
 
 <div class="panel view-panel" id="viewTentang">
@@ -775,6 +844,21 @@ body[data-theme="light"] .bnav.active{color:#fff}
 
 </div>
 
+
+<div class="more-backdrop" id="moreBackdrop" hidden></div>
+<div class="more-sheet" id="moreSheet" aria-hidden="true">
+  <div class="more-handle"></div>
+  <div class="more-grid">
+    <button type="button" class="more-item" data-more="akurasi"><span>📊</span>Akurasi</button>
+    <button type="button" class="more-item" data-more="jadwal"><span>📅</span>Jadwal</button>
+    <button type="button" class="more-item" data-more="live"><span>🔴</span>Live</button>
+    <button type="button" class="more-item" data-more="top"><span>⭐</span>Top Picks</button>
+    <button type="button" class="more-item wide" data-more="theme"><span>🌙</span><span id="moreThemeLabel">Mode terang / gelap</span></button>
+    <button type="button" class="more-item wide" data-more="tentang"><span>ℹ️</span>Tentang aplikasi</button>
+  </div>
+  <button type="button" class="more-close" id="moreClose">Tutup</button>
+</div>
+
 <nav class="bottomnav" aria-label="Menu bawah">
   <div class="bottomnav-inner">
     <button type="button" class="bnav active" data-view="jadwal" aria-label="Home">
@@ -788,15 +872,15 @@ body[data-theme="light"] .bnav.active{color:#fff}
       </span>
       Live
     </button>
-    <button type="button" class="bnav" data-view="prediksi" aria-label="Top Picks">
+    <button type="button" class="bnav" data-view="top" aria-label="Top Picks">
       <svg viewBox="0 0 24 24"><path d="m12 3 2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.9 7.2 18l.9-5.4L4.2 8.7l5.4-.8L12 3z"/></svg>
       Top Picks
     </button>
     <button type="button" class="bnav" data-view="akurasi" aria-label="Scores">
       <svg viewBox="0 0 24 24"><path d="M5 19V9m7 10V5m7 14v-7"/></svg>
-      Akurasi
+      Scores
     </button>
-    <button type="button" class="bnav" data-view="tentang" aria-label="More">
+    <button type="button" class="bnav" data-view="more" aria-label="More">
       <svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>
       More
     </button>
@@ -1027,9 +1111,18 @@ function showSchedule(){
  const day=dateInput.value;
  if(!day)return;
 
- const todays=matches
+ const raw=matches
  .filter(m=>m.date&&localDate(m.date)===day&&m.home&&m.away)
  .sort((a,b)=>new Date(a.date)-new Date(b.date));
+ // hapus duplikat (sisa ID lama + ID API-Football)
+ const seenDay=new Set();
+ const todays=[];
+ for(const m of raw){
+  const key=String(m.home).toLowerCase()+'|'+String(m.away).toLowerCase()+'|'+String(m.date).slice(0,13);
+  if(seenDay.has(key)) continue;
+  seenDay.add(key);
+  todays.push(m);
+ }
 
  scheduleInfo.textContent=todays.length
  ?todays.length+" pertandingan pada tanggal ini."
@@ -1881,14 +1974,21 @@ let liveTimer = null;
 let lastDataAt = null;
 
 function switchView(view){
+  if(view === 'more'){
+    openMoreSheet();
+    return;
+  }
+  closeMoreSheet();
   currentView = view;
   document.querySelectorAll('.bnav').forEach(b=>{
-    b.classList.toggle('active', b.dataset.view === view);
+    const v = b.dataset.view;
+    b.classList.toggle('active', v === view || (view==='top' && v==='top') || (view==='prediksi' && v==='top'));
   });
   const map = {
     jadwal: ['viewJadwal'],
     live: ['viewLive'],
-    prediksi: ['viewJadwal','analysis'],
+    top: ['viewTopPicks'],
+    prediksi: ['viewTopPicks'],
     akurasi: ['accPanel'],
     tentang: ['viewTentang']
   };
@@ -1910,6 +2010,9 @@ function switchView(view){
     startLivePolling();
   } else {
     stopLivePolling();
+  }
+  if(view === 'top' || view === 'prediksi'){
+    renderTopPicks();
   }
   if(view === 'akurasi'){
     try{ renderAccuracy(); }catch(e){}
@@ -2112,6 +2215,102 @@ document.addEventListener('click', (e)=>{
     });
   }
 });
+
+
+function openMoreSheet(){
+  const bd = document.getElementById('moreBackdrop');
+  const sh = document.getElementById('moreSheet');
+  if(bd){ bd.hidden=false; bd.classList.add('open'); }
+  if(sh){ sh.classList.add('open'); sh.setAttribute('aria-hidden','false'); }
+  const tl = document.getElementById('moreThemeLabel');
+  if(tl) tl.textContent = (document.body.dataset.theme==='light') ? 'Mode gelap' : 'Mode terang';
+}
+function closeMoreSheet(){
+  const bd = document.getElementById('moreBackdrop');
+  const sh = document.getElementById('moreSheet');
+  if(bd){ bd.classList.remove('open'); setTimeout(()=>{ bd.hidden=true; }, 200); }
+  if(sh){ sh.classList.remove('open'); sh.setAttribute('aria-hidden','true'); }
+}
+document.addEventListener('click', (e)=>{
+  if(e.target && (e.target.id==='moreBackdrop' || e.target.id==='moreClose')){
+    closeMoreSheet();
+    return;
+  }
+  const item = e.target.closest && e.target.closest('.more-item');
+  if(item && item.dataset.more){
+    const a = item.dataset.more;
+    if(a==='theme'){
+      applyTheme(document.body.dataset.theme==='dark'?'light':'dark');
+      const tl = document.getElementById('moreThemeLabel');
+      if(tl) tl.textContent = (document.body.dataset.theme==='light') ? 'Mode gelap' : 'Mode terang';
+      return;
+    }
+    closeMoreSheet();
+    switchView(a==='top'?'top':a);
+  }
+});
+
+function tipStrength(m){
+  // Higher = better pick for Top Picks list
+  const f = fbPreds[m.id];
+  if(f){
+    const w = typeof fbWinner==='function' ? fbWinner(f,m) : null;
+    let score = 40;
+    if(w && w.p!=null){
+      const p = Number(w.p);
+      if(Number.isFinite(p)) score = Math.max(score, p);
+    }
+    if(f.score) score += 5;
+    return score;
+  }
+  const a = apiPreds[m.id];
+  if(a){
+    const vals = [Number(a.h)||0, Number(a.d)||0, Number(a.a)||0];
+    const best = Math.max(...vals);
+    const sorted = vals.slice().sort((x,y)=>y-x);
+    const margin = sorted[0]-sorted[1];
+    return best + margin * 0.5;
+  }
+  return -1;
+}
+
+function renderTopPicks(){
+  const box = document.getElementById('topPicksList');
+  if(!box) return;
+  const now = Date.now();
+  const horizon = now + 48*3600000;
+  const list = (matches||[])
+    .filter(m=>{
+      if(!m.date || !m.home || !m.away) return false;
+      const st = String(m.status||'').toUpperCase();
+      if(st==='FINISHED'||st==='CANCELLED'||st==='POSTPONED') return false;
+      const t = new Date(m.date).getTime();
+      if(!Number.isFinite(t) || t < now-30*60000 || t > horizon) return false;
+      return tipStrength(m) >= 40;
+    })
+    .map(m=>({m, s: tipStrength(m)}))
+    .sort((a,b)=> b.s - a.s || new Date(a.m.date)-new Date(b.m.date));
+
+  // dedupe same home+away+day
+  const seen = new Set();
+  const uniq = [];
+  for(const row of list){
+    const day = String(row.m.date).slice(0,10);
+    const key = day+'|'+String(row.m.home).toLowerCase()+'|'+String(row.m.away).toLowerCase();
+    if(seen.has(key)) continue;
+    seen.add(key);
+    uniq.push(row);
+  }
+
+  const top = uniq.slice(0, 25);
+  if(!top.length){
+    box.innerHTML = '<div class="tp-empty">Belum ada Top Pick untuk 48 jam ke depan.<br>Prediksi muncul setelah data API diperbarui.</div>';
+    return;
+  }
+  box.innerHTML = top.map(row=> matchCardHTML(row.m, {showPred:true})).join('');
+  bindAnalysisButtons(box, top.map(r=>r.m));
+}
+
 
 loadData();
 
