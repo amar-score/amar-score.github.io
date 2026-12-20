@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-20T15:55:04.232Z",
+ "updatedAt": "2026-12-20T19:43:07.448Z",
  "matches": {
   "558479": {
    "state": "finished",
@@ -62,13 +62,13 @@
    "ts": "2026-12-20T11:30:00.000Z"
   },
   "558485": {
-   "state": "scheduled",
-   "short": "NS",
-   "minute": null,
-   "home": null,
-   "away": null,
-   "htHome": null,
-   "htAway": null,
+   "state": "finished",
+   "short": "FT",
+   "minute": 90,
+   "home": 0,
+   "away": 2,
+   "htHome": 0,
+   "htAway": 0,
    "ts": "2026-12-20T17:00:00.000Z"
   },
   "558486": {
@@ -82,8 +82,8 @@
    "ts": "2026-12-18T19:45:00.000Z"
   },
   "558487": {
-   "state": "live",
-   "short": "2H",
+   "state": "finished",
+   "short": "FT",
    "minute": 90,
    "home": 1,
    "away": 0,
@@ -132,19 +132,19 @@
    "ts": "2026-12-18T19:00:00.000Z"
   },
   "558795": {
-   "state": "scheduled",
-   "short": "NS",
-   "minute": null,
-   "home": null,
-   "away": null,
-   "htHome": null,
-   "htAway": null,
+   "state": "live",
+   "short": "1H",
+   "minute": 41,
+   "home": 0,
+   "away": 0,
+   "htHome": 0,
+   "htAway": 0,
    "ts": "2026-12-20T19:00:00.000Z"
   },
   "558796": {
-   "state": "live",
-   "short": "1H",
-   "minute": 8,
+   "state": "finished",
+   "short": "FT",
+   "minute": 90,
    "home": 0,
    "away": 0,
    "htHome": 0,
@@ -212,8 +212,8 @@
    "ts": "2026-12-20T14:00:00.000Z"
   },
   "560694": {
-   "state": "live",
-   "short": "2H",
+   "state": "finished",
+   "short": "FT",
    "minute": 90,
    "home": 2,
    "away": 1,
@@ -242,8 +242,8 @@
    "ts": "2026-12-19T15:00:00.000Z"
   },
   "560697": {
-   "state": "live",
-   "short": "2H",
+   "state": "finished",
+   "short": "FT",
    "minute": 90,
    "home": 2,
    "away": 2,
@@ -262,13 +262,13 @@
    "ts": "2026-12-19T15:00:00.000Z"
   },
   "560699": {
-   "state": "scheduled",
-   "short": "NS",
-   "minute": null,
-   "home": null,
-   "away": null,
-   "htHome": null,
-   "htAway": null,
+   "state": "finished",
+   "short": "FT",
+   "minute": 90,
+   "home": 3,
+   "away": 2,
+   "htHome": 2,
+   "htAway": 1,
    "ts": "2026-12-20T16:30:00.000Z"
   },
   "560700": {
@@ -402,23 +402,23 @@
    "ts": "2026-12-19T12:30:00.000Z"
   },
   "564789": {
-   "state": "scheduled",
-   "short": "NS",
-   "minute": null,
-   "home": null,
-   "away": null,
-   "htHome": null,
-   "htAway": null,
+   "state": "finished",
+   "short": "FT",
+   "minute": 90,
+   "home": 1,
+   "away": 0,
+   "htHome": 0,
+   "htAway": 0,
    "ts": "2026-12-20T17:30:00.000Z"
   },
   "564790": {
-   "state": "scheduled",
-   "short": "NS",
-   "minute": null,
-   "home": null,
-   "away": null,
-   "htHome": null,
-   "htAway": null,
+   "state": "finished",
+   "short": "FT",
+   "minute": 90,
+   "home": 2,
+   "away": 0,
+   "htHome": 0,
+   "htAway": 0,
    "ts": "2026-12-20T17:30:00.000Z"
   },
   "564791": {
@@ -452,13 +452,13 @@
    "ts": "2026-12-19T20:00:00.000Z"
   },
   "564794": {
-   "state": "live",
-   "short": "1H",
-   "minute": 40,
+   "state": "finished",
+   "short": "FT",
+   "minute": 90,
    "home": 0,
-   "away": 0,
+   "away": 2,
    "htHome": 0,
-   "htAway": 0,
+   "htAway": 1,
    "ts": "2026-12-20T15:15:00.000Z"
   },
   "564795": {
@@ -492,13 +492,13 @@
    "ts": "2026-12-19T13:00:00.000Z"
   },
   "565893": {
-   "state": "scheduled",
-   "short": "NS",
-   "minute": null,
-   "home": null,
-   "away": null,
-   "htHome": null,
-   "htAway": null,
+   "state": "live",
+   "short": "2H",
+   "minute": 56,
+   "home": 1,
+   "away": 1,
+   "htHome": 1,
+   "htAway": 0,
    "ts": "2026-12-20T18:30:00.000Z"
   },
   "565894": {
@@ -532,10 +532,10 @@
    "ts": "2026-12-19T14:30:00.000Z"
   },
   "565897": {
-   "state": "live",
-   "short": "2H",
-   "minute": 65,
-   "home": 1,
+   "state": "finished",
+   "short": "FT",
+   "minute": 90,
+   "home": 2,
    "away": 1,
    "htHome": 1,
    "htAway": 0,
@@ -562,13 +562,13 @@
    "ts": "2026-12-19T14:30:00.000Z"
   },
   "565900": {
-   "state": "scheduled",
-   "short": "NS",
-   "minute": null,
-   "home": null,
-   "away": null,
-   "htHome": null,
-   "htAway": null,
+   "state": "finished",
+   "short": "FT",
+   "minute": 90,
+   "home": 1,
+   "away": 5,
+   "htHome": 0,
+   "htAway": 3,
    "ts": "2026-12-20T16:30:00.000Z"
   },
   "565901": {
@@ -582,13 +582,13 @@
    "ts": "2026-12-19T14:30:00.000Z"
   },
   "567386": {
-   "state": "scheduled",
-   "short": "NS",
-   "minute": null,
-   "home": null,
-   "away": null,
-   "htHome": null,
-   "htAway": null,
+   "state": "live",
+   "short": "2H",
+   "minute": 80,
+   "home": 1,
+   "away": 1,
+   "htHome": 0,
+   "htAway": 1,
    "ts": "2026-12-20T18:00:00.000Z"
   },
   "567388": {
@@ -612,10 +612,10 @@
    "ts": "2026-12-20T20:30:00.000Z"
   },
   "567390": {
-   "state": "live",
-   "short": "1H",
-   "minute": 24,
-   "home": 0,
+   "state": "finished",
+   "short": "FT",
+   "minute": 90,
+   "home": 1,
    "away": 1,
    "htHome": 0,
    "htAway": 1,
@@ -652,18 +652,18 @@
    "ts": "2026-12-20T11:30:00.000Z"
   },
   "1550242": {
-   "state": "scheduled",
-   "short": "NS",
-   "minute": null,
-   "home": null,
-   "away": null,
-   "htHome": null,
-   "htAway": null,
+   "state": "finished",
+   "short": "FT",
+   "minute": 90,
+   "home": 0,
+   "away": 2,
+   "htHome": 0,
+   "htAway": 0,
    "ts": "2026-12-20T17:00:00.000Z"
   },
   "1550245": {
-   "state": "live",
-   "short": "2H",
+   "state": "finished",
+   "short": "FT",
    "minute": 90,
    "home": 1,
    "away": 0,
@@ -702,9 +702,9 @@
    "ts": "2026-12-20T13:30:00.000Z"
   },
   "1552264": {
-   "state": "live",
-   "short": "1H",
-   "minute": 8,
+   "state": "finished",
+   "short": "FT",
+   "minute": 90,
    "home": 0,
    "away": 0,
    "htHome": 0,
@@ -722,23 +722,23 @@
    "ts": "2026-12-20T11:15:00.000Z"
   },
   "1552266": {
-   "state": "scheduled",
-   "short": "NS",
-   "minute": null,
-   "home": null,
-   "away": null,
-   "htHome": null,
-   "htAway": null,
+   "state": "live",
+   "short": "1H",
+   "minute": 41,
+   "home": 0,
+   "away": 0,
+   "htHome": 0,
+   "htAway": 0,
    "ts": "2026-12-20T19:00:00.000Z"
   },
   "1557517": {
-   "state": "scheduled",
-   "short": "NS",
-   "minute": null,
-   "home": null,
-   "away": null,
-   "htHome": null,
-   "htAway": null,
+   "state": "finished",
+   "short": "FT",
+   "minute": 90,
+   "home": 3,
+   "away": 2,
+   "htHome": 2,
+   "htAway": 1,
    "ts": "2026-12-20T16:30:00.000Z"
   },
   "1557520": {
@@ -752,8 +752,8 @@
    "ts": "2026-12-20T14:00:00.000Z"
   },
   "1557525": {
-   "state": "live",
-   "short": "2H",
+   "state": "finished",
+   "short": "FT",
    "minute": 90,
    "home": 2,
    "away": 1,
@@ -762,8 +762,8 @@
    "ts": "2026-12-20T14:00:00.000Z"
   },
   "1557526": {
-   "state": "live",
-   "short": "2H",
+   "state": "finished",
+   "short": "FT",
    "minute": 90,
    "home": 2,
    "away": 2,
@@ -772,13 +772,13 @@
    "ts": "2026-12-20T14:00:00.000Z"
   },
   "1558712": {
-   "state": "scheduled",
-   "short": "NS",
-   "minute": null,
-   "home": null,
-   "away": null,
-   "htHome": null,
-   "htAway": null,
+   "state": "finished",
+   "short": "FT",
+   "minute": 90,
+   "home": 2,
+   "away": 2,
+   "htHome": 2,
+   "htAway": 1,
    "ts": "2026-12-20T17:30:00.000Z"
   },
   "1558713": {
@@ -792,43 +792,43 @@
    "ts": "2026-12-20T12:30:00.000Z"
   },
   "1558714": {
-   "state": "ht",
-   "short": "HT",
-   "minute": 45,
-   "home": 2,
-   "away": 0,
+   "state": "finished",
+   "short": "FT",
+   "minute": 90,
+   "home": 5,
+   "away": 1,
    "htHome": 2,
    "htAway": 0,
    "ts": "2026-12-20T15:00:00.000Z"
   },
   "1558715": {
-   "state": "scheduled",
-   "short": "NS",
-   "minute": null,
-   "home": null,
-   "away": null,
-   "htHome": null,
-   "htAway": null,
+   "state": "live",
+   "short": "2H",
+   "minute": 69,
+   "home": 2,
+   "away": 0,
+   "htHome": 2,
+   "htAway": 0,
    "ts": "2026-12-20T18:15:00.000Z"
   },
   "1570493": {
-   "state": "scheduled",
-   "short": "NS",
-   "minute": null,
-   "home": null,
-   "away": null,
-   "htHome": null,
-   "htAway": null,
-   "ts": "2026-12-20T17:30:00.000Z"
-  },
-  "1570496": {
-   "state": "live",
-   "short": "1H",
-   "minute": 40,
-   "home": 0,
+   "state": "finished",
+   "short": "FT",
+   "minute": 90,
+   "home": 2,
    "away": 0,
    "htHome": 0,
    "htAway": 0,
+   "ts": "2026-12-20T17:30:00.000Z"
+  },
+  "1570496": {
+   "state": "finished",
+   "short": "FT",
+   "minute": 90,
+   "home": 0,
+   "away": 2,
+   "htHome": 0,
+   "htAway": 1,
    "ts": "2026-12-20T15:15:00.000Z"
   },
   "1570497": {
@@ -842,13 +842,13 @@
    "ts": "2026-12-20T20:00:00.000Z"
   },
   "1570498": {
-   "state": "scheduled",
-   "short": "NS",
-   "minute": null,
-   "home": null,
-   "away": null,
-   "htHome": null,
-   "htAway": null,
+   "state": "finished",
+   "short": "FT",
+   "minute": 90,
+   "home": 1,
+   "away": 0,
+   "htHome": 0,
+   "htAway": 0,
    "ts": "2026-12-20T17:30:00.000Z"
   },
   "1570500": {
@@ -862,50 +862,50 @@
    "ts": "2026-12-20T13:00:00.000Z"
   },
   "1575260": {
-   "state": "live",
-   "short": "2H",
-   "minute": 65,
-   "home": 1,
+   "state": "finished",
+   "short": "FT",
+   "minute": 90,
+   "home": 2,
    "away": 1,
    "htHome": 1,
    "htAway": 0,
    "ts": "2026-12-20T14:30:00.000Z"
   },
   "1575262": {
-   "state": "scheduled",
-   "short": "NS",
-   "minute": null,
-   "home": null,
-   "away": null,
-   "htHome": null,
-   "htAway": null,
+   "state": "finished",
+   "short": "FT",
+   "minute": 90,
+   "home": 1,
+   "away": 5,
+   "htHome": 0,
+   "htAway": 3,
    "ts": "2026-12-20T16:30:00.000Z"
   },
   "1575263": {
-   "state": "scheduled",
-   "short": "NS",
-   "minute": null,
-   "home": null,
-   "away": null,
-   "htHome": null,
-   "htAway": null,
+   "state": "live",
+   "short": "2H",
+   "minute": 56,
+   "home": 1,
+   "away": 1,
+   "htHome": 1,
+   "htAway": 0,
    "ts": "2026-12-20T18:30:00.000Z"
   },
   "1575575": {
-   "state": "scheduled",
-   "short": "NS",
-   "minute": null,
-   "home": null,
-   "away": null,
-   "htHome": null,
-   "htAway": null,
+   "state": "live",
+   "short": "2H",
+   "minute": 80,
+   "home": 1,
+   "away": 1,
+   "htHome": 0,
+   "htAway": 1,
    "ts": "2026-12-20T18:00:00.000Z"
   },
   "1575577": {
-   "state": "live",
-   "short": "1H",
-   "minute": 24,
-   "home": 0,
+   "state": "finished",
+   "short": "FT",
+   "minute": 90,
+   "home": 1,
    "away": 1,
    "htHome": 0,
    "htAway": 1,
@@ -922,13 +922,13 @@
    "ts": "2026-12-20T20:30:00.000Z"
   },
   "1584504": {
-   "state": "scheduled",
-   "short": "NS",
-   "minute": null,
-   "home": null,
-   "away": null,
-   "htHome": null,
-   "htAway": null,
+   "state": "finished",
+   "short": "FT",
+   "minute": 90,
+   "home": 3,
+   "away": 0,
+   "htHome": 1,
+   "htAway": 0,
    "ts": "2026-12-20T16:00:00.000Z"
   },
   "1584506": {
