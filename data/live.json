@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-19T22:24:52.165Z",
+ "updatedAt": "2026-12-20T01:15:19.517Z",
  "matches": {
   "558479": {
    "state": "finished",
@@ -372,9 +372,9 @@
    "ts": "2026-12-19T18:00:00.000Z"
   },
   "567391": {
-   "state": "live",
-   "short": "2H",
-   "minute": 89,
+   "state": "finished",
+   "short": "FT",
+   "minute": 90,
    "home": 1,
    "away": 1,
    "htHome": 1,
