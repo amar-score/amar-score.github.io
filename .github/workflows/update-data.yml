@@ -3,6 +3,7 @@ name: Update Football Data
 on:
   workflow_dispatch:
   schedule:
+    # Tiap 6 jam (hemat kuota API free)
     - cron: "0 */6 * * *"
 
 permissions:
@@ -16,99 +17,153 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Get match data
+      - name: Get match data from API-Football
         env:
-          API_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+          API_KEY: ${{ secrets.API_FOOTBALL_KEY }}
         run: |
           node <<'NODE'
           const fs = require('fs');
 
-          const sleep = ms =>
-            new Promise(resolve => setTimeout(resolve, ms));
+          const KEY = process.env.API_KEY;
+          if (!KEY) throw new Error('Secret API_FOOTBALL_KEY tidak ditemukan.');
 
-          async function getChunk(url) {
-            for (let attempt = 0; attempt < 2; attempt++) {
-              const response = await fetch(url, {
-                headers: { 'X-Auth-Token': process.env.API_TOKEN }
+          const BASE = 'https://v3.football.api-sports.io';
+          const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+          // Liga utama (hemat request; tambah ID di sini jika perlu)
+          const LEAGUE_IDS = [
+            39,  // Premier League
+            40,  // Championship
+            140, // La Liga
+            135, // Serie A
+            78,  // Bundesliga
+            61,  // Ligue 1
+            88,  // Eredivisie
+            94,  // Primeira Liga
+            2,   // UEFA Champions League
+            3,   // UEFA Europa League
+            848, // UEFA Conference League
+            71,  // Brasileirão
+            128, // Liga Profesional Argentina
+            262, // Liga MX
+            144, // Belgian Pro League
+            203, // Super Lig
+            307, // Saudi Pro League
+          ];
+
+          function mapStatus(short) {
+            const s = String(short || '').toUpperCase();
+            if (['FT', 'AET', 'PEN'].includes(s)) return 'FINISHED';
+            if (['1H', '2H', 'ET', 'BT', 'P', 'LIVE', 'INT'].includes(s)) return 'IN_PLAY';
+            if (s === 'HT') return 'PAUSED';
+            if (['PST', 'SUSP'].includes(s)) return 'POSTPONED';
+            if (['CANC', 'ABD'].includes(s)) return 'CANCELLED';
+            if (s === 'AWD') return 'AWARDED';
+            if (['NS', 'TBD', 'NS '].includes(s) || s === 'NS') return 'TIMED';
+            return s || 'TIMED';
+          }
+
+          async function apiGet(path) {
+            for (let attempt = 0; attempt < 3; attempt++) {
+              const res = await fetch(BASE + path, {
+                headers: { 'x-apisports-key': KEY },
               });
-
-              if (response.ok) return response.json();
-
-              if (response.status === 429 && attempt === 0) {
-                console.warn('Batas permintaan tercapai, menunggu 65 detik...');
-                await sleep(65000);
+              if (res.status === 429) {
+                console.warn('Rate limit, tunggu 20s...');
+                await sleep(20000);
                 continue;
               }
-
-              console.warn(
-                `Lewati ${url.searchParams.get('dateFrom')}: API ${response.status}`
-              );
-              return null;
+              if (!res.ok) {
+                const text = await res.text();
+                throw new Error(`API ${res.status} ${path}: ${text.slice(0, 200)}`);
+              }
+              return res.json();
             }
-            return null;
+            throw new Error('Gagal setelah retry: ' + path);
+          }
+
+          function ymd(d) {
+            return d.toISOString().slice(0, 10);
+          }
+
+          function normalizeFixture(f) {
+            return {
+              id: f.fixture.id,
+              competition: f.league?.name ?? null,
+              competitionEmblem: f.league?.logo ?? null,
+              date: f.fixture?.date ?? null,
+              status: mapStatus(f.fixture?.status?.short),
+              home: f.teams?.home?.name ?? null,
+              homeCrest: f.teams?.home?.logo ?? null,
+              away: f.teams?.away?.name ?? null,
+              awayCrest: f.teams?.away?.logo ?? null,
+              homeScore: f.goals?.home ?? null,
+              awayScore: f.goals?.away ?? null,
+              homeHalfTimeScore: f.score?.halftime?.home ?? null,
+              awayHalfTimeScore: f.score?.halftime?.away ?? null,
+              // ekstra (opsional, tidak merusak UI lama)
+              leagueId: f.league?.id ?? null,
+              season: f.league?.season ?? null,
+              statusShort: f.fixture?.status?.short ?? null,
+              elapsed: f.fixture?.status?.elapsed ?? null,
+            };
           }
 
           async function run() {
-            if (!process.env.API_TOKEN) {
-              throw new Error('API token tidak ditemukan.');
+            // Gabungkan dengan data lama supaya riwayat model prediksi tidak hilang
+            let existing = [];
+            try {
+              const prev = JSON.parse(fs.readFileSync('data/matches.json', 'utf8'));
+              existing = Array.isArray(prev) ? prev : prev.matches || [];
+            } catch (_) {}
+
+            const byId = new Map();
+            for (const m of existing) {
+              if (m && m.id != null) byId.set(String(m.id), m);
             }
 
             const today = new Date();
-            const start = new Date(today.getTime() - 400 * 86400000);
-            const end = new Date(today.getTime() + 7 * 86400000);
-
-            const allMatches = new Map();
-            let cursor = new Date(start);
-
-            while (cursor <= end) {
-              const chunkEnd = new Date(
-                Math.min(
-                  cursor.getTime() + 9 * 86400000,
-                  end.getTime()
-                )
-              );
-
-              const url = new URL(
-                'https://api.football-data.org/v4/matches'
-              );
-
-              url.searchParams.set('dateFrom', cursor.toISOString().slice(0, 10));
-              url.searchParams.set('dateTo', chunkEnd.toISOString().slice(0, 10));
-
-              const data = await getChunk(url);
-
-              for (const match of (data && data.matches) || []) {
-                allMatches.set(match.id, {
-                  id: match.id,
-                  competition: match.competition?.name ?? null,
-                  competitionEmblem: match.competition?.emblem ?? null,
-                  date: match.utcDate,
-                  status: match.status,
-                  home: match.homeTeam?.name ?? null,
-                  homeCrest: match.homeTeam?.crest ?? null,
-                  away: match.awayTeam?.name ?? null,
-                  awayCrest: match.awayTeam?.crest ?? null,
-                  homeScore: match.score?.fullTime?.home ?? null,
-                  awayScore: match.score?.fullTime?.away ?? null,
-                  homeHalfTimeScore: match.score?.halfTime?.home ?? null,
-                  awayHalfTimeScore: match.score?.halfTime?.away ?? null
-                });
-              }
-
-              cursor = new Date(chunkEnd.getTime() + 86400000);
-
-              if (cursor <= end) {
-                await sleep(6500);
-              }
+            // Ambil 20 hari ke belakang + 7 hari ke depan (hemat kuota)
+            const days = [];
+            for (let i = -20; i <= 7; i++) {
+              const d = new Date(today.getTime() + i * 86400000);
+              days.push(ymd(d));
             }
 
-            if (allMatches.size === 0) {
-              throw new Error('Tidak ada data pertandingan yang berhasil diambil.');
+            let fetched = 0;
+            for (const day of days) {
+              const data = await apiGet(`/fixtures?date=${day}`);
+              const list = data.response || [];
+              const filtered = list.filter((f) =>
+                LEAGUE_IDS.includes(f.league?.id)
+              );
+              for (const f of filtered) {
+                const row = normalizeFixture(f);
+                byId.set(String(row.id), row);
+                fetched++;
+              }
+              console.log(
+                day,
+                'total API',
+                list.length,
+                '| liga utama',
+                filtered.length
+              );
+              await sleep(7000); // jaga rate limit free (~10/min)
+            }
+
+            const matches = Array.from(byId.values()).sort(
+              (a, b) => new Date(a.date) - new Date(b.date)
+            );
+
+            if (!matches.length) {
+              throw new Error('Tidak ada data pertandingan.');
             }
 
             const output = {
               updatedAt: new Date().toISOString(),
-              matches: Array.from(allMatches.values())
+              source: 'api-football',
+              matches,
             };
 
             fs.mkdirSync('data', { recursive: true });
@@ -118,12 +173,12 @@ jobs:
             );
 
             console.log(
-              `Data pertandingan berhasil disimpan: ${output.matches.length}`
+              `Selesai. Baru/terbarui dari API: ${fetched}. Total di file: ${matches.length}`
             );
           }
 
-          run().catch(error => {
-            console.error(error);
+          run().catch((err) => {
+            console.error(err);
             process.exit(1);
           });
           NODE
@@ -134,6 +189,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/matches.json
           if ! git diff --cached --quiet; then
-            git commit -m "Update match data with halftime scores"
+            git commit -m "Update match data from API-Football"
+            git pull --rebase origin main || true
             git push
+          else
+            echo "Tidak ada perubahan data."
           fi
+          
