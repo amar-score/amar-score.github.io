@@ -1012,6 +1012,19 @@ body[data-theme="light"] .bottomnav{background:#111827!important}
 .stand-league-tabs button{flex:0 0 auto;padding:8px 12px;border-radius:999px;border:1px solid var(--border);background:var(--panel);color:var(--muted);font-size:11px;font-weight:700}
 .stand-league-tabs button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
 
+
+/* standings zones */
+.stand-table tr.zone-ucl td:first-child{box-shadow:inset 3px 0 0 #3b82f6}
+.stand-table tr.zone-uel td:first-child{box-shadow:inset 3px 0 0 #f59e0b}
+.stand-table tr.zone-rel td{background:rgba(239,68,68,.12)}
+.stand-table tr.zone-rel td:first-child{box-shadow:inset 3px 0 0 #ef4444}
+.stand-legend{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 12px;font-size:11px;font-weight:700;color:var(--muted)}
+.stand-legend span{display:inline-flex;align-items:center;gap:6px}
+.stand-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.stand-legend i.ucl{background:#3b82f6}
+.stand-legend i.uel{background:#f59e0b}
+.stand-legend i.rel{background:#ef4444}
+
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7357569151664857"
      crossorigin="anonymous"></script>
@@ -1098,7 +1111,7 @@ body[data-theme="light"] .bottomnav{background:#111827!important}
 
 <div class="panel view-panel" id="viewStandings">
 <h2>Klasemen</h2>
-<p class="tp-sub">Klasemen liga utama (data API-Football). Pilih liga di bawah.</p>
+<p class="tp-sub">Klasemen liga utama musim berjalan. Pilih liga di bawah.</p>
 <div class="stand-league-tabs" id="standTabs"></div>
 <div id="standingsBox"><div class="tp-empty">Memuat klasemen...</div></div>
 </div>
@@ -1131,8 +1144,7 @@ body[data-theme="light"] .bottomnav{background:#111827!important}
     <button type="button" class="more-item" data-more="jadwal"><span>📅</span>Jadwal</button>
     <button type="button" class="more-item" data-more="live"><span>🔴</span>Live</button>
     <button type="button" class="more-item" data-more="top"><span>⭐</span>Top Picks</button>
-    <button type="button" class="more-item" data-more="standings"><span>🏆</span>Klasemen</button>
-    <button type="button" class="more-item wide" data-more="theme"><span>🌙</span><span id="moreThemeLabel">Mode terang / gelap</span></button>
+        <button type="button" class="more-item wide" data-more="theme"><span>🌙</span><span id="moreThemeLabel">Mode terang / gelap</span></button>
     <button type="button" class="more-item wide" data-more="tentang"><span>ℹ️</span>Tentang aplikasi</button>
   </div>
   <button type="button" class="more-close" id="moreClose">Tutup</button>
@@ -1166,9 +1178,9 @@ body[data-theme="light"] .bottomnav{background:#111827!important}
       <svg viewBox="0 0 24 24"><path d="m12 3 2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.9 7.2 18l.9-5.4L4.2 8.7l5.4-.8L12 3z"/></svg>
       Top Picks
     </button>
-    <button type="button" class="bnav" data-view="akurasi" aria-label="Scores">
+    <button type="button" class="bnav" data-view="standings" aria-label="Klasemen">
       <svg viewBox="0 0 24 24"><path d="M5 19V9m7 10V5m7 14v-7"/></svg>
-      Scores
+      Klasemen
     </button>
     <button type="button" class="bnav" data-view="more" aria-label="More">
       <svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg>
@@ -2686,26 +2698,37 @@ async function loadStandings(leagueId){
   if(!box) return;
   box.innerHTML='<div class="tp-empty">Memuat klasemen...</div>';
   try{
-    // Prefer local file produced by Actions
-    const season=new Date().getFullYear();
     let data=null;
     try{
       const r=await fetch('./data/standings.json?t='+Date.now());
       if(r.ok) data=await r.json();
     }catch(e){}
     let rows=[];
-    if(data && data.leagues && data.leagues[leagueId]){
-      rows=data.leagues[leagueId];
-    } else if(data && data[leagueId]){
-      rows=data[leagueId];
-    }
+    if(data && data.leagues && data.leagues[leagueId]) rows=data.leagues[leagueId];
+    else if(data && data[leagueId]) rows=data[leagueId];
     if(!rows || !rows.length){
-      box.innerHTML='<div class="tp-empty">Klasemen belum tersedia.<br>Jalankan workflow <b>Update Standings</b> di GitHub Actions, atau coba liga lain.</div>';
+      box.innerHTML='<div class="tp-empty">Klasemen belum tersedia untuk liga ini.<br>Jalankan workflow Update Standings.</div>';
       return;
     }
-    box.innerHTML='<div class="table-wrap"><table class="stand-table"><thead><tr><th>#</th><th class="team">Tim</th><th>M</th><th>M</th><th>S</th><th>K</th><th>GM</th><th>GK</th><th>SG</th><th>Poin</th></tr></thead><tbody>'+
-      rows.map(t=>`<tr><td>${t.rank}</td><td class="team">${t.logo?`<img src="${escapeHTML(t.logo)}" alt="" style="width:18px;height:18px;vertical-align:middle;margin-right:6px">`:''}${escapeHTML(t.name)}</td><td>${t.played}</td><td>${t.win}</td><td>${t.draw}</td><td>${t.lose}</td><td>${t.gf}</td><td>${t.ga}</td><td>${t.gd}</td><td>${t.points}</td></tr>`).join('')+
-      '</tbody></table></div>';
+    const n=rows.length;
+    // zona: UCL top 4 (top 5 PL optional simplified top4), UEL 5-6, rel last 3 (last 2 if 18)
+    const relCount = n<=18 ? 3 : 3;
+    const uclUntil = 4;
+    const uelUntil = 6;
+    const legend=`<div class="stand-legend">
+      <span><i class="ucl"></i> Liga Champions</span>
+      <span><i class="uel"></i> Liga Europa</span>
+      <span><i class="rel"></i> Zona degradasi</span>
+    </div>`;
+    const body=rows.map(t=>{
+      let z='';
+      if(t.rank<=uclUntil) z='zone-ucl';
+      else if(t.rank<=uelUntil) z='zone-uel';
+      if(t.rank>n-relCount) z='zone-rel';
+      return `<tr class="${z}"><td>${t.rank}</td><td class="team">${t.logo?`<img src="${escapeHTML(t.logo)}" alt="" style="width:18px;height:18px;vertical-align:middle;margin-right:6px">`:''}${escapeHTML(t.name)}</td><td>${t.played}</td><td>${t.win}</td><td>${t.draw}</td><td>${t.lose}</td><td>${t.gf}</td><td>${t.ga}</td><td>${t.gd}</td><td>${t.points}</td></tr>`;
+    }).join('');
+    const src=data.source?`<p class="tp-sub" style="margin-top:8px">Sumber: ${escapeHTML(String(data.source))} · musim ${data.season||''}</p>`:'';
+    box.innerHTML=legend+'<div class="table-wrap"><table class="stand-table"><thead><tr><th>#</th><th class="team">Tim</th><th>M</th><th>W</th><th>D</th><th>L</th><th>GM</th><th>GK</th><th>SG</th><th>Poin</th></tr></thead><tbody>'+body+'</tbody></table></div>'+src;
   }catch(e){
     box.innerHTML='<div class="tp-empty">Gagal memuat klasemen.</div>';
   }
