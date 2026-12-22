@@ -986,7 +986,20 @@ body[data-theme="light"] .bottomnav{background:#111827!important}
 .analysis-body{padding:14px 14px 20px}
 .analysis-body .panel{display:block!important;background:var(--panel)!important;border:1px solid var(--border)!important;border-radius:16px!important;padding:16px!important;margin:0 0 12px!important}
 #analysis.view-panel{display:none!important}
-#analysis.view-panel.active{display:none!important}
+#analysisBodyHost #analysis,
+#analysisBodyHost #analysis.view-panel,
+#analysisBodyHost #analysis.view-panel.active{
+  display:block!important;
+  position:relative!important;
+  background:var(--panel)!important;
+  border:1px solid var(--border)!important;
+  border-radius:16px!important;
+  padding:16px!important;
+  margin:0!important;
+}
+#analysisBodyHost #analysis.hidden{display:block!important}
+#analysisBodyHost .hidden{display:none}
+#analysisBodyHost #analysis > .hidden{display:none!important}
 
 /* standings */
 .table-wrap{overflow:auto;border:1px solid var(--border);border-radius:14px;background:var(--panel)}
@@ -1695,27 +1708,26 @@ function renderRecentHistory(){
 
 function showAnalysis(){
  if(!selected)return;
- analysis.classList.remove("hidden");
- analysis.classList.add("active");
- analysis.style.display="";
- openAnalysisModal();
-
- const time=new Date(selected.date).toLocaleString("id-ID",{
-  dateStyle:"medium",timeStyle:"short"
- });
-
- document.getElementById("selectedMatch").innerHTML=`
- <div class="league">${leagueLogo(selected)}${escapeHTML(leagueLabel(selected.competition||"Kompetisi tidak tersedia"))}</div>
+ const analysisEl=document.getElementById('analysis');
+ if(analysisEl){
+  analysisEl.classList.remove('hidden');
+  analysisEl.classList.add('active');
+  analysisEl.style.display='block';
+ }
+ const time=new Date(selected.date).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'});
+ const sm=document.getElementById('selectedMatch');
+ if(sm){
+  sm.innerHTML=`<div class="league">${leagueLogo(selected)}${escapeHTML(leagueLabel(selected.competition||'Kompetisi tidak tersedia'))}</div>
  <div class="teams">
- ${teamHTML(selected,"home")}
+ ${teamHTML(selected,'home')}
  <span class="vs">VS</span>
- ${teamHTML(selected,"away")}
+ ${teamHTML(selected,'away')}
  </div>
  <p class="muted">${time} · waktu lokal perangkat</p>`;
-
- renderRecentHistory();
- calculate();
- /* modal handles focus */
+ }
+ try{renderRecentHistory();}catch(e){}
+ try{calculate();}catch(e){}
+ openAnalysisModal();
 }
 
 function pct(v){return Math.round(v*100)+"%";}
@@ -2628,11 +2640,16 @@ function openAnalysisModal(){
     host.appendChild(panel);
   }
   panel.classList.remove('hidden');
-  panel.style.display='block';
   panel.classList.add('active');
+  panel.style.cssText='display:block!important;visibility:visible;opacity:1;';
+  // pastikan anak panel terlihat
+  panel.querySelectorAll('#selectedMatch,#recentHistory,#prediction,#statistics,#markets').forEach(el=>{
+    if(el) el.style.display='';
+  });
   modal.classList.add('open');
   modal.setAttribute('aria-hidden','false');
   document.body.style.overflow='hidden';
+  try{ host.scrollTop=0; }catch(e){}
 }
 function closeAnalysisModal(){
   const modal=document.getElementById('analysisModal');
