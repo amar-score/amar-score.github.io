@@ -1,0 +1,92 @@
+name: Update Standings
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 5 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch standings from API-Football
+        env:
+          API_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const KEY = process.env.API_KEY;
+          if (!KEY) throw new Error('API_FOOTBALL_KEY missing');
+          const BASE = 'https://v3.football.api-sports.io';
+          const LEAGUES = [39, 140, 135, 78, 61, 88, 94, 2];
+          const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+          const season = new Date().getUTCFullYear();
+
+          async function get(path) {
+            const res = await fetch(BASE + path, {
+              headers: { 'x-apisports-key': KEY },
+            });
+            if (!res.ok) throw new Error(path + ' ' + res.status);
+            return res.json();
+          }
+
+          (async () => {
+            const leagues = {};
+            for (const id of LEAGUES) {
+              try {
+                const data = await get(`/standings?league=${id}&season=${season}`);
+                const table =
+                  data.response?.[0]?.league?.standings?.[0] || [];
+                leagues[id] = table.map((r) => ({
+                  rank: r.rank,
+                  name: r.team?.name,
+                  logo: r.team?.logo,
+                  played: r.all?.played,
+                  win: r.all?.win,
+                  draw: r.all?.draw,
+                  lose: r.all?.lose,
+                  gf: r.all?.goals?.for,
+                  ga: r.all?.goals?.against,
+                  gd: r.goalsDiff,
+                  points: r.points,
+                }));
+                console.log('league', id, 'rows', leagues[id].length);
+              } catch (e) {
+                console.warn('skip', id, e.message);
+                leagues[id] = [];
+              }
+              await sleep(7000);
+            }
+            fs.mkdirSync('data', { recursive: true });
+            fs.writeFileSync(
+              'data/standings.json',
+              JSON.stringify(
+                { updatedAt: new Date().toISOString(), season, leagues },
+                null,
+                2
+              )
+            );
+          })().catch((e) => {
+            console.error(e);
+            process.exit(1);
+          });
+          NODE
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/standings.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update league standings"
+            git pull --rebase origin main || true
+            git push
+          else
+            echo "No changes"
+          fi
