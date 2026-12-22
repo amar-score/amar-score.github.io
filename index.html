@@ -432,7 +432,7 @@ body[data-theme="light"] .topnav{
 }
 .day b{font-size:16px;color:var(--text);font-variant-numeric:tabular-nums}
 .day span{font-size:10px;text-transform:capitalize}
-.day.today{border-color:rgba(134,169,224,.55)}
+
 .day.on{background:var(--blue);border-color:var(--blue);color:var(--bg)}
 .day.on b{color:var(--bg)}
 
@@ -546,9 +546,9 @@ h1{
 }
 .day b{font-size:16px;color:var(--text);font-variant-numeric:tabular-nums}
 .day span{font-size:10px;text-transform:uppercase;letter-spacing:.3px}
-.day.today{border-color:#f59e0b}
-.day.on{background:#fff5f5;border:2px dashed #ef4444;color:#b91c1c}
-body:not([data-theme="light"]) .day.on{background:rgba(239,68,68,.12);color:#fca5a5}
+
+
+
 .day.on b{color:inherit}
 
 #compFilter{margin:4px 0 12px;gap:8px}
@@ -895,6 +895,54 @@ body[data-theme="light"] .bottomnav{background:#111827!important}
 .periods button.active{background:var(--panel);color:var(--text)}
 .pick-box,.result,.history-panel{background:var(--soft);border:1px solid var(--border)}
 
+
+/* ===== FINAL OVERRIDES (do not put older day styles after this) ===== */
+.daystrip{display:flex!important;gap:8px!important;overflow-x:auto!important;padding:4px 0 12px!important;scrollbar-width:none!important}
+.day{
+  flex:0 0 auto!important;width:58px!important;min-height:70px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:3px!important;padding:10px 4px!important;
+  background:var(--panel)!important;border:1px solid var(--border)!important;
+  border-radius:16px!important;color:var(--muted)!important;font-weight:700!important;
+  box-shadow:none!important;
+}
+.day b{font-size:18px!important;font-weight:800!important;color:var(--text)!important;line-height:1!important}
+.day span{font-size:10px!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:.2px!important}
+.day.today{border-color:#64748b!important}
+.day.on{
+  background:#e11d48!important;border:1px solid #e11d48!important;
+  color:#fff!important;box-shadow:0 6px 16px rgba(225,29,72,.25)!important;
+}
+.day.on b,.day.on span{color:#fff!important}
+
+/* form legend */
+.form-legend{
+  display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;
+  margin:0 0 12px;padding:10px 12px;border-radius:12px;
+  background:var(--panel);border:1px solid var(--border);
+  font-size:11px;font-weight:700;color:var(--muted);
+}
+.form-legend .item{display:inline-flex;align-items:center;gap:6px}
+.form-legend .form-dot{width:16px;height:16px;font-size:10px}
+
+/* page header block */
+.page-head{
+  margin:0 0 14px;padding:14px 14px 12px;border-radius:16px;
+  background:var(--panel);border:1px solid var(--border);
+}
+.page-head h1{margin:0 0 4px!important;font-size:20px!important}
+.page-head .sub{margin:0!important}
+.page-head .credit{margin:6px 0 0!important}
+
+/* light mode calmer */
+body[data-theme="light"]{
+  --bg:#f3f4f6;--panel:#ffffff;--soft:#f8f9fb;--border:#e5e7eb;
+  --text:#111827;--muted:#6b7280;
+}
+body[data-theme="light"] .day.on{background:#111827!important;border-color:#111827!important;box-shadow:none!important}
+body[data-theme="light"] .chip-btn.on{background:#111827!important;border-color:#111827!important;color:#fff!important}
+body[data-theme="light"] .bottomnav{background:#111827!important}
+
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7357569151664857"
      crossorigin="anonymous"></script>
@@ -915,9 +963,11 @@ body[data-theme="light"] .bottomnav{background:#111827!important}
 </div>
 
 
+<div class="page-head">
 <h1>Free Football Predictions</h1>
 <div class="sub" id="headerDate">—</div>
 <div class="credit" id="credit"></div>
+</div>
 
 <div class="ad-slot" aria-label="Slot iklan bagian atas">
  <span class="ad-slot-label">Iklan</span>
@@ -934,6 +984,11 @@ body[data-theme="light"] .bottomnav{background:#111827!important}
 </div>
 <input type="date" id="matchDate" class="datehidden" aria-label="Tanggal pertandingan">
 <p class="muted" id="scheduleInfo">Memuat data pertandingan...</p>
+<div class="form-legend" id="formLegend">
+  <span class="item"><span class="form-dot w">✓</span> Menang</span>
+  <span class="item"><span class="form-dot d">—</span> Seri</span>
+  <span class="item"><span class="form-dot l">✕</span> Kalah</span>
+</div>
 <div class="chiprow" id="compFilter"></div>
 <div id="schedule"></div>
 </div>
