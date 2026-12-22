@@ -943,6 +943,62 @@ body[data-theme="light"] .day.on{background:#111827!important;border-color:#1118
 body[data-theme="light"] .chip-btn.on{background:#111827!important;border-color:#111827!important;color:#fff!important}
 body[data-theme="light"] .bottomnav{background:#111827!important}
 
+
+/* ===== LAYOUT + ANALYSIS MODAL ===== */
+.container{max-width:560px!important;margin:0 auto;padding:0 2px}
+@media(min-width:640px){
+  .container{max-width:640px!important}
+  body{padding-left:20px!important;padding-right:20px!important}
+}
+.page-head{padding:16px 16px 14px!important;border-radius:18px!important}
+.page-head h1{font-size:22px!important}
+.day{width:62px!important;min-height:74px!important;border-radius:18px!important}
+.day b{font-size:19px!important}
+.match{grid-template-columns:1fr 118px!important;border-radius:18px!important}
+.team-row .tname{font-size:14px!important}
+.tip-box{min-width:94px!important;font-size:12px!important}
+
+/* Analysis modal */
+.analysis-modal{
+  position:fixed;inset:0;z-index:1100;display:none;
+  align-items:flex-end;justify-content:center;
+  background:rgba(0,0,0,.55);
+}
+.analysis-modal.open{display:flex}
+.analysis-sheet{
+  width:100%;max-width:640px;max-height:92vh;overflow:auto;
+  background:var(--bg);border-radius:20px 20px 0 0;
+  border:1px solid var(--border);border-bottom:0;
+  padding:0 0 calc(12px + env(safe-area-inset-bottom));
+  box-shadow:0 -10px 40px rgba(0,0,0,.35);
+  animation:sheetUp .22s ease;
+}
+@keyframes sheetUp{from{transform:translateY(24px);opacity:.6}to{transform:translateY(0);opacity:1}}
+.analysis-bar{
+  position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:12px 14px;background:var(--panel);border-bottom:1px solid var(--border);
+}
+.analysis-bar strong{font-size:14px;font-weight:800}
+.analysis-close{
+  border:1px solid var(--border);background:var(--soft);color:var(--text);
+  border-radius:10px;padding:8px 12px;font-size:12px;font-weight:700;cursor:pointer;
+}
+.analysis-body{padding:14px 14px 20px}
+.analysis-body .panel{display:block!important;background:var(--panel)!important;border:1px solid var(--border)!important;border-radius:16px!important;padding:16px!important;margin:0 0 12px!important}
+#analysis.view-panel{display:none!important}
+#analysis.view-panel.active{display:none!important}
+
+/* standings */
+.table-wrap{overflow:auto;border:1px solid var(--border);border-radius:14px;background:var(--panel)}
+.stand-table{width:100%;border-collapse:collapse;font-size:12px;min-width:480px}
+.stand-table th,.stand-table td{padding:9px 8px;border-bottom:1px solid var(--border);text-align:center;font-weight:700}
+.stand-table th{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.3px;background:var(--soft);position:sticky;top:0}
+.stand-table td.team{text-align:left;font-weight:800;white-space:nowrap}
+.stand-table tr:last-child td{border-bottom:0}
+.stand-league-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.stand-league-tabs button{flex:0 0 auto;padding:8px 12px;border-radius:999px;border:1px solid var(--border);background:var(--panel);color:var(--muted);font-size:11px;font-weight:700}
+.stand-league-tabs button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7357569151664857"
      crossorigin="anonymous"></script>
@@ -1027,6 +1083,13 @@ body[data-theme="light"] .bottomnav{background:#111827!important}
 
 <div class="panel view-panel" id="accPanel"></div>
 
+<div class="panel view-panel" id="viewStandings">
+<h2>Klasemen</h2>
+<p class="tp-sub">Klasemen liga utama (data API-Football). Pilih liga di bawah.</p>
+<div class="stand-league-tabs" id="standTabs"></div>
+<div id="standingsBox"><div class="tp-empty">Memuat klasemen...</div></div>
+</div>
+
 <div class="panel view-panel" id="viewTentang">
 <h2>Tentang</h2>
 <p class="muted" style="margin:0 0 14px">Score Predict menampilkan jadwal, statistik singkat, dan prediksi skor dari sumber data yang tersedia. Prediksi ditampilkan apa adanya; bukan jaminan hasil.</p>
@@ -1055,10 +1118,22 @@ body[data-theme="light"] .bottomnav{background:#111827!important}
     <button type="button" class="more-item" data-more="jadwal"><span>📅</span>Jadwal</button>
     <button type="button" class="more-item" data-more="live"><span>🔴</span>Live</button>
     <button type="button" class="more-item" data-more="top"><span>⭐</span>Top Picks</button>
+    <button type="button" class="more-item" data-more="standings"><span>🏆</span>Klasemen</button>
     <button type="button" class="more-item wide" data-more="theme"><span>🌙</span><span id="moreThemeLabel">Mode terang / gelap</span></button>
     <button type="button" class="more-item wide" data-more="tentang"><span>ℹ️</span>Tentang aplikasi</button>
   </div>
   <button type="button" class="more-close" id="moreClose">Tutup</button>
+</div>
+
+
+<div class="analysis-modal" id="analysisModal" aria-hidden="true">
+  <div class="analysis-sheet" role="dialog" aria-modal="true" aria-label="Analisis pertandingan">
+    <div class="analysis-bar">
+      <strong>Analisis pertandingan</strong>
+      <button type="button" class="analysis-close" id="analysisClose">Tutup</button>
+    </div>
+    <div class="analysis-body" id="analysisBodyHost"></div>
+  </div>
 </div>
 
 <nav class="bottomnav" aria-label="Menu bawah">
@@ -1171,18 +1246,29 @@ function tipPanelHTML(m){
     const sc=scoreFor(m,"FT");
     return `<div class="tip-label">SKOR</div><div class="tip-box" style="background:#64748b">${sc?sc[0]+" - "+sc[1]:"—"}</div>`;
   }
+  // 1) Model lokal (Poisson) — prioritas utama
+  try{
+    if(typeof predictMatch==='function'){
+      const r=predictMatch(m,'FT');
+      if(r && !r.error){
+        const label=r.outcome==='H'?(m.home+' menang'):(r.outcome==='A'?(m.away+' menang'):'Seri');
+        const conf=Math.round(Math.max(r.pHome,r.pDraw,r.pAway)*100);
+        const odds=(1/Math.max(0.05,Math.max(r.pHome,r.pDraw,r.pAway))).toFixed(2);
+        const lvl=r.confidence||'';
+        return `<div class="tip-label">TIP · ${escapeHTML(lvl)}</div><div class="tip-box">${escapeHTML(label)}</div><div class="tip-odds">ODDS ${odds} · ${conf}%</div>`;
+      }
+    }
+  }catch(e){}
+  // 2) fallback API / forebet
   const f=fbPreds[m.id];
   if(f){
     let tip="—", odds="";
-    const w=fbWinner(f,m);
+    const w=typeof fbWinner==='function' ? fbWinner(f,m) : null;
     if(w&&w.label) tip=w.label;
     else if(f.score) tip=f.score;
     if(w&&w.p!=null&&w.p!=="") {
       const p=Number(w.p);
       if(Number.isFinite(p)&&p>0&&p<=100) odds=(100/p).toFixed(2);
-    }
-    if(f.ou && (!w || tip==="—")){
-      tip=String(f.ou);
     }
     return `<div class="tip-label">TIP</div><div class="tip-box">${escapeHTML(tip)}</div>${odds?`<div class="tip-odds">ODDS ${odds}</div>`:``}`;
   }
@@ -1195,7 +1281,7 @@ function tipPanelHTML(m){
     if(pct!=null && Number(pct)>0) odds=(100/Number(pct)).toFixed(2);
     return `<div class="tip-label">TIP</div><div class="tip-box">${escapeHTML(tip)}</div>${odds?`<div class="tip-odds">ODDS ${odds}</div>`:`<div class="tip-odds">${a.h||0}% / ${a.d||0}% / ${a.a||0}%</div>`}`;
   }
-  return `<div class="tip-label">TIP</div><div class="tip-empty">Belum ada</div>`;
+  return `<div class="tip-label">TIP</div><div class="tip-empty">Belum cukup data</div>`;
 }
 
 function formChips(team,fixtureDate){
@@ -1612,6 +1698,7 @@ function showAnalysis(){
  analysis.classList.remove("hidden");
  analysis.classList.add("active");
  analysis.style.display="";
+ openAnalysisModal();
 
  const time=new Date(selected.date).toLocaleString("id-ID",{
   dateStyle:"medium",timeStyle:"short"
@@ -1628,7 +1715,7 @@ function showAnalysis(){
 
  renderRecentHistory();
  calculate();
- analysis.scrollIntoView({behavior:"smooth",block:"start"});
+ /* modal handles focus */
 }
 
 function pct(v){return Math.round(v*100)+"%";}
@@ -2204,7 +2291,8 @@ function switchView(view){
     top: ['viewTopPicks'],
     prediksi: ['viewTopPicks'],
     akurasi: ['accPanel'],
-    tentang: ['viewTentang']
+    tentang: ['viewTentang'],
+    standings: ['viewStandings']
   };
   document.querySelectorAll('.view-panel').forEach(p=>p.classList.remove('active'));
   const show = map[view] || ['viewJadwal'];
@@ -2236,6 +2324,9 @@ function switchView(view){
   if(view === 'tentang'){
     const y = document.getElementById('aboutYear');
     if(y) y.textContent = String(new Date().getFullYear());
+  }
+  if(view === 'standings'){
+    renderStandings();
   }
 }
 
@@ -2525,6 +2616,98 @@ function renderTopPicks(){
   bindAnalysisButtons(box, top.map(r=>r.m));
 }
 
+
+
+function openAnalysisModal(){
+  const modal=document.getElementById('analysisModal');
+  const host=document.getElementById('analysisBodyHost');
+  const panel=document.getElementById('analysis');
+  if(!modal||!host||!panel) return;
+  if(panel.parentElement!==host){
+    host.innerHTML='';
+    host.appendChild(panel);
+  }
+  panel.classList.remove('hidden');
+  panel.style.display='block';
+  panel.classList.add('active');
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+}
+function closeAnalysisModal(){
+  const modal=document.getElementById('analysisModal');
+  if(!modal) return;
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+  const panel=document.getElementById('analysis');
+  if(panel){ panel.classList.add('hidden'); panel.classList.remove('active'); }
+}
+document.addEventListener('click',(e)=>{
+  if(e.target && (e.target.id==='analysisClose' || e.target.id==='analysisModal')){
+    if(e.target.id==='analysisModal' && e.target!==e.currentTarget){
+      // only close when clicking backdrop
+    }
+    if(e.target.id==='analysisClose'){ closeAnalysisModal(); return; }
+    if(e.target.id==='analysisModal'){ closeAnalysisModal(); return; }
+  }
+});
+
+const STAND_LEAGUES=[
+  {id:39,name:'Premier League'},
+  {id:140,name:'La Liga'},
+  {id:135,name:'Serie A'},
+  {id:78,name:'Bundesliga'},
+  {id:61,name:'Ligue 1'},
+  {id:88,name:'Eredivisie'},
+  {id:94,name:'Liga Portugal'},
+  {id:2,name:'UCL'},
+];
+let standCache={};
+async function loadStandings(leagueId){
+  const box=document.getElementById('standingsBox');
+  if(!box) return;
+  box.innerHTML='<div class="tp-empty">Memuat klasemen...</div>';
+  try{
+    // Prefer local file produced by Actions
+    const season=new Date().getFullYear();
+    let data=null;
+    try{
+      const r=await fetch('./data/standings.json?t='+Date.now());
+      if(r.ok) data=await r.json();
+    }catch(e){}
+    let rows=[];
+    if(data && data.leagues && data.leagues[leagueId]){
+      rows=data.leagues[leagueId];
+    } else if(data && data[leagueId]){
+      rows=data[leagueId];
+    }
+    if(!rows || !rows.length){
+      box.innerHTML='<div class="tp-empty">Klasemen belum tersedia.<br>Jalankan workflow <b>Update Standings</b> di GitHub Actions, atau coba liga lain.</div>';
+      return;
+    }
+    box.innerHTML='<div class="table-wrap"><table class="stand-table"><thead><tr><th>#</th><th class="team">Tim</th><th>M</th><th>M</th><th>S</th><th>K</th><th>GM</th><th>GK</th><th>SG</th><th>Poin</th></tr></thead><tbody>'+
+      rows.map(t=>`<tr><td>${t.rank}</td><td class="team">${t.logo?`<img src="${escapeHTML(t.logo)}" alt="" style="width:18px;height:18px;vertical-align:middle;margin-right:6px">`:''}${escapeHTML(t.name)}</td><td>${t.played}</td><td>${t.win}</td><td>${t.draw}</td><td>${t.lose}</td><td>${t.gf}</td><td>${t.ga}</td><td>${t.gd}</td><td>${t.points}</td></tr>`).join('')+
+      '</tbody></table></div>';
+  }catch(e){
+    box.innerHTML='<div class="tp-empty">Gagal memuat klasemen.</div>';
+  }
+}
+function renderStandings(){
+  const tabs=document.getElementById('standTabs');
+  if(!tabs) return;
+  if(!tabs.dataset.ready){
+    tabs.innerHTML=STAND_LEAGUES.map((l,i)=>`<button type="button" class="${i===0?'on':''}" data-id="${l.id}">${l.name}</button>`).join('');
+    tabs.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+      tabs.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+      loadStandings(Number(b.dataset.id));
+    }));
+    tabs.dataset.ready='1';
+  }
+  const on=tabs.querySelector('button.on')||tabs.querySelector('button');
+  if(on) loadStandings(Number(on.dataset.id));
+}
 
 loadData();
 
