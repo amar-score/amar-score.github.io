@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SCORE PREDICT V2</title>
+<meta name="description" content="Football score predictions, standings, and match schedules.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amar-score.github.io/">
+<meta property="og:title" content="SCORE PREDICT - Football Score Predictions">
+<meta property="og:description" content="Football score predictions, standings, and match schedules.">
+<meta property="og:image" content="https://amar-score.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b1120">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -1028,6 +1037,25 @@ body[data-theme="light"] .bottomnav{background:#111827!important}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7357569151664857"
      crossorigin="anonymous"></script>
+<script>
+(function(){
+ var lang;try{lang=localStorage.getItem('lang')}catch(e){}
+ if(!lang)lang=/^id/i.test(navigator.language)?'id':'en';
+ window.LANG=lang;window.LOCALE=lang==='id'?'id-ID':'en-GB';
+ var D={"Memuat data...": "Loading data...", "Jadwal Pertandingan": "Match Schedule", "Pilih tanggal": "Pick a date", "Memuat data pertandingan...": "Loading matches...", "Menang": "Win", "Seri": "Draw", "Kalah": "Loss", "Analisis Pertandingan": "Match Analysis", "Analisis pertandingan": "Match analysis", "BABAK PERTAMA": "FIRST HALF", "Pilih jenis prediksi.": "Choose a prediction type.", "Memuat status...": "Loading status...", "Klasemen": "Standings", "Klasemen liga utama musim berjalan. Pilih liga di bawah.": "Current season standings. Choose a league below.", "Memuat klasemen...": "Loading standings...", "Jadwal": "Schedule", "Prediksi": "Predictions", "Hanya jika data prediksi tersedia": "Only when prediction data is available", "Akurasi": "Accuracy", "Dihitung dari laga yang sudah selesai": "Based on finished matches", "Pembaruan data": "Data update", "Tutup": "Close", "SKOR": "SCORE", "Belum cukup data": "Not enough data", "Belum ada riwayat": "No history yet", "Belum ada riwayat.": "No history yet.", "Coba pilih tanggal lain.": "Try another date.", "Lihat analisis": "View analysis", "5 Pertandingan Terakhir": "Last 5 Matches", "Prediksi:": "Prediction:", "Prediksi belum tersedia untuk laga ini": "No prediction for this match yet", "Prediksi belum tersedia untuk laga ini.": "No prediction for this match yet.", "Prediksi belum tersedia": "Prediction not available", "peluang menang": "win chance", "Kedua tim cetak gol": "Both teams to score", "Tidak kebobolan (clean sheet)": "Clean sheet", "Jumlah gol total": "Total goals", "Skor tepat (6 teratas)": "Correct score (top 6)", "Skor tepat": "Correct score", "PREDIKSI FULL TIME": "FULL TIME PREDICTION", "Perbandingan tim": "Team comparison", "Akurasi prediksi": "Prediction accuracy", "Tidak ada live": "No live matches", "Belum dimulai": "Not started", "Jeda pertandingan": "Half-time", "Status tidak tersedia": "Status unavailable", "Data tidak dapat dimuat": "Data could not be loaded", "Tidak ada pertandingan di tanggal ini.": "No matches on this date.", "Semua": "All", "Kompetisi tidak tersedia": "Competition unavailable", "Tidak tersedia": "Unavailable", "Tim": "Team", "Gagal memuat klasemen.": "Failed to load standings.", "Memuat...": "Loading..."};
+ function tr(n){var k=n.nodeValue.trim();if(D.hasOwnProperty(k))n.nodeValue=n.nodeValue.replace(k,D[k]);}
+ function walk(r){if(r.nodeType===3)return tr(r);var w=document.createTreeWalker(r,4),n;while(n=w.nextNode())tr(n);}
+ document.addEventListener('DOMContentLoaded',function(){
+  var b=document.createElement('button');b.type='button';b.textContent=lang==='id'?'EN':'ID';
+  b.style.cssText='display:block;margin:8px 0 8px auto;padding:6px 14px;border-radius:8px;font-weight:800';
+  b.onclick=function(){try{localStorage.setItem('lang',lang==='id'?'en':'id')}catch(e){}location.reload();};
+  (document.querySelector('.container')||document.body).prepend(b);
+  if(lang!=='en')return;
+  walk(document.body);
+  new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData')tr(m.target);else m.addedNodes.forEach(walk);});}).observe(document.body,{subtree:true,childList:true,characterData:true});
+ });
+})();
+</script>
 </head>
 <body>
 <div class="container">
@@ -1328,7 +1356,7 @@ function formChips(team,fixtureDate){
   const label=own>opp?"Menang":own<opp?"Kalah":"Seri";
   const opponent=isHome?m.away:m.home;
   const venue=isHome?"Kandang":"Tandang";
-  const date=new Date(m.date).toLocaleDateString("id-ID",{day:"2-digit",month:"short"});
+  const date=new Date(m.date).toLocaleDateString(window.LOCALE,{day:"2-digit",month:"short"});
   return `<span class="chip" style="background:${color}" title="${label} ${own}-${opp} vs ${escapeHTML(opponent)} · ${venue} · ${date}">${result}</span>`;
  }).join("");
 }
@@ -1387,7 +1415,7 @@ function renderDayStrip(){
  for(let i=0;i<14;i++){
   const d=new Date(stripStart.getFullYear(),stripStart.getMonth(),stripStart.getDate()+i);
   const v=ymd(d);
-  html+=`<button type="button" class="day${v===dateInput.value?" on":""}${d.getTime()===today.getTime()?" today":""}" data-d="${v}"><span>${d.toLocaleDateString("id-ID",{weekday:"short"})}</span><b>${d.getDate()}</b><span>${d.toLocaleDateString("id-ID",{month:"short"})}</span></button>`;
+  html+=`<button type="button" class="day${v===dateInput.value?" on":""}${d.getTime()===today.getTime()?" today":""}" data-d="${v}"><span>${d.toLocaleDateString(window.LOCALE,{weekday:"short"})}</span><b>${d.getDate()}</b><span>${d.toLocaleDateString(window.LOCALE,{month:"short"})}</span></button>`;
  }
  strip.innerHTML=html;
  strip.querySelectorAll(".day").forEach(b=>b.addEventListener("click",()=>{
@@ -1398,7 +1426,7 @@ function renderDayStrip(){
  const on=strip.querySelector(".on");
  if(on)strip.scrollLeft=on.offsetLeft-strip.clientWidth/2+on.clientWidth/2;
  const title=document.getElementById("dayTitle");
- if(title)title.textContent=sel.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(sel.getTime()===today.getTime()?" · Hari ini":"");
+ if(title)title.textContent=sel.toLocaleDateString(window.LOCALE,{weekday:"long",day:"numeric",month:"long",year:"numeric"})+(sel.getTime()===today.getTime()?" · Hari ini":"");
  const hd=document.getElementById("headerDate");
  if(hd) hd.textContent=sel.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 }
@@ -1477,7 +1505,7 @@ function showSchedule(){
  document.querySelectorAll("#compFilter .chip-btn").forEach(b=>b.addEventListener("click",()=>{compFilter=b.dataset.c;showSchedule();}));
  const list=compFilter==="all"?todays:todays.filter(m=>(m.competition||"Lainnya")===compFilter);
  schedule.innerHTML=list.map((m,i)=>{
-  const time=new Date(m.date).toLocaleTimeString("id-ID",{
+  const time=new Date(m.date).toLocaleTimeString(window.LOCALE,{
    hour:"2-digit",minute:"2-digit"
   });
   const result=scoreFor(m,"FT");
@@ -1726,7 +1754,7 @@ function renderRecentHistory(){
 
 function shareWA(){
  if(!selected)return;
- const text=`Prediksi skor ${selected.home} vs ${selected.away}\nCek di: https://amar-score.github.io/`;
+ const text=`Score prediction: ${selected.home} vs ${selected.away}\nCheck it here: https://amar-score.github.io/`;
  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
 }
 
@@ -1738,7 +1766,7 @@ function showAnalysis(){
   analysisEl.classList.add('active');
   analysisEl.style.display='block';
  }
- const time=new Date(selected.date).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'});
+ const time=new Date(selected.date).toLocaleString(window.LOCALE,{dateStyle:'medium',timeStyle:'short'});
  const sm=document.getElementById('selectedMatch');
  if(sm){
   sm.innerHTML=`<div class="league">${leagueLogo(selected)}${escapeHTML(leagueLabel(selected.competition||'Kompetisi tidak tersedia'))}</div>
@@ -1748,7 +1776,7 @@ function showAnalysis(){
  ${teamHTML(selected,'away')}
  </div>
  <p class="muted">${time} · waktu lokal perangkat</p>
- <button type="button" onclick="shareWA()" style="display:block;width:100%;margin:8px 0;padding:11px;border:0;border-radius:10px;background:#25D366;color:#06301a;font-weight:800;font-size:14px">Bagikan ke WhatsApp</button>`;
+ <button type="button" onclick="shareWA()" style="display:block;width:100%;margin:8px 0;padding:11px;border:0;border-radius:10px;background:#25D366;color:#06301a;font-weight:800;font-size:14px">Share on WhatsApp</button>`;
  }
  try{renderRecentHistory();}catch(e){}
  try{calculate();}catch(e){}
@@ -2401,7 +2429,7 @@ function minutesUntil(dateStr){
   return (t - Date.now()) / 60000;
 }
 function formatKick(m){
-  return new Date(m.date).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+  return new Date(m.date).toLocaleTimeString(window.LOCALE,{hour:'2-digit',minute:'2-digit'});
 }
 function hasQualityPred(m){
   // Only treat as quality if forebet or api prediction exists for this match id
