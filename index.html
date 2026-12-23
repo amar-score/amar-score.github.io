@@ -2277,6 +2277,34 @@ document.getElementById("pickDate").addEventListener("click",()=>{
 });
 document.getElementById("credit").textContent="© "+new Date().getFullYear()+" · Created by amar";
 
+function renderReport(){
+ const anchor=document.getElementById('compFilter');
+ if(!anchor)return;
+ const today=localDate(new Date()), rows=[];
+ const done=matches.filter(m=>String(m.status||'').toUpperCase()==='FINISHED'&&localDate(m.date)<today&&scoreFor(m,'FT')).sort((a,b)=>new Date(b.date)-new Date(a.date));
+ let day='';
+ for(const m of done){
+  const d=localDate(m.date);
+  if(day&&d!==day)break;
+  const r=predictMatch(m,'FT');
+  if(!r||r.error)continue;
+  day=d;
+  const [h,a]=scoreFor(m,'FT');
+  rows.push({m,h,a,pick:r.outcome,ok:r.outcome===(h>a?'H':h<a?'A':'D')});
+ }
+ let box=document.getElementById('report');
+ if(!box){box=document.createElement('details');box.id='report';anchor.before(box);}
+ if(!rows.length){box.style.display='none';return;}
+ const en=window.LANG==='en';
+ const date=new Date(day+'T12:00:00').toLocaleDateString(window.LOCALE,{day:'numeric',month:'short'});
+ const hit=rows.filter(x=>x.ok).length;
+ box.style.cssText='margin:10px 0;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--panel);color:var(--text);font-size:13px';
+ box.innerHTML=`<summary style="font-weight:800">${en?'Results':'Hasil'} ${date}: ${hit}/${rows.length} ${en?'correct':'tepat'}</summary>`+rows.map(x=>{
+  const pick=x.pick==='H'?x.m.home:x.pick==='A'?x.m.away:(en?'Draw':'Seri');
+  return `<div style="margin-top:8px">${x.ok?'✅':'❌'} ${escapeHTML(x.m.home)} ${x.h}-${x.a} ${escapeHTML(x.m.away)}<br><small>${en?'Pick':'Prediksi'}: ${escapeHTML(pick)}</small></div>`;
+ }).join('');
+}
+
 async function loadData(){
  try{
   const response=await fetch(DATA_URL+"?t="+Date.now());
@@ -2293,6 +2321,7 @@ async function loadData(){
    const fr=await fetch("./data/forebet.json?t="+Date.now());
    if(fr.ok){const fj=await fr.json();fbPreds=fj.predictions||{};}
   }catch(error){}
+  try{renderReport();}catch(error){console.warn(error);}
 
   dateInput.value=localDate(new Date());
   renderDayStrip();
