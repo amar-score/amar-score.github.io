@@ -1318,6 +1318,47 @@ function teamRowHTML(m, side){
   const img=crestImg(crestUrl(m,side));
   return `<div class="team-row">${img}<span class="tname">${escapeHTML(name)}</span>${formDots(name,m.date)}</div>`;
 }
+function pickTip(m,r){
+ const en=window.LANG==='en';
+ if(!pickTip.base){
+  const po=l=>{const a=[Math.exp(-l)];for(let k=1;k<10;k++)a.push(a[k-1]*l/k);return a;};
+  const x=po(1.35);pickTip.base=x.map(p=>x.map(q=>p*q));
+ }
+ const team=[m.home,m.away], win=en?' to win':' menang';
+ const list=[];
+ // [label, syarat(h,a), peluang minimal]
+ const add=(label,hit,min)=>list.push({label,hit,min});
+ [0,1].forEach(s=>{
+  const d=(h,a)=>s?a-h:h-a, w=(h,a)=>d(h,a)>0, n=team[s];
+  add(n+win,w,0.55);
+  [-2.5,-1.5,1.5,2.5].forEach(x=>add(n+' handicap '+(x>0?'+':'')+x,(h,a)=>d(h,a)+x>0,0.55));
+  add(n+(en?' or draw':' atau seri')+' (+0.5)',(h,a)=>d(h,a)>=0,0.60);
+  add(n+win+(en?' & BTTS yes':' & BTTS ya'),(h,a)=>w(h,a)&&h>0&&a>0,0.40);
+  add(n+win+(en?' & BTTS no':' & BTTS tidak'),(h,a)=>w(h,a)&&!(h>0&&a>0),0.40);
+  [1.5,2.5,3.5].forEach(x=>{
+   add(n+win+' & over '+x,(h,a)=>w(h,a)&&h+a>x,0.40);
+   add(n+win+' & under '+x,(h,a)=>w(h,a)&&h+a<x,0.40);
+  });
+ });
+ [0.5,1.5,2.5,3.5,4.5].forEach(x=>{
+  add('Over '+x+(en?' goals':' gol'),(h,a)=>h+a>x,0.58);
+  add('Under '+x+(en?' goals':' gol'),(h,a)=>h+a<x,0.58);
+ });
+ add(en?'Both teams to score: yes':'BTTS ya',(h,a)=>h>0&&a>0,0.58);
+ add(en?'Both teams to score: no':'BTTS tidak',(h,a)=>!(h>0&&a>0),0.58);
+ const prob=(M,f)=>{let p=0;M.forEach((row,h)=>row.forEach((q,a)=>{if(f(h,a))p+=q;}));return p;};
+ // pilih yang paling menonjol dibanding laga rata-rata, bukan sekadar yang paling aman
+ let best=null,safe=null;
+ for(const c of list){
+  c.p=prob(r.M,c.hit);
+  if(c.p>0.88)continue;
+  if(!safe||c.p>safe.p)safe=c;
+  const lift=c.p-prob(pickTip.base,c.hit);
+  if(c.p>=c.min&&(!best||lift>best.lift)){c.lift=lift;best=c;}
+ }
+ return best||safe;
+}
+
 function tipPanelHTML(m){
   if(String(m.status||"").toUpperCase()==="FINISHED"){
     const sc=scoreFor(m,"FT");
@@ -1328,10 +1369,11 @@ function tipPanelHTML(m){
     if(typeof predictMatch==='function'){
       const r=predictMatch(m,'FT');
       if(r && !r.error){
-        const label=r.outcome==='H'?(m.home+' menang'):(r.outcome==='A'?(m.away+' menang'):'Seri');
-        const conf=Math.round(Math.max(r.pHome,r.pDraw,r.pAway)*100);
-        const odds=(1/Math.max(0.05,Math.max(r.pHome,r.pDraw,r.pAway))).toFixed(2);
-        const lvl=r.confidence||'';
+        const tp=pickTip(m,r);
+        const label=tp.label;
+        const conf=Math.round(tp.p*100);
+        const odds=(1/Math.max(0.05,tp.p)).toFixed(2);
+        const lvl=tp.p>=0.70?'Tinggi':tp.p>=0.58?'Sedang':'Rendah';
         return `<div class="tip-label">TIP · ${escapeHTML(lvl)}</div><div class="tip-box">${escapeHTML(label)}</div><div class="tip-odds">ODDS ${odds} · ${conf}%</div>`;
       }
     }
@@ -1715,7 +1757,7 @@ function predictMatch(m,p){
  const maxG=p==="HT"?6:9;
  const M=scoreMatrix(lh,la,maxG);
 
- let pHome=0,pDraw=0,pAway=0,btts=0,over=0;
+ let pHome=0,pDraw=0,pAway=0,btts=0,over=0,over15=0,mh=0,ma=0;
  const line=p==="HT"?0.5:2.5;
  const list=[];
  for(let i=0;i<=maxG;i++)for(let j=0;j<=maxG;j++){
@@ -1723,6 +1765,9 @@ function predictMatch(m,p){
   if(i>j)pHome+=q;else if(i===j)pDraw+=q;else pAway+=q;
   if(i>0&&j>0)btts+=q;
   if(i+j>line)over+=q;
+  if(i+j>1.5)over15+=q;
+  if(i-j>=2)mh+=q;
+  if(j-i>=2)ma+=q;
   list.push({h:i,a:j,p:q});
  }
  const outcome=pHome>=pDraw&&pHome>=pAway?"H":(pAway>=pDraw?"A":"D");
@@ -1732,7 +1777,7 @@ function predictMatch(m,p){
 
  const low=Math.min(nh,na);
  const confidence=low>=8?"Tinggi":low>=5?"Sedang":"Rendah";
- return {
+ return {M,mh,ma,over25:over,over15,bttsP:btts,
   M,maxG,lh,la,best,top,outcome,pHome,pDraw,pAway,btts,over,line,
   attH:r.att[m.home],defH:r.def[m.home],attA:r.att[m.away],defA:r.def[m.away],
   nh,na,confidence,baseH:b.h,baseA:b.a,baseN:b.n,totalGames:r.total
@@ -2316,7 +2361,8 @@ function renderReport(){
   if(!r||r.error)continue;
   day=d;
   const [h,a]=scoreFor(m,'FT');
-  rows.push({m,h,a,pick:r.outcome,ok:r.outcome===(h>a?'H':h<a?'A':'D')});
+  const tp=pickTip(m,r);
+  rows.push({m,h,a,pick:tp.label,ok:tp.hit(h,a)});
  }
  let box=document.getElementById('report');
  if(!box){box=document.createElement('details');box.id='report';anchor.before(box);}
@@ -2326,7 +2372,7 @@ function renderReport(){
  const hit=rows.filter(x=>x.ok).length;
  box.style.cssText='margin:10px 0;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--panel);color:var(--text);font-size:13px';
  box.innerHTML=`<summary style="font-weight:800">${en?'Results':'Hasil'} ${date}: ${hit}/${rows.length} ${en?'correct':'tepat'}</summary>`+rows.map(x=>{
-  const pick=x.pick==='H'?x.m.home:x.pick==='A'?x.m.away:(en?'Draw':'Seri');
+  const pick=x.pick;
   return `<div style="margin-top:8px">${x.ok?'✅':'❌'} ${escapeHTML(x.m.home)} ${x.h}-${x.a} ${escapeHTML(x.m.away)}<br><small>${en?'Pick':'Prediksi'}: ${escapeHTML(pick)}</small></div>`;
  }).join('');
 }
