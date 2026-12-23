@@ -1047,7 +1047,7 @@ body[data-theme="light"] .bottomnav{background:#111827!important}
  function walk(r){if(r.nodeType===3)return tr(r);var w=document.createTreeWalker(r,4),n;while(n=w.nextNode())tr(n);}
  document.addEventListener('DOMContentLoaded',function(){
   var b=document.createElement('button');b.type='button';b.textContent=lang==='id'?'EN':'ID';
-  b.style.cssText='display:block;margin:8px 0 8px auto;padding:6px 14px;border-radius:8px;font-weight:800';
+  b.style.cssText='display:block;margin:8px 0 8px auto;padding:6px 14px;border-radius:8px;font-weight:800;background:#111827;color:#fff;border:1px solid #6b7280';
   b.onclick=function(){try{localStorage.setItem('lang',lang==='id'?'en':'id')}catch(e){}location.reload();};
   (document.querySelector('.container')||document.body).prepend(b);
   if(lang!=='en')return;
