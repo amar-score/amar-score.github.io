@@ -1050,13 +1050,30 @@ body[data-theme="light"] .bottomnav{background:#111827!important}
   var b=document.createElement('button');b.type='button';b.textContent=lang==='id'?'EN':'ID';
   b.style.cssText='display:block;margin:8px 0 8px auto;padding:6px 14px;border-radius:8px;font-weight:800;background:#111827;color:#fff;border:1px solid #6b7280';
   b.onclick=function(){try{localStorage.setItem('lang',lang==='id'?'en':'id')}catch(e){}location.reload();};
-  (document.querySelector('.container')||document.body).prepend(b);
+  b.id='langBtn';(document.querySelector('.page-head')||document.body).appendChild(b);
   if(lang!=='en')return;
   walk(document.body);
   new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData')tr(m.target);else m.addedNodes.forEach(walk);});}).observe(document.body,{subtree:true,childList:true,characterData:true});
  });
 })();
 </script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+.page-head{position:relative}
+.page-head h1{padding-right:56px}
+#langBtn{position:absolute!important;top:12px;right:12px;width:auto!important;margin:0!important}
+.match{border-radius:16px!important;margin:12px 0!important;box-shadow:0 4px 14px rgba(15,23,42,.08)!important;overflow:hidden}
+.team-row{padding:4px 0}
+.team-row .tname{font-size:14px!important}
+.tip-box{border-radius:12px!important;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#report{background:linear-gradient(135deg,#166534,#0f766e)!important;color:#fff!important;border:0!important;border-radius:16px!important;padding:14px 16px!important}
+#report summary{cursor:pointer;font-size:15px}
+.share-row{display:flex;gap:8px;margin:10px 0}
+.share-row .share{flex:1;margin:0!important;padding:12px;border:0!important;border-radius:12px;color:#fff!important;font-weight:800;font-size:14px}
+.share-row .wa{background:#25D366!important}
+.share-row .tg{background:#229ED9!important}
+.share-row i{font-size:18px;margin-right:6px;vertical-align:-1px}
+</style>
 </head>
 <body>
 <div class="container">
@@ -1759,6 +1776,12 @@ function shareWA(){
  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
 }
 
+function shareTG(){
+ if(!selected)return;
+ const text=`Score prediction: ${selected.home} vs ${selected.away}`;
+ window.open('https://t.me/share/url?url='+encodeURIComponent('https://amar-score.github.io/')+'&text='+encodeURIComponent(text),'_blank','noopener');
+}
+
 function showAnalysis(){
  if(!selected)return;
  const analysisEl=document.getElementById('analysis');
@@ -1777,7 +1800,10 @@ function showAnalysis(){
  ${teamHTML(selected,'away')}
  </div>
  <p class="muted">${time} · waktu lokal perangkat</p>
- <button type="button" onclick="shareWA()" style="display:block;width:100%;margin:8px 0;padding:11px;border:0;border-radius:10px;background:#25D366;color:#06301a;font-weight:800;font-size:14px">Share on WhatsApp</button>`;
+ <div class="share-row">
+  <button type="button" class="share wa" onclick="shareWA()"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
+  <button type="button" class="share tg" onclick="shareTG()"><i class="fa-brands fa-telegram"></i> Telegram</button>
+ </div>`;
  }
  try{renderRecentHistory();}catch(e){}
  try{calculate();}catch(e){}
