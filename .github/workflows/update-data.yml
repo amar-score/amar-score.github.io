@@ -18,6 +18,7 @@ jobs:
 
       - name: Ambil data dari football-data.org
         env:
+          HKEY: ${{ secrets.HIGHLIGHTLY_KEY }}
           KEY: ${{ secrets.FOOTBALL_DATA_TOKEN || secrets.FOOTBALL_DATA_KEY || secrets.FOOTBALL_DATA_API_KEY }}
         run: |
           node <<'NODE'
@@ -65,6 +66,55 @@ jobs:
             }
             if (!n) throw new Error('football-data tidak mengirim pertandingan.');
 
+            // ---- Highlightly: liga yang tidak ada di football-data ----
+            const HKEY = process.env.HKEY;
+            if (!HKEY) throw new Error('Secret HIGHLIGHTLY_KEY belum ada.');
+            // negara|nama liga di Highlightly -> [nama di situs, ID liga lama API-Football]
+            const WANT = { 'TR|Süper Lig': ['Süper Lig', 203], 'SA|Pro League': ['Pro League', 307],
+              'SA|Saudi League': ['Pro League', 307], 'ID|Liga 1': ['Liga 1', 274], 'ID|Super League': ['Liga 1', 274] };
+            const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+              .replace(/ı/g, 'i').replace(/[^a-z0-9 ]/g, ' ').replace(/\b(fc|fk|sk|sc|al|club)\b/g, ' ').replace(/\s+/g, ' ').trim();
+            // pakai nama tim lama supaya riwayat prediksi tidak terpecah
+            const names = new Map();
+            for (const m of byId.values()) for (const t of [m.home, m.away]) names.set(`${m.competition}|${norm(t)}`, t);
+            const team = (comp, t) => names.get(`${comp}|${norm(t)}`) || t;
+            const STATUS = (d) => /^finished/i.test(d) ? 'FINISHED' : /postponed/i.test(d) ? 'POSTPONED'
+              : /cancel|abandon/i.test(d) ? 'CANCELLED' : /not started|to be/i.test(d) ? 'TIMED'
+              : /half time|half-time|break/i.test(d) ? 'PAUSED' : 'IN_PLAY';
+            let h = 0;
+            for (const d of [-1, 0, 1]) {
+              for (let offset = 0; offset < 400; offset += 100) {
+                const res = await fetch(`https://soccer.highlightly.net/matches?date=${day(d)}&limit=100&offset=${offset}`,
+                  { headers: { 'x-rapidapi-key': HKEY } });
+                const j = await res.json();
+                if (!res.ok || !Array.isArray(j.data)) throw new Error(`Highlightly ${res.status}: ${JSON.stringify(j).slice(0, 200)}`);
+                for (const f of j.data) {
+                  const want = WANT[`${f.country?.code}|${f.league?.name}`];
+                  if (!want) continue;
+                  const [comp, oldId] = want;
+                  const t = new Date(f.date).getTime();
+                  const home = team(comp, f.homeTeam.name), away = team(comp, f.awayTeam.name);
+                  // buang entri lama untuk laga yang sama
+                  for (const [k, m] of byId) {
+                    if (k !== String(f.id) && m.competition === comp && Math.abs(new Date(m.date).getTime() - t) < 36e5
+                        && (norm(m.home) === norm(home) || norm(m.away) === norm(away)
+                            || (m.leagueId === oldId && m.status !== 'FINISHED'))) byId.delete(k);
+                  }
+                  const [hs, as] = String(f.state?.score?.current ?? '').split('-').map((x) => x.trim());
+                  const num = (x) => (x === undefined || x === '' ? null : Number(x));
+                  byId.set(String(f.id), {
+                    id: f.id, competition: comp, competitionEmblem: f.league.logo ?? null,
+                    date: f.date, status: STATUS(f.state?.description || ''),
+                    home, homeCrest: f.homeTeam.logo ?? null, away, awayCrest: f.awayTeam.logo ?? null,
+                    homeScore: num(hs), awayScore: num(as), homeHalfTimeScore: null, awayHalfTimeScore: null,
+                  });
+                  h++;
+                }
+                if (offset + 100 >= (j.pagination?.totalCount || 0)) break;
+              }
+            }
+            console.log(`Highlightly: ${h} laga`);
+
             // Buang entri API-Football yang belum selesai: yang ganda, atau sudah lewat > 1 hari
             const matches = [...byId.values()].filter((m) => {
               if (m.leagueId == null || m.status === 'FINISHED') return true;
@@ -74,7 +124,7 @@ jobs:
             }).sort((a, b) => new Date(a.date) - new Date(b.date));
 
             fs.writeFileSync('data/matches.json', JSON.stringify(
-              { updatedAt: new Date().toISOString(), source: 'football-data', matches }, null, 2));
+              { updatedAt: new Date().toISOString(), source: 'football-data+highlightly', matches }, null, 2));
             console.log(`Diperbarui: ${n}. Total di file: ${matches.length}`);
           }
           run().catch((e) => { console.error(e); process.exit(1); });
@@ -90,4 +140,3 @@ jobs:
             git pull --rebase origin main
             git push
           fi
-          
