@@ -1724,6 +1724,12 @@ function renderRecentHistory(){
  }).join("");
 }
 
+function shareWA(){
+ if(!selected)return;
+ const text=`Prediksi skor ${selected.home} vs ${selected.away}\nCek di: https://amar-score.github.io/`;
+ window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
+}
+
 function showAnalysis(){
  if(!selected)return;
  const analysisEl=document.getElementById('analysis');
@@ -1741,7 +1747,8 @@ function showAnalysis(){
  <span class="vs">VS</span>
  ${teamHTML(selected,'away')}
  </div>
- <p class="muted">${time} · waktu lokal perangkat</p>`;
+ <p class="muted">${time} · waktu lokal perangkat</p>
+ <button type="button" onclick="shareWA()" style="display:block;width:100%;margin:8px 0;padding:11px;border:0;border-radius:10px;background:#25D366;color:#06301a;font-weight:800;font-size:14px">Bagikan ke WhatsApp</button>`;
  }
  try{renderRecentHistory();}catch(e){}
  try{calculate();}catch(e){}
