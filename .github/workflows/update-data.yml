@@ -3,8 +3,7 @@ name: Update Football Data
 on:
   workflow_dispatch:
   schedule:
-    # Tiap 3 jam (3 request sekali jalan)
-    - cron: "30 */3 * * *"
+    - cron: "17 */2 * * *"
 
 permissions:
   contents: write
@@ -12,180 +11,73 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Get match data from API-Football
+      - name: Ambil data dari football-data.org
         env:
-          API_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          KEY: ${{ secrets.FOOTBALL_DATA_TOKEN || secrets.FOOTBALL_DATA_KEY || secrets.FOOTBALL_DATA_API_KEY }}
         run: |
           node <<'NODE'
           const fs = require('fs');
-
-          const KEY = process.env.API_KEY;
-          if (!KEY) throw new Error('Secret API_FOOTBALL_KEY tidak ditemukan.');
-
-          const BASE = 'https://v3.football.api-sports.io';
+          const KEY = process.env.KEY;
+          if (!KEY) throw new Error('Secret football-data tidak ditemukan. Cek namanya di Settings.');
+          const day = (n) => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
           const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-          // Liga utama (hemat request; tambah ID di sini jika perlu)
-          const LEAGUE_IDS = [
-            39,  // Premier League
-            40,  // Championship
-            140, // La Liga
-            135, // Serie A
-            78,  // Bundesliga
-            61,  // Ligue 1
-            88,  // Eredivisie
-            94,  // Primeira Liga
-            2,   // UEFA Champions League
-            3,   // UEFA Europa League
-            848, // UEFA Conference League
-            71,  // Brasileirão
-            128, // Liga Profesional Argentina
-            262, // Liga MX
-            144, // Belgian Pro League
-            203, // Super Lig
-            307, // Saudi Pro League
-          ];
-
-          function mapStatus(short) {
-            const s = String(short || '').toUpperCase();
-            if (['FT', 'AET', 'PEN'].includes(s)) return 'FINISHED';
-            if (['1H', '2H', 'ET', 'BT', 'P', 'LIVE', 'INT'].includes(s)) return 'IN_PLAY';
-            if (s === 'HT') return 'PAUSED';
-            if (['PST', 'SUSP'].includes(s)) return 'POSTPONED';
-            if (['CANC', 'ABD'].includes(s)) return 'CANCELLED';
-            if (s === 'AWD') return 'AWARDED';
-            if (['NS', 'TBD', 'NS '].includes(s) || s === 'NS') return 'TIMED';
-            return s || 'TIMED';
-          }
-
-          async function apiGet(path) {
-            for (let attempt = 0; attempt < 3; attempt++) {
-              const res = await fetch(BASE + path, {
-                headers: { 'x-apisports-key': KEY },
-              });
-              if (res.status === 429) {
-                console.warn('Rate limit, tunggu 20s...');
-                await sleep(20000);
-                continue;
-              }
-              if (!res.ok) {
-                const text = await res.text();
-                throw new Error(`API ${res.status} ${path}: ${text.slice(0, 200)}`);
-              }
-              const json = await res.json();
-              const errs = json.errors;
-              if (errs && Object.keys(errs).length) {
-                throw new Error(`API error ${path}: ${JSON.stringify(errs)}`);
-              }
-              return json;
-            }
-            throw new Error('Gagal setelah retry: ' + path);
-          }
-
-          function ymd(d) {
-            return d.toISOString().slice(0, 10);
-          }
-
-          function normalizeFixture(f) {
-            return {
-              id: f.fixture.id,
-              competition: f.league?.name ?? null,
-              competitionEmblem: f.league?.logo ?? null,
-              date: f.fixture?.date ?? null,
-              status: mapStatus(f.fixture?.status?.short),
-              home: f.teams?.home?.name ?? null,
-              homeCrest: f.teams?.home?.logo ?? null,
-              away: f.teams?.away?.name ?? null,
-              awayCrest: f.teams?.away?.logo ?? null,
-              homeScore: f.goals?.home ?? null,
-              awayScore: f.goals?.away ?? null,
-              homeHalfTimeScore: f.score?.halftime?.home ?? null,
-              awayHalfTimeScore: f.score?.halftime?.away ?? null,
-              // ekstra (opsional, tidak merusak UI lama)
-              leagueId: f.league?.id ?? null,
-              season: f.league?.season ?? null,
-              statusShort: f.fixture?.status?.short ?? null,
-              elapsed: f.fixture?.status?.elapsed ?? null,
-            };
-          }
+          // ID liga API-Football yang juga tersedia di football-data.org
+          const COVERED = [39, 40, 140, 135, 78, 61, 88, 94, 2, 71];
 
           async function run() {
-            // Gabungkan dengan data lama supaya riwayat model prediksi tidak hilang
-            let existing = [];
-            try {
-              const prev = JSON.parse(fs.readFileSync('data/matches.json', 'utf8'));
-              existing = Array.isArray(prev) ? prev : prev.matches || [];
-            } catch (_) {}
-
-            const byId = new Map();
-            for (const m of existing) {
-              if (m && m.id != null) byId.set(String(m.id), m);
-            }
-
-            const today = new Date();
-            // Paket gratis hanya melayani kemarin sampai besok
-            const days = [];
-            for (let i = -1; i <= 1; i++) {
-              const d = new Date(today.getTime() + i * 86400000);
-              days.push(ymd(d));
-            }
-
-            let fetched = 0;
-            for (const day of days) {
-              const data = await apiGet(`/fixtures?date=${day}`);
-              const list = data.response || [];
-              const filtered = list.filter((f) =>
-                LEAGUE_IDS.includes(f.league?.id)
-              );
-              for (const f of filtered) {
-                const row = normalizeFixture(f);
-                byId.set(String(row.id), row);
-                fetched++;
+            const prev = JSON.parse(fs.readFileSync('data/matches.json', 'utf8'));
+            const byId = new Map((prev.matches || prev).map((m) => [String(m.id), m]));
+            let n = 0;
+            // rentang maksimal 10 hari per request
+            for (const [from, to] of [[-21, -12], [-11, -2], [-1, 8]]) {
+              const res = await fetch(
+                `https://api.football-data.org/v4/matches?dateFrom=${day(from)}&dateTo=${day(to + 1)}`,
+                { headers: { 'X-Auth-Token': KEY } });
+              const j = await res.json();
+              if (!res.ok || !Array.isArray(j.matches)) {
+                throw new Error(`API ${res.status}: ${JSON.stringify(j).slice(0, 200)}`);
               }
-              console.log(
-                day,
-                'total API',
-                list.length,
-                '| liga utama',
-                filtered.length
-              );
-              await sleep(7000); // jaga rate limit free (~10/min)
+              for (const f of j.matches) {
+                if (!f.homeTeam?.name || !f.awayTeam?.name) continue;
+                byId.set(String(f.id), {
+                  id: f.id,
+                  competition: f.competition?.name ?? null,
+                  competitionEmblem: f.competition?.emblem ?? null,
+                  date: f.utcDate,
+                  status: f.status,
+                  home: f.homeTeam.name,
+                  homeCrest: f.homeTeam.crest ?? null,
+                  away: f.awayTeam.name,
+                  awayCrest: f.awayTeam.crest ?? null,
+                  homeScore: f.score?.fullTime?.home ?? null,
+                  awayScore: f.score?.fullTime?.away ?? null,
+                  homeHalfTimeScore: f.score?.halfTime?.home ?? null,
+                  awayHalfTimeScore: f.score?.halfTime?.away ?? null,
+                });
+                n++;
+              }
+              await sleep(7000);
             }
+            if (!n) throw new Error('football-data tidak mengirim pertandingan.');
 
-            const matches = Array.from(byId.values()).sort(
-              (a, b) => new Date(a.date) - new Date(b.date)
-            );
+            // Buang entri API-Football yang belum selesai: yang ganda, atau sudah lewat > 1 hari
+            const matches = [...byId.values()].filter((m) => {
+              if (m.leagueId == null || m.status === 'FINISHED') return true;
+              const t = new Date(m.date).getTime();
+              if (t < Date.now() - 86400000) return false;
+              return !(COVERED.includes(m.leagueId) && t < Date.now() + 8 * 86400000);
+            }).sort((a, b) => new Date(a.date) - new Date(b.date));
 
-            if (!matches.length) {
-              throw new Error('Tidak ada data pertandingan.');
-            }
-
-            const output = {
-              updatedAt: new Date().toISOString(),
-              source: 'api-football',
-              matches,
-            };
-
-            fs.mkdirSync('data', { recursive: true });
-            fs.writeFileSync(
-              'data/matches.json',
-              JSON.stringify(output, null, 2)
-            );
-
-            console.log(
-              `Selesai. Baru/terbarui dari API: ${fetched}. Total di file: ${matches.length}`
-            );
+            fs.writeFileSync('data/matches.json', JSON.stringify(
+              { updatedAt: new Date().toISOString(), source: 'football-data', matches }, null, 2));
+            console.log(`Diperbarui: ${n}. Total di file: ${matches.length}`);
           }
-
-          run().catch((err) => {
-            console.error(err);
-            process.exit(1);
-          });
+          run().catch((e) => { console.error(e); process.exit(1); });
           NODE
 
       - name: Save data
@@ -194,11 +86,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/matches.json
           if ! git diff --cached --quiet; then
-            git commit -m "Update match data from API-Football"
-            git pull --rebase origin main || true
+            git commit -m "Update match data from football-data.org"
+            git pull --rebase origin main
             git push
-          else
-            echo "Tidak ada perubahan data."
           fi
-
           
