@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T10:19:01.247Z",
+  "updatedAt": "2026-12-23T17:23:51.925Z",
   "source": "football-data+highlightly",
   "matches": [
     {
@@ -57103,7 +57103,7 @@
       "competition": "Liga 1",
       "competitionEmblem": "https://highlightly.net/soccer/images/leagues/233958.png",
       "date": "2026-12-23T08:30:00.000Z",
-      "status": "IN_PLAY",
+      "status": "FINISHED",
       "home": "Persepam Madura Utd",
       "homeCrest": "https://highlightly.net/soccer/images/teams/2080628.png",
       "away": "Persita",
@@ -57118,13 +57118,13 @@
       "competition": "Liga 1",
       "competitionEmblem": "https://highlightly.net/soccer/images/leagues/233958.png",
       "date": "2026-12-23T12:00:00.000Z",
-      "status": "TIMED",
+      "status": "FINISHED",
       "home": "Persib Bandung",
       "homeCrest": "https://highlightly.net/soccer/images/teams/2081479.png",
       "away": "Bhayangkara FC",
       "awayCrest": "https://highlightly.net/soccer/images/teams/2079777.png",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 0,
+      "awayScore": 0,
       "homeHalfTimeScore": null,
       "awayHalfTimeScore": null
     },
