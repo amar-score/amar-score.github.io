@@ -3,7 +3,7 @@ name: Update Standings
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 5 * * *"
+    - cron: "40 */6 * * *"
 
 permissions:
   contents: write
@@ -11,205 +11,37 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build accurate standings
+      - name: Klasemen dari football-data.org
         env:
-          API_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+          KEY: ${{ secrets.FOOTBALL_DATA_TOKEN || secrets.FOOTBALL_DATA_KEY || secrets.FOOTBALL_DATA_API_KEY }}
         run: |
           node <<'NODE'
           const fs = require('fs');
-
-          // id, keys, expected team count, season type
-          const MAP = [
-            { id: 39, keys: ['premier league'], size: 20 },
-            { id: 140, keys: ['la liga', 'primera division', 'primera división'], size: 20 },
-            { id: 135, keys: ['serie a'], size: 20 },
-            { id: 78, keys: ['bundesliga'], size: 18 },
-            { id: 61, keys: ['ligue 1'], size: 18 },
-            { id: 88, keys: ['eredivisie'], size: 18 },
-            { id: 94, keys: ['primeira liga', 'liga portugal'], size: 18 },
-            { id: 2, keys: ['uefa champions league', 'champions league'], size: 36 },
-            { id: 3, keys: ['uefa europa league', 'europa league'], size: 36 },
-          ];
-
-          function norm(s) {
-            return String(s || '')
-              .toLowerCase()
-              .normalize('NFD')
-              .replace(/[\u0300-\u036f]/g, '')
-              .trim();
-          }
-
-          function leagueMeta(name) {
-            const n = norm(name);
-            for (const m of MAP) {
-              if (m.keys.some((k) => n.includes(k))) return m;
-            }
-            return null;
-          }
-
-          // Musim Eropa: Aug (tahun Y) -> Jul (Y+1). Season code API = Y
-          function currentSeasonStartYear(d = new Date()) {
-            const y = d.getUTCFullYear();
-            const m = d.getUTCMonth() + 1; // 1-12
-            return m >= 7 ? y : y - 1;
-          }
-
-          function inSeason(dateStr, startYear) {
-            if (!dateStr) return false;
-            const t = Date.parse(dateStr);
-            if (!Number.isFinite(t)) return false;
-            const start = Date.parse(`${startYear}-07-15T00:00:00Z`);
-            const end = Date.parse(`${startYear + 1}-07-14T23:59:59Z`);
-            return t >= start && t <= end;
-          }
-
-          function buildFromMatches(matches, startYear) {
-            const byLeague = {};
-            for (const m of matches) {
-              if (String(m.status || '').toUpperCase() !== 'FINISHED') continue;
-              if (!inSeason(m.date, startYear)) continue;
-              const meta = leagueMeta(m.competition);
-              if (!meta) continue;
-              // skip UCL/UEL group mess for table-style — still allow but size capped later
-              const hg = m.homeScore, ag = m.awayScore;
-              if (hg == null || ag == null || !m.home || !m.away) continue;
-              const lid = meta.id;
-              if (!byLeague[lid]) byLeague[lid] = { meta, teams: {} };
-              const T = byLeague[lid].teams;
-              for (const side of ['home', 'away']) {
-                const team = m[side];
-                if (!T[team]) {
-                  T[team] = {
-                    name: team,
-                    logo: side === 'home' ? (m.homeCrest || '') : (m.awayCrest || ''),
-                    played: 0, win: 0, draw: 0, lose: 0, gf: 0, ga: 0, points: 0,
-                  };
-                }
-              }
-              const H = T[m.home], A = T[m.away];
-              H.played++; A.played++;
-              H.gf += Number(hg); H.ga += Number(ag);
-              A.gf += Number(ag); A.ga += Number(hg);
-              if (hg > ag) { H.win++; A.lose++; H.points += 3; }
-              else if (hg < ag) { A.win++; H.lose++; A.points += 3; }
-              else { H.draw++; A.draw++; H.points++; A.points++; }
-              if (!H.logo && m.homeCrest) H.logo = m.homeCrest;
-              if (!A.logo && m.awayCrest) A.logo = m.awayCrest;
-            }
-
-            const leagues = {};
-            for (const [lid, pack] of Object.entries(byLeague)) {
-              let rows = Object.values(pack.teams).map((t) => ({ ...t, gd: t.gf - t.ga }));
-              // Ambil hanya tim liga utama: prioritas yang paling banyak main, batasi size
-              rows.sort((a, b) => b.played - a.played || b.points - a.points);
-              const size = pack.meta.size || 20;
-              if (rows.length > size) {
-                // keep top `size` by matches played (true league members play more)
-                rows = rows.slice(0, size);
-              }
-              rows.sort((a, b) => b.points - a.points || b.gd - a.gd || b.gf - a.gf);
-              rows.forEach((r, i) => { r.rank = i + 1; });
-              leagues[lid] = rows;
-            }
-            return leagues;
-          }
-
-          async function tryApi(startYear) {
-            const KEY = process.env.API_KEY;
-            if (!KEY) return null;
-            const BASE = 'https://v3.football.api-sports.io';
-            const leagues = {};
-            let any = 0;
-            for (const m of MAP) {
-              if (m.id === 2 || m.id === 3) continue; // standings cup format beda
-              try {
-                const res = await fetch(
-                  `${BASE}/standings?league=${m.id}&season=${startYear}`,
-                  { headers: { 'x-apisports-key': KEY } }
-                );
-                const data = await res.json();
-                console.log('API', m.id, startYear, res.status, JSON.stringify(data.errors || {}));
-                const league = data.response?.[0]?.league;
-                let table = league?.standings;
-                if (Array.isArray(table) && Array.isArray(table[0])) table = table[0];
-                if (Array.isArray(table) && table.length) {
-                  leagues[m.id] = table.map((r) => ({
-                    rank: r.rank,
-                    name: r.team?.name || '',
-                    logo: r.team?.logo || '',
-                    played: r.all?.played ?? 0,
-                    win: r.all?.win ?? 0,
-                    draw: r.all?.draw ?? 0,
-                    lose: r.all?.lose ?? 0,
-                    gf: r.all?.goals?.for ?? 0,
-                    ga: r.all?.goals?.against ?? 0,
-                    gd: r.goalsDiff ?? 0,
-                    points: r.points ?? 0,
-                  }));
-                  any += leagues[m.id].length;
-                } else {
-                  leagues[m.id] = [];
-                }
-              } catch (e) {
-                console.warn('API fail', m.id, e.message);
-                leagues[m.id] = [];
-              }
-              await new Promise((r) => setTimeout(r, 6500));
-            }
-            return any > 0 ? leagues : null;
-          }
-
+          // ID liga di situs -> kode football-data
+          const MAP = { 39: 'PL', 140: 'PD', 135: 'SA', 78: 'BL1', 61: 'FL1', 88: 'DED', 94: 'PPL', 2: 'CL' };
           (async () => {
-            const raw = JSON.parse(fs.readFileSync('data/matches.json', 'utf8'));
-            const matches = raw.matches || raw || [];
-            const startYear = currentSeasonStartYear();
-            console.log('season start year', startYear);
-
-            let leagues = await tryApi(startYear);
-            let source = 'api-football';
-            if (!leagues) {
-              console.log('API gagal/kosong — hitung dari matches musim berjalan');
-              leagues = buildFromMatches(matches, startYear);
-              source = 'matches-season';
+            const leagues = {};
+            for (const [id, code] of Object.entries(MAP)) {
+              const res = await fetch(`https://api.football-data.org/v4/competitions/${code}/standings`,
+                { headers: { 'X-Auth-Token': process.env.KEY } });
+              const j = await res.json();
+              const table = (j.standings || []).find((s) => s.type === 'TOTAL')?.table;
+              if (!res.ok || !table) throw new Error(`${code} ${res.status}: ${JSON.stringify(j).slice(0, 200)}`);
+              leagues[id] = table.map((r) => ({
+                rank: r.position, name: r.team.name, logo: r.team.crest || '',
+                played: r.playedGames, win: r.won, draw: r.draw, lose: r.lost,
+                gf: r.goalsFor, ga: r.goalsAgainst, gd: r.goalDifference, points: r.points,
+              }));
+              console.log(code, leagues[id].length, 'tim');
+              await new Promise((r) => setTimeout(r, 7000));
             }
-
-            // Lengkapi liga kosong dari matches
-            const fromMatches = buildFromMatches(matches, startYear);
-            for (const m of MAP) {
-              if (!leagues[m.id] || !leagues[m.id].length) {
-                leagues[m.id] = fromMatches[m.id] || [];
-              }
-            }
-
-            const total = Object.values(leagues).reduce((n, a) => n + a.length, 0);
-            console.log('source', source, 'TOTAL rows', total);
-            for (const m of MAP) {
-              console.log('league', m.id, 'teams', (leagues[m.id] || []).length);
-            }
-            if (total === 0) throw new Error('Tidak ada data klasemen');
-
-            fs.mkdirSync('data', { recursive: true });
-            fs.writeFileSync(
-              'data/standings.json',
-              JSON.stringify(
-                {
-                  updatedAt: new Date().toISOString(),
-                  source,
-                  season: startYear,
-                  leagues,
-                },
-                null,
-                2
-              )
-            );
-          })().catch((e) => {
-            console.error(e);
-            process.exit(1);
-          });
+            fs.writeFileSync('data/standings.json', JSON.stringify(
+              { updatedAt: new Date().toISOString(), source: 'football-data', leagues }, null, 2));
+          })().catch((e) => { console.error(e); process.exit(1); });
           NODE
 
       - name: Commit
@@ -218,9 +50,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/standings.json
           if ! git diff --cached --quiet; then
-            git commit -m "Update accurate league standings"
-            git pull --rebase origin main || true
+            git commit -m "Update standings"
+            git pull --rebase origin main
             git push
-          else
-            echo "No changes"
           fi
