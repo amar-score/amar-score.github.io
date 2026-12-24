@@ -1088,6 +1088,42 @@ body[data-theme="light"] .bottomnav{background:#111827!important}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.match{animation:none}}
 </style>
+<style>
+html.xmas .bottomnav{background:linear-gradient(135deg,#14532d,#7f1d1d)!important;border-top:3px solid #fbbf24!important}
+html.xmas .bnav{color:#fef3c7!important}
+html.xmas .bnav.active{background:#dc2626!important;color:#fff!important;box-shadow:0 0 14px rgba(251,191,36,.7);position:relative}
+html.xmas .bnav.active::before{content:"🎅";position:absolute;top:-14px;right:4px;font-size:22px;transform:rotate(15deg)}
+.snow{position:fixed;top:-20px;color:#bfdbfe;pointer-events:none;z-index:9000;animation:snow linear infinite}
+@keyframes snow{to{transform:translate(24px,105vh)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}}
+</style>
+<script>
+(function(){
+ // tema Natal otomatis: 20 Desember - 2 Januari
+ const d=new Date(), m=d.getMonth(), t=d.getDate();
+ if(!((m===11&&t>=20)||(m===0&&t<=2)))return;
+ document.documentElement.classList.add('xmas');
+ document.addEventListener('DOMContentLoaded',()=>{
+  for(let i=0;i<18;i++){
+   const f=document.createElement('span');f.className='snow';f.textContent='❄';f.setAttribute('aria-hidden','true');
+   f.style.cssText=`left:${Math.random()*96}vw;font-size:${8+Math.random()*10}px;animation-duration:${7+Math.random()*8}s;animation-delay:-${Math.random()*12}s;opacity:.7`;
+   document.body.appendChild(f);
+  }
+ });
+})();
+</script>
+<style>
+html.xmas .brand{position:relative;background:linear-gradient(135deg,#7f1d1d,#14532d)!important;border-color:#fbbf24!important}
+html.xmas .brand div span{color:#fbbf24!important}
+html.xmas .brand::before{content:"🎅";position:absolute;left:42px;top:-4px;font-size:24px;transform:rotate(18deg);z-index:1}
+html.xmas .brand::after{content:"🎄"}
+html.xmas .brand rect:first-of-type{fill:#b91c1c}
+</style>
+<style>
+html.xmas .brand::before,html.xmas .bnav.active::before{content:""!important;width:30px;height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 28'%3E%3Cpath d='M5 21C7 9 15 2 23 4c4 1 6 5 6 10l-5-3 2 10z' fill='%23dc2626'/%3E%3Crect x='2' y='19' width='27' height='7' rx='3.5' fill='white'/%3E%3Ccircle cx='28' cy='15' r='3.5' fill='white'/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(12deg)}
+html.xmas .brand::before{left:40px;top:0}
+html.xmas .bnav.active::before{top:-14px;right:2px}
+</style>
 </head>
 <body>
 <div class="container">
