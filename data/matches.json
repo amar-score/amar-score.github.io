@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T06:13:28.623Z",
+  "updatedAt": "2026-12-24T13:59:57.016Z",
   "source": "football-data+highlightly",
   "matches": [
     {
@@ -63748,13 +63748,13 @@
       "competition": "Liga 1",
       "competitionEmblem": "https://highlightly.net/soccer/images/leagues/233958.png",
       "date": "2026-12-24T08:30:00.000Z",
-      "status": "TIMED",
+      "status": "FINISHED",
       "home": "Pusamania Borneo",
       "homeCrest": "https://highlightly.net/soccer/images/teams/2078926.png",
       "away": "Arema FC",
       "awayCrest": "https://highlightly.net/soccer/images/teams/2075522.png",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 4,
+      "awayScore": 0,
       "homeHalfTimeScore": null,
       "awayHalfTimeScore": null
     },
