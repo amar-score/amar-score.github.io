@@ -22,7 +22,7 @@ jobs:
           node <<'NODE'
           const fs = require('fs');
           // ID liga di situs -> kode football-data
-          const MAP = { 39: 'PL', 140: 'PD', 135: 'SA', 78: 'BL1', 61: 'FL1', 88: 'DED', 94: 'PPL', 2: 'CL' };
+          const MAP = { 39: 'PL', 140: 'PD', 135: 'SA', 78: 'BL1', 61: 'FL1', 88: 'DED', 94: 'PPL', 2: 'CL', 71: 'BSA' };
           (async () => {
             const leagues = {};
             for (const [id, code] of Object.entries(MAP)) {
@@ -39,6 +39,22 @@ jobs:
               console.log(code, leagues[id].length, 'tim');
               await new Promise((r) => setTimeout(r, 7000));
             }
+            // Liga 1: dihitung dari hasil laga musim berjalan (mulai Juli)
+            const now = new Date();
+            const start = Date.UTC(now.getUTCFullYear() - (now.getUTCMonth() < 6 ? 1 : 0), 6, 1);
+            const T = {};
+            const get = (name, logo) => T[name] ||= { name, logo: logo || '', played: 0, win: 0, draw: 0, lose: 0, gf: 0, ga: 0, points: 0 };
+            for (const m of JSON.parse(fs.readFileSync('data/matches.json', 'utf8')).matches) {
+              if (m.competition !== 'Liga 1' || m.status !== 'FINISHED' || Date.parse(m.date) < start || m.homeScore == null) continue;
+              for (const [t, f, a] of [[get(m.home, m.homeCrest), m.homeScore, m.awayScore], [get(m.away, m.awayCrest), m.awayScore, m.homeScore]]) {
+                t.played++; t.gf += f; t.ga += a;
+                if (f > a) { t.win++; t.points += 3; } else if (f < a) t.lose++; else { t.draw++; t.points++; }
+              }
+            }
+            leagues[274] = Object.values(T).map((t) => ({ ...t, gd: t.gf - t.ga }))
+              .sort((a, b) => b.points - a.points || b.gd - a.gd || b.gf - a.gf)
+              .map((t, i) => ({ rank: i + 1, ...t }));
+            console.log('Liga 1', leagues[274].length, 'tim');
             fs.writeFileSync('data/standings.json', JSON.stringify(
               { updatedAt: new Date().toISOString(), source: 'football-data', leagues }, null, 2));
           })().catch((e) => { console.error(e); process.exit(1); });
