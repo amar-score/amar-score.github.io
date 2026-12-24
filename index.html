@@ -1234,6 +1234,14 @@ document.addEventListener('DOMContentLoaded',()=>{
 #standingsBox td.team img{display:inline-block!important;margin:0 8px 0 0!important}
 html.xmas .snow{opacity:.45!important}
 </style>
+<script>
+// tampilkan "Liga 1" dengan nama resminya
+document.addEventListener('DOMContentLoaded',()=>{
+ const fix=r=>{const w=document.createTreeWalker(r,4);let n=r.nodeType===3?r:w.nextNode();while(n){if(n.nodeValue.trim().toUpperCase()==='LIGA 1')n.nodeValue='BRI Super League';n=r.nodeType===3?null:w.nextNode();}};
+ fix(document.body);
+ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(fix))).observe(document.body,{childList:true,subtree:true});
+});
+</script>
 </head>
 <body>
 <div class="container">
@@ -2992,6 +3000,8 @@ document.addEventListener('click',(e)=>{
 const STAND_LEAGUES=[
   {id:39,name:'Premier League'},
   {id:140,name:'La Liga'},
+  {id:274,name:'Liga 1'},
+  {id:71,name:'Brasil'},
   {id:135,name:'Serie A'},
   {id:78,name:'Bundesliga'},
   {id:61,name:'Ligue 1'},
@@ -3018,20 +3028,23 @@ async function loadStandings(leagueId){
       return;
     }
     const n=rows.length;
-    // zona: UCL top 4 (top 5 PL optional simplified top4), UEL 5-6, rel last 3 (last 2 if 18)
-    const relCount = n<=18 ? 3 : 3;
-    const uclUntil = 4;
-    const uelUntil = 6;
+    // zona per liga: [UCL sampai, UEL sampai, jumlah degradasi]
+    const en=window.LANG==='en';
+    const Z={39:[4,5,3],140:[4,5,3],135:[4,5,3],78:[4,5,2],61:[4,5,2],88:[2,3,2],94:[3,4,2],71:[6,12,4],274:[1,1,3],2:[8,24,n-24],3:[8,24,n-24]}[leagueId]||[4,5,3];
+    const names=(leagueId===2||leagueId===3)?(en?['Round of 16','Play-off','Eliminated']:['16 besar','Play-off','Tersingkir'])
+      :leagueId===71?['Libertadores','Sudamericana',en?'Relegation':'Degradasi']
+      :leagueId===274?[en?'Champion':'Juara','',en?'Relegation':'Degradasi']
+      :[en?'Champions League':'Liga Champions',en?'Europa League':'Liga Europa',en?'Relegation':'Degradasi'];
     const legend=`<div class="stand-legend">
-      <span><i class="ucl"></i> Liga Champions</span>
-      <span><i class="uel"></i> Liga Europa</span>
-      <span><i class="rel"></i> Zona degradasi</span>
+      <span><i class="ucl"></i> ${names[0]}</span>
+      ${names[1]?`<span><i class="uel"></i> ${names[1]}</span>`:''}
+      <span><i class="rel"></i> ${names[2]}</span>
     </div>`;
     const body=rows.map(t=>{
       let z='';
-      if(t.rank<=uclUntil) z='zone-ucl';
-      else if(t.rank<=uelUntil) z='zone-uel';
-      if(t.rank>n-relCount) z='zone-rel';
+      if(t.rank<=Z[0]) z='zone-ucl';
+      else if(t.rank<=Z[1]) z='zone-uel';
+      if(t.rank>n-Z[2]) z='zone-rel';
       return `<tr class="${z}"><td>${t.rank}</td><td class="team">${t.logo?`<img src="${escapeHTML(t.logo)}" alt="" style="width:18px;height:18px;vertical-align:middle;margin-right:6px">`:''}${escapeHTML(t.name)}</td><td>${t.played}</td><td>${t.win}</td><td>${t.draw}</td><td>${t.lose}</td><td>${t.gf}</td><td>${t.ga}</td><td>${t.gd}</td><td>${t.points}</td></tr>`;
     }).join('');
     const src=data.source?`<p class="tp-sub" style="margin-top:8px">Sumber: ${escapeHTML(String(data.source))} · musim ${data.season||''}</p>`:'';
