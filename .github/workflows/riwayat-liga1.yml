@@ -1,0 +1,66 @@
+name: Isi Riwayat Liga 1
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ambil riwayat dari Highlightly
+        env:
+          HKEY: ${{ secrets.HIGHLIGHTLY_KEY }}
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          async function run() {
+            const data = JSON.parse(fs.readFileSync('data/matches.json', 'utf8'));
+            const byId = new Map(data.matches.map((m) => [String(m.id), m]));
+            let n = 0;
+            for (const season of [2025, 2026]) {
+              for (let offset = 0; offset < 600; offset += 100) {
+                const res = await fetch(`https://soccer.highlightly.net/matches?leagueId=233958&season=${season}&limit=100&offset=${offset}`,
+                  { headers: { 'x-rapidapi-key': process.env.HKEY } });
+                const j = await res.json();
+                if (!res.ok || !Array.isArray(j.data)) throw new Error(`${res.status}: ${JSON.stringify(j).slice(0, 200)}`);
+                for (const f of j.data) {
+                  const d = f.state?.description || '';
+                  const [h, a] = String(f.state?.score?.current ?? '').split('-').map((x) => x.trim());
+                  const done = /^finished/i.test(d) && h !== '' && a !== undefined;
+                  if (!done && !/not started/i.test(d)) continue;
+                  byId.set(String(f.id), {
+                    id: f.id, competition: 'Liga 1', competitionEmblem: f.league?.logo ?? null,
+                    date: f.date, status: done ? 'FINISHED' : 'TIMED',
+                    home: f.homeTeam.name, homeCrest: f.homeTeam.logo ?? null,
+                    away: f.awayTeam.name, awayCrest: f.awayTeam.logo ?? null,
+                    homeScore: done ? Number(h) : null, awayScore: done ? Number(a) : null,
+                    homeHalfTimeScore: null, awayHalfTimeScore: null,
+                  });
+                  n++;
+                }
+                if (offset + 100 >= (j.pagination?.totalCount || 0)) break;
+              }
+            }
+            if (!n) throw new Error('Tidak ada data Liga 1.');
+            data.matches = [...byId.values()].sort((a, b) => new Date(a.date) - new Date(b.date));
+            data.updatedAt = new Date().toISOString();
+            fs.writeFileSync('data/matches.json', JSON.stringify(data, null, 2));
+            console.log('Liga 1 ditambahkan:', n);
+          }
+          run().catch((e) => { console.error(e); process.exit(1); });
+          NODE
+      - name: Save data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/matches.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Backfill Liga 1"
+            git pull --rebase origin main
+            git push
+          fi
