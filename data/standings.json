@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T11:41:01.215Z",
+  "updatedAt": "2026-12-24T19:15:50.266Z",
   "source": "football-data",
   "leagues": {
     "2": [
@@ -2571,6 +2571,19 @@
       },
       {
         "rank": 9,
+        "name": "Pusamania Borneo",
+        "logo": "https://highlightly.net/soccer/images/teams/2078926.png",
+        "played": 15,
+        "win": 7,
+        "draw": 2,
+        "lose": 6,
+        "gf": 20,
+        "ga": 16,
+        "points": 23,
+        "gd": 4
+      },
+      {
+        "rank": 10,
         "name": "Persik Kediri",
         "logo": "https://highlightly.net/soccer/images/teams/3609875.png",
         "played": 16,
@@ -2581,19 +2594,6 @@
         "ga": 25,
         "points": 23,
         "gd": 1
-      },
-      {
-        "rank": 10,
-        "name": "Pusamania Borneo",
-        "logo": "https://highlightly.net/soccer/images/teams/2078926.png",
-        "played": 14,
-        "win": 6,
-        "draw": 2,
-        "lose": 6,
-        "gf": 16,
-        "ga": 16,
-        "points": 20,
-        "gd": 0
       },
       {
         "rank": 11,
@@ -2638,14 +2638,14 @@
         "rank": 14,
         "name": "Arema FC",
         "logo": "https://highlightly.net/soccer/images/teams/2075522.png",
-        "played": 15,
+        "played": 16,
         "win": 5,
         "draw": 3,
-        "lose": 7,
+        "lose": 8,
         "gf": 28,
-        "ga": 33,
+        "ga": 37,
         "points": 18,
-        "gd": -5
+        "gd": -9
       },
       {
         "rank": 15,
