@@ -1048,7 +1048,49 @@
       "pAh": 69,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-24T22:00:22.556Z"
+      "savedAt": "2026-12-25T12:08:03.286Z"
+    },
+    "560703": {
+      "forebetId": 2495708,
+      "league": "Premier League",
+      "country": "England",
+      "home": "Manchester United",
+      "away": "Nottingham Forest",
+      "kickoff": "2026-12-27T16:30:00.000Z",
+      "score": "2 - 2",
+      "p1x2": "X",
+      "pH": 28,
+      "pD": 39,
+      "pA": 33,
+      "ou": "Over",
+      "pOver": 64,
+      "pUnder": 36,
+      "ah": "Home +0.25",
+      "pAh": 67,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-25T12:08:03.308Z"
+    },
+    "560704": {
+      "forebetId": 2495713,
+      "league": "Premier League",
+      "country": "England",
+      "home": "Crystal Palace",
+      "away": "Arsenal",
+      "kickoff": "2026-12-27T19:00:00.000Z",
+      "score": "1 - 2",
+      "p1x2": "2",
+      "pH": 11,
+      "pD": 29,
+      "pA": 60,
+      "ou": "Over",
+      "pOver": 56,
+      "pUnder": 44,
+      "ah": "Away +0.75",
+      "pAh": 60,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-25T12:08:03.308Z"
     },
     "560705": {
       "forebetId": 2495712,
@@ -1069,7 +1111,28 @@
       "pAh": 42,
       "dc": "1X",
       "pDc": 83,
-      "savedAt": "2026-12-24T22:00:22.562Z"
+      "savedAt": "2026-12-25T12:08:03.292Z"
+    },
+    "560706": {
+      "forebetId": 2495714,
+      "league": "Premier League",
+      "country": "England",
+      "home": "Coventry City",
+      "away": "Chelsea",
+      "kickoff": "2026-12-27T14:00:00.000Z",
+      "score": "1 - 4",
+      "p1x2": "2",
+      "pH": 28,
+      "pD": 29,
+      "pA": 43,
+      "ou": "Over",
+      "pOver": 77,
+      "pUnder": 23,
+      "ah": "Away +1.5",
+      "pAh": 39,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-25T12:08:03.306Z"
     },
     "560707": {
       "forebetId": 2495707,
@@ -1086,11 +1149,11 @@
       "ou": "Over",
       "pOver": 50,
       "pUnder": 50,
-      "ah": "Away -0.5",
+      "ah": "Away +0.5",
       "pAh": 44,
       "dc": "2X",
       "pDc": 83,
-      "savedAt": "2026-12-24T22:00:22.575Z"
+      "savedAt": "2026-12-25T12:08:03.305Z"
     },
     "560708": {
       "forebetId": 2495711,
@@ -1107,11 +1170,11 @@
       "ou": "Under",
       "pOver": 34,
       "pUnder": 66,
-      "ah": "Away -0.5",
+      "ah": "Away +0.5",
       "pAh": 48,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-24T22:00:22.562Z"
+      "savedAt": "2026-12-25T12:08:03.292Z"
     },
     "560709": {
       "forebetId": 2495706,
@@ -1128,11 +1191,11 @@
       "ou": "Over",
       "pOver": 62,
       "pUnder": 38,
-      "ah": "Away +0.5",
+      "ah": "Away -0.5",
       "pAh": 65,
       "dc": "1X",
       "pDc": 73,
-      "savedAt": "2026-12-24T22:00:22.562Z"
+      "savedAt": "2026-12-25T12:08:03.292Z"
     },
     "560710": {
       "forebetId": 2495710,
@@ -1153,7 +1216,7 @@
       "pAh": 68,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-24T22:00:22.575Z"
+      "savedAt": "2026-12-25T12:08:03.304Z"
     },
     "560711": {
       "forebetId": 2495709,
@@ -1170,11 +1233,11 @@
       "ou": "Over",
       "pOver": 54,
       "pUnder": 46,
-      "ah": "Away -0.5",
+      "ah": "Away +0.5",
       "pAh": 49,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-24T22:00:22.562Z"
+      "savedAt": "2026-12-25T12:08:03.292Z"
     },
     "562007": {
       "forebetId": 2507261,
@@ -1464,11 +1527,11 @@
       "ou": "Under",
       "pOver": 44,
       "pUnder": 56,
-      "ah": "Away +0.25",
+      "ah": "Away -0.25",
       "pAh": 66,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-24T22:00:22.556Z"
+      "savedAt": "2026-12-25T12:08:03.286Z"
     },
     "562026": {
       "forebetId": 2507277,
@@ -1485,11 +1548,11 @@
       "ou": "Over",
       "pOver": 50,
       "pUnder": 50,
-      "ah": "Away -0.5",
+      "ah": "Away +0.5",
       "pAh": 45,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-24T22:00:22.556Z"
+      "savedAt": "2026-12-25T12:08:03.286Z"
     },
     "562027": {
       "forebetId": 2507284,
@@ -1510,7 +1573,7 @@
       "pAh": 44,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-24T22:00:22.563Z"
+      "savedAt": "2026-12-25T12:08:03.293Z"
     },
     "562028": {
       "forebetId": 2507288,
@@ -1531,7 +1594,7 @@
       "pAh": 37,
       "dc": "12",
       "pDc": 72,
-      "savedAt": "2026-12-24T22:00:22.563Z"
+      "savedAt": "2026-12-25T12:08:03.293Z"
     },
     "562029": {
       "forebetId": 2501232,
@@ -1552,7 +1615,7 @@
       "pAh": 40,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-24T22:00:22.571Z"
+      "savedAt": "2026-12-25T12:08:03.301Z"
     },
     "562030": {
       "forebetId": 2507279,
@@ -1569,11 +1632,11 @@
       "ou": "Over",
       "pOver": 74,
       "pUnder": 26,
-      "ah": "Away +0.5",
+      "ah": "Away -0.5",
       "pAh": 67,
       "dc": "1X",
       "pDc": 74,
-      "savedAt": "2026-12-24T22:00:22.562Z"
+      "savedAt": "2026-12-25T12:08:03.293Z"
     },
     "562031": {
       "forebetId": 2507282,
@@ -1594,7 +1657,7 @@
       "pAh": 41,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-24T22:00:22.562Z"
+      "savedAt": "2026-12-25T12:08:03.293Z"
     },
     "562032": {
       "forebetId": 2507281,
@@ -1615,7 +1678,7 @@
       "pAh": 49,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-24T22:00:22.562Z"
+      "savedAt": "2026-12-25T12:08:03.293Z"
     },
     "562033": {
       "forebetId": 2507287,
@@ -1632,11 +1695,11 @@
       "ou": "Over",
       "pOver": 58,
       "pUnder": 42,
-      "ah": "Away +0.5",
+      "ah": "Away -0.5",
       "pAh": 69,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-24T22:00:22.563Z"
+      "savedAt": "2026-12-25T12:08:03.293Z"
     },
     "562034": {
       "forebetId": 2507285,
@@ -1653,11 +1716,11 @@
       "ou": "Under",
       "pOver": 23,
       "pUnder": 77,
-      "ah": "Away -0.5",
+      "ah": "Away +0.5",
       "pAh": 43,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-24T22:00:22.563Z"
+      "savedAt": "2026-12-25T12:08:03.293Z"
     },
     "562035": {
       "forebetId": 2507283,
@@ -1678,7 +1741,7 @@
       "pAh": 66,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-24T22:00:22.563Z"
+      "savedAt": "2026-12-25T12:08:03.293Z"
     },
     "562036": {
       "forebetId": 2481530,
@@ -1699,7 +1762,7 @@
       "pAh": 61,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-24T22:00:22.567Z"
+      "savedAt": "2026-12-25T12:08:03.298Z"
     },
     "564778": {
       "forebetId": 2495321,
@@ -2562,6 +2625,27 @@
       "pDc": 80,
       "savedAt": "2026-12-19T20:18:04.967Z"
     },
+    "567395": {
+      "forebetId": 2494385,
+      "league": "Liga Portugal",
+      "country": "Portugal",
+      "home": "Santa Clara",
+      "away": "Estrela Amadora",
+      "kickoff": "2026-12-27T15:30:00.000Z",
+      "score": "1 - 1",
+      "p1x2": "X",
+      "pH": 37,
+      "pD": 41,
+      "pA": 21,
+      "ou": "Under",
+      "pOver": 44,
+      "pUnder": 56,
+      "ah": "Away -1",
+      "pAh": 62,
+      "dc": "1X",
+      "pDc": 78,
+      "savedAt": "2026-12-25T12:08:03.307Z"
+    },
     "1552265": {
       "forebetId": 2492148,
       "league": "Eredivisie",
@@ -2834,7 +2918,154 @@
       "dc": null,
       "pDc": null,
       "savedAt": "2026-12-23T21:57:03.324Z"
+    },
+    "1381086982": {
+      "forebetId": 2530602,
+      "league": "Liga 1",
+      "country": "Indonesia",
+      "home": "Bali United Pusam",
+      "away": "Persebaya Surabaya",
+      "kickoff": "2026-12-26T08:30:00.000Z",
+      "score": "2 - 1",
+      "p1x2": "1",
+      "pH": 70,
+      "pD": 16,
+      "pA": 14,
+      "ou": "Over",
+      "pOver": 57,
+      "pUnder": 43,
+      "ah": "Home -0.75",
+      "pAh": 70,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-25T12:08:03.284Z"
+    },
+    "1381087833": {
+      "forebetId": 2530603,
+      "league": "Liga 1",
+      "country": "Indonesia",
+      "home": "Malut United",
+      "away": "Dewa United",
+      "kickoff": "2026-12-26T08:30:00.000Z",
+      "score": "1 - 2",
+      "p1x2": "2",
+      "pH": 25,
+      "pD": 31,
+      "pA": 44,
+      "ou": "Over",
+      "pOver": 70,
+      "pUnder": 30,
+      "ah": "Away +0.5",
+      "pAh": 44,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-25T12:08:03.284Z"
+    },
+    "1381088684": {
+      "forebetId": 2530604,
+      "league": "Liga 1",
+      "country": "Indonesia",
+      "home": "Garudayaksa FC",
+      "away": "Adhyaksa",
+      "kickoff": "2026-12-26T12:00:00.000Z",
+      "score": "2 - 1",
+      "p1x2": "1",
+      "pH": 36,
+      "pD": 33,
+      "pA": 31,
+      "ou": "Over",
+      "pOver": 57,
+      "pUnder": 43,
+      "ah": "Home 0",
+      "pAh": 36,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-25T12:08:03.285Z"
+    },
+    "1381089535": {
+      "forebetId": 2530606,
+      "league": "Liga 1",
+      "country": "Indonesia",
+      "home": "Persijap Jepara",
+      "away": "PSM Makassar",
+      "kickoff": "2026-12-26T12:00:00.000Z",
+      "score": "0 - 1",
+      "p1x2": "2",
+      "pH": 20,
+      "pD": 36,
+      "pA": 44,
+      "ou": "Under",
+      "pOver": 49,
+      "pUnder": 51,
+      "ah": "Away +0.5",
+      "pAh": 44,
+      "dc": "2X",
+      "pDc": 80,
+      "savedAt": "2026-12-25T12:08:03.285Z"
+    },
+    "1381090386": {
+      "forebetId": 2530605,
+      "league": "Liga 1",
+      "country": "Indonesia",
+      "home": "PSS Sleman",
+      "away": "Persija Jakarta",
+      "kickoff": "2026-12-26T12:00:00.000Z",
+      "score": "1 - 2",
+      "p1x2": "2",
+      "pH": 21,
+      "pD": 17,
+      "pA": 61,
+      "ou": "Over",
+      "pOver": 54,
+      "pUnder": 46,
+      "ah": "Away +0.75",
+      "pAh": 61,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-25T12:08:03.285Z"
+    },
+    "1381092939": {
+      "forebetId": 2530609,
+      "league": "Liga 1",
+      "country": "Indonesia",
+      "home": "Bhayangkara Utd",
+      "away": "Persik Kediri",
+      "kickoff": "2026-12-27T08:30:00.000Z",
+      "score": "2 - 1",
+      "p1x2": "1",
+      "pH": 38,
+      "pD": 32,
+      "pA": 30,
+      "ou": "Over",
+      "pOver": 52,
+      "pUnder": 48,
+      "ah": "Home 0",
+      "pAh": 38,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-25T12:08:03.305Z"
+    },
+    "1381093790": {
+      "forebetId": 2530610,
+      "league": "Liga 1",
+      "country": "Indonesia",
+      "home": "Persib Bandung",
+      "away": "PSIM Yogyakarta",
+      "kickoff": "2026-12-27T12:00:00.000Z",
+      "score": "3 - 0",
+      "p1x2": "1",
+      "pH": 53,
+      "pD": 29,
+      "pA": 18,
+      "ou": "Over",
+      "pOver": 52,
+      "pUnder": 48,
+      "ah": "Home -1.75",
+      "pAh": 36,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-25T12:08:03.305Z"
     }
   },
-  "updatedAt": "2026-12-24T22:00:22.576Z"
+  "updatedAt": "2026-12-25T12:08:03.308Z"
 }
