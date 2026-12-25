@@ -1309,6 +1309,21 @@ document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{
 .intro .wave{transform-box:fill-box;transform-origin:0 100%;animation:wv .5s ease-in-out infinite alternate}
 @keyframes wv{from{transform:rotate(-22deg)}to{transform:rotate(18deg)}}
 </style>
+<style>
+.l-en{display:none}html.en .l-en{display:inline}html.en .l-id{display:none}
+.ab-hero{text-align:center;padding:22px 16px;border-radius:18px;background:linear-gradient(135deg,#052e1a,#15803d,#0f766e);color:#fff}
+.ab-hero img{width:76px;height:76px;border-radius:18px;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.ab-hero h2{margin:10px 0 6px;color:#fde047;letter-spacing:2px}
+.ab-hero p{margin:0;color:#fff;font-size:14px}
+.ab-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.ab-card,.ab-box{border:1px solid rgba(34,197,94,.35);border-radius:14px;padding:12px;background:rgba(34,197,94,.07)}
+.ab-card i{font-size:24px;font-style:normal}
+.ab-card h3,.ab-box h3{margin:6px 0 4px;font-size:14px}
+.ab-card p,.ab-box p{margin:0;font-size:12.5px;line-height:1.5;opacity:.8}
+.ab-box{margin-bottom:10px}
+.ab-foot{text-align:center;opacity:.6;font-size:12px}
+</style>
+<script>if(window.LANG==='en')document.documentElement.classList.add('en');</script>
 </head>
 <body>
 <div class="container">
@@ -1409,13 +1424,16 @@ document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{
 </div>
 
 <div class="panel view-panel" id="viewTentang">
-<h2>Tentang</h2>
-<p class="muted" style="margin:0 0 14px">Score Predict menampilkan jadwal, statistik singkat, dan prediksi skor dari sumber data yang tersedia. Prediksi ditampilkan apa adanya; bukan jaminan hasil.</p>
-<div class="stat"><span>Jadwal</span><b>Liga Eropa &amp; internasional</b></div>
-<div class="stat"><span>Prediksi</span><b>Hanya jika data prediksi tersedia</b></div>
-<div class="stat"><span>Akurasi</span><b>Dihitung dari laga yang sudah selesai</b></div>
-<div class="stat"><span>Pembaruan data</span><b>Otomatis lewat server</b></div>
-<p class="muted" style="margin-top:14px">© <span id="aboutYear"></span> · amar</p>
+<div class="ab-hero"><img src="icon-192.png" alt=""><h2>SCORE PREDICT</h2><p><span class="l-id">Teman nonton bola: jadwal, skor, klasemen, dan prediksi dalam satu tempat.</span><span class="l-en">Your football companion: fixtures, scores, standings and predictions in one place.</span></p></div>
+<div class="ab-grid">
+<div class="ab-card"><i>📅</i><h3><span class="l-id">Jadwal & Skor</span><span class="l-en">Fixtures & Scores</span></h3><p><span class="l-id">Liga top Eropa, Brasil, Arab Saudi, Turki, dan BRI Super League.</span><span class="l-en">Top European leagues, Brazil, Saudi Arabia, Turkey and BRI Super League.</span></p></div>
+<div class="ab-card"><i>🧠</i><h3><span class="l-id">Prediksi Pintar</span><span class="l-en">Smart Predictions</span></h3><p><span class="l-id">Dihitung dari riwayat gol dan performa kedua tim.</span><span class="l-en">Calculated from each team’s goal record and form.</span></p></div>
+<div class="ab-card"><i>📊</i><h3><span class="l-id">Hasil Terbuka</span><span class="l-en">Open Results</span></h3><p><span class="l-id">Tip yang tepat maupun meleset sama-sama ditampilkan.</span><span class="l-en">Correct and missed tips are both shown.</span></p></div>
+<div class="ab-card"><i>🔄</i><h3><span class="l-id">Selalu Diperbarui</span><span class="l-en">Kept Up to Date</span></h3><p><span class="l-id">Data diperbarui otomatis secara berkala, bukan per detik.</span><span class="l-en">Data refreshes automatically at intervals, not second by second.</span></p></div>
+</div>
+<div class="ab-box"><h3><span class="l-id">⚽ Catatan Kecil</span><span class="l-en">⚽ A Little Note</span></h3><p><span class="l-id">Bola itu bundar! Prediksi kami adalah perkiraan, dan kejutan selalu bisa terjadi di lapangan.</span><span class="l-en">Football is unpredictable! Our predictions are estimates, and surprises can always happen.</span></p></div>
+<div class="ab-box"><h3><span class="l-id">🔒 Privasimu</span><span class="l-en">🔒 Your Privacy</span></h3><p><span class="l-id">Tidak perlu daftar akun. Kami memakai statistik kunjungan dan iklan pihak ketiga, yang dapat mengumpulkan data perangkat.</span><span class="l-en">No account needed. We use visit statistics and third-party ads, which may collect device data.</span></p></div>
+<p class="ab-foot">© <span id="aboutYear"></span> · <span class="l-id">Dibuat oleh amar</span><span class="l-en">Made by amar</span></p>
 </div>
 
 
@@ -3133,7 +3151,7 @@ async function loadStandings(leagueId){
       if(t.rank>n-Z[2]) z='zone-rel';
       return `<tr class="${z}"><td>${t.rank}</td><td class="team">${t.logo?`<img src="${escapeHTML(t.logo)}" alt="" style="width:18px;height:18px;vertical-align:middle;margin-right:6px">`:''}${escapeHTML(t.name)}</td><td>${t.played}</td><td>${t.win}</td><td>${t.draw}</td><td>${t.lose}</td><td>${t.gf}</td><td>${t.ga}</td><td>${t.gd}</td><td>${t.points}</td></tr>`;
     }).join('');
-    const src=data.source?`<p class="tp-sub" style="margin-top:8px">Sumber: ${escapeHTML(String(data.source))} · musim ${data.season||''}</p>`:'';
+    const src='';
     box.innerHTML=legend+'<div class="table-wrap"><table class="stand-table"><thead><tr><th>#</th><th class="team">Tim</th><th>M</th><th>W</th><th>D</th><th>L</th><th>GM</th><th>GK</th><th>SG</th><th>Poin</th></tr></thead><tbody>'+body+'</tbody></table></div>'+src;
   }catch(e){
     box.innerHTML='<div class="tp-empty">Gagal memuat klasemen.</div>';
