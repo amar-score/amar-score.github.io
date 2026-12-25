@@ -1150,13 +1150,13 @@ document.addEventListener('DOMContentLoaded',()=>{
   let tiers='';[[18,62,34],[46,96,50],[78,134,66],[110,176,84]].forEach(([y,b,w],k)=>{
    let d=`M100 ${y}Q${100+w*.45} ${b-22} ${100+w} ${b}`;for(let n=1;n<=6;n++)d+=`Q${100+w-(2*w/6)*(n-.5)} ${b+13} ${100+w-(2*w/6)*n} ${b}`;d+=`Q${100-w*.45} ${b-22} 100 ${y}Z`;
    tiers=`<path d="${d}" fill="url(#pine)" stroke="#86efac" stroke-opacity=".35"/>`+tiers;});
-  const tree=`<svg class="xtree" viewBox="0 0 200 220"><defs><linearGradient id="pine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#065f46"/></linearGradient></defs><rect x="88" y="176" width="24" height="28" rx="4" fill="#78350f"/>${tiers}<path d="M72 70Q105 90 134 78M58 108Q100 138 150 116M38 148Q98 184 168 152" fill="none" stroke="#fde68a" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>${orbs}<path class="star" d="M100 2l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#fde047"/><g fill="#ef4444"><rect x="32" y="188" width="30" height="24" rx="3"/><rect x="142" y="192" width="26" height="20" rx="3" fill="#3b82f6"/></g><path d="M47 188v24M155 192v20" stroke="#fde68a" stroke-width="4"/></svg>`;
+  const tree=`<svg class="xtree" viewBox="0 0 200 220"><defs><linearGradient id="pine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#065f46"/></linearGradient></defs><rect x="88" y="176" width="24" height="28" rx="4" fill="#78350f"/>${tiers}<path d="M72 70Q105 90 134 78M58 108Q100 138 150 116M38 148Q98 184 168 152" fill="none" stroke="#fde68a" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>${orbs}<path class="star" d="M100 2l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#fde047"/>${[[26,188,36,26,'#dc2626','#991b1b','#fde047'],[60,200,22,16,'#16a34a','#166534','#fef2f2'],[140,190,32,24,'#2563eb','#1e40af','#f9a8d4'],[168,201,20,15,'#9333ea','#6b21a8','#fde047']].map(([x,y,w,h,c,d,r])=>{const m=x+w/2;return `<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${c}"/><rect x="${x+w*.62}" y="${y}" width="${w*.38}" height="${h}" fill="${d}"/><rect x="${m-2.5}" y="${y}" width="5" height="${h}" fill="${r}"/><rect x="${x-2}" y="${y-5}" width="${w+4}" height="8" rx="2" fill="${c}" stroke="${d}"/><rect x="${m-2.5}" y="${y-5}" width="5" height="8" fill="${r}"/><path d="M${m} ${y-5}c-6-12-17-9-12-2q4 3 12 2c6-12 17-9 12-2q-4 3-12 2m0 0l-8 9m8-9l8 9" fill="none" stroke="${r}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${m}" cy="${y-5}" r="3" fill="${r}"/></g>`;}).join('')}</svg>`;
   const leg=(x,c,col)=>`<g class="leg ${c}"><path d="M${x} 33q4 7 -1 12l3 10" fill="none" stroke="${col}" stroke-width="3.6"/><path d="M${x+1} 54l3 3" stroke="#1c1917" stroke-width="4"/></g>`;
   const deer=x=>`<g transform="translate(${x} 14)" stroke-linecap="round" stroke-linejoin="round"><g class="hop">${leg(19,'b','#7c4a1e')}${leg(43,'a','#7c4a1e')}<path d="M48 24q9-7 8 2q-2 5-8 4z" fill="#fef3c7"/><path d="M12 27C12 17 24 19 34 20C44 18 53 21 52 30C50 39 38 38 30 37C19 39 12 36 12 27Z" fill="#b7702f"/><path d="M17 33q14 8 30 0q-6 6-16 5q-10 1-14-5z" fill="#f5deb3"/><path d="M14 31C10 24 8 17 6 11L15 8C18 15 21 19 27 22Z" fill="#b7702f"/><path d="M14 27q-4-7-5-13q6 9 11 12z" fill="#f5deb3"/><path d="M17 2C17 10 10 14 4 14L-5 15C-9 15-9 9-5 8L3 5C6-1 14-3 17 2Z" fill="#c67f3a"/><path d="M13 1q6-9 9-6q0 6-6 9z" fill="#9a5b25"/><path d="M10-1C8-9 10-14 6-20M9-10l-7-5M9-14l6-5M13 0C16-8 22-9 23-18M19-8l8-2M22-13l-4-6" fill="none" stroke="#fde68a" stroke-width="2.2"/><circle cx="6" cy="7" r="1.7" fill="#1c1917"/><circle cx="6.6" cy="6.4" r=".6" fill="#fff"/><circle cx="-6" cy="11.5" r="3" fill="#ef4444" style="filter:drop-shadow(0 0 4px #ef4444)"/><path d="M8 18q8 3 12-2" stroke="#dc2626" stroke-width="3" fill="none"/><circle cx="14" cy="21" r="2.4" fill="#fcd34d"/>${leg(17,'a','#a5632a')}${leg(45,'b','#a5632a')}</g></g>`;
   const santa=`<svg class="sleigh" viewBox="-14 -12 252 94">${deer(0)}${deer(62)}<path d="M20 45Q100 62 165 46" stroke="#fcd34d" stroke-width="1.5" fill="none"/><g class="ride"><circle cx="212" cy="30" r="14" fill="#a16207"/><circle cx="185" cy="36" r="15" fill="#dc2626"/><circle cx="182" cy="17" r="9" fill="#fed7aa"/><path d="M173 20q8 18 19 0q-9 5-19 0z" fill="#fff"/><path d="M172 13q5-19 24-6l6 10-13-6-4 3z" fill="#dc2626"/><rect x="171" y="10" width="22" height="5" rx="2.5" fill="#fff"/><circle cx="202" cy="18" r="3.5" fill="#fff"/><circle cx="178" cy="16" r="1.3" fill="#111"/><path d="M175 34l-12 10" stroke="#dc2626" stroke-width="6" stroke-linecap="round"/><path d="M160 38q4 24 30 22h24q14-2 14-24q-8 12-20 12z" fill="#b91c1c" stroke="#fcd34d" stroke-width="2"/><path d="M158 70h64q14 0 12-12M172 60v10M208 60v10" stroke="#fcd34d" stroke-width="3" fill="none" stroke-linecap="round"/></g></svg>`;
   g.innerHTML=stars+snow+`<div class="moon"></div><div class="aurora"></div>${santa}`+tree+`<h2>${window.LANG==='en'?'Merry<br>Christmas!':'Selamat<br>Natal!'}</h2><p>SCORE PREDICT</p><div class="hill"></div>`;
   const end=()=>{g.classList.add('out');setTimeout(()=>g.remove(),600);};
-  g.onclick=end;document.body.appendChild(g);setTimeout(end,5000);
+  g.onclick=end;document.body.appendChild(g);setTimeout(end,6000);
  }
 });
 </script>
@@ -1262,6 +1262,53 @@ document.addEventListener('DOMContentLoaded',()=>{
  });
 })();
 </script>
+<style>
+#favBox{margin:8px 0}
+#favBox summary,#favBox button{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;color:#fff;font-weight:700;font-size:14px;text-align:left}
+#favBox summary{padding:10px 12px;border:1px solid #22c55e;border-radius:12px;background:#111827;list-style:none}
+#favBox summary::-webkit-details-marker{display:none}
+#favBox summary b{margin-left:auto}
+#favBox details>div{max-height:50vh;overflow:auto;margin-top:6px;border-radius:12px;background:#111827;border:1px solid #374151}
+#favBox button{padding:10px 12px;border:0;border-bottom:1px solid #1f2937;background:none}
+#favBox button.on{background:#166534}
+#favBox img{width:26px;height:26px;object-fit:contain;background:#fff;border-radius:6px;padding:2px}
+</style>
+<style>
+.intro .hill{display:none}
+.intro .scene{position:absolute;left:0;bottom:0;width:100%;height:auto;max-height:27%;z-index:0}
+.intro .win{animation:flick 1.6s ease-in-out infinite alternate}
+@keyframes flick{to{opacity:.55}}
+.intro .smoke{animation:puff 3s ease-out infinite}
+@keyframes puff{from{opacity:.8;transform:translateY(0)}to{opacity:0;transform:translateY(-34px)}}
+.intro h2{background:linear-gradient(100deg,#fbbf24 20%,#fff 45%,#fbbf24 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 0 14px rgba(251,191,36,.6));animation:pop .8s 1.8s cubic-bezier(.2,1.6,.4,1) both,shine 2.2s 2.4s linear infinite!important}
+@keyframes shine{from{background-position:120% 0}to{background-position:-130% 0}}
+.intro .spark{position:absolute;color:#fde047;z-index:2;animation:sp .9s ease-out both}
+@keyframes sp{from{opacity:1;transform:scale(1.2)}to{opacity:0;transform:translateY(24px) scale(.2)}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{
+ const g=document.querySelector('.intro');if(!g)return;
+ const house=(x,y,c)=>`<g transform="translate(${x} ${y})"><path class="smoke" d="M43 -14q8-6 0-12q-6-6 2-11" stroke="#cbd5e1" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="39" y="-12" width="9" height="20" fill="#7c2d12"/><rect y="18" width="60" height="44" fill="${c}"/><path d="M-8 22L30-8l38 30z" fill="#f8fafc"/><g class="win" fill="#fde047"><rect x="8" y="30" width="13" height="13" rx="2"/><rect x="39" y="30" width="13" height="13" rx="2"/></g><rect x="24" y="42" width="12" height="20" fill="#451a03"/></g>`;
+ const pine=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" stroke-linejoin="round"><rect x="-4" y="54" width="8" height="12" fill="#78350f"/>${[[30,58,26],[15,40,21],[0,23,15]].map(([t,b,w])=>`<path d="M0 ${t}L${w} ${b}Q${w/2} ${b-6} 0 ${b}Q${-w/2} ${b-6} ${-w} ${b}Z" fill="#15803d"/><path d="M0 ${t}L${w} ${b}Q${w/2} ${b-6} 0 ${b}Z" fill="#166534"/><path d="M0 ${t}l${w*.45} ${(b-t)*.45}q${-w*.2} -3 ${-w*.3} 2q${-w*.2} -5 ${-w*.35} 0q${-w*.15} -4 ${-w*.25} -2z" fill="#f8fafc"/>`).join('')}<circle cy="1" r="2.5" fill="#fde047"/></g>`;
+ g.insertAdjacentHTML('beforeend',`<svg class="scene" viewBox="0 0 360 140" preserveAspectRatio="xMidYMax slice"><path d="M0 80Q90 45 180 78T360 70V140H0z" fill="#cbd5e1"/>${pine(28,30,1)}${pine(140,40,.8)}${pine(335,22,1.1)}${house(55,38,'#b91c1c')}${house(245,42,'#1d4ed8')}<path d="M0 112Q100 92 200 112T360 104V140H0z" fill="#f8fafc"/><g transform="translate(180 92)"><circle cy="22" r="18" fill="#fff" stroke="#cbd5e1"/><circle cy="-2" r="11" fill="#fff" stroke="#cbd5e1"/><rect x="-9" y="-22" width="18" height="12" fill="#111827"/><rect x="-13" y="-12" width="26" height="3" fill="#111827"/><path d="M-10 8h20" stroke="#dc2626" stroke-width="4"/><circle cx="-4" cy="-4" r="1.6"/><circle cx="4" cy="-4" r="1.6"/><path d="M0-1l12 3-12 2z" fill="#f97316"/></g></svg>`);
+ const person=(x,y,k,coat,hat,delay,skin='#f2c9a0')=>`<g transform="translate(${x} ${y}) scale(${k})"><g class="bob" style="animation-delay:-${delay}s" stroke-linecap="round"><path d="M-4 24v11M4 24v11" stroke="#1f2937" stroke-width="4"/><path d="M-7 4Q0 0 7 4L10 26H-10Z" fill="${coat}"/><path d="M-6 8l-7 11" stroke="${coat}" stroke-width="4"/><path class="wave" style="animation-delay:-${delay}s" d="M6 8l9-9" stroke="${coat}" stroke-width="4"/><circle cy="-5" r="7" fill="${skin}"/><path d="M-7.5-7Q0-20 7.5-7Z" fill="${hat}"/><rect x="-8" y="-9" width="16" height="3.5" rx="1.5" fill="#f8fafc"/><circle cy="-16" r="2.5" fill="#f8fafc"/><circle cx="-2.5" cy="-4" r="1" fill="#111"/><circle cx="2.5" cy="-4" r="1" fill="#111"/><path d="M-2.5-1.5q2.5 2.5 5 0" stroke="#7f1d1d" stroke-width="1" fill="none"/><path d="M-6 3h12M3 3l2 9" stroke="${hat}" stroke-width="3"/></g></g>`;
+ const scene=g.querySelector('.scene');
+ if(scene)scene.insertAdjacentHTML('beforeend',person(132,97,.95,'#7c3aed','#dc2626',.2)+person(151,107,.65,'#ea580c','#16a34a',.6)+person(215,99,.95,'#0f766e','#f59e0b',.9,'#d9a066')+person(233,108,.65,'#db2777','#2563eb',.4)+person(322,100,.85,'#b91c1c','#166534',.7));
+ const sl=g.querySelector('.sleigh');
+ const t=setInterval(()=>{
+  if(!g.isConnected||!sl){clearInterval(t);return;}
+  const r=sl.getBoundingClientRect(),e=document.createElement('span');e.className='spark';e.textContent='✦';
+  e.style.cssText=`left:${r.right-8}px;top:${r.top+r.height*(.4+Math.random()*.5)}px;font-size:${9+Math.random()*12}px`;
+  g.appendChild(e);setTimeout(()=>e.remove(),900);
+ },90);
+},0));
+</script>
+<style>
+.intro .bob{animation:bob .9s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-2.5px)}}
+.intro .wave{transform-box:fill-box;transform-origin:0 100%;animation:wv .5s ease-in-out infinite alternate}
+@keyframes wv{from{transform:rotate(-22deg)}to{transform:rotate(18deg)}}
+</style>
 </head>
 <body>
 <div class="container">
@@ -1441,18 +1488,21 @@ let selected=null;
 let period="FT";
 let compFilter="all";
 function getFav(){try{return localStorage.getItem('favLeague')||''}catch(e){return ''}}
+const FAV_LEAGUES=[['Premier League'],['La Liga','Primera Division','Primera División'],['Serie A'],['Bundesliga'],['Ligue 1'],['Eredivisie'],['Liga Portugal','Primeira Liga'],['UEFA Champions League'],['Campeonato Brasileiro Série A'],['Liga 1'],['Süper Lig'],['Pro League']];
+const favName=n=>n==='Liga 1'?'BRI Super League':n;
+// samakan nama liga yang sama dari sumber berbeda
+function isFav(c){const g=FAV_LEAGUES.find(a=>a[0]===getFav());return !!g&&g.includes(c);}
 function favPicker(){
  const anchor=document.getElementById('compFilter');
- let sel=document.getElementById('favSel');
- if(!sel){
-  sel=document.createElement('select');sel.id='favSel';anchor.before(sel);
-  sel.onchange=()=>{try{localStorage.setItem('favLeague',sel.value)}catch(e){}compFilter='all';showSchedule();};
- }
- const names=[...new Set(matches.map(m=>m.competition).filter(Boolean))].sort();
- sel.innerHTML='';
- sel.add(new Option(window.LANG==='en'?'⭐ Choose favourite league':'⭐ Pilih liga favorit',''));
- names.forEach(n=>sel.add(new Option('⭐ '+(n==='Liga 1'?'BRI Super League':n),n)));
- sel.value=getFav();
+ let box=document.getElementById('favBox');
+ if(!box){box=document.createElement('div');box.id='favBox';anchor.before(box);}
+ const logo=g=>{const m=matches.find(x=>g.includes(x.competition)&&x.competitionEmblem);return m?`<img src="${escapeHTML(m.competitionEmblem)}" alt="" onerror="this.style.visibility='hidden'">`:'<img alt="" style="visibility:hidden">';};
+ const list=FAV_LEAGUES.filter(g=>matches.some(m=>g.includes(m.competition)));
+ const cur=list.find(g=>g[0]===getFav()), en=window.LANG==='en';
+ const label=cur?logo(cur)+`<span>${escapeHTML(favName(cur[0]))}</span>`:`<span>⭐ ${en?'Choose favourite league':'Pilih liga favorit'}</span>`;
+ const row=(v,html)=>`<button type="button" data-v="${escapeHTML(v)}" class="${v===(cur?cur[0]:'')?'on':''}">${html}</button>`;
+ box.innerHTML=`<details><summary>${label}<b>▾</b></summary><div>`+row('',`<span>${en?'All leagues':'Semua liga'}</span>`)+list.map(g=>row(g[0],logo(g)+`<span>${escapeHTML(favName(g[0]))}</span>`)).join('')+'</div></details>';
+ box.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('favLeague',b.dataset.v)}catch(e){}compFilter='all';showSchedule();});
 }
 let apiPreds={};
 let fbPreds={};
@@ -1765,13 +1815,13 @@ function showSchedule(){
  const emblem={};
  todays.forEach(m=>{if(m.competitionEmblem)emblem[m.competition||"Lainnya"]=m.competitionEmblem;});
  if(compFilter!=="all"&&!comps.includes(compFilter))compFilter="all";
- favPicker();comps.sort((a,b)=>(b===getFav())-(a===getFav()));
+ favPicker();comps.sort((a,b)=>isFav(b)-isFav(a));
  document.getElementById("compFilter").innerHTML=comps.length>1
   ?['all',...comps].map(c=>`<button type="button" class="chip-btn ${c===compFilter?"on":""}" data-c="${escapeHTML(c)}">${emblem[c]?`<img class="league-logo" src="${escapeHTML(emblem[c])}" alt="" onerror="this.remove()">`:""}${c==="all"?"Semua":escapeHTML(leagueLabel(c))}${c!=="all"?` <span class="cnt">${counts[c]||0}</span>`:""}</button>`).join("")
   :"";
  document.querySelectorAll("#compFilter .chip-btn").forEach(b=>b.addEventListener("click",()=>{compFilter=b.dataset.c;showSchedule();}));
  const list=compFilter==="all"?todays:todays.filter(m=>(m.competition||"Lainnya")===compFilter);
- list.sort((a,b)=>(b.competition===getFav())-(a.competition===getFav()));
+ list.sort((a,b)=>isFav(b.competition)-isFav(a.competition));
  schedule.innerHTML=list.map((m,i)=>{
   const time=new Date(m.date).toLocaleTimeString(window.LOCALE,{
    hour:"2-digit",minute:"2-digit"
