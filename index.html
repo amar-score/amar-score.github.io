@@ -1242,6 +1242,26 @@ document.addEventListener('DOMContentLoaded',()=>{
  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(fix))).observe(document.body,{childList:true,subtree:true});
 });
 </script>
+<style>
+#favSel{width:100%;margin:8px 0;padding:11px 12px;border-radius:12px;border:1px solid #22c55e;background:#111827;color:#fff;font-weight:700;font-size:14px}
+#installBtn{display:block;width:100%;margin:0 0 12px;padding:13px;border:0;border-radius:14px;background:linear-gradient(135deg,#16a34a,#0f766e);color:#fff;font-weight:800;font-size:14px}
+</style>
+<script>
+(function(){
+ let ask=null;
+ addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();ask=e;
+  const put=()=>{
+   if(document.getElementById('installBtn'))return;
+   const b=document.createElement('button');b.id='installBtn';b.type='button';
+   b.textContent=window.LANG==='en'?'📲 Add to Home screen':'📲 Pasang di layar utama';
+   b.onclick=async()=>{if(!ask)return;ask.prompt();await ask.userChoice;ask=null;b.remove();};
+   const head=document.querySelector('.page-head');head?head.after(b):document.body.prepend(b);
+  };
+  document.readyState==='loading'?addEventListener('DOMContentLoaded',put):put();
+ });
+})();
+</script>
 </head>
 <body>
 <div class="container">
@@ -1420,6 +1440,20 @@ let matches=[];
 let selected=null;
 let period="FT";
 let compFilter="all";
+function getFav(){try{return localStorage.getItem('favLeague')||''}catch(e){return ''}}
+function favPicker(){
+ const anchor=document.getElementById('compFilter');
+ let sel=document.getElementById('favSel');
+ if(!sel){
+  sel=document.createElement('select');sel.id='favSel';anchor.before(sel);
+  sel.onchange=()=>{try{localStorage.setItem('favLeague',sel.value)}catch(e){}compFilter='all';showSchedule();};
+ }
+ const names=[...new Set(matches.map(m=>m.competition).filter(Boolean))].sort();
+ sel.innerHTML='';
+ sel.add(new Option(window.LANG==='en'?'⭐ Choose favourite league':'⭐ Pilih liga favorit',''));
+ names.forEach(n=>sel.add(new Option('⭐ '+(n==='Liga 1'?'BRI Super League':n),n)));
+ sel.value=getFav();
+}
 let apiPreds={};
 let fbPreds={};
 
@@ -1731,11 +1765,13 @@ function showSchedule(){
  const emblem={};
  todays.forEach(m=>{if(m.competitionEmblem)emblem[m.competition||"Lainnya"]=m.competitionEmblem;});
  if(compFilter!=="all"&&!comps.includes(compFilter))compFilter="all";
+ favPicker();comps.sort((a,b)=>(b===getFav())-(a===getFav()));
  document.getElementById("compFilter").innerHTML=comps.length>1
   ?['all',...comps].map(c=>`<button type="button" class="chip-btn ${c===compFilter?"on":""}" data-c="${escapeHTML(c)}">${emblem[c]?`<img class="league-logo" src="${escapeHTML(emblem[c])}" alt="" onerror="this.remove()">`:""}${c==="all"?"Semua":escapeHTML(leagueLabel(c))}${c!=="all"?` <span class="cnt">${counts[c]||0}</span>`:""}</button>`).join("")
   :"";
  document.querySelectorAll("#compFilter .chip-btn").forEach(b=>b.addEventListener("click",()=>{compFilter=b.dataset.c;showSchedule();}));
  const list=compFilter==="all"?todays:todays.filter(m=>(m.competition||"Lainnya")===compFilter);
+ list.sort((a,b)=>(b.competition===getFav())-(a.competition===getFav()));
  schedule.innerHTML=list.map((m,i)=>{
   const time=new Date(m.date).toLocaleTimeString(window.LOCALE,{
    hour:"2-digit",minute:"2-digit"
