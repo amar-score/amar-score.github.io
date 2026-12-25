@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T06:58:55.693Z",
+  "updatedAt": "2026-12-25T19:01:25.391Z",
   "source": "football-data",
   "leagues": {
     "2": [
@@ -894,7 +894,7 @@
       {
         "rank": 13,
         "name": "Le Mans FC",
-        "logo": "https://upload.wikimedia.org/wikipedia/en/5/57/Le_Mans_FC_logo.svg",
+        "logo": "https://crests.football-data.org/535.png",
         "played": 14,
         "win": 3,
         "draw": 6,
