@@ -1369,6 +1369,24 @@ html.xmas .brand::before,html.xmas .bnav.active::before{content:""!important;wid
 html.xmas .brand::before{left:38px;top:-4px}
 html.xmas .bnav.active::before{top:-18px;right:0}
 </style>
+<style>
+.ab-ic{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:12px;color:var(--c);background:rgba(148,163,184,.14);border:1px solid var(--c)}
+.ab-ic svg{width:22px;height:22px}
+.ac-head{text-align:center;padding:16px;border-radius:16px;background:linear-gradient(135deg,#052e1a,#15803d,#0f766e)}
+.ac-head h2{margin:0;color:#fde047}.ac-head p{margin:6px 0 0;color:#fff;font-size:13px}
+.ac-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.ac{text-align:center;padding:14px 8px;border-radius:16px;border:1px solid rgba(148,163,184,.25);background:rgba(148,163,184,.07)}
+.ac:last-child:nth-child(odd){grid-column:1/-1}
+.ac .ring{width:92px;height:92px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(var(--c) calc(var(--p)*1%),rgba(148,163,184,.2) 0)}
+.ac .ring b{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:var(--panel,#111827);color:var(--text,#fff);font-size:20px}
+.ac h3{margin:10px 0 2px;font-size:14px}.ac small,.ac-note{opacity:.65;font-size:12px}
+.ac-note{text-align:center;line-height:1.5}
+.lv-empty{text-align:center;padding:26px 16px;border-radius:18px;border:1px solid rgba(244,63,94,.35);background:linear-gradient(180deg,rgba(244,63,94,.12),transparent)}
+.lv-empty h3{margin:16px 0 6px;font-size:17px}.lv-empty p{margin:0 0 8px;font-size:13px;opacity:.7;line-height:1.5}
+.radar{position:relative;width:86px;height:86px;margin:0 auto;border-radius:50%;border:2px solid #f43f5e;background:radial-gradient(circle,#f43f5e 0 8px,transparent 9px 24px,rgba(244,63,94,.35) 25px 26px,transparent 27px);overflow:hidden}
+.radar span{position:absolute;inset:0;border-radius:50%;background:conic-gradient(rgba(244,63,94,.6),transparent 28%);animation:sweep 2s linear infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+</style>
 </head>
 <body>
 <div class="container">
@@ -1471,13 +1489,13 @@ html.xmas .bnav.active::before{top:-18px;right:0}
 <div class="panel view-panel" id="viewTentang">
 <div class="ab-hero"><img src="icon-192.png" alt=""><h2>SCORE PREDICT</h2><p><span class="l-id">Teman nonton bola: jadwal, skor, klasemen, dan prediksi dalam satu tempat.</span><span class="l-en">Your football companion: fixtures, scores, standings and predictions in one place.</span></p></div>
 <div class="ab-grid">
-<div class="ab-card"><i>📅</i><h3><span class="l-id">Jadwal & Skor</span><span class="l-en">Fixtures & Scores</span></h3><p><span class="l-id">Liga top Eropa, Brasil, Arab Saudi, Turki, dan BRI Super League.</span><span class="l-en">Top European leagues, Brazil, Saudi Arabia, Turkey and BRI Super League.</span></p></div>
-<div class="ab-card"><i>🧠</i><h3><span class="l-id">Prediksi Pintar</span><span class="l-en">Smart Predictions</span></h3><p><span class="l-id">Dihitung dari riwayat gol dan performa kedua tim.</span><span class="l-en">Calculated from each team’s goal record and form.</span></p></div>
-<div class="ab-card"><i>📊</i><h3><span class="l-id">Hasil Terbuka</span><span class="l-en">Open Results</span></h3><p><span class="l-id">Tip yang tepat maupun meleset sama-sama ditampilkan.</span><span class="l-en">Correct and missed tips are both shown.</span></p></div>
-<div class="ab-card"><i>🔄</i><h3><span class="l-id">Selalu Diperbarui</span><span class="l-en">Kept Up to Date</span></h3><p><span class="l-id">Data diperbarui otomatis secara berkala, bukan per detik.</span><span class="l-en">Data refreshes automatically at intervals, not second by second.</span></p></div>
+<div class="ab-card"><i class="ab-ic" style="--c:#60a5fa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i><h3><span class="l-id">Jadwal & Skor</span><span class="l-en">Fixtures & Scores</span></h3><p><span class="l-id">Liga top Eropa, Brasil, Arab Saudi, Turki, dan BRI Super League.</span><span class="l-en">Top European leagues, Brazil, Saudi Arabia, Turkey and BRI Super League.</span></p></div>
+<div class="ab-card"><i class="ab-ic" style="--c:#fbbf24"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 11c.6.5.9 1.2.9 2h5.2c0-.8.3-1.5.9-2A6 6 0 0 0 12 3z"/></svg></i><h3><span class="l-id">Prediksi Pintar</span><span class="l-en">Smart Predictions</span></h3><p><span class="l-id">Dihitung dari riwayat gol dan performa kedua tim.</span><span class="l-en">Calculated from each team’s goal record and form.</span></p></div>
+<div class="ab-card"><i class="ab-ic" style="--c:#22c55e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg></i><h3><span class="l-id">Hasil Terbuka</span><span class="l-en">Open Results</span></h3><p><span class="l-id">Tip yang tepat maupun meleset sama-sama ditampilkan.</span><span class="l-en">Correct and missed tips are both shown.</span></p></div>
+<div class="ab-card"><i class="ab-ic" style="--c:#2dd4bf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14-5L3 9M3 4v5h5M4 13a8 8 0 0 0 14 5l3-3M21 20v-5h-5"/></svg></i><h3><span class="l-id">Selalu Diperbarui</span><span class="l-en">Kept Up to Date</span></h3><p><span class="l-id">Data diperbarui otomatis secara berkala, bukan per detik.</span><span class="l-en">Data refreshes automatically at intervals, not second by second.</span></p></div>
 </div>
-<div class="ab-box"><h3><span class="l-id">⚽ Catatan Kecil</span><span class="l-en">⚽ A Little Note</span></h3><p><span class="l-id">Bola itu bundar! Prediksi kami adalah perkiraan, dan kejutan selalu bisa terjadi di lapangan.</span><span class="l-en">Football is unpredictable! Our predictions are estimates, and surprises can always happen.</span></p></div>
-<div class="ab-box"><h3><span class="l-id">🔒 Privasimu</span><span class="l-en">🔒 Your Privacy</span></h3><p><span class="l-id">Tidak perlu daftar akun, dan kami tidak meminta data pribadimu. Situs ini didukung iklan dan statistik kunjungan dari layanan pihak ketiga.</span><span class="l-en">No account needed, and we do not ask for your personal details. This site is supported by third-party ads and visit statistics.</span></p></div>
+<div class="ab-box"><i class="ab-ic" style="--c:#22c55e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8l4 3-1.5 4.5h-5L8 11zM12 8V3M16 11l5-1.500M14.500 15.500l3 4M9.500 15.500l-3 4M8 11L3 9.500"/></svg></i><h3><span class="l-id">Catatan Kecil</span><span class="l-en">A Little Note</span></h3><p><span class="l-id">Bola itu bundar! Prediksi kami adalah perkiraan, dan kejutan selalu bisa terjadi di lapangan.</span><span class="l-en">Football is unpredictable! Our predictions are estimates, and surprises can always happen.</span></p></div>
+<div class="ab-box"><i class="ab-ic" style="--c:#a78bfa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i><h3><span class="l-id">Privasimu</span><span class="l-en">Your Privacy</span></h3><p><span class="l-id">Tidak perlu daftar akun, dan kami tidak meminta data pribadimu. Situs ini didukung iklan dan statistik kunjungan dari layanan pihak ketiga.</span><span class="l-en">No account needed, and we do not ask for your personal details. This site is supported by third-party ads and visit statistics.</span></p></div>
 <p class="ab-foot">© <span id="aboutYear"></span> · <span class="l-id">Dibuat oleh amar</span><span class="l-en">Made by amar</span></p>
 </div>
 
@@ -2628,11 +2646,13 @@ function renderAccuracy(){
   if(f.ah){const v=ahValue(f.ah,f,m,h,a);if(v!==null&&v!==0){S.ah[1]++;if(v>0)S.ah[0]++;}}
   if(f.score){S.sc[1]++;if(String(f.score).replace(/\s/g,"")===h+"-"+a)S.sc[0]++;}
  }
- const line=(l,x)=>`<div class="stat"><span>${l}</span><b>${x[1]<10?"belum cukup ("+x[1]+" laga)":Math.round(x[0]/x[1]*100)+"% ("+x[0]+" dari "+x[1]+")"}</b></div>`;
+ const en=window.LANG==='en';
+ const card=(l,x,c)=>{const ok=x[1]>=10,p=ok?Math.round(x[0]/x[1]*100):0;
+  return `<div class="ac" style="--c:${c};--p:${p}"><div class="ring"><b>${ok?p+'%':'–'}</b></div><h3>${l}</h3><small>${x[0]} ${en?'of':'dari'} ${x[1]} ${en?'matches':'laga'}</small></div>`;};
  el.style.display="";
- el.innerHTML=`<h2>Akurasi prediksi</h2>
-  ${line("Menang/seri/kalah",S.w)}${line("Over/Under",S.ou)}${line("Handicap",S.ah)}${line("Double chance",S.dc)}${line("Skor tepat",S.sc)}
-  <p class="muted">Dihitung dari laga yang sudah selesai dan punya prediksi tersimpan sebelum main. Handicap yang hasilnya seri (uang kembali) tidak dihitung. Skor tepat memang jarang kena, jadi angka kecil di situ wajar. Minimal 10 laga per pasaran sebelum angkanya ditampilkan.</p>`;
+ el.innerHTML=`<div class="ac-head"><h2>${en?'Our Track Record':'Rekam Jejak Kami'}</h2><p>${en?'How often each prediction type has been right.':'Seberapa sering tiap jenis prediksi kami tepat.'}</p></div>
+  <div class="ac-grid">${card(en?'Match result':'Hasil laga',S.w,'#22c55e')}${card(en?'Total goals':'Total gol',S.ou,'#38bdf8')}${card('Handicap',S.ah,'#f59e0b')}${card('Double chance',S.dc,'#a78bfa')}${card(en?'Exact score':'Skor tepat',S.sc,'#f43f5e')}</div>
+  <p class="ac-note">${en?'Counted from finished matches only. Exact scores are naturally the hardest to hit.':'Dihitung hanya dari laga yang sudah selesai. Skor tepat memang yang paling sulit ditebak.'}</p>`;
 }
 
 function calculate(){
@@ -2951,7 +2971,8 @@ function renderLive(){
     html += soon.map(m=>matchCardHTML(m,{showPred:true})).join('');
   }
   if(!live.length && !soon.length){
-    html = '<p class="muted">Tidak ada pertandingan live atau yang kick-off dalam 3 jam ke depan.<br><br>Data live mengikuti jadwal pembaruan server. Tekan <b>Perbarui</b> untuk mengambil data terbaru, atau buka tab Jadwal.</p>';
+    const en=window.LANG==='en';
+    html = `<div class="lv-empty"><div class="radar"><span></span></div><h3>${en?'No live matches right now':'Belum ada laga yang berlangsung'}</h3><p>${en?'Nothing is live or kicking off within 3 hours. Scores update at intervals.':'Tidak ada laga live atau yang mulai dalam 3 jam ke depan. Skor diperbarui secara berkala.'}</p><p class="lv-tip">${en?'Tap <b>Refresh</b> above, or check the Schedule tab.':'Tekan <b>Perbarui</b> di atas, atau lihat tab Jadwal.'}</p></div>`;
   }
   box.innerHTML = html;
   const bound = [...live, ...soon];
