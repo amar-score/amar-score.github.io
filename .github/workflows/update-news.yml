@@ -1,0 +1,56 @@
+name: Update News
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "50 */2 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ambil judul berita
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const FEEDS = {
+            en: 'https://feeds.bbci.co.uk/sport/football/rss.xml',
+            id: 'https://news.google.com/rss/search?q=pemain+OR+klub+sepak+bola+when:2d&hl=id&gl=ID&ceid=ID:id',
+          };
+          const clean = (s) => String(s || '').replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&quot;/g, '"')
+            .replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+          const tag = (x, t) => clean((x.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`)) || [])[1]);
+          (async () => {
+            const out = { updatedAt: new Date().toISOString() };
+            let n = 0;
+            for (const [lang, url] of Object.entries(FEEDS)) {
+              try {
+                const xml = await (await fetch(url)).text();
+                out[lang] = (xml.match(/<item>[\s\S]*?<\/item>/g) || [])
+                  .map((x) => ({ title: tag(x, 'title'), link: tag(x, 'link'), source: tag(x, 'source') || 'BBC Sport', date: tag(x, 'pubDate'),
+                    summary: lang === 'en' ? tag(x, 'description').slice(0, 220) : '' }))
+                  .filter((i) => i.title && i.link.startsWith('https://') && !/judi|slot|bet\b|togel|gacor/i.test(i.title + i.source))
+                  .sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 8);
+              } catch (e) { console.warn(lang, e.message); out[lang] = []; }
+              n += out[lang].length;
+              console.log(lang, out[lang].length);
+            }
+            if (!n) process.exit(1);
+            fs.writeFileSync('data/news.json', JSON.stringify(out, null, 1));
+          })();
+          NODE
+      - name: Save data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/news.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update news"
+            git pull --rebase origin main
+            git push
+          fi
