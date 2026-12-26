@@ -1570,7 +1570,7 @@ function favPicker(){
  const logo=g=>{const m=matches.find(x=>g.includes(x.competition)&&x.competitionEmblem);return m?`<img src="${escapeHTML(m.competitionEmblem)}" alt="" onerror="this.style.visibility='hidden'">`:'<img alt="" style="visibility:hidden">';};
  const list=FAV_LEAGUES.filter(g=>matches.some(m=>g.includes(m.competition)));
  const cur=list.find(g=>g[0]===getFav()), en=window.LANG==='en';
- const label=cur?logo(cur)+`<span>${escapeHTML(favName(cur[0]))}</span>`:`<span>⭐ ${en?'Choose favourite league':'Pilih liga favorit'}</span>`;
+ const label=cur?logo(cur)+`<span>${escapeHTML(favName(cur[0]))}</span>`:`<svg class="lst" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg><span>${en?'League List':'Daftar Liga'}</span>`;
  const row=(v,html)=>`<button type="button" data-v="${escapeHTML(v)}" class="${v===(cur?cur[0]:'')?'on':''}">${html}</button>`;
  box.innerHTML=`<details><summary>${label}<b>▾</b></summary><div>`+row('',`<span>${en?'All leagues':'Semua liga'}</span>`)+list.map(g=>row(g[0],logo(g)+`<span>${escapeHTML(favName(g[0]))}</span>`)).join('')+'</div></details>';
  box.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{try{localStorage.setItem('favLeague',b.dataset.v)}catch(e){}compFilter='all';showSchedule();});
@@ -3247,7 +3247,7 @@ var infolinks_wsid = 0;
 </script>
 <script type="text/javascript" src="//resources.infolinks.com/js/infolinks_main.js"></script>
 <a id="tgFab" href="https://t.me/bantaibola" target="_blank" rel="noopener" aria-label="Grup Telegram"><i class="fa-brands fa-telegram"></i></a>
-<button type="button" id="tipFab" aria-label="Tips">TIPS</button>
+<button type="button" id="tipFab" aria-label="Tips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 11c.6.5 1 1.2 1 2h5c0-.8.4-1.500 1-2A6 6 0 0 0 12 3z"/><path d="M9.500 9.500l1.800 1.800 3.200-3.300"/></svg><span>TIPS</span></button>
 <div id="tipPage" hidden></div>
 <style>
 #tgFab,#tipFab{position:fixed;right:14px;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:900;box-shadow:0 6px 16px rgba(0,0,0,.4)}
@@ -3288,7 +3288,7 @@ var infolinks_wsid = 0;
   let box=document.getElementById('top3');
   if(!box){box=document.createElement('div');box.id='top3';box.className='top3';(document.getElementById('report')||anchor).before(box);}
   const title=day===localDate(new Date())?(en()?'Top 3 Today':'Top 3 Hari Ini'):'Top 3 · '+new Date(day+'T12:00:00').toLocaleDateString(window.LOCALE,{day:'numeric',month:'short'});
-  box.innerHTML=`<h3>🏆 ${title}</h3>`+best.map((x,i)=>`<div class="t3"><div><b>${i+1}. ${E(x.m.home)} vs ${E(x.m.away)}</b><div class="tp-muted">${E(lg(x.m.competition))} · ${when(x.m)}</div>${E(x.t.label)}</div><span class="tp-badge" style="background:#16a34a">${Math.round(x.t.p*100)}%</span></div>`).join('');
+  box.innerHTML=`<h3><svg class="cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 4 4M17 6h3a3 3 0 0 1-4 4M12 14v4M8 21h8M10 18h4"/></svg><span>${title}</span></h3>`+best.map((x,i)=>`<div class="t3 r${i+1}"><span class="medal">${i+1}</span><div class="t3-body"><div class="tp-muted">${E(lg(x.m.competition))} · ${when(x.m)}</div><b>${E(x.m.home)} vs ${E(x.m.away)}</b><span class="pill">${E(x.t.label)}</span><div class="bar"><i style="width:${Math.round(x.t.p*100)}%"></i></div></div><strong>${Math.round(x.t.p*100)}%</strong></div>`).join('');
  }
  function teamStreaks(){
   const s={};
@@ -3367,5 +3367,64 @@ var infolinks_wsid = 0;
  });
 })();
 </script>
+<style>
+.top3{padding:14px;border-radius:20px;background:linear-gradient(160deg,rgba(251,191,36,.18),rgba(251,191,36,0) 60%);border:1px solid rgba(251,191,36,.45)}
+.top3 h3{display:flex;align-items:center;gap:8px;color:#fbbf24}.cup{width:24px;height:24px}
+.top3 .t3{--m:#fbbf24;justify-content:flex-start;border-left:0;border:1px solid rgba(148,163,184,.2)}
+.top3 .r2{--m:#cbd5e1}.top3 .r3{--m:#d97706}
+.medal{flex:0 0 34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#111;background:var(--m);box-shadow:0 0 12px var(--m)}
+.t3-body{flex:1;min-width:0}.t3-body b{display:block;margin:3px 0 6px}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;background:rgba(34,197,94,.18);color:#4ade80;font-weight:700;font-size:12px}
+.bar{height:5px;margin-top:8px;border-radius:9px;background:rgba(148,163,184,.2)}.bar i{display:block;height:100%;border-radius:9px;background:var(--m)}
+.t3>strong{color:var(--m);font-size:17px}
+#favBox .lst{width:22px;height:22px;color:#4ade80}
+#favBox summary{background:linear-gradient(135deg,#0f2a1d,#111827);padding:13px 14px;border-radius:16px}
+#news{margin:14px 0}#news h3{display:flex;align-items:center;gap:8px}
+#news a{display:flex;gap:10px;margin-bottom:8px;padding:12px;border-radius:14px;background:#1b2027;color:#fff;text-decoration:none;font-size:13px;font-weight:700;line-height:1.4;border-left:3px solid #38bdf8}
+#news small{display:block;margin-top:4px;color:#9ca3af;font-weight:400}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',async()=>{
+ const anchor=document.getElementById('schedule');if(!anchor)return;
+ try{
+  const j=await (await fetch('data/news.json?t='+Date.now())).json();
+  const en=window.LANG==='en',list=(j[en?'en':'id']||[]).slice(0,5);if(!list.length)return;
+  const box=document.createElement('section');box.id='news';
+  box.innerHTML=`<h3>${en?'Player & Club News':'Berita Pemain & Tim'}</h3>`+list.map(n=>/^https:/.test(n.link)?`<a href="${escapeHTML(n.link)}" target="_blank" rel="noopener"><div>${escapeHTML(n.title)}<small>${escapeHTML(n.source)} · ${new Date(n.date).toLocaleDateString(window.LOCALE,{day:'numeric',month:'short'})}</small></div></a>`:'').join('');
+  anchor.after(box);
+  box.querySelectorAll('a').forEach((el,i)=>el.onclick=e=>{
+   e.preventDefault();const n=list[i],m=document.createElement('div');m.className='nw-pop';
+   m.innerHTML=`<div><button type="button">✕</button><h4>${escapeHTML(n.title)}</h4><small>${escapeHTML(n.source)}</small>${n.summary?`<p>${escapeHTML(n.summary)}</p>`:''}<a href="${escapeHTML(n.link)}" target="_blank" rel="noopener">${en?'Read the full story':'Baca berita lengkap'} →</a></div>`;
+   m.onclick=ev=>{if(ev.target===m||ev.target.tagName==='BUTTON')m.remove();};
+   document.body.appendChild(m);
+  });
+ }catch(e){}
+});
+</script>
+<style>
+.nw-pop{position:fixed;inset:0;z-index:9500;display:flex;align-items:flex-end;background:rgba(0,0,0,.65)}
+.nw-pop>div{width:100%;padding:18px 18px 28px;border-radius:22px 22px 0 0;background:#161b22;color:#fff;max-height:80vh;overflow:auto}
+.nw-pop button{float:right;border:0;border-radius:10px;padding:8px 12px;background:#232a33;color:#fff}
+.nw-pop h4{margin:4px 0 8px;font-size:17px;line-height:1.4}.nw-pop small{color:#9ca3af}
+.nw-pop p{font-size:14px;line-height:1.6;opacity:.85}
+.nw-pop a{display:block;text-align:center;margin-top:14px;padding:13px;border-radius:14px;background:#16a34a;color:#fff;font-weight:800;text-decoration:none}
+</style>
+<style>
+#tipFab{flex-direction:column;gap:0;width:58px!important;height:58px!important;right:11px!important;background:radial-gradient(circle at 30% 25%,#fef08a,#f59e0b 55%,#b45309)!important;color:#3b1d00;border:2px solid #fde68a!important;animation:tipring 2s ease-out infinite}
+#tipFab svg{width:28px;height:28px}
+#tipFab span{font-size:9px;font-weight:900;letter-spacing:1.5px;line-height:1}
+#tipFab:active{transform:scale(.92)}
+@keyframes tipring{0%{box-shadow:0 0 0 0 rgba(251,191,36,.7),0 6px 16px rgba(0,0,0,.4)}100%{box-shadow:0 0 0 14px rgba(251,191,36,0),0 6px 16px rgba(0,0,0,.4)}}
+@media (prefers-reduced-motion:reduce){#tipFab{animation:none}}
+</style>
+<style>
+#tgFab,#tipFab{width:44px!important;height:44px!important;right:14px!important}
+#tgFab{font-size:24px!important;bottom:150px!important}
+#tipFab{bottom:202px!important}
+#tipFab svg{width:20px;height:20px}
+#tipFab span{font-size:8px;letter-spacing:1px}
+#themeFab{transform:scale(.82);transform-origin:right center}
+#themeFab:active{transform:scale(.76)}
+</style>
 </body>
 </html>
