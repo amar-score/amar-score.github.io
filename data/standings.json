@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T06:40:31.927Z",
+  "updatedAt": "2026-12-26T13:47:07.583Z",
   "source": "football-data",
   "leagues": {
     "2": [
@@ -527,19 +527,32 @@
       },
       {
         "rank": 5,
-        "name": "Leeds United FC",
-        "logo": "https://crests.football-data.org/341.png",
-        "played": 16,
+        "name": "Aston Villa FC",
+        "logo": "https://crests.football-data.org/58.png",
+        "played": 17,
         "win": 7,
-        "draw": 6,
+        "draw": 7,
         "lose": 3,
-        "gf": 22,
-        "ga": 12,
-        "gd": 10,
-        "points": 27
+        "gf": 31,
+        "ga": 23,
+        "gd": 8,
+        "points": 28
       },
       {
         "rank": 6,
+        "name": "Leeds United FC",
+        "logo": "https://crests.football-data.org/341.png",
+        "played": 17,
+        "win": 7,
+        "draw": 6,
+        "lose": 4,
+        "gf": 22,
+        "ga": 14,
+        "gd": 8,
+        "points": 27
+      },
+      {
+        "rank": 7,
         "name": "Brentford FC",
         "logo": "https://crests.football-data.org/402.png",
         "played": 16,
@@ -549,19 +562,6 @@
         "gf": 29,
         "ga": 17,
         "gd": 12,
-        "points": 25
-      },
-      {
-        "rank": 7,
-        "name": "Aston Villa FC",
-        "logo": "https://crests.football-data.org/58.png",
-        "played": 16,
-        "win": 6,
-        "draw": 7,
-        "lose": 3,
-        "gf": 29,
-        "ga": 23,
-        "gd": 6,
         "points": 25
       },
       {
@@ -2467,6 +2467,19 @@
     "274": [
       {
         "rank": 1,
+        "name": "Dewa United",
+        "logo": "",
+        "played": 17,
+        "win": 11,
+        "draw": 4,
+        "lose": 2,
+        "gf": 37,
+        "ga": 16,
+        "points": 37,
+        "gd": 21
+      },
+      {
+        "rank": 2,
         "name": "Persija Jakarta",
         "logo": "https://highlightly.net/soccer/images/teams/8624818.png",
         "played": 16,
@@ -2477,19 +2490,6 @@
         "ga": 12,
         "points": 35,
         "gd": 21
-      },
-      {
-        "rank": 2,
-        "name": "Dewa United",
-        "logo": "",
-        "played": 16,
-        "win": 10,
-        "draw": 4,
-        "lose": 2,
-        "gf": 32,
-        "ga": 16,
-        "points": 34,
-        "gd": 16
       },
       {
         "rank": 3,
@@ -2506,6 +2506,19 @@
       },
       {
         "rank": 4,
+        "name": "Bali United",
+        "logo": "https://highlightly.net/soccer/images/teams/2084032.png",
+        "played": 17,
+        "win": 9,
+        "draw": 3,
+        "lose": 5,
+        "gf": 40,
+        "ga": 20,
+        "points": 30,
+        "gd": 20
+      },
+      {
+        "rank": 5,
         "name": "Persib Bandung",
         "logo": "https://highlightly.net/soccer/images/teams/2081479.png",
         "played": 15,
@@ -2516,19 +2529,6 @@
         "ga": 19,
         "points": 29,
         "gd": 13
-      },
-      {
-        "rank": 5,
-        "name": "Bali United",
-        "logo": "https://highlightly.net/soccer/images/teams/2084032.png",
-        "played": 16,
-        "win": 8,
-        "draw": 3,
-        "lose": 5,
-        "gf": 36,
-        "ga": 20,
-        "points": 27,
-        "gd": 16
       },
       {
         "rank": 6,
@@ -2545,19 +2545,6 @@
       },
       {
         "rank": 7,
-        "name": "Malut United",
-        "logo": "",
-        "played": 16,
-        "win": 6,
-        "draw": 6,
-        "lose": 4,
-        "gf": 25,
-        "ga": 20,
-        "points": 24,
-        "gd": 5
-      },
-      {
-        "rank": 8,
         "name": "Bhayangkara FC",
         "logo": "https://highlightly.net/soccer/images/teams/2079777.png",
         "played": 16,
@@ -2568,6 +2555,19 @@
         "ga": 16,
         "points": 24,
         "gd": 1
+      },
+      {
+        "rank": 8,
+        "name": "Malut United",
+        "logo": "",
+        "played": 17,
+        "win": 6,
+        "draw": 6,
+        "lose": 5,
+        "gf": 25,
+        "ga": 25,
+        "points": 24,
+        "gd": 0
       },
       {
         "rank": 9,
@@ -2664,14 +2664,14 @@
         "rank": 16,
         "name": "Persebaya Surabaya",
         "logo": "https://highlightly.net/soccer/images/teams/2082330.png",
-        "played": 16,
+        "played": 17,
         "win": 3,
         "draw": 5,
-        "lose": 8,
+        "lose": 9,
         "gf": 12,
-        "ga": 20,
+        "ga": 24,
         "points": 14,
-        "gd": -8
+        "gd": -12
       },
       {
         "rank": 17,
