@@ -3260,11 +3260,14 @@ var infolinks_wsid = 0;
 .tp-row{display:flex;gap:10px;overflow-x:auto;padding:4px 0}
 .tp-pop{flex:0 0 190px;border:1px solid #374151;border-radius:12px;padding:10px;font-size:13px}
 .tp-tabs{display:flex;background:#232830;border-radius:12px;padding:4px;margin:14px 0 8px}
-.tp-tabs button{flex:1;border:0;border-radius:9px;padding:10px;background:none;color:#9ca3af;font-weight:800}
+.tp-tabs button{flex:1;font-size:10px;border:0;border-radius:9px;padding:10px;background:none;color:#9ca3af;font-weight:800}
 .tp-tabs button.on{background:#1d4ed8;color:#fff}
 .tp-item,.top3 .t3{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border-radius:12px;background:#1b2027;color:#fff;margin-bottom:8px;font-size:13px}
 .tp-badge{background:#ef4444;border-radius:8px;padding:6px 10px;font-weight:900;white-space:nowrap}
 .tp-muted{color:#9ca3af;font-size:11px}
+.my-row{display:flex;gap:6px;margin-top:8px}
+.my-row button{flex:1;min-width:0;border:1px solid #374151;border-radius:10px;padding:9px 4px;background:none;color:#fff;font-size:12px;font-weight:700}
+.my-row button.on{background:#16a34a;border-color:#16a34a}
 .top3{margin:10px 0}.top3 h3{margin:0 0 8px}
 .top3 .t3{border-left:4px solid #fbbf24}
 </style>
@@ -3305,21 +3308,61 @@ var infolinks_wsid = 0;
   });
   return Object.entries(s).filter(([c,o])=>o.n>=5).map(([c,o])=>({c,...o,p:Math.round(o.ok/o.n*100)})).sort((a,b)=>b.p-a.p);
  }
+ const load=()=>{try{return JSON.parse(localStorage.getItem('myPicks'))||{}}catch(e){return {}}};
+ const save=o=>{try{localStorage.setItem('myPicks',JSON.stringify(o))}catch(e){}};
+ const res=(h,a)=>h>a?'H':h<a?'A':'D';
+ function mine(){
+  const picks=load(), pk=(m,k)=>k==='H'?m.home:k==='A'?m.away:(en()?'Draw':'Seri');
+  const done=matches.filter(m=>picks[m.id]&&fin(m)).sort((a,b)=>new Date(b.date)-new Date(a.date));
+  let ok=0,streak=0,run=true;
+  done.forEach(m=>{const [h,a]=scoreFor(m,'FT');if(res(h,a)===picks[m.id]){ok++;if(run)streak++;}else run=false;});
+  const stat=`<div class="tp-item"><div><b>${en()?'My record':'Rekorku'}</b><div class="tp-muted">${ok}/${done.length} ${en()?'correct':'tepat'}${done.length?' · '+Math.round(ok/done.length*100)+'%':''}</div></div><span class="tp-badge">W${streak}</span></div>`;
+  const open=upcoming().slice(0,20).map(m=>`<div class="tp-item" style="display:block"><b>${E(m.home)} vs ${E(m.away)}</b><div class="tp-muted">${E(lg(m.competition))} · ${when(m)}</div><div class="my-row">${['H','D','A'].map(k=>`<button type="button" data-m="${E(m.id)}" data-k="${k}" class="${picks[m.id]===k?'on':''}">${E(pk(m,k))}</button>`).join('')}</div></div>`).join('');
+  const hist=done.slice(0,10).map(m=>{const [h,a]=scoreFor(m,'FT');return `<div class="tp-item"><div>${E(m.home)} ${h}-${a} ${E(m.away)}<div class="tp-muted">${en()?'My pick':'Tebakanku'}: ${E(pk(m,picks[m.id]))}</div></div><span>${res(h,a)===picks[m.id]?'✅':'❌'}</span></div>`}).join('');
+  return stat+(open||`<p class="tp-muted">${en()?'No upcoming matches.':'Belum ada laga mendatang.'}</p>`)+hist+`<p class="tp-muted">${en()?'Your nickname and picks are sent to the ranking. Free, no coins or money.':'Nama samaran dan tebakan dikirim ke papan peringkat. Gratis, tanpa koin atau uang.'}</p>`;
+ }
+ const LB='https://score-rank-acc1.amarmakruf871.workers.dev';
+ const uid=()=>{let v=localStorage.getItem('uid');if(!v){v=crypto.randomUUID();localStorage.setItem('uid',v);}return v;};
+ const myName=()=>{try{return localStorage.getItem('nick')||''}catch(e){return ''}};
+ function send(){
+  if(!myName())return;
+  fetch(LB,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:uid(),name:myName(),picks:load()})}).catch(()=>{});
+ }
+ async function board(){
+  const box=document.getElementById('lbBox');if(!box)return;
+  try{
+   const j=await (await fetch(LB)).json();if(!j.top)throw 0;
+   box.innerHTML=j.top.map((u,i)=>`<div class="tp-item"><div><b>${['🥇','🥈','🥉'][i]||i+1+'.'} ${E(u.name)}</b><div class="tp-muted">${u.ok}/${u.total} ${en()?'correct':'tepat'}</div></div><span class="tp-badge" style="background:#16a34a">${u.rate}%</span></div>`).join('')||`<p class="tp-muted">${en()?'No ranking yet. Needs 5 finished picks.':'Belum ada peringkat. Minimal 5 tebakan yang sudah selesai.'}</p>`;
+  }catch(e){box.innerHTML=`<p class="tp-muted">${en()?'Ranking is not available yet.':'Peringkat belum tersedia.'}</p>`;}
+ }
  function render(tab){
   const page=document.getElementById('tipPage');
   const pop=upcoming().slice(0,40).sort((a,b)=>leagueRank(a.competition)-leagueRank(b.competition)).slice(0,8);
-  const list=tab==='s'
+  const list=tab==='r'?[`<div id="lbBox"><p class="tp-muted">...</p></div>`]:tab==='m'?[`<div class="my-row" style="margin-bottom:8px"><button type="button" id="nickBtn">${en()?'Ranking name':'Nama di peringkat'}: ${E(myName()||'—')}</button></div>`+mine()]:tab==='s'
    ?teamStreaks().map(x=>`<div class="tp-item"><div><b>${E(x.t)}</b><div class="tp-muted">${en()?'Next':'Berikutnya'}: ${E(x.next.home)} vs ${E(x.next.away)} · ${when(x.next)}</div></div><span class="tp-badge">W${x.n}</span></div>`)
    :leagueRates().map(x=>`<div class="tp-item"><div><b>${E(lg(x.c))}</b><div class="tp-muted">${x.ok}/${x.n} ${en()?'tips correct':'tip tepat'}</div></div><span class="tp-badge" style="background:#16a34a">${x.p}%</span></div>`);
   page.innerHTML=`<div class="tp-top"><span>TIPS</span><button type="button" id="tpX">✕</button></div>
    <h4>${en()?'Popular matches':'Laga populer'}</h4><div class="tp-row">${pop.map(m=>{const t=tip(m);return `<div class="tp-pop"><div class="tp-muted">${E(lg(m.competition))} · ${when(m)}</div><p>${E(m.home)}<br>${E(m.away)}</p><b style="color:#60a5fa">${t?E(t.label):'–'}</b></div>`}).join('')}</div>
-   <div class="tp-tabs"><button type="button" data-t="s" class="${tab==='s'?'on':''}">STREAK</button><button type="button" data-t="p" class="${tab==='p'?'on':''}">${en()?'WIN RATE':'PERSENTASE TEPAT'}</button></div>
+   <div class="tp-tabs"><button type="button" data-t="r" class="${tab==='r'?'on':''}">${en()?'RANK':'PERINGKAT'}</button><button type="button" data-t="m" class="${tab==='m'?'on':''}">${en()?'MY PICKS':'PREDIKSIKU'}</button><button type="button" data-t="s" class="${tab==='s'?'on':''}">STREAK</button><button type="button" data-t="p" class="${tab==='p'?'on':''}">${en()?'WIN RATE':'PERSENTASE TEPAT'}</button></div>
    ${list.join('')||`<p class="tp-muted">${en()?'Not enough data yet.':'Data belum cukup.'}</p>`}`;
+  page.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{
+    const m=matches.find(x=>String(x.id)===b.dataset.m);
+    if(!m||new Date(m.date)<=Date.now()){render('m');return;} // sudah kick-off: terkunci
+    const o=load();o[m.id]=b.dataset.k;save(o);send();
+    const y=page.scrollTop;render('m');page.scrollTop=y;
+   });
+  if(tab==='r')board();
+  const nb=page.querySelector('#nickBtn');
+  if(nb)nb.onclick=()=>{
+   const i=document.createElement('input');i.maxLength=16;i.value=myName();i.placeholder=en()?'3-16 letters, then Enter':'Nama samaran 3-16 huruf, lalu Enter';
+   i.style.cssText='width:100%;padding:10px;border-radius:10px;font-size:16px';nb.replaceWith(i);i.focus();
+   i.onchange=()=>{const v=i.value.replace(/[^A-Za-z0-9 _]/g,'').trim();if(v.length>=3){localStorage.setItem('nick',v);send();}render('m');};
+  };
   page.querySelector('#tpX').onclick=()=>{page.hidden=true;};
   page.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>render(b.dataset.t));
  }
  document.addEventListener('DOMContentLoaded',()=>{
-  document.getElementById('tipFab').onclick=()=>{document.getElementById('tipPage').hidden=false;render('s');};
+  document.getElementById('tipFab').onclick=()=>{document.getElementById('tipPage').hidden=false;render('m');};
   let n=0;const wait=setInterval(()=>{n++;if(typeof matches!=='undefined'&&matches.length){clearInterval(wait);top3();}else if(n>60)clearInterval(wait);},500);
  });
 })();
