@@ -3246,5 +3246,83 @@ var infolinks_pid = 3451041;
 var infolinks_wsid = 0;
 </script>
 <script type="text/javascript" src="//resources.infolinks.com/js/infolinks_main.js"></script>
+<a id="tgFab" href="https://t.me/bantaibola" target="_blank" rel="noopener" aria-label="Grup Telegram"><i class="fa-brands fa-telegram"></i></a>
+<button type="button" id="tipFab" aria-label="Tips">TIPS</button>
+<div id="tipPage" hidden></div>
+<style>
+#tgFab,#tipFab{position:fixed;right:14px;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:900;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+#tgFab{bottom:158px;background:#229ED9;color:#fff;font-size:30px;text-decoration:none}
+#tipFab{bottom:220px;background:linear-gradient(135deg,#fbbf24,#d97706);color:#111;border:0;font-weight:900;font-size:13px}
+#tipPage{position:fixed;inset:0;z-index:8000;overflow:auto;background:#111418;color:#fff;padding:14px 14px 40px}
+#tipPage[hidden]{display:none}
+.tp-top{display:flex;justify-content:space-between;align-items:center;font-size:18px;font-weight:900}
+.tp-top button{background:#232830;border:0;color:#fff;border-radius:10px;padding:8px 12px}
+.tp-row{display:flex;gap:10px;overflow-x:auto;padding:4px 0}
+.tp-pop{flex:0 0 190px;border:1px solid #374151;border-radius:12px;padding:10px;font-size:13px}
+.tp-tabs{display:flex;background:#232830;border-radius:12px;padding:4px;margin:14px 0 8px}
+.tp-tabs button{flex:1;border:0;border-radius:9px;padding:10px;background:none;color:#9ca3af;font-weight:800}
+.tp-tabs button.on{background:#1d4ed8;color:#fff}
+.tp-item,.top3 .t3{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border-radius:12px;background:#1b2027;color:#fff;margin-bottom:8px;font-size:13px}
+.tp-badge{background:#ef4444;border-radius:8px;padding:6px 10px;font-weight:900;white-space:nowrap}
+.tp-muted{color:#9ca3af;font-size:11px}
+.top3{margin:10px 0}.top3 h3{margin:0 0 8px}
+.top3 .t3{border-left:4px solid #fbbf24}
+</style>
+<script>
+(function(){
+ const en=()=>window.LANG==='en', E=s=>escapeHTML(String(s));
+ const lg=c=>c==='Liga 1'?'BRI Super League':(c||'');
+ const fin=m=>String(m.status).toUpperCase()==='FINISHED'&&scoreFor(m,'FT');
+ const tip=m=>{try{const r=predictMatch(m,'FT');return r&&!r.error?pickTip(m,r):null}catch(e){return null}};
+ const when=m=>new Date(m.date).toLocaleString(window.LOCALE,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+ const upcoming=()=>matches.filter(m=>!fin(m)&&new Date(m.date)>Date.now()).sort((a,b)=>new Date(a.date)-new Date(b.date));
+ function top3(){
+  const anchor=document.getElementById('compFilter');if(!anchor)return;
+  const up=upcoming();if(!up.length)return;
+  const day=localDate(up[0].date);
+  const best=up.filter(m=>localDate(m.date)===day).map(m=>({m,t:tip(m)})).filter(x=>x.t).sort((a,b)=>b.t.p-a.t.p).slice(0,3);
+  if(!best.length)return;
+  let box=document.getElementById('top3');
+  if(!box){box=document.createElement('div');box.id='top3';box.className='top3';(document.getElementById('report')||anchor).before(box);}
+  const title=day===localDate(new Date())?(en()?'Top 3 Today':'Top 3 Hari Ini'):'Top 3 · '+new Date(day+'T12:00:00').toLocaleDateString(window.LOCALE,{day:'numeric',month:'short'});
+  box.innerHTML=`<h3>🏆 ${title}</h3>`+best.map((x,i)=>`<div class="t3"><div><b>${i+1}. ${E(x.m.home)} vs ${E(x.m.away)}</b><div class="tp-muted">${E(lg(x.m.competition))} · ${when(x.m)}</div>${E(x.t.label)}</div><span class="tp-badge" style="background:#16a34a">${Math.round(x.t.p*100)}%</span></div>`).join('');
+ }
+ function teamStreaks(){
+  const s={};
+  matches.filter(fin).sort((a,b)=>new Date(b.date)-new Date(a.date)).forEach(m=>{
+   const [h,a]=scoreFor(m,'FT');
+   [[m.home,h>a],[m.away,a>h]].forEach(([t,w])=>{const o=s[t]||(s[t]={n:0,stop:false,last:m.date});if(!o.stop){w?o.n++:o.stop=true;}});
+  });
+  const up=upcoming();
+  return Object.entries(s).filter(([t,o])=>o.n>=3&&Date.now()-new Date(o.last)<21*864e5)
+   .map(([t,o])=>({t,n:o.n,next:up.find(m=>m.home===t||m.away===t)})).filter(x=>x.next).sort((a,b)=>b.n-a.n).slice(0,10);
+ }
+ function leagueRates(){
+  const s={};
+  matches.filter(fin).sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,250).forEach(m=>{
+   const t=tip(m);if(!t)return;const [h,a]=scoreFor(m,'FT');
+   const o=s[m.competition]||(s[m.competition]={ok:0,n:0});o.n++;if(t.hit(h,a))o.ok++;
+  });
+  return Object.entries(s).filter(([c,o])=>o.n>=5).map(([c,o])=>({c,...o,p:Math.round(o.ok/o.n*100)})).sort((a,b)=>b.p-a.p);
+ }
+ function render(tab){
+  const page=document.getElementById('tipPage');
+  const pop=upcoming().slice(0,40).sort((a,b)=>leagueRank(a.competition)-leagueRank(b.competition)).slice(0,8);
+  const list=tab==='s'
+   ?teamStreaks().map(x=>`<div class="tp-item"><div><b>${E(x.t)}</b><div class="tp-muted">${en()?'Next':'Berikutnya'}: ${E(x.next.home)} vs ${E(x.next.away)} · ${when(x.next)}</div></div><span class="tp-badge">W${x.n}</span></div>`)
+   :leagueRates().map(x=>`<div class="tp-item"><div><b>${E(lg(x.c))}</b><div class="tp-muted">${x.ok}/${x.n} ${en()?'tips correct':'tip tepat'}</div></div><span class="tp-badge" style="background:#16a34a">${x.p}%</span></div>`);
+  page.innerHTML=`<div class="tp-top"><span>TIPS</span><button type="button" id="tpX">✕</button></div>
+   <h4>${en()?'Popular matches':'Laga populer'}</h4><div class="tp-row">${pop.map(m=>{const t=tip(m);return `<div class="tp-pop"><div class="tp-muted">${E(lg(m.competition))} · ${when(m)}</div><p>${E(m.home)}<br>${E(m.away)}</p><b style="color:#60a5fa">${t?E(t.label):'–'}</b></div>`}).join('')}</div>
+   <div class="tp-tabs"><button type="button" data-t="s" class="${tab==='s'?'on':''}">STREAK</button><button type="button" data-t="p" class="${tab==='p'?'on':''}">${en()?'WIN RATE':'PERSENTASE TEPAT'}</button></div>
+   ${list.join('')||`<p class="tp-muted">${en()?'Not enough data yet.':'Data belum cukup.'}</p>`}`;
+  page.querySelector('#tpX').onclick=()=>{page.hidden=true;};
+  page.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>render(b.dataset.t));
+ }
+ document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('tipFab').onclick=()=>{document.getElementById('tipPage').hidden=false;render('s');};
+  let n=0;const wait=setInterval(()=>{n++;if(typeof matches!=='undefined'&&matches.length){clearInterval(wait);top3();}else if(n>60)clearInterval(wait);},500);
+ });
+})();
+</script>
 </body>
 </html>
