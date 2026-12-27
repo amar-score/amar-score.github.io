@@ -3545,5 +3545,30 @@ body[data-theme="light"] #report{background:#fff!important;color:#111!important}
  window.shareTG=()=>share(t=>'https://t.me/share/url?url='+encodeURIComponent(SITE)+'&text='+encodeURIComponent(t.replace(SITE,'')));
 })();
 </script>
+<div id="supPage" hidden></div>
+<script>
+// menu dukungan dengan QRIS
+document.addEventListener('DOMContentLoaded',()=>{
+ const en=window.LANG==='en',page=document.getElementById('supPage');
+ const ic='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-9-9a4.6 4.6 0 0 1 9-3 4.6 4.6 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg>';
+ page.innerHTML=`<div>${ic}<button type="button">✕</button><h3>${en?'Support Me':'Dukung Saya'}</h3><p>${en?'Enjoy this site? Your support helps keep it running.':'Suka dengan situs ini? Dukunganmu membantu situs tetap jalan.'}</p><img src="qris.png" alt="QRIS" onerror="this.outerHTML='<p>${en?'QRIS is not available yet.':'QRIS belum tersedia.'}</p>'"><p><b>${en?'Note: QRIS works with Indonesian banking and e-wallet apps, plus apps from a few other countries that support it.':'Catatan: QRIS ini untuk pengguna di Indonesia, lewat aplikasi bank atau e-wallet. Dari luar negeri hanya bisa jika aplikasinya mendukung QRIS.'}</b></p><a href="qris.png" download="qris.png">${en?'Save QRIS':'Simpan QRIS'}</a></div>`;
+ page.onclick=e=>{if(e.target===page||e.target.tagName==='BUTTON')page.hidden=true;};
+ const btn=document.createElement('button');btn.type='button';btn.id='supBtn';
+ btn.innerHTML=ic+`<span>${en?'Support Me':'Dukung Saya'}</span><b>›</b>`;btn.onclick=()=>{page.hidden=false;};
+ const after=document.getElementById('newsBtn')||document.querySelector('.page-head');if(after)after.after(btn);
+});
+</script>
+<style>
+#supBtn{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 12px;padding:14px 16px;border:1px solid #f472b6;border-radius:16px;background:linear-gradient(135deg,#4a1033,#111827);color:#fff;font-weight:800;font-size:15px}
+#supBtn svg{width:24px;height:24px;color:#f472b6}#supBtn b{margin-left:auto;font-size:22px}
+#supPage{position:fixed;inset:0;z-index:9600;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.75)}
+#supPage[hidden]{display:none}
+#supPage>div{position:relative;width:100%;max-width:340px;max-height:90vh;overflow:auto;padding:22px;border-radius:22px;background:#161b22;color:#fff;text-align:center}
+#supPage svg{width:40px;height:40px;color:#f472b6}
+#supPage button{position:absolute;top:12px;right:12px;border:0;border-radius:10px;padding:8px 12px;background:#232a33;color:#fff}
+#supPage p{font-size:13px;opacity:.8;line-height:1.6}
+#supPage img{display:block;width:100%;border-radius:14px;background:#fff}
+#supPage a{display:block;margin-top:12px;padding:12px;border-radius:12px;background:#16a34a;color:#fff;font-weight:800;text-decoration:none}
+</style>
 </body>
 </html>
