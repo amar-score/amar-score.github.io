@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T13:59:20.840Z",
+  "updatedAt": "2026-12-27T22:40:47.429Z",
   "source": "football-data",
   "leagues": {
     "2": [
@@ -477,14 +477,14 @@
         "rank": 1,
         "name": "Arsenal FC",
         "logo": "https://crests.football-data.org/57.png",
-        "played": 16,
+        "played": 17,
         "win": 11,
-        "draw": 4,
+        "draw": 5,
         "lose": 1,
-        "gf": 28,
-        "ga": 14,
+        "gf": 29,
+        "ga": 15,
         "gd": 14,
-        "points": 37
+        "points": 38
       },
       {
         "rank": 2,
@@ -566,6 +566,19 @@
       },
       {
         "rank": 8,
+        "name": "Chelsea FC",
+        "logo": "https://crests.football-data.org/61.png",
+        "played": 17,
+        "win": 8,
+        "draw": 2,
+        "lose": 7,
+        "gf": 33,
+        "ga": 30,
+        "gd": 3,
+        "points": 26
+      },
+      {
+        "rank": 9,
         "name": "Hull City AFC",
         "logo": "https://crests.football-data.org/322.png",
         "played": 17,
@@ -578,7 +591,7 @@
         "points": 25
       },
       {
-        "rank": 9,
+        "rank": 10,
         "name": "Newcastle United FC",
         "logo": "https://crests.football-data.org/67.png",
         "played": 17,
@@ -589,19 +602,6 @@
         "ga": 23,
         "gd": 3,
         "points": 25
-      },
-      {
-        "rank": 10,
-        "name": "Chelsea FC",
-        "logo": "https://crests.football-data.org/61.png",
-        "played": 16,
-        "win": 7,
-        "draw": 2,
-        "lose": 7,
-        "gf": 30,
-        "ga": 29,
-        "gd": 1,
-        "points": 23
       },
       {
         "rank": 11,
@@ -633,13 +633,13 @@
         "rank": 13,
         "name": "Nottingham Forest FC",
         "logo": "https://crests.football-data.org/351.png",
-        "played": 16,
+        "played": 17,
         "win": 4,
         "draw": 6,
-        "lose": 6,
+        "lose": 7,
         "gf": 17,
-        "ga": 21,
-        "gd": -4,
+        "ga": 23,
+        "gd": -6,
         "points": 18
       },
       {
@@ -672,17 +672,30 @@
         "rank": 16,
         "name": "Coventry City FC",
         "logo": "https://crests.football-data.org/1076.png",
-        "played": 16,
+        "played": 17,
         "win": 5,
         "draw": 1,
-        "lose": 10,
-        "gf": 17,
-        "ga": 34,
-        "gd": -17,
+        "lose": 11,
+        "gf": 18,
+        "ga": 37,
+        "gd": -19,
         "points": 16
       },
       {
         "rank": 17,
+        "name": "Manchester United FC",
+        "logo": "https://crests.football-data.org/66.png",
+        "played": 17,
+        "win": 3,
+        "draw": 5,
+        "lose": 9,
+        "gf": 23,
+        "ga": 35,
+        "gd": -12,
+        "points": 14
+      },
+      {
+        "rank": 18,
         "name": "Fulham FC",
         "logo": "https://crests.football-data.org/63.png",
         "played": 17,
@@ -695,7 +708,20 @@
         "points": 13
       },
       {
-        "rank": 18,
+        "rank": 19,
+        "name": "Crystal Palace FC",
+        "logo": "https://crests.football-data.org/354.png",
+        "played": 17,
+        "win": 3,
+        "draw": 4,
+        "lose": 10,
+        "gf": 23,
+        "ga": 39,
+        "gd": -16,
+        "points": 13
+      },
+      {
+        "rank": 20,
         "name": "Ipswich Town FC",
         "logo": "https://crests.football-data.org/349.png",
         "played": 17,
@@ -706,32 +732,6 @@
         "ga": 35,
         "gd": -17,
         "points": 13
-      },
-      {
-        "rank": 19,
-        "name": "Crystal Palace FC",
-        "logo": "https://crests.football-data.org/354.png",
-        "played": 16,
-        "win": 3,
-        "draw": 3,
-        "lose": 10,
-        "gf": 22,
-        "ga": 38,
-        "gd": -16,
-        "points": 12
-      },
-      {
-        "rank": 20,
-        "name": "Manchester United FC",
-        "logo": "https://crests.football-data.org/66.png",
-        "played": 16,
-        "win": 2,
-        "draw": 5,
-        "lose": 9,
-        "gf": 21,
-        "ga": 35,
-        "gd": -14,
-        "points": 11
       }
     ],
     "61": [
@@ -1748,14 +1748,14 @@
         "rank": 4,
         "name": "CD Santa Clara",
         "logo": "https://crests.football-data.org/5530.png",
-        "played": 15,
-        "win": 7,
+        "played": 16,
+        "win": 8,
         "draw": 5,
         "lose": 3,
-        "gf": 21,
+        "gf": 25,
         "ga": 13,
-        "gd": 8,
-        "points": 26
+        "gd": 12,
+        "points": 29
       },
       {
         "rank": 5,
@@ -1878,13 +1878,13 @@
         "rank": 14,
         "name": "CF Estrela da Amadora",
         "logo": "https://crests.football-data.org/9136.png",
-        "played": 15,
+        "played": 16,
         "win": 3,
         "draw": 6,
-        "lose": 6,
+        "lose": 7,
         "gf": 22,
-        "ga": 27,
-        "gd": -5,
+        "ga": 31,
+        "gd": -9,
         "points": 15
       },
       {
@@ -2521,13 +2521,13 @@
         "rank": 5,
         "name": "Persib Bandung",
         "logo": "https://highlightly.net/soccer/images/teams/2081479.png",
-        "played": 15,
+        "played": 16,
         "win": 9,
-        "draw": 2,
+        "draw": 3,
         "lose": 4,
         "gf": 32,
         "ga": 19,
-        "points": 29,
+        "points": 30,
         "gd": 13
       },
       {
@@ -2625,13 +2625,13 @@
         "rank": 13,
         "name": "PSIM Yogyakarta",
         "logo": "https://highlightly.net/soccer/images/teams/3604769.png",
-        "played": 16,
+        "played": 17,
         "win": 5,
-        "draw": 3,
+        "draw": 4,
         "lose": 8,
         "gf": 19,
         "ga": 23,
-        "points": 18,
+        "points": 19,
         "gd": -4
       },
       {
