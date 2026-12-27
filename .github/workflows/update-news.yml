@@ -20,7 +20,9 @@ jobs:
           const fs = require('fs');
           const FEEDS = {
             en: 'https://feeds.bbci.co.uk/sport/football/rss.xml',
-            id: 'https://news.google.com/rss/search?q=pemain+OR+klub+sepak+bola+when:2d&hl=id&gl=ID&ceid=ID:id',
+            // BRI Super League, lalu liga-liga luar negeri
+            id: ['https://www.antaranews.com/rss/sepakbola-liga-indonesia.xml',
+                 'https://www.antaranews.com/rss/sepakbola-internasional.xml'],
           };
           const clean = (s) => String(s || '').replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&quot;/g, '"')
             .replace(/&#39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
@@ -30,12 +32,14 @@ jobs:
             let n = 0;
             for (const [lang, url] of Object.entries(FEEDS)) {
               try {
-                const xml = await (await fetch(url)).text();
+                const xml = (await Promise.all([url].flat().map(async (u) => (await fetch(u)).text()))).join('');
                 out[lang] = (xml.match(/<item>[\s\S]*?<\/item>/g) || [])
-                  .map((x) => ({ title: tag(x, 'title'), link: tag(x, 'link'), source: tag(x, 'source') || 'BBC Sport', date: tag(x, 'pubDate'),
-                    summary: lang === 'en' ? tag(x, 'description').slice(0, 220) : '' }))
+                  .map((x) => ({ title: tag(x, 'title'), link: tag(x, 'link'), source: lang === 'en' ? 'BBC Sport' : 'ANTARA', date: tag(x, 'pubDate'),
+                    image: (x.match(/<(?:media:thumbnail|media:content|enclosure)[^>]*url="(https:[^"]+)"/) || x.match(/<img[^>]*src="(https:[^"]+)"/) || [])[1] || '',
+                    summary: tag(x, 'description').replace(/<[^>]*>/g, '').trim().slice(0, 220) }))
                   .filter((i) => i.title && i.link.startsWith('https://') && !/judi|slot|bet\b|togel|gacor/i.test(i.title + i.source))
-                  .sort((a, b) => Date.parse(b.date) - Date.parse(a.date)).slice(0, 8);
+                  .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+                  .filter((i, k, all) => all.findIndex((o) => o.link === i.link) === k).slice(0, 16);
               } catch (e) { console.warn(lang, e.message); out[lang] = []; }
               n += out[lang].length;
               console.log(lang, out[lang].length);
