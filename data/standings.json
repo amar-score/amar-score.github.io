@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T06:35:07.063Z",
+  "updatedAt": "2026-12-27T13:59:20.840Z",
   "source": "football-data",
   "leagues": {
     "2": [
@@ -2532,6 +2532,19 @@
       },
       {
         "rank": 6,
+        "name": "Bhayangkara FC",
+        "logo": "https://highlightly.net/soccer/images/teams/2079777.png",
+        "played": 17,
+        "win": 6,
+        "draw": 9,
+        "lose": 2,
+        "gf": 19,
+        "ga": 16,
+        "points": 27,
+        "gd": 3
+      },
+      {
+        "rank": 7,
         "name": "Persepam Madura Utd",
         "logo": "https://highlightly.net/soccer/images/teams/2080628.png",
         "played": 16,
@@ -2542,19 +2555,6 @@
         "ga": 17,
         "points": 25,
         "gd": 5
-      },
-      {
-        "rank": 7,
-        "name": "Bhayangkara FC",
-        "logo": "https://highlightly.net/soccer/images/teams/2079777.png",
-        "played": 16,
-        "win": 5,
-        "draw": 9,
-        "lose": 2,
-        "gf": 17,
-        "ga": 16,
-        "points": 24,
-        "gd": 1
       },
       {
         "rank": 8,
@@ -2586,14 +2586,14 @@
         "rank": 10,
         "name": "Persik Kediri",
         "logo": "https://highlightly.net/soccer/images/teams/3609875.png",
-        "played": 16,
+        "played": 17,
         "win": 7,
         "draw": 2,
-        "lose": 7,
+        "lose": 8,
         "gf": 26,
-        "ga": 25,
+        "ga": 27,
         "points": 23,
-        "gd": 1
+        "gd": -1
       },
       {
         "rank": 11,
