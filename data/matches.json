@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T05:51:48.508Z",
+  "updatedAt": "2026-12-27T13:26:28.061Z",
   "source": "football-data+highlightly",
   "matches": [
     {
@@ -64123,13 +64123,13 @@
       "competition": "Liga 1",
       "competitionEmblem": "https://highlightly.net/soccer/images/leagues/233958.png",
       "date": "2026-12-27T08:30:00.000Z",
-      "status": "TIMED",
+      "status": "FINISHED",
       "home": "Bhayangkara FC",
       "homeCrest": "https://highlightly.net/soccer/images/teams/2079777.png",
       "away": "Persik Kediri",
       "awayCrest": "https://highlightly.net/soccer/images/teams/3609875.png",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 2,
+      "awayScore": 0,
       "homeHalfTimeScore": null,
       "awayHalfTimeScore": null
     },
@@ -64138,13 +64138,13 @@
       "competition": "Liga 1",
       "competitionEmblem": "https://highlightly.net/soccer/images/leagues/233958.png",
       "date": "2026-12-27T12:00:00.000Z",
-      "status": "TIMED",
+      "status": "IN_PLAY",
       "home": "Persib Bandung",
       "homeCrest": "https://highlightly.net/soccer/images/teams/2081479.png",
       "away": "PSIM Yogyakarta",
       "awayCrest": "https://highlightly.net/soccer/images/teams/3604769.png",
-      "homeScore": null,
-      "awayScore": null,
+      "homeScore": 0,
+      "awayScore": 0,
       "homeHalfTimeScore": null,
       "awayHalfTimeScore": null
     },
