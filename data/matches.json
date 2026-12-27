@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T13:26:28.061Z",
+  "updatedAt": "2026-12-27T18:54:29.673Z",
   "source": "football-data+highlightly",
   "matches": [
     {
@@ -64138,7 +64138,7 @@
       "competition": "Liga 1",
       "competitionEmblem": "https://highlightly.net/soccer/images/leagues/233958.png",
       "date": "2026-12-27T12:00:00.000Z",
-      "status": "IN_PLAY",
+      "status": "FINISHED",
       "home": "Persib Bandung",
       "homeCrest": "https://highlightly.net/soccer/images/teams/2081479.png",
       "away": "PSIM Yogyakarta",
@@ -64153,45 +64153,45 @@
       "competition": "Premier League",
       "competitionEmblem": "https://crests.football-data.org/PL.png",
       "date": "2026-12-27T14:00:00Z",
-      "status": "TIMED",
+      "status": "FINISHED",
       "home": "Coventry City FC",
       "homeCrest": "https://crests.football-data.org/1076.png",
       "away": "Chelsea FC",
       "awayCrest": "https://crests.football-data.org/61.png",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
+      "homeScore": 1,
+      "awayScore": 3,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 1
     },
     {
       "id": 567395,
       "competition": "Primeira Liga",
       "competitionEmblem": "https://crests.football-data.org/PPL.png",
       "date": "2026-12-27T15:30:00Z",
-      "status": "TIMED",
+      "status": "FINISHED",
       "home": "CD Santa Clara",
       "homeCrest": "https://crests.football-data.org/5530.png",
       "away": "CF Estrela da Amadora",
       "awayCrest": "https://crests.football-data.org/9136.png",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
+      "homeScore": 4,
+      "awayScore": 0,
+      "homeHalfTimeScore": 1,
+      "awayHalfTimeScore": 0
     },
     {
       "id": 560703,
       "competition": "Premier League",
       "competitionEmblem": "https://crests.football-data.org/PL.png",
       "date": "2026-12-27T16:30:00Z",
-      "status": "TIMED",
+      "status": "FINISHED",
       "home": "Manchester United FC",
       "homeCrest": "https://crests.football-data.org/66.png",
       "away": "Nottingham Forest FC",
       "awayCrest": "https://crests.football-data.org/351.png",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
+      "homeScore": 2,
+      "awayScore": 0,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 0
     },
     {
       "id": 560704,
