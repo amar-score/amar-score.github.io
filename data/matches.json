@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T18:54:29.673Z",
+  "updatedAt": "2026-12-27T23:58:32.182Z",
   "source": "football-data+highlightly",
   "matches": [
     {
@@ -64198,15 +64198,15 @@
       "competition": "Premier League",
       "competitionEmblem": "https://crests.football-data.org/PL.png",
       "date": "2026-12-27T19:00:00Z",
-      "status": "TIMED",
+      "status": "FINISHED",
       "home": "Crystal Palace FC",
       "homeCrest": "https://crests.football-data.org/354.png",
       "away": "Arsenal FC",
       "awayCrest": "https://crests.football-data.org/57.png",
-      "homeScore": null,
-      "awayScore": null,
-      "homeHalfTimeScore": null,
-      "awayHalfTimeScore": null
+      "homeScore": 1,
+      "awayScore": 1,
+      "homeHalfTimeScore": 0,
+      "awayHalfTimeScore": 0
     },
     {
       "id": 1381091237,
