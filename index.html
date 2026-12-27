@@ -3508,5 +3508,42 @@ body[data-theme="light"] #report{background:#fff!important;color:#111!important}
 .mk.no::before,.mk.no::after{content:"";position:absolute;left:5px;top:10px;width:12px;height:2.5px;background:#fff;transform:rotate(45deg)}
 .mk.no::after{transform:rotate(-45deg)}
 </style>
+<script>
+// bagikan sebagai gambar: logo tim A vs tim B
+(function(){
+ const SITE='https://amar-score.github.io/';
+ const logo=u=>new Promise(res=>{if(!u)return res(null);const i=new Image();i.crossOrigin='anonymous';i.onload=()=>res(i);i.onerror=()=>res(null);setTimeout(()=>res(null),3000);i.src=u+(u.includes('?')?'&':'?')+'share=1';});
+ async function card(m){
+  const c=document.createElement('canvas');c.width=1080;c.height=1080;const x=c.getContext('2d'),en=window.LANG==='en';
+  const g=x.createLinearGradient(0,0,1080,1080);g.addColorStop(0,'#052e1a');g.addColorStop(.6,'#15803d');g.addColorStop(1,'#0f766e');x.fillStyle=g;x.fillRect(0,0,1080,1080);
+  x.textAlign='center';x.textBaseline='middle';
+  const text=(t,px,py,size,color,max)=>{x.font='800 '+size+'px sans-serif';x.fillStyle=color;x.fillText(t,px,py,max||960);};
+  text((m.competition==='Liga 1'?'BRI Super League':m.competition||'').toUpperCase(),540,120,44,'#fde047');
+  text(new Date(m.date).toLocaleString(window.LOCALE,{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}),540,190,34,'#d1fae5');
+  const imgs=await Promise.all([logo(m.homeCrest),logo(m.awayCrest)]);
+  [[270,m.home,imgs[0]],[810,m.away,imgs[1]]].forEach(([px,name,img])=>{
+   x.beginPath();x.arc(px,480,190,0,7);x.fillStyle='#fff';x.fill();
+   if(img){const w=img.naturalWidth||240,h=img.naturalHeight||240,k=240/Math.max(w,h);x.drawImage(img,px-w*k/2,480-h*k/2,w*k,h*k);}
+   else text(name.split(' ').map(v=>v[0]).join('').slice(0,3),px,480,100,'#065f46');
+   text(name,px,725,44,'#fff',470);
+  });
+  text('VS',540,480,72,'#fde047');
+  text(en?'Who will win?':'Siapa yang menang?',540,860,58,'#fff');
+  x.fillStyle='#fde047';x.fillRect(190,935,700,84);text(SITE.replace('https://','').replace('/',''),540,978,42,'#052e1a',660);
+  return new Promise(res=>c.toBlob(res,'image/png'));
+ }
+ const words=m=>window.LANG==='en'?`Big match: ${m.home} vs ${m.away}\nWho takes it? See our prediction:\n${SITE}`:`Laga seru: ${m.home} vs ${m.away}\nSiapa yang bakal menang? Cek prediksinya:\n${SITE}`;
+ async function share(fallback){
+  if(!selected)return;const m=selected;
+  try{
+   const file=new File([await card(m)],'prediksi.png',{type:'image/png'});
+   if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:words(m)});return;}
+  }catch(e){if(e.name==='AbortError')return;}
+  location.href=fallback(words(m));
+ }
+ window.shareWA=()=>share(t=>'https://wa.me/?text='+encodeURIComponent(t));
+ window.shareTG=()=>share(t=>'https://t.me/share/url?url='+encodeURIComponent(SITE)+'&text='+encodeURIComponent(t.replace(SITE,'')));
+})();
+</script>
 </body>
 </html>
