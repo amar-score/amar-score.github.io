@@ -2139,7 +2139,7 @@ function renderRecentHistory(){
   return `<section class="history-team">
    <h3 style="margin-bottom:4px">${crestImg(crestUrl(selected,side))}<span>${escapeHTML(team)}</span></h3>
    <div class="form" style="min-height:24px;align-items:center">${strip||'<span class="history-meta">Belum ada riwayat.</span>'}</div>
-   <div class="history-meta">Terbaru di kiri · ${games.length} dari 5 laga</div>
+   <div class="history-meta">${window.LANG==='en'?'Newest first':'Terbaru di kiri'} · ${games.length} ${window.LANG==='en'?'of 5 matches':'dari 5 laga'}</div>
   </section>`;
  }).join("");
 }
@@ -2604,12 +2604,12 @@ function fbPanel(m){
  }
  const row=(l,v)=>`<div class="stat fb-row"><span>${l}</span><b>${v?v[0]+(v[1]?" · "+v[1]:""):"Tidak tersedia"}</b></div>`;
  return `<div class="muted">PREDIKSI FULL TIME</div>
- <div class="score">${E(f.score||"-")}</div>
+ <div class="score scorebox">${E(f.score||"-")}</div>
  <div class="pick-box" style="text-align:left">
-  <div class="pick-label">Satu pilihan per pasaran</div>
+  <div class="pick-label">${window.LANG==='en'?'Market picks':'Pilihan per pasaran'}</div>
   ${row("Menang",win)}${row("Over/Under",ou)}${row("Handicap",ah)}${row("Double chance",dc)}
  </div>
- <p class="pick-note" style="margin-top:14px">Pilihan dan angkanya apa adanya dari sumber data, tidak diubah di sini. Pasaran yang kosong memang tidak tersedia untuk laga ini.</p>`;
+ <p class="pick-note" style="margin-top:14px">${window.LANG==='en'?'Percentages are estimates, not guarantees.':'Persentase hanyalah perkiraan, bukan jaminan.'}</p>`;
 }
 
 function renderAccuracy(){
@@ -2702,10 +2702,11 @@ function renderReport(){
  const date=new Date(day+'T12:00:00').toLocaleDateString(window.LOCALE,{day:'numeric',month:'short'});
  const hit=rows.filter(x=>x.ok).length;
  box.style.cssText='margin:10px 0;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--panel);color:var(--text);font-size:13px';
- box.innerHTML=`<summary style="font-weight:800">${en?'Results':'Hasil'} ${date}: ${hit}/${rows.length} ${en?'correct':'tepat'}</summary>`+rows.map(x=>{
-  const pick=x.pick;
-  return `<div style="margin-top:8px">${x.ok?'✅':'❌'} ${escapeHTML(x.m.home)} ${x.h}-${x.a} ${escapeHTML(x.m.away)}<br><small>${en?'Pick':'Prediksi'}: ${escapeHTML(pick)}</small></div>`;
- }).join('');
+ const pc=Math.round(hit/rows.length*100);
+ box.innerHTML=`<summary class="rs-sum"><span class="rs-ring" style="--p:${pc}"><b>${pc}%</b></span><span><strong>${en?'Results':'Hasil'} ${date}</strong><small>${hit} ${en?'of':'dari'} ${rows.length} ${en?'correct':'tepat'}</small></span><i class="rs-arrow"></i></summary><div class="rs-list">`+rows.map(x=>{
+  const t=n=>`<span>${escapeHTML(n)}</span>`;
+  return `<div class="rs-row ${x.ok?'ok':'no'}"><i class="mk ${x.ok?'ok':'no'}"></i><div><div class="rs-match">${t(x.m.home)}<b>${x.h} - ${x.a}</b>${t(x.m.away)}</div><small>${escapeHTML(x.pick)}</small></div></div>`;
+ }).join('')+'</div>';
 }
 
 async function loadData(){
@@ -3318,7 +3319,7 @@ var infolinks_wsid = 0;
   done.forEach(m=>{const [h,a]=scoreFor(m,'FT');if(res(h,a)===picks[m.id]){ok++;if(run)streak++;}else run=false;});
   const stat=`<div class="tp-item"><div><b>${en()?'My record':'Rekorku'}</b><div class="tp-muted">${ok}/${done.length} ${en()?'correct':'tepat'}${done.length?' · '+Math.round(ok/done.length*100)+'%':''}</div></div><span class="tp-badge">W${streak}</span></div>`;
   const open=upcoming().slice(0,20).map(m=>`<div class="tp-item" style="display:block"><b>${E(m.home)} vs ${E(m.away)}</b><div class="tp-muted">${E(lg(m.competition))} · ${when(m)}</div><div class="my-row">${['H','D','A'].map(k=>`<button type="button" data-m="${E(m.id)}" data-k="${k}" class="${picks[m.id]===k?'on':''}">${E(pk(m,k))}</button>`).join('')}</div></div>`).join('');
-  const hist=done.slice(0,10).map(m=>{const [h,a]=scoreFor(m,'FT');return `<div class="tp-item"><div>${E(m.home)} ${h}-${a} ${E(m.away)}<div class="tp-muted">${en()?'My pick':'Tebakanku'}: ${E(pk(m,picks[m.id]))}</div></div><span>${res(h,a)===picks[m.id]?'✅':'❌'}</span></div>`}).join('');
+  const hist=done.slice(0,10).map(m=>{const [h,a]=scoreFor(m,'FT');return `<div class="tp-item"><div>${E(m.home)} ${h}-${a} ${E(m.away)}<div class="tp-muted">${en()?'My pick':'Tebakanku'}: ${E(pk(m,picks[m.id]))}</div></div><span>${res(h,a)===picks[m.id]?'<i class="mk ok"></i>':'<i class="mk no"></i>'}</span></div>`}).join('');
   return stat+(open||`<p class="tp-muted">${en()?'No upcoming matches.':'Belum ada laga mendatang.'}</p>`)+hist+`<p class="tp-muted">${en()?'Your nickname and picks are sent to the ranking. Free, no coins or money.':'Nama samaran dan tebakan dikirim ke papan peringkat. Gratis, tanpa koin atau uang.'}</p>`;
  }
  const LB='https://score-rank-acc1.amarmakruf871.workers.dev';
@@ -3390,11 +3391,11 @@ document.addEventListener('DOMContentLoaded',async()=>{
   const j=await (await fetch('data/news.json?t='+Date.now())).json();
   const en=window.LANG==='en',list=(j[en?'en':'id']||[]).slice(0,5);if(!list.length)return;
   const box=document.createElement('section');box.id='news';
-  box.innerHTML=`<h3>${en?'Player & Club News':'Berita Pemain & Tim'}</h3>`+list.map(n=>/^https:/.test(n.link)?`<a href="${escapeHTML(n.link)}" target="_blank" rel="noopener"><div>${escapeHTML(n.title)}<small>${escapeHTML(n.source)} · ${new Date(n.date).toLocaleDateString(window.LOCALE,{day:'numeric',month:'short'})}</small></div></a>`:'').join('');
+  box.innerHTML=`<h3>${en?'Player & Club News':'Berita Pemain & Tim'}</h3>`+list.map(n=>/^https:/.test(n.link)?`<a href="${escapeHTML(n.link)}" target="_blank" rel="noopener">${/^https:/.test(n.image||'')?`<img src="${escapeHTML(n.image)}" alt="" loading="lazy" onerror="this.remove()">`:''}<div>${escapeHTML(n.title)}<small>${escapeHTML(n.source)} · ${new Date(n.date).toLocaleDateString(window.LOCALE,{day:'numeric',month:'short'})}</small></div></a>`:'').join('');
   anchor.after(box);
   box.querySelectorAll('a').forEach((el,i)=>el.onclick=e=>{
    e.preventDefault();const n=list[i],m=document.createElement('div');m.className='nw-pop';
-   m.innerHTML=`<div><button type="button">✕</button><h4>${escapeHTML(n.title)}</h4><small>${escapeHTML(n.source)}</small>${n.summary?`<p>${escapeHTML(n.summary)}</p>`:''}<a href="${escapeHTML(n.link)}" target="_blank" rel="noopener">${en?'Read the full story':'Baca berita lengkap'} →</a></div>`;
+   m.innerHTML=`<div><button type="button">✕</button>${/^https:/.test(n.image||'')?`<img class="nw-img" src="${escapeHTML(n.image)}" alt="" onerror="this.remove()">`:''}<h4>${escapeHTML(n.title)}</h4><small>${escapeHTML(n.source)}</small>${n.summary?`<p>${escapeHTML(n.summary)}</p>`:''}<a href="${escapeHTML(n.link)}" target="_blank" rel="noopener">${en?'Read the full story':'Baca berita lengkap'} →</a></div>`;
    m.onclick=ev=>{if(ev.target===m||ev.target.tagName==='BUTTON')m.remove();};
    document.body.appendChild(m);
   });
@@ -3425,6 +3426,87 @@ document.addEventListener('DOMContentLoaded',async()=>{
 #tipFab span{font-size:8px;letter-spacing:1px}
 #themeFab{transform:scale(.82);transform-origin:right center}
 #themeFab:active{transform:scale(.76)}
+</style>
+<style>
+#news a img{flex:0 0 88px;width:88px;height:66px;object-fit:cover;border-radius:10px;align-self:center}
+.nw-pop .nw-img{display:block;width:100%;max-height:220px;object-fit:cover;border-radius:14px;margin:36px 0 10px}
+</style>
+<style>
+/* halaman analisis */
+.scorebox{display:inline-block;margin:12px auto;padding:10px 34px;border-radius:22px;background:linear-gradient(135deg,#052e1a,#15803d);color:#fff!important;border:2px solid #fbbf24;box-shadow:0 10px 24px rgba(21,128,61,.45);letter-spacing:4px}
+.history-meta{opacity:.7}
+.pick-label{display:flex;align-items:center;gap:8px;color:#4ade80!important;font-weight:900!important}
+.pick-label::before{content:"";width:5px;height:18px;border-radius:9px;background:#22c55e}
+.pick-label ~ .stat{margin-top:8px;padding:13px 12px!important;border:1px solid rgba(148,163,184,.2)!important;border-radius:14px;background:rgba(148,163,184,.08)}
+.pick-label ~ .stat:nth-of-type(odd){border-left:4px solid #22c55e!important}
+.pick-label ~ .stat:nth-of-type(even){border-left:4px solid #38bdf8!important}
+.pick-note{font-size:11px!important;opacity:.6;text-align:center}
+</style>
+<div id="newsPage" hidden></div>
+<script>
+// halaman khusus berita
+document.addEventListener('DOMContentLoaded',()=>{
+ const en=window.LANG==='en',page=document.getElementById('newsPage'),E=v=>escapeHTML(String(v||''));
+ const ok=u=>/^https:/.test(u||'');
+ const ic='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 8h6M7 12h10M7 16h10"/></svg>';
+ async function open(){
+  page.hidden=false;
+  const head=`<div class="np-head"><h2>${en?'News':'Berita'}</h2><button type="button" id="npX">✕</button></div>`;
+  page.innerHTML=head+'<p>...</p>';
+  let list=[];try{const j=await (await fetch('data/news.json?t='+Date.now())).json();list=[...(j.id||[]),...(j.en||[])].sort((a,b)=>Date.parse(b.date)-Date.parse(a.date));}catch(e){}
+  list=list.filter(n=>ok(n.link));
+  page.innerHTML=head+(list.map((n,i)=>`<article data-i="${i}" class="${i?'':'first'}">${ok(n.image)?`<img src="${E(n.image)}" alt="" loading="lazy" onerror="this.remove()">`:''}<div><b>${E(n.title)}</b><small>${E(n.source)} · ${new Date(n.date).toLocaleDateString(window.LOCALE,{day:'numeric',month:'short'})}</small></div></article>`).join('')||`<p>${en?'No news yet.':'Belum ada berita.'}</p>`);
+  page.querySelector('#npX').onclick=()=>{page.hidden=true;};
+  page.querySelectorAll('article').forEach(a=>a.onclick=()=>{
+   const n=list[a.dataset.i],m=document.createElement('div');m.className='nw-pop';
+   m.innerHTML=`<div><button type="button">✕</button>${ok(n.image)?`<img class="nw-img" src="${E(n.image)}" alt="">`:''}<h4>${E(n.title)}</h4><small>${E(n.source)}</small>${n.summary?`<p>${E(n.summary)}</p>`:''}<a href="${E(n.link)}" target="_blank" rel="noopener">${en?'Read the full story':'Baca berita lengkap'} →</a></div>`;
+   m.onclick=ev=>{if(ev.target===m||ev.target.tagName==='BUTTON')m.remove();};
+   document.body.appendChild(m);
+  });
+ }
+ const btn=document.createElement('button');btn.type='button';btn.id='newsBtn';
+ btn.innerHTML=ic+`<span>${en?'Football News':'Berita Bola'}</span><b>›</b>`;btn.onclick=open;
+ const head=document.querySelector('.page-head');if(head)head.after(btn);
+});
+</script>
+<style>
+#newsBtn{display:flex;align-items:center;gap:10px;width:100%;margin:12px 0;padding:14px 16px;border:1px solid #38bdf8;border-radius:16px;background:linear-gradient(135deg,#0c2a4a,#111827);color:#fff;font-weight:800;font-size:15px}
+#newsBtn svg{width:24px;height:24px;color:#38bdf8}#newsBtn b{margin-left:auto;font-size:22px}
+#news{display:none}
+#newsPage{position:fixed;inset:0;z-index:8500;overflow:auto;padding:14px 14px 40px;background:#0f1318;color:#fff}
+#newsPage[hidden]{display:none}
+.np-head{display:flex;justify-content:space-between;align-items:center}
+.np-head button{border:0;border-radius:10px;padding:8px 12px;background:#232a33;color:#fff}
+#newsPage article{display:flex;gap:12px;margin-bottom:10px;padding:10px;border-radius:16px;background:#1b2027}
+#newsPage article img{flex:0 0 96px;width:96px;height:74px;object-fit:cover;border-radius:12px}
+#newsPage article.first{flex-direction:column}
+#newsPage article.first img{flex:none;width:100%;height:190px}
+#newsPage article b{display:block;font-size:14px;line-height:1.45}
+#newsPage small{display:block;margin-top:5px;color:#9ca3af}
+</style>
+<style>
+#report{background:#14181f!important;border:1px solid rgba(34,197,94,.4)!important;color:var(--text,#fff)!important;padding:12px!important}
+body[data-theme="light"] #report{background:#fff!important;color:#111!important}
+.rs-sum{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer}
+.rs-sum::-webkit-details-marker{display:none}
+.rs-sum strong{display:block;font-size:15px}.rs-sum small{opacity:.65}
+.rs-ring{flex:0 0 52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(#22c55e calc(var(--p)*1%),rgba(148,163,184,.25) 0)}
+.rs-ring b{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:#14181f;color:#fff;font-size:12px}
+.rs-arrow{margin-left:auto;width:9px;height:9px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg);transition:.2s}
+#report[open] .rs-arrow{transform:rotate(-135deg)}
+.rs-list{margin-top:10px}
+.rs-row{display:flex;align-items:center;gap:10px;margin-top:7px;padding:10px;border-radius:12px;background:rgba(34,197,94,.09)}
+.rs-row.no{background:rgba(239,68,68,.09)}
+.rs-row>div{flex:1;min-width:0}
+.rs-match{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;font-weight:700;font-size:12.5px}
+.rs-match span:first-child{text-align:right}
+.rs-match b{padding:3px 8px;border-radius:8px;background:rgba(148,163,184,.22);white-space:nowrap}
+.rs-row small{display:block;margin-top:4px;text-align:center;opacity:.65}
+.mk{position:relative;display:inline-block;flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:#16a34a}
+.mk.no{background:#dc2626}
+.mk.ok::after{content:"";position:absolute;left:8px;top:4px;width:4px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.mk.no::before,.mk.no::after{content:"";position:absolute;left:5px;top:10px;width:12px;height:2.5px;background:#fff;transform:rotate(45deg)}
+.mk.no::after{transform:rotate(-45deg)}
 </style>
 </body>
 </html>
