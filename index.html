@@ -1241,6 +1241,49 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 </script>
 <style>
+
+/* ===== LINE-UP & FORMASI ===== */
+.lineup-box{margin-top:16px}
+.lineup-box h2{font-size:15px;font-weight:800;margin:0 0 12px;color:var(--text)}
+.lu-pending,.lu-empty{
+  padding:14px;border-radius:14px;border:1px solid var(--border);
+  background:var(--soft,#12161c);color:var(--muted);font-size:13px;line-height:1.55;text-align:center
+}
+.lu-team{margin-bottom:16px;padding:14px;border-radius:16px;border:1px solid var(--border);background:var(--panel)}
+.lu-team-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.lu-team-head img{width:28px;height:28px;object-fit:contain}
+.lu-team-head strong{font-size:14px;font-weight:800;flex:1;min-width:0}
+.lu-form{
+  font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;
+  background:rgba(34,197,94,.15);color:#4ade80;border:1px solid rgba(34,197,94,.35)
+}
+.lu-coach{display:flex;align-items:center;gap:10px;margin:8px 0 14px;font-size:12px;color:var(--muted)}
+.lu-coach img{width:36px;height:36px;border-radius:50%;object-fit:cover;background:#222;border:1px solid var(--border)}
+.lu-coach .lu-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--border);font-size:14px;font-weight:800;color:var(--text);flex-shrink:0}
+.lu-coach b{color:var(--text);font-weight:700}
+.lu-sec{font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);margin:12px 0 8px}
+.lu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.lu-player{
+  display:flex;align-items:center;gap:8px;padding:8px;border-radius:12px;
+  border:1px solid var(--border);background:var(--soft,#12161c);min-width:0
+}
+.lu-player img,.lu-player .lu-avatar{
+  width:40px;height:40px;border-radius:50%;object-fit:cover;background:#1a1f27;
+  border:1px solid var(--border);flex-shrink:0
+}
+.lu-player .lu-avatar{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--text)}
+.lu-player .meta{min-width:0;flex:1}
+.lu-player .name{font-size:12px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lu-player .sub{font-size:10px;color:var(--muted);margin-top:2px}
+.lu-num{
+  flex-shrink:0;width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;
+  font-size:10px;font-weight:800;background:var(--border);color:var(--text)
+}
+.lu-inj{margin-top:8px}
+.lu-inj .lu-player{border-color:rgba(239,68,68,.35);background:rgba(239,68,68,.08)}
+.lu-inj-badge{font-size:10px;font-weight:700;color:#f87171;margin-top:2px}
+.lu-updated{font-size:10px;color:var(--muted);text-align:center;margin-top:10px}
+
 #standingsBox td.team{text-align:left!important;white-space:nowrap}
 #standingsBox td.team img{display:inline-block!important;margin:0 8px 0 0!important}
 html.xmas .snow{opacity:.45!important}
@@ -1449,6 +1492,7 @@ html.xmas .bnav.active::before{top:-18px;right:0}
 </div>
 <div id="statistics"></div>
 <div id="markets"></div>
+<div id="lineupBox" class="lineup-box"></div>
 </div>
 
 <div class="panel view-panel" id="viewLive">
@@ -2181,6 +2225,7 @@ function showAnalysis(){
  }
  try{renderRecentHistory();}catch(e){}
  try{calculate();}catch(e){}
+ try{renderLineup(selected);}catch(e){}
  openAnalysisModal();
 }
 
@@ -2709,6 +2754,99 @@ function renderReport(){
  }).join('')+'</div>';
 }
 
+
+/* ===== LINEUPS ===== */
+let lineupsData={lineups:{}};
+
+async function loadLineups(silent){
+  try{
+    const r=await fetch("./data/lineups.json?t="+Date.now());
+    if(r.ok){
+      const j=await r.json();
+      lineupsData=j;
+      lineupsData.lineups=lineupsData.lineups||{};
+    }
+  }catch(e){if(!silent)console.warn("lineups",e);}
+}
+
+function luAvatar(src,alt,size){
+  size=size||40;
+  if(!src)return `<span class="lu-avatar" style="width:${size}px;height:${size}px">${(alt||"?")[0]||"?"}</span>`;
+  return `<img src="${escapeHTML(src)}" alt="${escapeHTML(alt||"")}" width="${size}" height="${size}" loading="lazy" onerror="this.outerHTML='<span class=\\'lu-avatar\\' style=\\'width:${size}px;height:${size}px\\'>${escapeHTML(((alt||"?")[0]||"?"))}</span>'">`;
+}
+
+function renderPlayers(list){
+  if(!list||!list.length)return '<p class="muted" style="font-size:12px">Tidak tersedia</p>';
+  return `<div class="lu-grid">`+list.map(p=>{
+    const bits=[];
+    if(p.number!=null)bits.push("#"+String(p.number));
+    if(p.pos)bits.push(String(p.pos));
+    return `<div class="lu-player">
+      ${luAvatar(p.photo,p.name,40)}
+      <div class="meta">
+        <div class="name">${escapeHTML(p.name||"—")}</div>
+        <div class="sub">${escapeHTML(bits.join(" · "))}</div>
+      </div>
+    </div>`;
+  }).join("")+`</div>`;
+}
+
+function renderLineup(match){
+  const box=document.getElementById("lineupBox");
+  if(!box||!match)return;
+  const en=window.LANG==="en";
+  const id=String(match.id);
+  let lu=lineupsData.lineups&&lineupsData.lineups[id];
+  if(!lu&&typeof apiPreds!=="undefined"&&apiPreds[id]&&apiPreds[id].apiId){
+    const apiId=apiPreds[id].apiId;
+    lu=Object.values(lineupsData.lineups||{}).find(x=>x.apiId===apiId);
+  }
+  if(!lu||!lu.teams||!lu.teams.length){
+    const mins=match.date?(new Date(match.date).getTime()-Date.now())/60000:null;
+    let msg;
+    if(mins!=null&&mins>45){
+      msg=en?"Line-ups usually appear 20–40 minutes before kick-off. Check back closer to the match.":"Line-up biasanya keluar 20–40 menit sebelum kick-off. Cek lagi mendekati waktu pertandingan.";
+    }else if(mins!=null&&mins>-120){
+      msg=en?"Line-up not published yet. Clubs often release it 20–40 minutes before kick-off.":"Line-up belum keluar. Biasanya klub merilis 20–40 menit sebelum kick-off.";
+    }else{
+      msg=en?"Line-up data is not available for this match.":"Data line-up tidak tersedia untuk laga ini.";
+    }
+    box.innerHTML=`<h2>${en?"Line-up & Formation":"Line-up & Formasi"}</h2><div class="lu-pending">${msg}</div>`;
+    return;
+  }
+  const teamBlocks=lu.teams.map(t=>{
+    const form=t.formation?`<span class="lu-form">${escapeHTML(t.formation)}</span>`:"";
+    const coach=t.coach&&t.coach.name?`<div class="lu-coach">${luAvatar(t.coach.photo,t.coach.name,36)}<div><span>${en?"Coach":"Pelatih"}</span><br><b>${escapeHTML(t.coach.name)}</b></div></div>`:"";
+    return `<div class="lu-team">
+      <div class="lu-team-head">
+        ${t.teamLogo?`<img src="${escapeHTML(t.teamLogo)}" alt="">`:""}
+        <strong>${escapeHTML(t.teamName||"")}</strong>
+        ${form}
+      </div>
+      ${coach}
+      <div class="lu-sec">Starting XI</div>
+      ${renderPlayers(t.startXI)}
+      <div class="lu-sec">${en?"Substitutes":"Cadangan"}</div>
+      ${renderPlayers(t.substitutes)}
+    </div>`;
+  }).join("");
+  let injHtml="";
+  if(lu.injuries&&lu.injuries.length){
+    injHtml=`<div class="lu-team lu-inj"><div class="lu-sec" style="margin-top:0">${en?"Injuries / Unavailable":"Cedera / Tidak tersedia"}</div><div class="lu-grid">`+
+      lu.injuries.map(p=>`<div class="lu-player">
+        ${luAvatar(p.photo,p.player,40)}
+        <div class="meta">
+          <div class="name">${escapeHTML(p.player||"—")}</div>
+          <div class="sub">${escapeHTML(p.team||"")}</div>
+          <div class="lu-inj-badge">${escapeHTML([p.type,p.reason].filter(Boolean).join(" · ")||(en?"Out":"Tidak main"))}</div>
+        </div>
+      </div>`).join("")+`</div></div>`;
+  }
+  const updated=lu.fetchedAt?`<div class="lu-updated">${en?"Updated":"Diperbarui"}: ${new Date(lu.fetchedAt).toLocaleString(window.LOCALE,{dateStyle:"short",timeStyle:"short"})}</div>`:"";
+  box.innerHTML=`<h2>${en?"Line-up & Formation":"Line-up & Formasi"}</h2>${teamBlocks}${injHtml}${updated}`;
+}
+
+
 async function loadData(){
  try{
   const response=await fetch(DATA_URL+"?t="+Date.now());
@@ -2725,6 +2863,7 @@ async function loadData(){
    const fr=await fetch("./data/forebet.json?t="+Date.now());
    if(fr.ok){const fj=await fr.json();fbPreds=fj.predictions||{};}
   }catch(error){}
+  try{await loadLineups(true);}catch(error){}
   try{renderReport();}catch(error){console.warn(error);}
 
   dateInput.value=localDate(new Date());
@@ -2987,6 +3126,7 @@ async function refreshMatchData(silent){
       const pr = await fetch("./data/predictions.json?t="+Date.now());
       if(pr.ok){ const pj = await pr.json(); apiPreds = pj.predictions||{}; }
     }catch(e){}
+    try{ await loadLineups(true); }catch(e){}
     const n = (matches||[]).filter(m=>isLiveStatus(m.status)).length;
     const lc = document.getElementById('liveCount');
     if(lc){ lc.textContent=String(n); lc.style.display=n?"":"none"; }
@@ -3131,7 +3271,7 @@ function openAnalysisModal(){
   panel.classList.add('active');
   panel.style.cssText='display:block!important;visibility:visible;opacity:1;';
   // pastikan anak panel terlihat
-  panel.querySelectorAll('#selectedMatch,#recentHistory,#prediction,#statistics,#markets').forEach(el=>{
+  panel.querySelectorAll('#selectedMatch,#recentHistory,#prediction,#statistics,#markets,#lineupBox').forEach(el=>{
     if(el) el.style.display='';
   });
   modal.classList.add('open');
