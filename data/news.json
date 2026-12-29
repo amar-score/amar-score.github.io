@@ -1,21 +1,37 @@
 {
- "updatedAt": "2026-12-28T19:29:01.574Z",
+ "updatedAt": "2026-12-29T03:17:02.996Z",
  "en": [
   {
-   "title": "Monday Night Club",
-   "link": "https://www.bbc.co.uk/sounds/play/live:bbc_radio_five_live?at_medium=RSS&at_campaign=rss",
+   "title": "Football Daily",
+   "link": "https://www.bbc.co.uk/sounds/play/p0pwgdry?at_medium=RSS&at_campaign=rss",
    "source": "BBC Sport",
-   "date": "Mon, 28 Dec 2026 21:00:00 GMT",
-   "image": "https://ichef.bbci.co.uk/images/ic/240x135/p0n3mq8q.jpg",
-   "summary": "Mark Chapman is joined by Chris Sutton, Stephen Warnock and Adam Crafton."
+   "date": "Mon, 28 Dec 2026 21:55:00 GMT",
+   "image": "https://ichef.bbci.co.uk/images/ic/240x135/p0pwgdss.jpg",
+   "summary": "David Moyes is getting booed by Everton fans, but should the complaints go elsewhere?"
+  },
+  {
+   "title": "Liverpool & Chelsea eye Carreras - Tuesday's gossip",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cmq88kj9pgk3o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Sport",
+   "date": "Mon, 28 Dec 2026 20:08:37 GMT",
+   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/22dd/live/d9f36730-02f4-11f2-b972-61ff98af3d16.png",
+   "summary": "Chelsea and Liverpool eye Real Madrid left-back Alvaro Carreras, Manchester United winger Amad Diallo is attracting attention from AC Milan and Atletico Madrid, plus more."
   },
   {
    "title": "Everton owners at heart of crisis - but Moyes must also take blame",
    "link": "https://www.bbc.co.uk/sport/football/articles/c6jrr8v1y9e5o?at_medium=RSS&at_campaign=rss",
    "source": "BBC Sport",
    "date": "Mon, 28 Dec 2026 19:25:37 GMT",
-   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/d3a7/live/b94b37f0-02b4-11f2-8f7a-674c63c71558.jpg",
-   "summary": "Everton's absentee owners are at the heart of latest crisis - but manager David Moyes cannot escape responsibility, says chief football writer Phil McNulty."
+   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/5338/live/0ee6d650-02fc-11f2-996e-cb8d17a9da07.jpg",
+   "summary": "Everton's absent owners are at the heart of the club's latest crisis - but manager David Moyes cannot escape responsibility, says chief football writer Phil McNulty."
+  },
+  {
+   "title": "EFL preview: Goodbye or good riddance to 2026?",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cq3dd579rz92o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Sport",
+   "date": "Mon, 28 Dec 2026 19:25:13 GMT",
+   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/7ec8/live/c7fa6ea0-02d3-11f2-b462-6bbda1ac84cb.png",
+   "summary": "BBC Sport highlights five things to look out for in the last English Football League action of 2026."
   },
   {
    "title": "Scoring 1,000 goals would top winning Ballon d'Or - Ronaldo",
@@ -112,25 +128,25 @@
    "date": "Mon, 28 Dec 2026 08:46:22 GMT",
    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/cfd7/live/6011ae90-ff89-11f1-9fa0-6d7365de9e4a.jpg",
    "summary": "Loans have become big business for clubs in the Premier League."
-  },
-  {
-   "title": "Who am I? Plus today's other quizzes",
-   "link": "https://www.bbc.co.uk/sport/football/articles/cjg44z9q4qw5o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Sport",
-   "date": "Mon, 28 Dec 2026 06:38:24 GMT",
-   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1fbf/live/38bd3c70-bda7-11f1-bc2e-018d645d8d21.png",
-   "summary": "Test your ball knowledge against today's Who Am I?, Five in Five and Brainteaser."
-  },
-  {
-   "title": "Football Daily",
-   "link": "https://www.bbc.co.uk/sounds/play/p0pwc3dz?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Sport",
-   "date": "Mon, 28 Dec 2026 00:34:00 GMT",
-   "image": "https://ichef.bbci.co.uk/images/ic/240x135/p0pwc3fc.jpg",
-   "summary": "It’s been a bleak midwinter. Matt Jones & Adam Clery join Rick & Lloyd for a closer look."
   }
  ],
  "id": [
+  {
+   "title": "Ronaldo yakin Mbappe suatu saat raih Ballon d'Or",
+   "link": "https://www.antaranews.com/berita/5940560/ronaldo-yakin-mbappe-suatu-saat-raih-ballon-dor",
+   "source": "ANTARA",
+   "date": "Tue, 29 Dec 2026 05:20:36 +0700",
+   "image": "https://img.antaranews.com/cache/800x533/2026/11/25/image-2026-11-25T033132.666.jpg",
+   "summary": "Cristiano Ronaldo yakin Kylian Mbappe akan meraih penghargaan Ballon d'Or pada masa mendatang karena memiliki semua ..."
+  },
+  {
+   "title": "Ronaldo diganjar penghargaan The Greatest di Globe Soccer Awards 2026",
+   "link": "https://www.antaranews.com/berita/5940557/ronaldo-diganjar-penghargaan-the-greatest-di-globe-soccer-awards-2026",
+   "source": "ANTARA",
+   "date": "Tue, 29 Dec 2026 04:57:23 +0700",
+   "image": "https://img.antaranews.com/cache/800x533/2026/12/29/1000104732.jpg",
+   "summary": "Megabintang&nbsp;Cristiano Ronaldo&nbsp;menjadi penerima pertama penghargaan khusus The Greatest dalam malam ..."
+  },
   {
    "title": "Delapan gol lagi capai 1.000, Cristiano Ronaldo berharap tidak cedera",
    "link": "https://www.antaranews.com/berita/5940542/delapan-gol-lagi-capai-1000-cristiano-ronaldo-berharap-tidak-cedera",
@@ -242,22 +258,6 @@
    "date": "Mon, 28 Dec 2026 11:29:03 +0700",
    "image": "https://img.antaranews.com/cache/800x533/2026/12/27/Persib-Bandung-Imbang-Melawan-Bhayangkara-FC-231226-rai-7.jpg",
    "summary": "Bhayangkara Lampung FC optimistis menatap putaran kedua BRI Super League 2026/27 setelah&nbsp;menutup putaran pertama ..."
-  },
-  {
-   "title": "Mario Jardel pastikan Persita Tangerang siap tempur hadapi Arema FC",
-   "link": "https://www.antaranews.com/berita/5939111/mario-jardel-pastikan-persita-tangerang-siap-tempur-hadapi-arema-fc",
-   "source": "ANTARA",
-   "date": "Mon, 28 Dec 2026 00:38:21 +0700",
-   "image": "https://img.antaranews.com/cache/800x533/2026/11/29/persita-tangerang-menang-atas-persib-bandung-2917551.jpg",
-   "summary": "Bek Persita Tangerang Mario Jardel memastikan seluruh pemain berada dalam kondisi bugar dan siap tempur menghadapi tuan ..."
-  },
-  {
-   "title": "Igor Tolic pastikan evaluasi penyelesaian akhir Persib Bandung",
-   "link": "https://www.antaranews.com/berita/5939108/igor-tolic-pastikan-evaluasi-penyelesaian-akhir-persib-bandung",
-   "source": "ANTARA",
-   "date": "Mon, 28 Dec 2026 00:33:49 +0700",
-   "image": "https://img.antaranews.com/cache/800x533/2026/12/20/Persib-menang-atas-Arema-FC-201226-abs-5.jpg",
-   "summary": "Pelatih Persib Bandung Igor Tolic memastikan akan melakukan evaluasi menyeluruh terhadap lini serang timnya, terutama ..."
   }
  ]
 }
