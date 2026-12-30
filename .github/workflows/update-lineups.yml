@@ -1,7 +1,8 @@
 # .github/workflows/update-lineups.yml
 # Secret: API_FOOTBALL_KEY
-# Cocok Free plan: TANPA parameter ids= (tidak didukung free)
-# Pakai /fixtures/lineups?fixture= & /fixtures?id= satu per satu
+# FREE PLAN SAFE:
+#   - JANGAN pakai: ids=, last=, next=
+#   - Boleh: fixtures?date=, fixtures?id=, fixtures?team=&from=&to=, fixtures/lineups, fixtures/events, players/squads
 
 name: Update Lineups
 
@@ -16,7 +17,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -40,11 +41,12 @@ jobs:
             if (j.errors && typeof j.errors === 'object' && !Array.isArray(j.errors) && Object.keys(j.errors).length) {
               console.warn('ERR', path, JSON.stringify(j.errors));
             }
-            console.log('GET', path.slice(0, 90), '| results', j.results, '| sisa', remaining);
+            console.log('GET', path.slice(0, 100), '| results', j.results, '| sisa', remaining);
             return j;
           }
           const sleep = ms => new Promise(r => setTimeout(r, ms));
           const photo = id => (id ? `https://media.api-sports.io/football/players/${id}.png` : null);
+          const ymd = d => new Date(d).toISOString().slice(0, 10);
 
           function mapPlayers(arr) {
             return (arr || []).map(row => {
@@ -53,7 +55,7 @@ jobs:
                 id: p.id || null,
                 name: p.name || '',
                 number: p.number != null ? p.number : null,
-                pos: p.pos || null,
+                pos: p.pos || p.position || null,
                 grid: p.grid || null,
                 photo: photo(p.id)
               };
@@ -79,39 +81,17 @@ jobs:
             });
           }
 
-          function subsFromEvents(events) {
-            return (events || [])
-              .filter(e => {
-                const ty = String(e.type || '').toLowerCase();
-                const de = String(e.detail || '').toLowerCase();
-                return ty === 'subst' || de.includes('substitution');
-              })
-              .map(e => ({
-                minute: e.time?.elapsed ?? null,
-                extra: e.time?.extra ?? null,
-                team: e.team?.name || '',
-                teamId: e.team?.id || null,
-                playerOut: e.player?.name || '',
-                playerIn: e.assist?.name || '',
-                playerOutId: e.player?.id || null,
-                playerInId: e.assist?.id || null
-              }));
-          }
-
           function nameHit(a, b) {
             const x = String(a || '').toLowerCase();
             const y = String(b || '').toLowerCase();
             if (!x || !y) return false;
             if (x.includes(y.slice(0, 5)) || y.includes(x.slice(0, 5))) return true;
-            const wx = x.split(/\s+/).filter(w => w.length > 3);
-            return wx.some(w => y.includes(w));
+            return x.split(/\s+/).filter(w => w.length > 3).some(w => y.includes(w));
           }
 
           async function run() {
             let preds = {};
-            try {
-              preds = JSON.parse(fs.readFileSync('data/predictions.json', 'utf8')).predictions || {};
-            } catch (e) {}
+            try { preds = JSON.parse(fs.readFileSync('data/predictions.json', 'utf8')).predictions || {}; } catch (e) {}
 
             let localMatches = [];
             try {
@@ -131,7 +111,7 @@ jobs:
               if (t && t < now - 48 * 3600000) delete store.lineups[k];
             }
 
-            // ---- Kandidat: predictions dulu ----
+            // ===== 1) Kandidat dari predictions (apiId) =====
             const candidates = [];
             const seenApi = new Set();
 
@@ -139,7 +119,7 @@ jobs:
               if (!p.apiId || !p.kickoff) continue;
               const t = new Date(p.kickoff).getTime();
               if (!Number.isFinite(t)) continue;
-              if (t < now - 4 * 3600000 || t > now + 30 * 3600000) continue;
+              if (t < now - 4 * 3600000 || t > now + 36 * 3600000) continue;
               const apiId = Number(p.apiId);
               if (seenApi.has(apiId)) continue;
               seenApi.add(apiId);
@@ -153,31 +133,28 @@ jobs:
               });
             }
 
-            // ---- Fallback: fixtures by date (liga utama) ----
-            // Hemat: hanya 1 hari (hari ini) kalau prediksi kosong / sedikit
+            // ===== 2) Fallback fixtures?date (free OK) =====
             const LEAGUES = new Set([39, 40, 135, 88, 140, 78, 61, 94, 71, 2, 3, 203, 307, 274]);
-            if (candidates.length < 8) {
-              const day = new Date(now).toISOString().slice(0, 10);
+            if (candidates.length < 10 && remaining > 2) {
+              const day = ymd(now);
               const f = await api(`/fixtures?date=${day}`);
               await sleep(400);
               for (const x of (f.response || [])) {
                 if (!LEAGUES.has(x.league.id)) continue;
                 const t = new Date(x.fixture.date).getTime();
-                if (t < now - 4 * 3600000 || t > now + 30 * 3600000) continue;
+                if (t < now - 4 * 3600000 || t > now + 36 * 3600000) continue;
                 const apiId = x.fixture.id;
                 if (seenApi.has(apiId)) continue;
                 seenApi.add(apiId);
-
                 let matchId = 'api-' + apiId;
-                const cand = localMatches
+                const hit = localMatches
                   .filter(m => m.home && m.away && Math.abs(new Date(m.date).getTime() - t) <= 50 * 60000)
                   .map(m => ({
                     m,
                     s: (nameHit(m.home, x.teams.home.name) ? 2 : 0) + (nameHit(m.away, x.teams.away.name) ? 2 : 0)
                   }))
                   .sort((a, b) => b.s - a.s)[0];
-                if (cand && cand.s >= 4) matchId = String(cand.m.id);
-
+                if (hit && hit.s >= 4) matchId = String(hit.m.id);
                 candidates.push({
                   matchId,
                   apiId,
@@ -194,17 +171,18 @@ jobs:
             }
 
             candidates.sort((a, b) => a.priority - b.priority);
-            console.log('Kandidat:', candidates.length, '| sisa kuota', remaining);
+            console.log('Kandidat:', candidates.length, '| sisa', remaining);
 
-            // Free plan: sisa kuota kecil. Max proses sesuai sisa.
-            // Tiap laga resmi butuh 1 call (lineups). Prediksi butuh +2–4 (hindari jika sisa < 15).
-            const maxByQuota = Math.max(1, Math.min(12, remaining - 2));
-            const list = candidates.slice(0, maxByQuota);
-            console.log('Akan proses', list.length, 'fixture (batas kuota)');
+            // Batasi sesuai kuota: prediksi butuh ~3 call/tim, resmi 1 call
+            // Jika sisa < 15 → hanya coba line-up resmi (dekat KO)
+            const lowQuota = remaining < 20;
+            const list = candidates.slice(0, lowQuota ? Math.min(6, remaining - 1) : 12);
+            console.log('Proses', list.length, lowQuota ? '(mode hemat kuota)' : '');
 
+            // Cache XI terakhir per team
             const teamCache = new Map();
 
-            async function lastTeamLineup(teamId, teamName, teamLogo) {
+            async function predictedTeam(teamId, teamName, teamLogo) {
               if (!teamId) {
                 return {
                   teamId: null, teamName: teamName || '', teamLogo: teamLogo || null,
@@ -213,6 +191,8 @@ jobs:
                 };
               }
               if (teamCache.has(teamId)) return teamCache.get(teamId);
+
+              // Free plan: pakai from/to (BUKAN last)
               if (remaining <= 4) {
                 const empty = {
                   teamId, teamName: teamName || '', teamLogo: teamLogo || null,
@@ -222,17 +202,21 @@ jobs:
                 teamCache.set(teamId, empty);
                 return empty;
               }
+
               try {
-                // 1 call: last fixtures
-                const fx = await api(`/fixtures?team=${teamId}&last=2`);
-                await sleep(350);
-                for (const g of (fx.response || [])) {
-                  const st = (g.fixture.status?.short || '').toUpperCase();
-                  if (!['FT', 'AET', 'PEN'].includes(st)) continue;
+                const from = ymd(now - 21 * 86400000);
+                const to = ymd(now - 12 * 3600000); // sampai kemarin/hari ini awal
+                const fx = await api(`/fixtures?team=${teamId}&from=${from}&to=${to}&status=FT`);
+                await sleep(400);
+
+                const finished = (fx.response || []).slice().sort(
+                  (a, b) => new Date(b.fixture.date) - new Date(a.fixture.date)
+                );
+
+                for (const g of finished.slice(0, 3)) {
                   if (remaining <= 3) break;
-                  // 1 call: lineups laga terakhir
                   const lu = await api(`/fixtures/lineups?fixture=${g.fixture.id}`);
-                  await sleep(350);
+                  await sleep(400);
                   const side = (lu.response || []).find(s => s.team?.id === teamId) || (lu.response || [])[0];
                   if (side && side.startXI && side.startXI.length >= 8) {
                     const coach = side.coach || {};
@@ -254,9 +238,49 @@ jobs:
                     return data;
                   }
                 }
+
+                // Fallback: squad (bukan starting XI, tapi ada nama pemain)
+                if (remaining > 3) {
+                  const sq = await api(`/players/squads?team=${teamId}`);
+                  await sleep(400);
+                  const players = sq.response?.[0]?.players || [];
+                  if (players.length) {
+                    // Ambil 11 pertama sebagai "perkiraan" (bukan resmi)
+                    const xi = players.slice(0, 11).map(p => ({
+                      id: p.id || null,
+                      name: p.name || '',
+                      number: p.number != null ? p.number : null,
+                      pos: p.position || null,
+                      grid: null,
+                      photo: photo(p.id)
+                    }));
+                    const bench = players.slice(11, 18).map(p => ({
+                      id: p.id || null,
+                      name: p.name || '',
+                      number: p.number != null ? p.number : null,
+                      pos: p.position || null,
+                      grid: null,
+                      photo: photo(p.id)
+                    }));
+                    const data = {
+                      teamId,
+                      teamName: teamName || sq.response?.[0]?.team?.name || '',
+                      teamLogo: teamLogo || sq.response?.[0]?.team?.logo || null,
+                      formation: null,
+                      coach: { id: null, name: null, photo: null },
+                      startXI: xi,
+                      substitutes: bench,
+                      predicted: true,
+                      fromSquad: true
+                    };
+                    teamCache.set(teamId, data);
+                    return data;
+                  }
+                }
               } catch (e) {
-                console.warn('lastTeam', teamId, e.message);
+                console.warn('predictedTeam', teamId, e.message);
               }
+
               const empty = {
                 teamId, teamName: teamName || '', teamLogo: teamLogo || null,
                 formation: null, coach: { id: null, name: null, photo: null },
@@ -268,94 +292,107 @@ jobs:
 
             for (const c of list) {
               if (remaining <= 2) {
-                console.log('Kuota hampir habis, stop');
+                console.log('Kuota habis, stop');
                 break;
               }
 
               const old = store.lineups[c.matchId];
               const age = old?.fetchedAt ? Date.now() - new Date(old.fetchedAt).getTime() : 1e12;
-              // skip refresh jika sudah confirmed & masih fresh
-              if (old?.confirmed && age < 12 * 60000) {
-                console.log('skip fresh confirmed', c.home, c.away);
+              const hasXI = old?.teams?.some(t => t.startXI && t.startXI.length >= 8);
+
+              if (old?.confirmed && hasXI && age < 15 * 60000) {
+                console.log('skip confirmed', c.home, c.away);
                 continue;
               }
-              // predicted dengan XI: refresh tiap 3 jam
-              if (old?.predicted && old.teams?.some(t => t.startXI?.length >= 8) && age < 180 * 60000) {
-                console.log('skip fresh predicted', c.home, c.away);
+              if (old?.predicted && hasXI && age < 3 * 3600000) {
+                console.log('skip predicted fresh', c.home, c.away);
                 continue;
               }
 
+              const minsToKo = (new Date(c.kickoff).getTime() - now) / 60000;
               let teams = [];
               let confirmed = false;
               let substitutions = [];
               let status = '';
 
-              // 1) Line-up resmi (1 request) — free plan OK
+              // A) Line-up resmi (1 call) — free OK
+              // Prioritas jika dekat kick-off
               try {
                 const lu = await api(`/fixtures/lineups?fixture=${c.apiId}`);
-                await sleep(350);
+                await sleep(400);
                 teams = teamsFromLineup(lu.response);
                 confirmed = teams.some(t => t.startXI && t.startXI.length >= 11);
               } catch (e) {
-                console.warn('lineups fail', c.apiId, e.message);
+                console.warn('lineups', c.apiId, e.message);
               }
 
-              // Urut home dulu
               if (teams.length === 2 && c.home) {
                 if (!nameHit(teams[0].teamName, c.home) && nameHit(teams[1].teamName, c.home)) {
                   teams.reverse();
                 }
               }
 
-              // 2) Belum resmi → prediksi dari XI terakhir (hanya jika kuota cukup)
+              // B) Prediksi jika belum confirmed
               if (!confirmed) {
-                if (remaining >= 6) {
+                // Mode hemat: jika kuota rendah & KO masih jauh, skip prediksi berat
+                if (lowQuota && minsToKo > 180 && remaining < 12) {
+                  console.log('skip prediksi (kuota rendah, KO masih lama)', c.home, c.away);
+                  // tetap simpan placeholder supaya mapping id ada
+                  teams = [
+                    { teamId: c.homeId || null, teamName: c.home, teamLogo: c.homeLogo || null, formation: null, coach: { id: null, name: null, photo: null }, startXI: [], substitutes: [], predicted: true },
+                    { teamId: c.awayId || null, teamName: c.away, teamLogo: c.awayLogo || null, formation: null, coach: { id: null, name: null, photo: null }, startXI: [], substitutes: [], predicted: true }
+                  ];
+                } else {
                   let homeId = c.homeId, awayId = c.awayId;
                   let homeLogo = c.homeLogo, awayLogo = c.awayLogo;
-                  // jika belum punya team id, ambil dari fixtures?id= (1 call)
-                  if ((!homeId || !awayId) && remaining > 4) {
+
+                  if ((!homeId || !awayId) && remaining > 3) {
                     try {
                       const full = await api(`/fixtures?id=${c.apiId}`);
-                      await sleep(350);
-                      const item = full.response && full.response[0];
+                      await sleep(400);
+                      const item = full.response?.[0];
                       if (item) {
                         homeId = item.teams?.home?.id;
                         awayId = item.teams?.away?.id;
                         homeLogo = item.teams?.home?.logo;
                         awayLogo = item.teams?.away?.logo;
                         status = item.fixture?.status?.short || '';
-                        // kadang lineups ikut di response id=
-                        if ((!teams || !teams.length) && item.lineups?.length) {
+                        if (!teams.length && item.lineups?.length) {
                           teams = teamsFromLineup(item.lineups);
                           confirmed = teams.some(t => t.startXI && t.startXI.length >= 11);
                         }
                       }
                     } catch (e) {}
                   }
+
                   if (!confirmed) {
-                    const [th, ta] = await Promise.all([
-                      lastTeamLineup(homeId, c.home, homeLogo),
-                      lastTeamLineup(awayId, c.away, awayLogo)
-                    ]);
+                    const [th, ta] = [await predictedTeam(homeId, c.home, homeLogo), await predictedTeam(awayId, c.away, awayLogo)];
                     teams = [th, ta];
-                  }
-                } else {
-                  console.log('Kuota rendah, skip prediksi detail untuk', c.home, 'vs', c.away);
-                  if (!teams.length) {
-                    teams = [
-                      { teamId: null, teamName: c.home, teamLogo: null, formation: null, coach: { id: null, name: null, photo: null }, startXI: [], substitutes: [], predicted: true },
-                      { teamId: null, teamName: c.away, teamLogo: null, formation: null, coach: { id: null, name: null, photo: null }, startXI: [], substitutes: [], predicted: true }
-                    ];
                   }
                 }
               }
 
-              // 3) Pergantian (hanya kalau confirmed + live/FT + kuota)
-              if (confirmed && remaining > 3) {
+              // C) Substitusi (hanya confirmed + kuota)
+              if (confirmed && remaining > 3 && minsToKo < 30) {
                 try {
                   const ev = await api(`/fixtures/events?fixture=${c.apiId}`);
-                  await sleep(350);
-                  substitutions = subsFromEvents(ev.response);
+                  await sleep(400);
+                  substitutions = (ev.response || [])
+                    .filter(e => {
+                      const ty = String(e.type || '').toLowerCase();
+                      const de = String(e.detail || '').toLowerCase();
+                      return ty === 'subst' || de.includes('substitution');
+                    })
+                    .map(e => ({
+                      minute: e.time?.elapsed ?? null,
+                      extra: e.time?.extra ?? null,
+                      team: e.team?.name || '',
+                      teamId: e.team?.id || null,
+                      playerOut: e.player?.name || '',
+                      playerIn: e.assist?.name || '',
+                      playerOutId: e.player?.id || null,
+                      playerInId: e.assist?.id || null
+                    }));
                 } catch (e) {}
               }
 
@@ -384,10 +421,7 @@ jobs:
             console.log('SAVED keys=', Object.keys(store.lineups).length, 'remaining=', remaining);
           }
 
-          run().catch(e => {
-            console.error(e);
-            process.exit(1);
-          });
+          run().catch(e => { console.error(e); process.exit(1); });
           NODE
 
       - name: Commit
