@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T17:46:36.603Z",
+  "updatedAt": "2026-12-30T17:52:47.653Z",
   "lineups": {
     "560712": {
       "apiId": 1557541,
@@ -9,12 +9,12 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2026-12-30T17:46:36.144Z",
+      "fetchedAt": "2026-12-30T17:52:45.507Z",
       "teams": [
         {
-          "teamId": null,
+          "teamId": 36,
           "teamName": "Fulham",
-          "teamLogo": null,
+          "teamLogo": "https://media.api-sports.io/football/teams/36.png",
           "formation": null,
           "coach": {
             "id": null,
@@ -26,9 +26,9 @@
           "predicted": true
         },
         {
-          "teamId": null,
+          "teamId": 42,
           "teamName": "Arsenal",
-          "teamLogo": null,
+          "teamLogo": "https://media.api-sports.io/football/teams/42.png",
           "formation": null,
           "coach": {
             "id": null,
@@ -51,12 +51,12 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2026-12-30T17:46:36.143Z",
+      "fetchedAt": "2026-12-30T17:52:43.328Z",
       "teams": [
         {
-          "teamId": null,
+          "teamId": 1346,
           "teamName": "Coventry",
-          "teamLogo": null,
+          "teamLogo": "https://media.api-sports.io/football/teams/1346.png",
           "formation": null,
           "coach": {
             "id": null,
@@ -68,9 +68,9 @@
           "predicted": true
         },
         {
-          "teamId": null,
+          "teamId": 55,
           "teamName": "Brentford",
-          "teamLogo": null,
+          "teamLogo": "https://media.api-sports.io/football/teams/55.png",
           "formation": null,
           "coach": {
             "id": null,
@@ -93,7 +93,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2026-12-30T17:46:36.144Z",
+      "fetchedAt": "2026-12-30T17:52:47.116Z",
       "teams": [
         {
           "teamId": null,
@@ -135,7 +135,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2026-12-30T17:46:36.144Z",
+      "fetchedAt": "2026-12-30T17:52:46.582Z",
       "teams": [
         {
           "teamId": null,
@@ -177,7 +177,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2026-12-30T17:46:36.144Z",
+      "fetchedAt": "2026-12-30T17:52:46.050Z",
       "teams": [
         {
           "teamId": null,
@@ -219,7 +219,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2026-12-30T17:46:36.144Z",
+      "fetchedAt": "2026-12-30T17:52:47.653Z",
       "teams": [
         {
           "teamId": null,
@@ -261,12 +261,12 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2026-12-30T17:46:36.143Z",
+      "fetchedAt": "2026-12-30T17:52:44.422Z",
       "teams": [
         {
-          "teamId": null,
+          "teamId": 52,
           "teamName": "Crystal Palace",
-          "teamLogo": null,
+          "teamLogo": "https://media.api-sports.io/football/teams/52.png",
           "formation": null,
           "coach": {
             "id": null,
@@ -278,9 +278,9 @@
           "predicted": true
         },
         {
-          "teamId": null,
+          "teamId": 35,
           "teamName": "Bournemouth",
-          "teamLogo": null,
+          "teamLogo": "https://media.api-sports.io/football/teams/35.png",
           "formation": null,
           "coach": {
             "id": null,
@@ -345,12 +345,12 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2026-12-30T17:46:36.143Z",
+      "fetchedAt": "2026-12-30T17:52:43.328Z",
       "teams": [
         {
-          "teamId": null,
+          "teamId": 1346,
           "teamName": "Coventry",
-          "teamLogo": null,
+          "teamLogo": "https://media.api-sports.io/football/teams/1346.png",
           "formation": null,
           "coach": {
             "id": null,
@@ -362,9 +362,9 @@
           "predicted": true
         },
         {
-          "teamId": null,
+          "teamId": 55,
           "teamName": "Brentford",
-          "teamLogo": null,
+          "teamLogo": "https://media.api-sports.io/football/teams/55.png",
           "formation": null,
           "coach": {
             "id": null,
@@ -387,12 +387,12 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2026-12-30T17:46:36.143Z",
+      "fetchedAt": "2026-12-30T17:52:44.422Z",
       "teams": [
         {
-          "teamId": null,
+          "teamId": 52,
           "teamName": "Crystal Palace",
-          "teamLogo": null,
+          "teamLogo": "https://media.api-sports.io/football/teams/52.png",
           "formation": null,
           "coach": {
             "id": null,
@@ -404,9 +404,9 @@
           "predicted": true
         },
         {
-          "teamId": null,
+          "teamId": 35,
           "teamName": "Bournemouth",
-          "teamLogo": null,
+          "teamLogo": "https://media.api-sports.io/football/teams/35.png",
           "formation": null,
           "coach": {
             "id": null,
@@ -429,12 +429,12 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2026-12-30T17:46:36.144Z",
+      "fetchedAt": "2026-12-30T17:52:45.507Z",
       "teams": [
         {
-          "teamId": null,
+          "teamId": 36,
           "teamName": "Fulham",
-          "teamLogo": null,
+          "teamLogo": "https://media.api-sports.io/football/teams/36.png",
           "formation": null,
           "coach": {
             "id": null,
@@ -446,9 +446,9 @@
           "predicted": true
         },
         {
-          "teamId": null,
+          "teamId": 42,
           "teamName": "Arsenal",
-          "teamLogo": null,
+          "teamLogo": "https://media.api-sports.io/football/teams/42.png",
           "formation": null,
           "coach": {
             "id": null,
@@ -471,7 +471,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2026-12-30T17:46:36.144Z",
+      "fetchedAt": "2026-12-30T17:52:46.050Z",
       "teams": [
         {
           "teamId": null,
@@ -513,7 +513,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2026-12-30T17:46:36.144Z",
+      "fetchedAt": "2026-12-30T17:52:46.582Z",
       "teams": [
         {
           "teamId": null,
@@ -555,7 +555,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2026-12-30T17:46:36.144Z",
+      "fetchedAt": "2026-12-30T17:52:47.116Z",
       "teams": [
         {
           "teamId": null,
@@ -597,7 +597,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2026-12-30T17:46:36.144Z",
+      "fetchedAt": "2026-12-30T17:52:47.653Z",
       "teams": [
         {
           "teamId": null,
