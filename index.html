@@ -2830,11 +2830,11 @@ function renderLineup(match){
   function findLu(){
     const bag=lineupsData.lineups||{};
     let lu=bag[id];
-    if(lu&&lu.teams&&lu.teams.some(t=>t.startXI&&t.startXI.length))return lu;
+    if(lu&&lu.teams&&lu.teams.some(t=>t.startXI&&t.startXI.length>=1))return lu;
     if(typeof apiPreds!=="undefined"&&apiPreds[id]&&apiPreds[id].apiId){
       const apiId=apiPreds[id].apiId;
       lu=bag["api-"+apiId]||Object.values(bag).find(x=>Number(x.apiId)===Number(apiId));
-      if(lu&&lu.teams&&lu.teams.some(t=>t.startXI&&t.startXI.length))return lu;
+      if(lu&&lu.teams&&lu.teams.some(t=>t.startXI&&t.startXI.length>=1))return lu;
     }
     const t=match.date?new Date(match.date).getTime():0;
     const hn=(match.home||"").toLowerCase(),an=(match.away||"").toLowerCase();
@@ -2882,12 +2882,18 @@ function renderLineup(match){
   }
 
   const confirmed=!!(lu.confirmed||lu.teams.some(t=>t.startXI&&t.startXI.length>=11&&!t.predicted));
+  const fromSquad=lu.teams.some(t=>t.fromSquad);
   const badge=confirmed
     ?`<div class="lu-badge-ok">${en?"Line-up confirmed":"Line-up terkonfirmasi"}</div>`
     :`<div class="lu-badge-pred">${en?"Predicted line-up":"Prediksi line-up"}</div>`;
-  const note=confirmed
-    ?`<p class="lu-note">${en?"Official starting XI released by the clubs.":"Starting XI resmi yang dirilis klub."}</p>`
-    :`<p class="lu-note">${en?"Based on each team’s last starting XI and formation. Not the official team sheet — it may change.":"Berdasarkan starting XI dan formasi terakhir tiap tim. Bukan susunan resmi — bisa berubah."}</p>`;
+  let note;
+  if(confirmed){
+    note=`<p class="lu-note">${en?"Official starting XI released by the clubs.":"Starting XI resmi yang dirilis klub."}</p>`;
+  }else if(fromSquad){
+    note=`<p class="lu-note">${en?"Based on the current squad list (not the last match XI). Not official — it will change.":"Berdasarkan daftar skuad saat ini (bukan XI laga terakhir). Bukan resmi — bisa berubah."}</p>`;
+  }else{
+    note=`<p class="lu-note">${en?"Based on each team’s last starting XI and formation. Not the official team sheet — it may change.":"Berdasarkan starting XI dan formasi terakhir tiap tim. Bukan susunan resmi — bisa berubah."}</p>`;
+  }
 
   const teamBlocks=lu.teams.map(t=>{
     const form=t.formation?`<span class="lu-form">${escapeHTML(t.formation)}</span>`:"";
