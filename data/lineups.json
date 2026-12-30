@@ -1,4 +1,803 @@
 {
-  "updatedAt": "2026-12-30T17:34:44.517Z",
-  "lineups": {}
+  "updatedAt": "2026-12-30T17:46:36.603Z",
+  "lineups": {
+    "560712": {
+      "apiId": 1557541,
+      "kickoff": "2026-12-30T19:30:00+00:00",
+      "home": "Fulham",
+      "away": "Arsenal",
+      "status": "",
+      "confirmed": false,
+      "predicted": true,
+      "fetchedAt": "2026-12-30T17:46:36.144Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Fulham",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        },
+        {
+          "teamId": null,
+          "teamName": "Arsenal",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "560713": {
+      "apiId": 1557538,
+      "kickoff": "2026-12-30T19:30:00+00:00",
+      "home": "Coventry",
+      "away": "Brentford",
+      "status": "",
+      "confirmed": false,
+      "predicted": true,
+      "fetchedAt": "2026-12-30T17:46:36.143Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Coventry",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        },
+        {
+          "teamId": null,
+          "teamName": "Brentford",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "560714": {
+      "apiId": 1557537,
+      "kickoff": "2026-12-30T20:15:00+00:00",
+      "home": "Aston Villa",
+      "away": "Liverpool",
+      "status": "",
+      "confirmed": false,
+      "predicted": true,
+      "fetchedAt": "2026-12-30T17:46:36.144Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Aston Villa",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        },
+        {
+          "teamId": null,
+          "teamName": "Liverpool",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "560715": {
+      "apiId": 1557545,
+      "kickoff": "2026-12-30T19:30:00+00:00",
+      "home": "Newcastle",
+      "away": "Nottingham Forest",
+      "status": "",
+      "confirmed": false,
+      "predicted": true,
+      "fetchedAt": "2026-12-30T17:46:36.144Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Newcastle",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        },
+        {
+          "teamId": null,
+          "teamName": "Nottingham Forest",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "560717": {
+      "apiId": 1557544,
+      "kickoff": "2026-12-30T19:30:00+00:00",
+      "home": "Manchester United",
+      "away": "Sunderland",
+      "status": "",
+      "confirmed": false,
+      "predicted": true,
+      "fetchedAt": "2026-12-30T17:46:36.144Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Manchester United",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        },
+        {
+          "teamId": null,
+          "teamName": "Sunderland",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "560718": {
+      "apiId": 1557543,
+      "kickoff": "2026-12-30T20:15:00+00:00",
+      "home": "Ipswich",
+      "away": "Chelsea",
+      "status": "",
+      "confirmed": false,
+      "predicted": true,
+      "fetchedAt": "2026-12-30T17:46:36.144Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Ipswich",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        },
+        {
+          "teamId": null,
+          "teamName": "Chelsea",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "560721": {
+      "apiId": 1557539,
+      "kickoff": "2026-12-30T19:30:00+00:00",
+      "home": "Crystal Palace",
+      "away": "Bournemouth",
+      "status": "",
+      "confirmed": false,
+      "predicted": true,
+      "fetchedAt": "2026-12-30T17:46:36.143Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Crystal Palace",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        },
+        {
+          "teamId": null,
+          "teamName": "Bournemouth",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "567400": {
+      "apiId": 1575583,
+      "kickoff": "2026-12-30T20:15:00+00:00",
+      "home": "Estoril",
+      "away": "Alverca",
+      "status": "",
+      "confirmed": false,
+      "predicted": true,
+      "fetchedAt": "2026-12-30T17:46:36.144Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Estoril",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        },
+        {
+          "teamId": null,
+          "teamName": "Alverca",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "api-1557538": {
+      "apiId": 1557538,
+      "kickoff": "2026-12-30T19:30:00+00:00",
+      "home": "Coventry",
+      "away": "Brentford",
+      "status": "",
+      "confirmed": false,
+      "predicted": true,
+      "fetchedAt": "2026-12-30T17:46:36.143Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Coventry",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        },
+        {
+          "teamId": null,
+          "teamName": "Brentford",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "api-1557539": {
+      "apiId": 1557539,
+      "kickoff": "2026-12-30T19:30:00+00:00",
+      "home": "Crystal Palace",
+      "away": "Bournemouth",
+      "status": "",
+      "confirmed": false,
+      "predicted": true,
+      "fetchedAt": "2026-12-30T17:46:36.143Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Crystal Palace",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        },
+        {
+          "teamId": null,
+          "teamName": "Bournemouth",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "api-1557541": {
+      "apiId": 1557541,
+      "kickoff": "2026-12-30T19:30:00+00:00",
+      "home": "Fulham",
+      "away": "Arsenal",
+      "status": "",
+      "confirmed": false,
+      "predicted": true,
+      "fetchedAt": "2026-12-30T17:46:36.144Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Fulham",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        },
+        {
+          "teamId": null,
+          "teamName": "Arsenal",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "api-1557544": {
+      "apiId": 1557544,
+      "kickoff": "2026-12-30T19:30:00+00:00",
+      "home": "Manchester United",
+      "away": "Sunderland",
+      "status": "",
+      "confirmed": false,
+      "predicted": true,
+      "fetchedAt": "2026-12-30T17:46:36.144Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Manchester United",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        },
+        {
+          "teamId": null,
+          "teamName": "Sunderland",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "api-1557545": {
+      "apiId": 1557545,
+      "kickoff": "2026-12-30T19:30:00+00:00",
+      "home": "Newcastle",
+      "away": "Nottingham Forest",
+      "status": "",
+      "confirmed": false,
+      "predicted": true,
+      "fetchedAt": "2026-12-30T17:46:36.144Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Newcastle",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        },
+        {
+          "teamId": null,
+          "teamName": "Nottingham Forest",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "api-1557537": {
+      "apiId": 1557537,
+      "kickoff": "2026-12-30T20:15:00+00:00",
+      "home": "Aston Villa",
+      "away": "Liverpool",
+      "status": "",
+      "confirmed": false,
+      "predicted": true,
+      "fetchedAt": "2026-12-30T17:46:36.144Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Aston Villa",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        },
+        {
+          "teamId": null,
+          "teamName": "Liverpool",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "api-1557543": {
+      "apiId": 1557543,
+      "kickoff": "2026-12-30T20:15:00+00:00",
+      "home": "Ipswich",
+      "away": "Chelsea",
+      "status": "",
+      "confirmed": false,
+      "predicted": true,
+      "fetchedAt": "2026-12-30T17:46:36.144Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Ipswich",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        },
+        {
+          "teamId": null,
+          "teamName": "Chelsea",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "api-1575583": {
+      "apiId": 1575583,
+      "kickoff": "2026-12-30T20:15:00+00:00",
+      "home": "Estoril",
+      "away": "Alverca",
+      "status": "",
+      "confirmed": false,
+      "predicted": true,
+      "fetchedAt": "2026-12-30T17:46:36.144Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Estoril",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        },
+        {
+          "teamId": null,
+          "teamName": "Alverca",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "api-1603118": {
+      "apiId": 1603118,
+      "kickoff": "2026-12-31T13:10:00+00:00",
+      "home": "Al-Ettifaq",
+      "away": "Al-Fayha",
+      "status": "",
+      "confirmed": false,
+      "predicted": true,
+      "fetchedAt": "2026-12-30T17:46:36.144Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Al-Ettifaq",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        },
+        {
+          "teamId": null,
+          "teamName": "Al-Fayha",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "api-1603121": {
+      "apiId": 1603121,
+      "kickoff": "2026-12-31T15:10:00+00:00",
+      "home": "Al Kholood",
+      "away": "Al-Hazm",
+      "status": "",
+      "confirmed": false,
+      "predicted": true,
+      "fetchedAt": "2026-12-30T17:46:36.144Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Al Kholood",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        },
+        {
+          "teamId": null,
+          "teamName": "Al-Hazm",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "api-1603120": {
+      "apiId": 1603120,
+      "kickoff": "2026-12-31T17:00:00+00:00",
+      "home": "Al-Ittihad FC",
+      "away": "Al Taawon",
+      "status": "",
+      "confirmed": false,
+      "predicted": true,
+      "fetchedAt": "2026-12-30T17:46:36.602Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Al-Ittihad FC",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        },
+        {
+          "teamId": null,
+          "teamName": "Al Taawon",
+          "teamLogo": null,
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    }
+  }
 }
