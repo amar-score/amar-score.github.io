@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T20:29:43.341Z",
+  "updatedAt": "2026-12-30T07:18:23.665Z",
   "source": "football-data",
   "leagues": {
     "2": [],
@@ -51,9 +51,9 @@
         "win": 8,
         "draw": 6,
         "lose": 4,
-        "gf": 25,
+        "gf": 27,
         "ga": 14,
-        "gd": 11,
+        "gd": 13,
         "points": 30
       },
       {
@@ -130,8 +130,8 @@
         "draw": 7,
         "lose": 5,
         "gf": 23,
-        "ga": 20,
-        "gd": 3,
+        "ga": 22,
+        "gd": 1,
         "points": 25
       },
       {
@@ -425,7 +425,7 @@
       {
         "rank": 13,
         "name": "Le Mans FC",
-        "logo": "https://upload.wikimedia.org/wikipedia/en/5/57/Le_Mans_FC_logo.svg",
+        "logo": "https://crests.football-data.org/535.png",
         "played": 14,
         "win": 3,
         "draw": 6,
@@ -1253,26 +1253,26 @@
         "rank": 2,
         "name": "Sport Lisboa e Benfica",
         "logo": "https://crests.football-data.org/1903.png",
-        "played": 15,
-        "win": 13,
+        "played": 16,
+        "win": 14,
         "draw": 1,
         "lose": 1,
-        "gf": 46,
-        "ga": 14,
-        "gd": 32,
-        "points": 40
+        "gf": 49,
+        "ga": 15,
+        "gd": 34,
+        "points": 43
       },
       {
         "rank": 3,
         "name": "Sporting Clube de Portugal",
         "logo": "https://crests.football-data.org/498.png",
-        "played": 15,
+        "played": 16,
         "win": 10,
         "draw": 3,
-        "lose": 2,
-        "gf": 34,
-        "ga": 16,
-        "gd": 18,
+        "lose": 3,
+        "gf": 35,
+        "ga": 19,
+        "gd": 16,
         "points": 33
       },
       {
@@ -1342,19 +1342,6 @@
       },
       {
         "rank": 9,
-        "name": "FC Famalicão",
-        "logo": "https://crests.football-data.org/5531.png",
-        "played": 16,
-        "win": 5,
-        "draw": 5,
-        "lose": 6,
-        "gf": 25,
-        "ga": 26,
-        "gd": -1,
-        "points": 20
-      },
-      {
-        "rank": 10,
         "name": "FC Alverca",
         "logo": "https://crests.football-data.org/7822.png",
         "played": 15,
@@ -1364,6 +1351,19 @@
         "gf": 21,
         "ga": 21,
         "gd": 0,
+        "points": 18
+      },
+      {
+        "rank": 10,
+        "name": "FC Famalicão",
+        "logo": "https://crests.football-data.org/5531.png",
+        "played": 16,
+        "win": 4,
+        "draw": 6,
+        "lose": 6,
+        "gf": 25,
+        "ga": 27,
+        "gd": -2,
         "points": 18
       },
       {
@@ -1420,6 +1420,19 @@
       },
       {
         "rank": 15,
+        "name": "Casa Pia AC",
+        "logo": "https://crests.football-data.org/6618.png",
+        "played": 16,
+        "win": 2,
+        "draw": 6,
+        "lose": 8,
+        "gf": 12,
+        "ga": 27,
+        "gd": -15,
+        "points": 12
+      },
+      {
+        "rank": 16,
         "name": "Rio Ave FC",
         "logo": "https://crests.football-data.org/496.png",
         "played": 15,
@@ -1430,19 +1443,6 @@
         "ga": 32,
         "gd": -17,
         "points": 12
-      },
-      {
-        "rank": 16,
-        "name": "Casa Pia AC",
-        "logo": "https://crests.football-data.org/6618.png",
-        "played": 16,
-        "win": 2,
-        "draw": 5,
-        "lose": 9,
-        "gf": 11,
-        "ga": 27,
-        "gd": -16,
-        "points": 11
       },
       {
         "rank": 17,
