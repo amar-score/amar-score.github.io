@@ -2828,25 +2828,31 @@ function renderLineup(match){
   const id=String(match.id);
 
   function findLu(){
-    let lu=lineupsData.lineups&&lineupsData.lineups[id];
-    if(lu&&lu.teams&&lu.teams.length)return lu;
+    const bag=lineupsData.lineups||{};
+    let lu=bag[id];
+    if(lu&&lu.teams&&lu.teams.some(t=>t.startXI&&t.startXI.length))return lu;
     if(typeof apiPreds!=="undefined"&&apiPreds[id]&&apiPreds[id].apiId){
       const apiId=apiPreds[id].apiId;
-      lu=lineupsData.lineups["api-"+apiId]||Object.values(lineupsData.lineups||{}).find(x=>x.apiId===apiId);
-      if(lu&&lu.teams&&lu.teams.length)return lu;
+      lu=bag["api-"+apiId]||Object.values(bag).find(x=>Number(x.apiId)===Number(apiId));
+      if(lu&&lu.teams&&lu.teams.some(t=>t.startXI&&t.startXI.length))return lu;
     }
     const t=match.date?new Date(match.date).getTime():0;
     const hn=(match.home||"").toLowerCase(),an=(match.away||"").toLowerCase();
-    for(const x of Object.values(lineupsData.lineups||{})){
-      if(!x.teams||!x.teams.length)continue;
+    let best=null,bestS=0;
+    for(const x of Object.values(bag)){
+      if(!x||!x.teams||!x.teams.length)continue;
+      if(!x.teams.some(t=>t.startXI&&t.startXI.length))continue;
       const xt=x.kickoff?new Date(x.kickoff).getTime():0;
-      if(t&&xt&&Math.abs(t-xt)>60*60000)continue;
+      if(t&&xt&&Math.abs(t-xt)>90*60000)continue;
       const xh=(x.home||"").toLowerCase(),xa=(x.away||"").toLowerCase();
-      const okH=hn&&xh&&(hn.includes(xh.slice(0,4))||xh.includes(hn.slice(0,4))||hn.split(" ").some(w=>w.length>3&&xh.includes(w)));
-      const okA=an&&xa&&(an.includes(xa.slice(0,4))||xa.includes(an.slice(0,4))||an.split(" ").some(w=>w.length>3&&xa.includes(w)));
-      if(okH&&okA)return x;
+      let s=0;
+      if(hn&&xh&&(hn.includes(xh.slice(0,5))||xh.includes(hn.slice(0,5))))s+=2;
+      if(an&&xa&&(an.includes(xa.slice(0,5))||xa.includes(an.slice(0,5))))s+=2;
+      for(const w of hn.split(/\s+/))if(w.length>3&&xh.includes(w))s++;
+      for(const w of an.split(/\s+/))if(w.length>3&&xa.includes(w))s++;
+      if(s>bestS){bestS=s;best=x;}
     }
-    return null;
+    return bestS>=2?best:null;
   }
 
   const lu=findLu();
@@ -2855,10 +2861,15 @@ function renderLineup(match){
   if(!lu||!lu.teams||!lu.teams.length){
     const mins=match.date?(new Date(match.date).getTime()-Date.now())/60000:null;
     let msg;
-    if(mins!=null&&mins>45){
+    const hasAny=lineupsData.lineups&&Object.keys(lineupsData.lineups).length>0;
+    if(!hasAny){
       msg=en
-        ?"Predicted line-up is being prepared. Official line-ups usually appear 20–40 minutes before kick-off."
-        :"Prediksi line-up sedang disiapkan. Line-up resmi biasanya keluar 20–40 menit sebelum kick-off.";
+        ?"Line-up data is not ready yet. The update job may still be running or the API daily quota was used up. Try again in a few minutes."
+        :"Data line-up belum siap. Workflow mungkin masih jalan atau kuota API harian habis. Coba lagi beberapa menit.";
+    }else if(mins!=null&&mins>45){
+      msg=en
+        ?"Predicted line-up is being prepared for this match. Official line-ups usually appear 20–40 minutes before kick-off."
+        :"Prediksi line-up untuk laga ini sedang disiapkan. Line-up resmi biasanya keluar 20–40 menit sebelum kick-off.";
     }else if(mins!=null&&mins>-150){
       msg=en
         ?"Official line-up not published yet. Clubs often release it 20–40 minutes before kick-off."
