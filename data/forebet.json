@@ -1449,6 +1449,27 @@
       "pDc": null,
       "savedAt": "2026-12-30T12:53:09.879Z"
     },
+    "560724": {
+      "forebetId": 2495730,
+      "league": "Premier League",
+      "country": "England",
+      "home": "Leeds United",
+      "away": "Everton",
+      "kickoff": "2027-01-01T20:00:00.000Z",
+      "score": "3 - 0",
+      "p1x2": "1",
+      "pH": 57,
+      "pD": 29,
+      "pA": 14,
+      "ou": "Over",
+      "pOver": 51,
+      "pUnder": 49,
+      "ah": "Home -1.75",
+      "pAh": 53,
+      "dc": null,
+      "pDc": null,
+      "savedAt": "2026-12-30T22:45:52.830Z"
+    },
     "562007": {
       "forebetId": 2507261,
       "league": "Championship",
@@ -2245,7 +2266,7 @@
       "pAh": 60,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-30T12:53:09.888Z"
+      "savedAt": "2026-12-30T22:45:52.828Z"
     },
     "562050": {
       "forebetId": 2507306,
@@ -2266,7 +2287,7 @@
       "pAh": 32,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-30T12:53:09.888Z"
+      "savedAt": "2026-12-30T22:45:52.828Z"
     },
     "562051": {
       "forebetId": 2507304,
@@ -2283,11 +2304,11 @@
       "ou": "Under",
       "pOver": 42,
       "pUnder": 58,
-      "ah": "Away +0.25",
+      "ah": "Away -0.25",
       "pAh": 67,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-30T12:53:09.888Z"
+      "savedAt": "2026-12-30T22:45:52.828Z"
     },
     "562052": {
       "forebetId": 2507312,
@@ -2308,7 +2329,7 @@
       "pAh": 40,
       "dc": "2X",
       "pDc": 78,
-      "savedAt": "2026-12-30T12:53:09.892Z"
+      "savedAt": "2026-12-30T22:45:52.830Z"
     },
     "562053": {
       "forebetId": 2507309,
@@ -2329,7 +2350,7 @@
       "pAh": 34,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-30T12:53:09.888Z"
+      "savedAt": "2026-12-30T22:45:52.828Z"
     },
     "562054": {
       "forebetId": 2507311,
@@ -2350,7 +2371,7 @@
       "pAh": 47,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-30T12:53:09.889Z"
+      "savedAt": "2026-12-30T22:45:52.828Z"
     },
     "562055": {
       "forebetId": 2507303,
@@ -2371,7 +2392,7 @@
       "pAh": null,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-30T12:53:09.888Z"
+      "savedAt": "2026-12-30T22:45:52.827Z"
     },
     "562056": {
       "forebetId": 2508381,
@@ -2392,7 +2413,7 @@
       "pAh": 36,
       "dc": "1X",
       "pDc": 85,
-      "savedAt": "2026-12-30T12:53:09.889Z"
+      "savedAt": "2026-12-30T22:45:52.829Z"
     },
     "562057": {
       "forebetId": 2507305,
@@ -2413,7 +2434,7 @@
       "pAh": 37,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-30T12:53:09.888Z"
+      "savedAt": "2026-12-30T22:45:52.828Z"
     },
     "562058": {
       "forebetId": 2507302,
@@ -2430,11 +2451,11 @@
       "ou": "Under",
       "pOver": 40,
       "pUnder": 60,
-      "ah": "Away +0.25",
+      "ah": "Away -0.25",
       "pAh": 67,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-30T12:53:09.888Z"
+      "savedAt": "2026-12-30T22:45:52.826Z"
     },
     "562059": {
       "forebetId": 2507301,
@@ -2451,11 +2472,11 @@
       "ou": "Over",
       "pOver": 59,
       "pUnder": 41,
-      "ah": "Away -0.5",
+      "ah": "Away +0.5",
       "pAh": 42,
       "dc": "2X",
       "pDc": 80,
-      "savedAt": "2026-12-30T12:53:09.886Z"
+      "savedAt": "2026-12-30T22:45:52.824Z"
     },
     "562060": {
       "forebetId": 2507310,
@@ -2472,11 +2493,11 @@
       "ou": "Under",
       "pOver": 46,
       "pUnder": 54,
-      "ah": "Away -1.5",
+      "ah": "Away +1.5",
       "pAh": 45,
       "dc": null,
       "pDc": null,
-      "savedAt": "2026-12-30T12:53:09.889Z"
+      "savedAt": "2026-12-30T22:45:52.828Z"
     },
     "564778": {
       "forebetId": 2495321,
@@ -3949,5 +3970,5 @@
       "savedAt": "2026-12-27T11:50:46.873Z"
     }
   },
-  "updatedAt": "2026-12-30T12:53:09.892Z"
+  "updatedAt": "2026-12-30T22:45:52.831Z"
 }
