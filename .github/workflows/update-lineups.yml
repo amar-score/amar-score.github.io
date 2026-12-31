@@ -483,6 +483,10 @@ jobs:
                     away: fx.teams?.away?.name || '', status: fx.fixture?.status?.short || '',
                     fetchedAt: new Date().toISOString(), players
                   };
+                  if (!prior?.players?.length) {
+                    if (!Array.isArray(store.newlyRated)) store.newlyRated = [];
+                    store.newlyRated.push({ apiId, home: fx.teams?.home?.name || '', away: fx.teams?.away?.name || '' });
+                  }
                   ratingCount++;
                   console.log('RATINGS', fx.teams?.home?.name, 'vs', fx.teams?.away?.name, players.length);
                 }
@@ -491,17 +495,26 @@ jobs:
 
             // Buat satu batch notifikasi hanya saat ada lineup + formasi resmi baru.
             const fresh = Array.isArray(store.newlyConfirmed) ? store.newlyConfirmed : [];
-            if (fresh.length) {
-              const unique = [...new Map(fresh.map(x => [String(x.apiId), x])).values()];
-              const ids = unique.map(x => String(x.apiId)).sort();
+            const rated = Array.isArray(store.newlyRated) ? store.newlyRated : [];
+            if (fresh.length || rated.length) {
+              const uniqueLineups = [...new Map(fresh.map(x => [String(x.apiId), x])).values()];
+              const uniqueRatings = [...new Map(rated.map(x => [String(x.apiId), x])).values()];
+              const ids = [
+                ...uniqueLineups.map(x => 'L' + x.apiId),
+                ...uniqueRatings.map(x => 'R' + x.apiId)
+              ].sort();
+              const allMatches = [...uniqueLineups, ...uniqueRatings];
               store.lineupNotice = {
                 id: ids.join('-'),
                 createdAt: new Date().toISOString(),
-                count: unique.length,
-                matches: unique.map(x => ({ home: x.home, away: x.away }))
+                count: allMatches.length,
+                lineupCount: uniqueLineups.length,
+                ratingCount: uniqueRatings.length,
+                matches: [...new Map(allMatches.map(x => [String(x.apiId), x])).values()].map(x => ({ home: x.home, away: x.away }))
               };
             }
             store.newlyConfirmed = [];
+            store.newlyRated = [];
             store.updatedAt = new Date().toISOString();
             fs.writeFileSync('data/lineups.json', JSON.stringify(store, null, 2));
             console.log('SAVED keys=', Object.keys(store.lineups).length, 'remaining=', remaining);
