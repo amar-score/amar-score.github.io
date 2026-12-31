@@ -1228,7 +1228,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 document.addEventListener('DOMContentLoaded',()=>{
  const d=new Date(), test=location.search.includes('tahunbaru'), eve=d.getMonth()===11&&d.getDate()===31, first=d.getMonth()===0&&d.getDate()===1;
  let seen=false;try{seen=sessionStorage.getItem('ny2')}catch(e){}
- if(!test)return; // animasi Tahun Baru hanya lewat ?tahunbaru
+ if(!test&&!eve&&!first)return; // tampil otomatis pada malam Tahun Baru dan 1 Januari, atau lewat ?tahunbaru
  try{sessionStorage.setItem('ny2','1')}catch(e){}
  const en=window.LANG==='en', year=eve?d.getFullYear()+1:d.getFullYear()+(test&&!first?1:0);
  const g=document.createElement('div');g.className='ny';
