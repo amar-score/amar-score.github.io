@@ -1225,19 +1225,43 @@ document.addEventListener('DOMContentLoaded',()=>{
 </style>
 <script>
 document.addEventListener('DOMContentLoaded',()=>{
- const d=new Date(), eve=d.getMonth()===11&&d.getDate()===31, first=d.getMonth()===0&&d.getDate()===1;
- let seen=false;try{seen=sessionStorage.getItem('ny')}catch(e){}
- if(seen||!(eve||first))return;
- try{sessionStorage.setItem('ny','1')}catch(e){}
+ const d=new Date(), test=location.search.includes('tahunbaru'), eve=d.getMonth()===11&&d.getDate()===31, first=d.getMonth()===0&&d.getDate()===1;
+ let seen=false;try{seen=sessionStorage.getItem('ny2')}catch(e){}
+ if(!test)return; // animasi Tahun Baru hanya lewat ?tahunbaru
+ try{sessionStorage.setItem('ny2','1')}catch(e){}
+ const en=window.LANG==='en', year=eve?d.getFullYear()+1:d.getFullYear()+(test&&!first?1:0);
  const g=document.createElement('div');g.className='ny';
- let fw='';
- [[22,20,'#f472b6',0],[76,16,'#fbbf24',.5],[50,31,'#34d399',.9],[18,72,'#60a5fa',1.3],[82,70,'#f87171',.3]].forEach(([x,y,c,t])=>{
-  for(let k=0;k<18;k++){const a=k*Math.PI/9,r=55+(k%2)*30;fw+=`<i style="left:${x}%;top:${y}%;--c:${c};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r+18}px;animation-delay:${t}s"></i>`;}
- });
- const year=eve?d.getFullYear()+1:d.getFullYear();
- g.innerHTML=fw+`<h2>${window.LANG==='en'?'Happy<br>New Year':'Selamat<br>Tahun Baru'}</h2><strong>${year}</strong><p>SCORE PREDICT</p>`;
- const end=()=>{g.classList.add('out');setTimeout(()=>g.remove(),600);};
- g.onclick=end;document.body.appendChild(g);setTimeout(end,5500);
+ g.innerHTML=`<canvas></canvas><div class="count"></div><div class="msg"><h2>${en?'Happy New Year':'Selamat Tahun Baru'}</h2><strong>${year}</strong><p>SCORE PREDICT</p></div>`;
+ document.body.appendChild(g);
+ const c=g.querySelector('canvas'),x=c.getContext('2d'),W=innerWidth,H=innerHeight,k=Math.min(2,devicePixelRatio||1);
+ c.width=W*k;c.height=H*k;x.scale(k,k);
+ const R=(a,b)=>a+Math.random()*(b-a);
+ const stars=Array.from({length:90},()=>[R(0,W),R(0,H*.7),R(.4,1.6),R(0,7)]);
+ const town=[];for(let px=0;px<W;){const w=R(30,62),h=R(60,170),win=[];for(let a=8;a<w-8;a+=12)for(let b=12;b<h-10;b+=16)if(Math.random()<.4)win.push([a,b]);town.push([px,w,h,win]);px+=w+3;}
+ let rockets=[],bits=[],t0=performance.now(),next=0,alive=true;
+ const boom=(px,py,hue)=>{const type=Math.random()*3|0,n=type===1?70:110;
+  for(let i=0;i<n;i++){const a=i/n*6.283,v=type===1?5:type===2?(i%2?3:5.5):R(1,6);bits.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:R(.008,.017),h:type===2&&i%2?(hue+140)%360:hue});}};
+ const count=g.querySelector('.count');let last='';
+ function frame(now){
+  if(!alive)return;const t=(now-t0)/1000;
+  x.globalCompositeOperation='source-over';
+  const sky=x.createLinearGradient(0,0,0,H);sky.addColorStop(0,'rgba(2,3,20,.28)');sky.addColorStop(1,'rgba(40,20,90,.28)');x.fillStyle=sky;x.fillRect(0,0,W,H);
+  stars.forEach(([a,b,r,f])=>{x.fillStyle=`rgba(255,255,255,${.3+.3*Math.sin(t*3+f)})`;x.fillRect(a,b,r,r);});
+  const label=t<.8?'3':t<1.6?'2':t<2.4?'1':'';
+  if(label!==last){last=label;count.textContent=label;count.classList.remove('go');void count.offsetWidth;if(label)count.classList.add('go');else{g.classList.add('party');for(let i=0;i<5;i++)boom(W*(i+.5)/5,H*R(.16,.4),i*72);}}
+  if(t>2.4&&now>next){rockets.push({x:R(W*.1,W*.9),y:H,vx:R(-.8,.8),vy:-R(9,13),top:R(H*.1,H*.45),h:R(0,360)});next=now+R(180,420);}
+  x.globalCompositeOperation='lighter';
+  rockets=rockets.filter(r=>{r.x+=r.vx;r.y+=r.vy;r.vy+=.08;x.fillStyle=`hsl(${r.h},100%,80%)`;x.beginPath();x.arc(r.x,r.y,2.6,0,7);x.fill();
+   if(r.y<r.top||r.vy>-2){boom(r.x,r.y,r.h);return false;}return true;});
+  bits=bits.filter(b=>{b.x+=b.vx;b.y+=b.vy;b.vx*=.97;b.vy=b.vy*.97+.055;b.l-=b.d;if(b.l<=0)return false;
+   x.fillStyle=`hsla(${b.h},100%,${55+b.l*30}%,${b.l})`;x.beginPath();x.arc(b.x,b.y,1+b.l*1.8,0,7);x.fill();return true;});
+  x.globalCompositeOperation='source-over';
+  town.forEach(([px,w,h,win])=>{x.fillStyle='#05061a';x.fillRect(px,H-h,w,h);x.fillStyle='rgba(253,224,71,.75)';win.forEach(([a,b])=>x.fillRect(px+a,H-h+b,4,6));});
+  requestAnimationFrame(frame);
+ }
+ requestAnimationFrame(frame);
+ const end=()=>{alive=false;g.classList.add('out');setTimeout(()=>g.remove(),600);};
+ g.onclick=end;setTimeout(end,11000);
 });
 </script>
 <style>
@@ -1462,6 +1486,74 @@ html.xmas .bnav.active::before{top:-18px;right:0}
 </style>
 </head>
 <body>
+<div id="open" role="presentation"><canvas></canvas><i class="beam l"></i><i class="beam r"></i>
+<div class="op"><div class="ring"><div class="tiles"><b><s data-to="2">0</s></b><em>:</em><b><s data-to="1">0</s></b></div></div>
+<h1></h1><div class="line"></div><p></p></div></div>
+<script>
+(function(){
+ const g=document.getElementById('open');
+ let seen=false;try{seen=sessionStorage.getItem('opening')}catch(e){}
+ const now=new Date(),ny=(now.getMonth()===11&&now.getDate()===31)||(now.getMonth()===0&&now.getDate()===1);
+ let nySeen=false;try{nySeen=sessionStorage.getItem('ny2')}catch(e){}
+ // jangan menimpa animasi Tahun Baru
+ if(location.search.includes('tahunbaru')||(seen&&!location.search.includes('intro'))){g.remove();return;}
+ try{sessionStorage.setItem('opening','1')}catch(e){}
+ let id=false;try{id=(localStorage.getItem('lang')||(/^id/i.test(navigator.language)?'id':'en'))==='id'}catch(e){}
+ [...'SCORE PREDICT'].forEach((ch,i)=>{const l=document.createElement('span');l.textContent=ch===' '?'\u00a0':ch;l.style.animationDelay=(1.5+i*.07)+'s';g.querySelector('h1').appendChild(l);});
+ g.querySelector('p').textContent=id?'Prediksi Sepak Bola Premium':'Premium Football Predictions';
+ const c=g.querySelector('canvas'),x=c.getContext('2d'),W=innerWidth,H=innerHeight,k=Math.min(2,devicePixelRatio||1),R=(a,b)=>a+Math.random()*(b-a);
+ c.width=W*k;c.height=H*k;x.scale(k,k);
+ const cx=W/2,cy=H*.38;
+ // debu emas berkumpul membentuk cincin, lalu meledak
+ const dust=Array.from({length:230},(_,i)=>{const a=i/230*6.283;return {sx:R(-W*.3,W*1.3),sy:R(-H*.2,H*1.2),a,r:R(96,118),s:R(.7,2.2),vx:Math.cos(a)*R(2,9),vy:Math.sin(a)*R(2,9)};});
+ const rain=Array.from({length:70},()=>({x:R(0,W),y:R(-H,0),v:R(1,3),w:R(2,5),p:R(0,7)}));
+ const t0=performance.now();let on=true;
+ (function frame(now){
+  if(!on)return;const t=Math.max(0,(now-t0)/1000);
+  x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
+  dust.forEach(d=>{
+   let px,py,al=1;
+   if(t<1.3){const e=1-Math.pow(1-t/1.3,3);px=d.sx+(cx+Math.cos(d.a+t*2)*d.r-d.sx)*e;py=d.sy+(cy+Math.sin(d.a+t*2)*d.r-d.sy)*e;}
+   else{const u=t-1.3;px=cx+Math.cos(d.a+2.6)*d.r+d.vx*u*42;py=cy+Math.sin(d.a+2.6)*d.r+d.vy*u*42+u*u*30;al=Math.max(0,1-u/1.6);}
+   x.fillStyle=`rgba(255,${200+d.s*20|0},110,${al})`;x.beginPath();x.arc(px,py,d.s,0,7);x.fill();
+  });
+  if(t>1.3&&t<2.2){const u=(t-1.3)/.9;x.strokeStyle=`rgba(255,226,140,${1-u})`;x.lineWidth=5*(1-u);x.beginPath();x.arc(cx,cy,100+u*W,0,7);x.stroke();}
+  if(t>1.5)rain.forEach(q=>{q.y+=q.v;q.p+=.05;if(q.y>H)q.y=-10;x.fillStyle=`rgba(230,190,80,${.35+.35*Math.sin(q.p*2)})`;x.fillRect(q.x+Math.sin(q.p)*14,q.y,q.w,q.w*Math.abs(Math.cos(q.p))+1);});
+  requestAnimationFrame(frame);
+ })(t0);
+ // angka papan skor berputar
+ g.querySelectorAll('s').forEach((el,i)=>{let n=0;const iv=setInterval(()=>{el.textContent=n++%10;if(n>14+i*5){el.textContent=el.dataset.to;el.parentNode.classList.add('set');clearInterval(iv);}},80);});
+ const end=()=>{if(g.classList.contains('out'))return;g.classList.add('out');setTimeout(()=>{on=false;g.remove();},900);};
+ g.onclick=end;setTimeout(end,4600);
+ document.addEventListener('DOMContentLoaded',()=>{if(document.querySelector('.ny,.intro')){on=false;g.remove();}});
+})();
+</script>
+<style>
+#open{position:fixed;inset:0;z-index:10001;overflow:hidden;background:radial-gradient(90% 55% at 50% 38%,#1c2b52,#070b18 60%,#000);transition:clip-path .9s cubic-bezier(.7,0,.2,1),opacity .9s;clip-path:circle(150% at 50% 38%)}
+#open.out{clip-path:circle(0 at 50% 38%);opacity:.2;pointer-events:none}
+#open canvas{position:absolute;inset:0;width:100%;height:100%}
+.beam{position:absolute;top:-10%;width:42%;height:85%;background:linear-gradient(rgba(255,240,190,.45),transparent 80%);clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);filter:blur(6px);transform-origin:50% 0;animation:sweep 2.6s ease-in-out infinite alternate}
+.beam.l{left:-6%}.beam.r{right:-6%;animation-direction:alternate-reverse}
+@keyframes sweep{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+.op{position:absolute;top:38%;left:0;right:0;text-align:center}
+.ring{position:relative;width:190px;height:190px;margin:-95px auto 0;border-radius:50%;display:flex;align-items:center;justify-content:center;animation:zoom 1s 1.2s cubic-bezier(.2,1.7,.4,1) both}
+.ring::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#8a6d1d,#fff1b8,#d4af37,#8a6d1d,#fff1b8,#8a6d1d);-webkit-mask:radial-gradient(closest-side,transparent 90%,#000 91%);mask:radial-gradient(closest-side,transparent 90%,#000 91%);animation:turn 3s linear infinite;filter:drop-shadow(0 0 14px #d4af37)}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes zoom{from{opacity:0;transform:scale(.2) rotate(-25deg)}to{opacity:1;transform:none}}
+.tiles{display:flex;align-items:center;gap:8px}
+.tiles b{width:52px;height:68px;display:flex;align-items:center;justify-content:center;border-radius:12px;font-size:44px;background:linear-gradient(#232c45 49%,#0b1020 50%);color:#fff;border:1px solid #d4af37}
+.tiles b.set{background:linear-gradient(160deg,#fff1b8,#d4af37);color:#1a1300;animation:hit .4s ease}
+@keyframes hit{50%{transform:scale(1.22)}}
+.tiles s{text-decoration:none}.tiles em{font-style:normal;font-size:36px;font-weight:900;color:#d4af37}
+#open h1{margin:34px 0 0;font-size:30px;letter-spacing:4px;white-space:nowrap}
+#open h1 span{display:inline-block;color:#fde9a9;text-shadow:0 0 18px rgba(212,175,55,.8);animation:letter .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes letter{from{opacity:0;transform:translateY(30px) rotateX(90deg)}to{opacity:1;transform:none}}
+.line{height:2px;width:240px;margin:14px auto;background:linear-gradient(90deg,transparent,#d4af37,transparent);animation:grow .8s 2.5s ease both}
+@keyframes grow{from{transform:scaleX(0)}}
+#open p{margin:0;color:#cbd5e1;font-size:12px;letter-spacing:3px;text-transform:uppercase;animation:fade .8s 2.8s both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.beam,.ring::before{animation:none}}
+</style>
 <div class="container">
 
 <div class="dashboard">
@@ -1986,7 +2078,7 @@ function showSchedule(){
     </div>
    </div>
    <div class="match-tip">${tipPanelHTML(m)}</div>
-   <button data-index="${i}">Lihat analisis</button>
+   <button data-index="${i}" class="an-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span>Lihat analisis</span><b>&#8250;</b></button>
   </div>`;
  }).join("");
 
@@ -2681,7 +2773,7 @@ function fbPanel(m){
  return `<div class="muted">PREDIKSI FULL TIME</div>
  <div class="score scorebox">${E(f.score||"-")}</div>
  <div class="pick-box" style="text-align:left">
-  <div class="pick-label">${window.LANG==='en'?'Market picks':'Pilihan per pasaran'}</div>
+  <div class="pick-label"></div>
   ${row("Menang",win)}${row("Over/Under",ou)}${row("Handicap",ah)}${row("Double chance",dc)}
  </div>
  <p class="pick-note" style="margin-top:14px">${window.LANG==='en'?'Percentages are estimates, not guarantees.':'Persentase hanyalah perkiraan, bukan jaminan.'}</p>`;
@@ -3137,7 +3229,7 @@ function matchCardHTML(m, opts){
       </div>
     </div>
     <div class="match-tip">${tipPanelHTML(m)}</div>
-    <button type="button" class="open-analysis">Lihat analisis</button>
+    <button type="button" class="open-analysis an-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg><span>Lihat analisis</span><b>&#8250;</b></button>
   </div>`;
 }
 function bindAnalysisButtons(container, list){
@@ -3837,5 +3929,86 @@ document.addEventListener('DOMContentLoaded',()=>{
 
 
 
+<script>
+// analisis tertulis untuk setiap laga
+(function(){
+ const base=window.showAnalysis;let timer=0;
+ const E=v=>escapeHTML(String(v));
+ const fin=x=>String(x.status).toUpperCase()==='FINISHED'&&scoreFor(x,'FT');
+ function stats(t,before){
+  const r=matches.filter(x=>fin(x)&&(x.home===t||x.away===t)&&new Date(x.date)<before).sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,5);
+  let w=0,d=0,l=0,f=0,a=0;r.forEach(x=>{const [h,v]=scoreFor(x,'FT'),p=x.home===t?h:v,q=x.home===t?v:h;f+=p;a+=q;p>q?w++:p<q?l++:d++;});
+  return {n:r.length,w,d,l,f:r.length?f/r.length:0,a:r.length?a/r.length:0};
+ }
+ function write(m){
+  const en=window.LANG==='en',date=new Date(m.date),H=stats(m.home,date),A=stats(m.away,date),out=[];
+  const one=(t,s)=>!s.n?(en?`No recent results are recorded for ${t} yet, so their form cannot be judged.`:`Belum ada hasil laga ${t} yang tercatat, jadi performanya belum bisa dinilai.`)
+   :(en?`${t} have ${s.w} wins, ${s.d} draws and ${s.l} defeats in their last ${s.n}, scoring ${s.f.toFixed(1)} and conceding ${s.a.toFixed(1)} goals per match.`
+       :`${t} mencatat ${s.w} menang, ${s.d} seri, dan ${s.l} kalah dari ${s.n} laga terakhir, rata-rata mencetak ${s.f.toFixed(1)} gol dan kebobolan ${s.a.toFixed(1)} gol per laga.`);
+  out.push([en?'Home form':'Performa tuan rumah',one(m.home,H)],[en?'Away form':'Performa tamu',one(m.away,A)]);
+  if(H.n&&A.n){
+   const hp=H.w*3+H.d,ap=A.w*3+A.d,pa=hp/H.n-ap/A.n,best=pa>0?m.home:m.away;
+   out.push([en?'Comparison':'Perbandingan',Math.abs(pa)<.35?(en?'Recent form is very even, so small moments could decide this one.':'Performa keduanya sangat berimbang, sehingga momen kecil bisa menentukan laga ini.'):(en?`${best} come in with the stronger recent form.`:`${best} datang dengan performa terkini yang lebih baik.`)]);
+   const g=(H.f+H.a+A.f+A.a)/2;
+   out.push([en?'Goals':'Peluang gol',(en?`Their recent matches average ${g.toFixed(1)} goals, `:`Laga-laga terakhir mereka rata-rata menghasilkan ${g.toFixed(1)} gol, `)+(g>=2.8?(en?'pointing to an open game.':'mengarah ke laga yang terbuka.'):g<=2.2?(en?'pointing to a tight game.':'mengarah ke laga yang ketat.'):(en?'a moderate level.':'tergolong sedang.'))]);
+  }
+  const h2h=matches.filter(x=>fin(x)&&new Date(x.date)<date&&[x.home,x.away].includes(m.home)&&[x.home,x.away].includes(m.away)).sort((a,b)=>new Date(b.date)-new Date(a.date))[0];
+  if(h2h){const sc=scoreFor(h2h,'FT');out.push([en?'Last meeting':'Pertemuan terakhir',`${h2h.home} ${sc[0]} - ${sc[1]} ${h2h.away}.`]);}
+  const sc=document.querySelector('#analysisModal .score'),txt=sc&&sc.textContent.trim();
+  out.push([en?'Conclusion':'Kesimpulan',txt&&/\d/.test(txt)?(en?`The predicted score is ${txt}. Treat it as an estimate, because football can always surprise.`:`Skor yang diprediksi adalah ${txt}. Anggap sebagai perkiraan, karena sepak bola selalu bisa memberi kejutan.`):(en?'There is not enough data for a score prediction for this match.':'Data belum cukup untuk memprediksi skor laga ini.')]);
+  return out;
+ }
+ window.showAnalysis=function(){
+  base.apply(this,arguments);
+  try{
+   if(!selected)return;
+   let box=document.getElementById('story');
+   if(!box){box=document.createElement('section');box.id='story';const at=document.getElementById('lineupBox');if(!at)return;(at.previousElementSibling&&/^H/.test(at.previousElementSibling.tagName)?at.previousElementSibling:at).before(box);}
+   const parts=write(selected);clearInterval(timer);
+   box.innerHTML=`<h3>${window.LANG==='en'?'Analysis & Explanation':'Analisis & Penjelasan'}</h3>`+parts.map(x=>`<div class="st"><h4>${E(x[0])}</h4><p></p></div>`).join('');
+   const ps=box.querySelectorAll('p');let i=0,n=0;
+   if(matchMedia('(prefers-reduced-motion:reduce)').matches){parts.forEach((x,k)=>ps[k].textContent=x[1]);return;}
+   timer=setInterval(()=>{
+    if(i>=parts.length){clearInterval(timer);return;}
+    n+=3;ps[i].textContent=parts[i][1].slice(0,n);ps[i].className='typing';
+    if(n>=parts[i][1].length){ps[i].className='';i++;n=0;}
+   },18);
+  }catch(e){console.warn(e);}
+ };
+})();
+</script>
+<style>
+.pick-label{display:none!important}
+/* tema mewah */
+body:not([data-theme="light"]){background:radial-gradient(120% 60% at 50% 0,#14213d 0,#0a0f1f 45%,#05070d 100%) fixed!important}
+body:not([data-theme="light"]) .match{background-color:#0f1626!important;border:1px solid rgba(212,175,55,.45)!important;border-left:4px solid #d4af37!important;border-radius:20px!important;box-shadow:0 10px 26px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05)!important}
+body:not([data-theme="light"]) .view-panel,body:not([data-theme="light"]) .top3{border-color:rgba(212,175,55,.4)!important}
+.page-head{border:1px solid rgba(212,175,55,.7)!important}
+h2{letter-spacing:.3px}
+.an-btn{display:flex!important;align-items:center;justify-content:center;gap:10px;width:calc(100% - 20px)!important;margin:8px 10px 12px!important;padding:13px!important;border:0!important;border-radius:14px!important;background:linear-gradient(110deg,#8a6d1d,#d4af37 35%,#fff1b8 50%,#d4af37 65%,#8a6d1d)!important;background-size:240% 100%!important;color:#231a02!important;font-weight:900!important;letter-spacing:.6px;box-shadow:0 6px 16px rgba(212,175,55,.3);animation:sheen 3.5s linear infinite}
+.an-btn svg{width:19px;height:19px}.an-btn b{margin-left:4px;font-size:20px;line-height:1}
+@keyframes sheen{to{background-position:-240% 0}}
+#story{margin:18px 0;padding:16px;border-radius:20px;border:1px solid rgba(212,175,55,.45);background:linear-gradient(160deg,rgba(212,175,55,.14),rgba(212,175,55,.02) 60%)}
+#story h3{margin:0 0 10px;color:#d4af37}
+#story .st{margin-top:10px;padding-left:12px;border-left:3px solid #d4af37}
+#story h4{margin:0 0 3px;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;opacity:.65}
+#story p{margin:0;font-size:13.5px;line-height:1.65;min-height:1.6em}
+#story p.typing::after{content:"▍";color:#d4af37}
+@media (prefers-reduced-motion:reduce){.an-btn{animation:none}}
+</style>
+<style>
+.ny{background:#02031a!important;display:block!important}
+.ny canvas{position:absolute;inset:0;width:100%;height:100%}
+.ny .count{position:absolute;top:38%;left:0;right:0;text-align:center;font-size:150px;font-weight:900;color:#fff;text-shadow:0 0 40px #60a5fa;opacity:0}
+.ny .count.go{animation:cnt .8s ease-out both}
+@keyframes cnt{0%{opacity:0;transform:scale(2.4)}30%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.5)}}
+.ny .msg{position:absolute;top:34%;left:12px;right:12px;text-align:center;opacity:0}
+.ny.party .msg{animation:msgin 1s cubic-bezier(.2,1.6,.4,1) .2s both}
+@keyframes msgin{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+.ny .msg h2{animation:none!important;font-size:38px}
+.ny .msg strong{display:block;font-size:112px!important;line-height:1.1;animation:gold 2s linear infinite!important;background:linear-gradient(100deg,#f59e0b,#fef08a,#fff,#fbbf24,#f59e0b);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 0 18px rgba(251,191,36,.8))}
+@keyframes gold{to{background-position:-300% 0}}
+.ny .msg p{animation:none!important}
+</style>
 </body>
 </html>
