@@ -321,7 +321,7 @@ jobs:
                 const lu = await api(`/fixtures/lineups?fixture=${c.apiId}`);
                 await sleep(400);
                 teams = teamsFromLineup(lu.response);
-                confirmed = teams.some(t => t.startXI && t.startXI.length >= 11);
+                confirmed = teams.length === 2 && teams.every(t => t.startXI && t.startXI.length >= 11 && !!t.formation);
               } catch (e) {
                 console.warn('lineups', c.apiId, e.message);
               }
@@ -359,7 +359,7 @@ jobs:
                         status = item.fixture?.status?.short || '';
                         if (!teams.length && item.lineups?.length) {
                           teams = teamsFromLineup(item.lineups);
-                          confirmed = teams.some(t => t.startXI && t.startXI.length >= 11);
+                          confirmed = teams.length === 2 && teams.every(t => t.startXI && t.startXI.length >= 11 && !!t.formation);
                         }
                       }
                     } catch (e) {}
@@ -404,11 +404,22 @@ jobs:
                 status,
                 confirmed,
                 predicted: !confirmed,
+                confirmedAt: confirmed ? (old?.confirmedAt || new Date().toISOString()) : null,
                 fetchedAt: new Date().toISOString(),
                 teams,
                 injuries: [],
                 substitutions
               };
+              if (confirmed && !old?.confirmed) {
+                if (!Array.isArray(store.newlyConfirmed)) store.newlyConfirmed = [];
+                store.newlyConfirmed.push({
+                  apiId: c.apiId,
+                  matchId: c.matchId,
+                  home: c.home,
+                  away: c.away,
+                  confirmedAt: entry.confirmedAt
+                });
+              }
               store.lineups[c.matchId] = entry;
               store.lineups['api-' + c.apiId] = entry;
 
@@ -416,6 +427,19 @@ jobs:
               console.log(confirmed ? 'CONFIRMED' : 'PREDICTED', c.home, 'vs', c.away, '|', xi, '| id', c.matchId);
             }
 
+            // Buat satu batch notifikasi hanya saat ada lineup + formasi resmi baru.
+            const fresh = Array.isArray(store.newlyConfirmed) ? store.newlyConfirmed : [];
+            if (fresh.length) {
+              const unique = [...new Map(fresh.map(x => [String(x.apiId), x])).values()];
+              const ids = unique.map(x => String(x.apiId)).sort();
+              store.lineupNotice = {
+                id: ids.join('-'),
+                createdAt: new Date().toISOString(),
+                count: unique.length,
+                matches: unique.map(x => ({ home: x.home, away: x.away }))
+              };
+            }
+            store.newlyConfirmed = [];
             store.updatedAt = new Date().toISOString();
             fs.writeFileSync('data/lineups.json', JSON.stringify(store, null, 2));
             console.log('SAVED keys=', Object.keys(store.lineups).length, 'remaining=', remaining);
