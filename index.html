@@ -3034,7 +3034,21 @@ function renderLineup(match){
   }
 
   const updated=lu.fetchedAt?`<div class="lu-updated">${en?"Updated":"Diperbarui"}: ${new Date(lu.fetchedAt).toLocaleString(window.LOCALE,{dateStyle:"short",timeStyle:"short"})}</div>`:"";
-  box.innerHTML=`<h2>${title}</h2>${badge}${note}${teamBlocks}${subHtml}${injHtml}${updated}`;
+    const ratingKey=String(lu.apiId||"");
+  const ratingEntry=(lineupsData.ratings||{})["api-"+ratingKey]||(lineupsData.ratings||{})[id];
+  let ratingHtml="";
+  if(ratingEntry&&Array.isArray(ratingEntry.players)&&ratingEntry.players.length){
+    const sorted=ratingEntry.players.slice().sort((a,b)=>(b.rating||0)-(a.rating||0));
+    const ratingRows=sorted.map(p=>{
+      const color=p.rating>=7.5?"#22c55e":p.rating>=6.5?"#eab308":"#f97316";
+      const stats=[p.goals?(`⚽ ${p.goals}`):"",p.assists?(`🅰 ${p.assists}`):"",p.minutes!=null?(`${p.minutes}'`):""].filter(Boolean).join(" · ");
+      return `<div class="lu-player"><div class="meta" style="display:flex;align-items:center;gap:10px;min-width:0">${luAvatar(p.photo,p.name,38)}<div style="min-width:0"><div class="name">${escapeHTML(p.name||"—")}</div><div class="sub">${escapeHTML([p.team,p.position,stats].filter(Boolean).join(" · "))}</div></div></div><b style="margin-left:auto;color:${color};font-size:17px;font-variant-numeric:tabular-nums">${Number(p.rating).toFixed(1)}</b></div>`;
+    }).join("");
+    ratingHtml=`<div class="lu-team"><div class="lu-sec" style="margin-top:0">${en?"Player Ratings":"Rating Pemain"}</div><p class="lu-note">${en?"Official match ratings from available player statistics.":"Rating berdasarkan statistik pemain dari data pertandingan."}</p><div class="lu-grid">${ratingRows}</div></div>`;
+  }else{
+    ratingHtml=`<div class="lu-team"><div class="lu-sec" style="margin-top:0">${en?"Player Ratings":"Rating Pemain"}</div><p class="lu-note">${en?"Ratings will appear when official player statistics are available after the match.":"Rating akan muncul setelah statistik resmi pemain tersedia seusai pertandingan."}</p></div>`;
+  }
+  box.innerHTML=`<h2>${title}</h2>${badge}${note}${teamBlocks}${subHtml}${injHtml}${ratingHtml}${updated}`;
 }
 
 
