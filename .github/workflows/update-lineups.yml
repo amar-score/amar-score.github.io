@@ -427,6 +427,68 @@ jobs:
               console.log(confirmed ? 'CONFIRMED' : 'PREDICTED', c.home, 'vs', c.away, '|', xi, '| id', c.matchId);
             }
 
+            // ===== PLAYER RATINGS: pertandingan selesai (maksimal 5 fixture/run) =====
+            const ratingDays = [ymd(now - 86400000), ymd(now - 2 * 86400000), ymd(now)];
+            const ratingFixtures = [];
+            for (const day of ratingDays) {
+              if (remaining <= 3) break;
+              try {
+                const daily = await api(`/fixtures?date=${day}`);
+                await sleep(400);
+                for (const fx of (daily.response || [])) {
+                  const short = fx.fixture?.status?.short || '';
+                  if (!['FT','AET','PEN'].includes(short) || !LEAGUES.has(fx.league?.id)) continue;
+                  const played = new Date(fx.fixture.date).getTime();
+                  if (!played || now - played > 72 * 3600000) continue;
+                  ratingFixtures.push(fx);
+                }
+              } catch (e) { console.warn('rating fixtures', day, e.message); }
+            }
+            ratingFixtures.sort((a,b)=>new Date(b.fixture.date)-new Date(a.fixture.date));
+            let ratingCount = 0;
+            for (const fx of ratingFixtures) {
+              if (remaining <= 2 || ratingCount >= 5) break;
+              const apiId = Number(fx.fixture.id);
+              const key = 'api-' + apiId;
+              const prior = store.ratings?.[key];
+              const age = prior?.fetchedAt ? now - new Date(prior.fetchedAt).getTime() : 1e12;
+              if (prior?.players?.length && age < 12 * 3600000) continue;
+              try {
+                const pr = await api(`/fixtures/players?fixture=${apiId}`);
+                await sleep(400);
+                const players = [];
+                for (const side of (pr.response || [])) {
+                  for (const row of (side.players || [])) {
+                    const p = row.player || {};
+                    const st = (row.statistics || [])[0] || {};
+                    const g = st.games || {}, goals = st.goals || {}, shots = st.shots || {};
+                    const passes = st.passes || {}, tackles = st.tackles || {};
+                    const raw = g.rating;
+                    const rating = raw != null && raw !== '' && Number.isFinite(Number(raw)) ? Number(Number(raw).toFixed(1)) : null;
+                    if (rating == null) continue;
+                    players.push({
+                      id: p.id || null, name: p.name || '', photo: p.photo || photo(p.id),
+                      team: side.team?.name || '', teamId: side.team?.id || null,
+                      number: g.number ?? null, position: g.position || null, rating,
+                      minutes: g.minutes ?? null, goals: goals.total ?? 0, assists: goals.assists ?? 0,
+                      shots: shots.total ?? null, shotsOnTarget: shots.on ?? null,
+                      passes: passes.accuracy ?? null, tackles: tackles.total ?? null
+                    });
+                  }
+                }
+                if (players.length) {
+                  if (!store.ratings) store.ratings = {};
+                  store.ratings[key] = {
+                    apiId, kickoff: fx.fixture.date, home: fx.teams?.home?.name || '',
+                    away: fx.teams?.away?.name || '', status: fx.fixture?.status?.short || '',
+                    fetchedAt: new Date().toISOString(), players
+                  };
+                  ratingCount++;
+                  console.log('RATINGS', fx.teams?.home?.name, 'vs', fx.teams?.away?.name, players.length);
+                }
+              } catch (e) { console.warn('ratings', apiId, e.message); }
+            }
+
             // Buat satu batch notifikasi hanya saat ada lineup + formasi resmi baru.
             const fresh = Array.isArray(store.newlyConfirmed) ? store.newlyConfirmed : [];
             if (fresh.length) {
