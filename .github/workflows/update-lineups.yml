@@ -314,6 +314,7 @@ jobs:
               let confirmed = false;
               let substitutions = [];
               let injuries = Array.isArray(old?.injuries) ? old.injuries : [];
+              let injuriesFetchedAt = old?.injuriesFetchedAt || null;
               let status = '';
 
               // A) Line-up resmi (1 call) — free OK
@@ -415,7 +416,7 @@ jobs:
                       reason: x.player?.reason || ''
                     })).filter(x => x.player);
                     store.injuryRunsThisCycle = injuryRuns + 1;
-                    var injuriesFetchedAt = new Date().toISOString();
+                    injuriesFetchedAt = new Date().toISOString();
                     console.log('INJURIES', c.home, 'vs', c.away, injuries.length);
                   } catch (e) { console.warn('injuries', c.apiId, e.message); }
                 }
