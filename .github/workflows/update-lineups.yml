@@ -313,6 +313,7 @@ jobs:
               let teams = [];
               let confirmed = false;
               let substitutions = [];
+              let injuries = Array.isArray(old?.injuries) ? old.injuries : [];
               let status = '';
 
               // A) Line-up resmi (1 call) — free OK
@@ -396,6 +397,30 @@ jobs:
                 } catch (e) {}
               }
 
+              // D) Cedera / pemain absen: hemat kuota, maksimal 2 fixture per run.
+              if (remaining > 3 && minsToKo > -180 && minsToKo < 7 * 24 * 60 &&
+                  (!old?.injuriesFetchedAt || now - new Date(old.injuriesFetchedAt).getTime() > 12 * 3600000)) {
+                const injuryRuns = Number(store.injuryRunsThisCycle || 0);
+                if (injuryRuns < 2) {
+                  try {
+                    const ir = await api(`/injuries?fixture=${c.apiId}`);
+                    await sleep(400);
+                    injuries = (ir.response || []).map(x => ({
+                      player: x.player?.name || '',
+                      photo: photo(x.player?.id),
+                      playerId: x.player?.id || null,
+                      team: x.team?.name || '',
+                      teamId: x.team?.id || null,
+                      type: x.player?.type || '',
+                      reason: x.player?.reason || ''
+                    })).filter(x => x.player);
+                    store.injuryRunsThisCycle = injuryRuns + 1;
+                    var injuriesFetchedAt = new Date().toISOString();
+                    console.log('INJURIES', c.home, 'vs', c.away, injuries.length);
+                  } catch (e) { console.warn('injuries', c.apiId, e.message); }
+                }
+              }
+
               const entry = {
                 apiId: c.apiId,
                 kickoff: c.kickoff,
@@ -407,7 +432,8 @@ jobs:
                 confirmedAt: confirmed ? (old?.confirmedAt || new Date().toISOString()) : null,
                 fetchedAt: new Date().toISOString(),
                 teams,
-                injuries: [],
+                injuries,
+                injuriesFetchedAt: typeof injuriesFetchedAt !== 'undefined' ? injuriesFetchedAt : (old?.injuriesFetchedAt || null),
                 substitutions
               };
               if (confirmed && !old?.confirmed) {
@@ -515,6 +541,7 @@ jobs:
             }
             store.newlyConfirmed = [];
             store.newlyRated = [];
+            delete store.injuryRunsThisCycle;
             store.updatedAt = new Date().toISOString();
             fs.writeFileSync('data/lineups.json', JSON.stringify(store, null, 2));
             console.log('SAVED keys=', Object.keys(store.lineups).length, 'remaining=', remaining);
