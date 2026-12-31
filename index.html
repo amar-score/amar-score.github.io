@@ -3068,7 +3068,7 @@ function showLineupNotice(){
   overlay.innerHTML=`<section role="dialog" aria-modal="true" aria-labelledby="lineupNoticeTitle" style="width:min(440px,100%);max-height:80vh;overflow:auto;background:var(--panel,#151f32);color:var(--text,#e5e7eb);border:1px solid var(--border,#26354d);border-radius:18px;padding:18px;box-shadow:0 20px 60px #0008">
     <div style="font-size:25px;margin-bottom:8px">⚽</div>
     <h2 id="lineupNoticeTitle" style="margin:0 0 8px;font-size:19px">${en?"Official line-ups updated":"Lineup resmi telah diperbarui"}</h2>
-    <p style="font-size:13px;line-height:1.5;opacity:.8;margin:0 0 10px">${en?`Official line-ups and formations are now available for ${notice.count} matches.`:`Lineup dan formasi resmi kini tersedia untuk ${notice.count} pertandingan.`}</p>
+    <p style="font-size:13px;line-height:1.5;opacity:.8;margin:0 0 10px">${en?`${notice.lineupCount||0} official line-up/formation updates and ${notice.ratingCount||0} player-rating updates are available.`:`${notice.lineupCount||0} pembaruan lineup/formasi resmi dan ${notice.ratingCount||0} pembaruan rating pemain tersedia.`}</p>
     ${rows}${extra}
     <button type="button" id="lineupNoticeClose" style="width:100%;margin-top:16px;padding:12px;border:0;border-radius:11px;background:#2563eb;color:#fff;font-weight:700">${en?"Got it":"Mengerti"}</button>
   </section>`;
