@@ -1413,7 +1413,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   x.fillRect(0,H*.585,W,H*.022);
   x.fillStyle='#d4af37';x.font=`800 ${Math.max(9,W*.022)}px system-ui,sans-serif`;
   x.textAlign='center';x.textBaseline='middle';
-  x.fillText('★  SCORE PREDICT  ★  SELAMAT TAHUN BARU  ★  '+year+'  ★', W/2, H*.596);
+  x.fillText('★  SCORE PREDICT  ★', W/2, H*.596);
 
   // side concrete
   x.fillStyle='#0f172a';
@@ -1501,6 +1501,35 @@ document.addEventListener('DOMContentLoaded',()=>{
    ellipse(u,v,.025,.018,a,a+Math.PI/2);
   });
   x.restore();
+  // Goals at both ends, drawn in perspective with visible posts, crossbar and net
+  const drawGoal=(v,scale,front)=>{
+   const left=point(.405,v),right=point(.595,v);
+   const depth=(bot-top)*.055*scale;
+   const postW=Math.max(2,W*.004*scale);
+   const backLeft=[left[0]-W*.012*scale,left[1]+depth];
+   const backRight=[right[0]+W*.012*scale,right[1]+depth];
+   x.save();
+   // Net mesh behind the frame
+   x.fillStyle='rgba(226,232,240,.10)';
+   x.beginPath();x.moveTo(left[0],left[1]);x.lineTo(right[0],right[1]);x.lineTo(backRight[0],backRight[1]);x.lineTo(backLeft[0],backLeft[1]);x.closePath();x.fill();
+   x.strokeStyle='rgba(226,232,240,.48)';x.lineWidth=Math.max(.7,W*.0011*scale);
+   for(let i=0;i<=8;i++){
+    const q=i/8;
+    x.beginPath();x.moveTo(left[0]+(right[0]-left[0])*q,left[1]);x.lineTo(backLeft[0]+(backRight[0]-backLeft[0])*q,backLeft[1]);x.stroke();
+   }
+   for(let i=1;i<5;i++){
+    const q=i/5;
+    x.beginPath();x.moveTo(left[0]+(backLeft[0]-left[0])*q,left[1]+depth*q);x.lineTo(right[0]+(backRight[0]-right[0])*q,right[1]+depth*q);x.stroke();
+   }
+   // White posts and crossbar
+   x.strokeStyle='#f8fafc';x.lineWidth=postW;x.lineCap='square';
+   x.shadowColor='rgba(255,255,255,.35)';x.shadowBlur=3;
+   x.beginPath();x.moveTo(left[0],left[1]);x.lineTo(left[0],left[1]-depth*.72);x.lineTo(right[0],right[1]-depth*.72);x.lineTo(right[0],right[1]);x.stroke();
+   x.shadowBlur=0;
+   x.restore();
+  };
+  drawGoal(.012,.72,false);
+  drawGoal(.988,1.0,true);
  }
 
  function drawFlood(t){
@@ -1539,41 +1568,52 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
 
  function drawBall(t){
+  ball.u+=bal function drawBall(t){
   ball.u+=ball.vu;ball.v+=ball.vv;ball.vv+=.0005;ball.spin+=ball.vu*10;
   if(ball.v>.905){ball.v=.905;ball.vv*=-.65;ball.vu*=.96;}
   if(ball.u<.2||ball.u>.8)ball.vu*=-1;
-  const bx=ball.u*W,by=ball.v*H,r=Math.max(9,W*.016);
-  // Soft contact shadow
-  x.fillStyle='rgba(0,0,0,.34)';
-  x.beginPath();x.ellipse(bx,by+r*.92,r*1.22,r*.34,0,0,TAU);x.fill();
+  const bx=ball.u*W,by=ball.v*H,r=Math.max(10,W*.017);
+  // Soft ground shadow
+  x.fillStyle='rgba(0,0,0,.38)';
+  x.beginPath();x.ellipse(bx,by+r*.92,r*1.3,r*.34,0,0,TAU);x.fill();
   x.save();x.translate(bx,by);x.rotate(ball.spin);
-  const bg=x.createRadialGradient(-r*.38,-r*.42,r*.05,0,0,r*1.12);
-  bg.addColorStop(0,'#ffffff');bg.addColorStop(.68,'#f1f3f5');bg.addColorStop(1,'#aeb6c2');
-  x.fillStyle=bg;x.beginPath();x.arc(0,0,r,0,TAU);x.fill();
-  // Traditional dark pentagonal panels with curved connecting seams
-  x.strokeStyle='rgba(15,23,42,.82)';x.lineWidth=Math.max(1,r*.075);x.lineJoin='round';
-  const pent=(rad,rot)=>{
-   const pts=[];for(let i=0;i<5;i++){const a=rot+i*TAU/5;pts.push([Math.cos(a)*rad,Math.sin(a)*rad]);}
-   x.beginPath();pts.forEach(([px,py],i)=>i?x.lineTo(px,py):x.moveTo(px,py));x.closePath();x.fillStyle='#172033';x.fill();x.stroke();
+  // Classic white football with black pentagons and curved seams
+  x.save();
+  x.beginPath();x.arc(0,0,r,0,TAU);x.clip();
+  const leather=x.createRadialGradient(-r*.38,-r*.42,r*.04,0,0,r*1.12);
+  leather.addColorStop(0,'#ffffff');leather.addColorStop(.68,'#f2f3f4');leather.addColorStop(1,'#aeb5bf');
+  x.fillStyle=leather;x.fillRect(-r,-r,r*2,r*2);
+  const pentagon=(cx,cy,size,rotation)=>{
+   x.beginPath();
+   for(let i=0;i<5;i++){
+    const a=rotation+i*TAU/5;
+    const px=cx+Math.cos(a)*size,py=cy+Math.sin(a)*size;
+    if(i===0)x.moveTo(px,py);else x.lineTo(px,py);
+   }
+   x.closePath();
+   x.fillStyle='#111827';x.fill();
+   x.strokeStyle='rgba(15,23,42,.9)';x.lineWidth=Math.max(.8,r*.045);x.stroke();
   };
-  pent(r*.31,-Math.PI/2);
+  // Central pentagon and five surrounding panels, arranged as a traditional match ball
+  pentagon(0,0,r*.30,-Math.PI/2);
   for(let i=0;i<5;i++){
    const a=-Math.PI/2+i*TAU/5;
-   const px=Math.cos(a)*r*.78,py=Math.sin(a)*r*.78;
-   x.beginPath();x.moveTo(Math.cos(a)*r*.31,Math.sin(a)*r*.31);
-   x.quadraticCurveTo(Math.cos(a+.18)*r*.62,Math.sin(a+.18)*r*.62,px,py);x.stroke();
-   pent(r*.16,a+Math.PI/5);
+   const cx=Math.cos(a)*r*.72,cy=Math.sin(a)*r*.72;
+   pentagon(cx,cy,r*.205,a+Math.PI/5);
+   x.strokeStyle='rgba(20,28,42,.78)';x.lineWidth=Math.max(.7,r*.035);
+   x.beginPath();
+   x.moveTo(Math.cos(a)*r*.30,Math.sin(a)*r*.30);
+   x.quadraticCurveTo(Math.cos(a+.16)*r*.54,Math.sin(a+.16)*r*.54,cx-Math.cos(a)*r*.18,cy-Math.sin(a)*r*.18);
+   x.stroke();
   }
-  // Gloss highlight
-  const shine=x.createRadialGradient(-r*.42,-r*.48,0,-r*.25,-r*.28,r*.7);
-  shine.addColorStop(0,'rgba(255,255,255,.55)');shine.addColorStop(1,'rgba(255,255,255,0)');
-  x.fillStyle=shine;x.beginPath();x.arc(0,0,r*.94,0,TAU);x.fill();
-  x.strokeStyle='rgba(15,23,42,.5)';x.lineWidth=1.1;x.beginPath();x.arc(0,0,r,0,TAU);x.stroke();
+  // Subtle panel seams and leather shine
+  x.strokeStyle='rgba(255,255,255,.34)';x.lineWidth=Math.max(.6,r*.025);
+  x.beginPath();x.arc(-r*.18,-r*.2,r*.62,Math.PI*1.05,Math.PI*1.7);x.stroke();
   x.restore();
- }
-
- function drawBoard(){
-  const bw=Math.min(200,W*.42), bh=40;
+  x.strokeStyle='rgba(15,23,42,.48)';x.lineWidth=Math.max(1,r*.045);
+  x.beginPath();x.arc(0,0,r,0,TAU);x.stroke();
+  x.restore();
+ }Math.min(200,W*.42), bh=40;
   const bx=W/2-bw/2, by=H*.555;
   x.fillStyle='rgba(2,6,23,.9)';
   x.strokeStyle='rgba(212,175,55,.6)';x.lineWidth=1.6;
