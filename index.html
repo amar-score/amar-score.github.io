@@ -1443,56 +1443,84 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
 
  function drawPitch(t){
-  const top=H*.605, bot=H;
-  x.beginPath();
-  x.moveTo(W*.09,top);x.lineTo(W*.91,top);
-  x.lineTo(W*1.06,bot);x.lineTo(-W*.06,bot);x.closePath();
+  const top=H*.605, bot=H, leftTop=W*.09, rightTop=W*.91;
+  const leftBot=-W*.06, rightBot=W*1.06;
+  const point=(u,v)=>{
+   const y=top+(bot-top)*v;
+   const left=leftTop+(leftBot-leftTop)*v;
+   const right=rightTop+(rightBot-rightTop)*v;
+   return {x:left+(right-left)*u,y};
+  };
+  const line=(a,b)=>{
+   const p=point(a[0],a[1]),q=point(b[0],b[1]);
+   x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke();
+  };
+  // Original trapezoid pitch and grass colors are preserved.
+  x.beginPath();x.moveTo(leftTop,top);x.lineTo(rightTop,top);
+  x.lineTo(rightBot,bot);x.lineTo(leftBot,bot);x.closePath();
   const grass=x.createLinearGradient(0,top,0,bot);
-  grass.addColorStop(0,'#166534');
-  grass.addColorStop(.4,'#16a34a');
-  grass.addColorStop(1,'#14532d');
+  grass.addColorStop(0,'#166534');grass.addColorStop(.4,'#16a34a');grass.addColorStop(1,'#14532d');
   x.fillStyle=grass;x.fill();
 
-  x.save();x.clip();
-  // mowing bands
+  x.save();x.beginPath();x.moveTo(leftTop,top);x.lineTo(rightTop,top);
+  x.lineTo(rightBot,bot);x.lineTo(leftBot,bot);x.closePath();x.clip();
   for(let i=0;i<12;i++){
-   const y0=top+(bot-top)*(i/12), y1=top+(bot-top)*((i+1)/12);
-   x.fillStyle=i%2? 'rgba(0,0,0,.11)':'rgba(255,255,255,.045)';
+   const y0=top+(bot-top)*(i/12),y1=top+(bot-top)*((i+1)/12);
+   x.fillStyle=i%2?'rgba(0,0,0,.11)':'rgba(255,255,255,.045)';
    x.fillRect(-W,y0,W*3,y1-y0);
   }
-  // lines
-  x.strokeStyle='rgba(255,255,255,.78)';x.lineWidth=Math.max(1.4,W*.0028);
-  const midY=top+(bot-top)*.30;
-  // center line
-  x.beginPath();x.moveTo(W*.17,midY);x.lineTo(W*.83,midY);x.stroke();
-  // center circle
-  const cr=Math.min(W,H)*.078;
-  x.beginPath();x.arc(W/2,midY,cr,0,TAU);x.stroke();
-  x.beginPath();x.arc(W/2,midY,3.2,0,TAU);x.fillStyle='rgba(255,255,255,.9)';x.fill();
-  // penalty area
-  const pw=W*.26, ph=(bot-top)*.20;
-  x.strokeRect(W/2-pw/2, midY-ph*.12, pw, ph);
-  const sw=W*.13, sh=ph*.48;
-  x.strokeRect(W/2-sw/2, midY-sh*.08, sw, sh);
-  // arc
-  x.beginPath();x.arc(W/2, midY+ph*.55, cr*.55, Math.PI*1.15, Math.PI*1.85);x.stroke();
-  // touchline near stands
-  x.beginPath();x.moveTo(W*.11,top+6);x.lineTo(W*.89,top+6);x.stroke();
-  // corner arcs
-  [[W*.14,top+10],[W*.86,top+10]].forEach(([cx,cy])=>{
-   x.beginPath();x.arc(cx,cy,12,0,TAU*.5);x.stroke();
-  });
+
+  // Full, correctly spaced field markings in perspective.
+  x.strokeStyle='rgba(255,255,255,.92)';
+  x.lineWidth=Math.max(1.8,W*.0032);
+  line([0,0],[1,0]);line([1,0],[1,1]);line([1,1],[0,1]);line([0,1],[0,0]);
+  line([0,.5],[1,.5]);
+  const c=point(.5,.5), rx=W*.115, ry=(bot-top)*.105;
+  x.beginPath();x.ellipse(c.x,c.y,rx,ry,0,0,TAU);x.stroke();
+  x.fillStyle='rgba(255,255,255,.95)';x.beginPath();x.arc(c.x,c.y,Math.max(2.5,W*.004),0,TAU);x.fill();
+
+  // Penalty and six-yard boxes at BOTH ends, following the pitch perspective.
+  const box=(v0,v1,u0,u1)=>{
+   const a=point(u0,v0),b=point(u1,v0),d=point(u0,v1),e=point(u1,v1);
+   x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.lineTo(e.x,e.y);x.lineTo(d.x,d.y);x.stroke();
+  };
+  box(0,.19,.29,.71);box(.81,1,.29,.71);
+  box(0,.085,.405,.595);box(.915,1,.405,.595);
+  const far=point(.5,.105),near=point(.5,.895);
+  x.beginPath();x.arc(far.x,far.y,W*.045,.18,Math.PI-.18);x.stroke();
+  x.beginPath();x.arc(near.x,near.y,W*.045,Math.PI+0.18,TAU-.18);x.stroke();
   x.restore();
-  // Goal frame and net at the far end of the original pitch.
-  const gx=W/2, gy=top+2, gw=W*.19, gh=Math.max(12,H*.035);
+
+  // Clearly visible football goal: white uprights, crossbar and a net behind it.
+  const gL=point(.405,.012),gR=point(.595,.012);
+  const backL=point(.425,.075),backR=point(.575,.075);
+  const postH=Math.max(19,H*.052),postW=Math.max(3,W*.006);
   x.save();
-  x.strokeStyle='#f8fafc';x.lineWidth=Math.max(2,W*.004);
-  x.fillStyle='rgba(226,232,240,.10)';
-  x.beginPath();x.moveTo(gx-gw/2,gy);x.lineTo(gx+gw/2,gy);x.lineTo(gx+gw*.42,gy+gh);x.lineTo(gx-gw*.42,gy+gh);x.closePath();x.fill();
-  x.stroke();
-  x.strokeStyle='rgba(255,255,255,.48)';x.lineWidth=Math.max(.7,W*.001);
-  for(let i=1;i<8;i++){const q=i/8;x.beginPath();x.moveTo(gx-gw/2+gw*q,gy);x.lineTo(gx-gw*.42+gw*.84*q,gy+gh);x.stroke();}
-  for(let i=1;i<4;i++){const q=i/4;x.beginPath();x.moveTo(gx-gw/2+gw*q,gy+gh*q);x.lineTo(gx+gw/2-gw*q,gy+gh*q);x.stroke();}
+  // Net first, behind the frame.
+  x.fillStyle='rgba(226,232,240,.16)';
+  x.beginPath();x.moveTo(gL.x,gL.y);x.lineTo(gR.x,gR.y);
+  x.lineTo(backR.x,backR.y);x.lineTo(backL.x,backL.y);x.closePath();x.fill();
+  x.strokeStyle='rgba(255,255,255,.68)';x.lineWidth=Math.max(1,W*.0015);
+  for(let i=1;i<7;i++){
+   const q=i/7;
+   x.beginPath();x.moveTo(gL.x+(gR.x-gL.x)*q,gL.y);
+   x.lineTo(backL.x+(backR.x-backL.x)*q,backL.y);x.stroke();
+  }
+  for(let i=1;i<4;i++){
+   const q=i/4;
+   x.beginPath();x.moveTo(gL.x+(backL.x-gL.x)*q,gL.y+(backL.y-gL.y)*q);
+   x.lineTo(gR.x+(backR.x-gR.x)*q,gR.y+(backR.y-gR.y)*q);x.stroke();
+  }
+  // Uprights and crossbar have a dark edge so they read as goalposts, not text.
+  x.lineCap='square';x.lineJoin='round';
+  x.strokeStyle='rgba(15,23,42,.8)';x.lineWidth=postW+2;
+  x.beginPath();x.moveTo(gL.x,gL.y-postH);x.lineTo(gR.x,gR.y-postH);
+  x.moveTo(gL.x,gL.y-postH);x.lineTo(gL.x,gL.y);
+  x.moveTo(gR.x,gR.y-postH);x.lineTo(gR.x,gR.y);x.stroke();
+  x.strokeStyle='#ffffff';x.lineWidth=postW;
+  x.beginPath();x.moveTo(gL.x,gL.y-postH);x.lineTo(gR.x,gR.y-postH);
+  x.moveTo(gL.x,gL.y-postH);x.lineTo(gL.x,gL.y);
+  x.moveTo(gR.x,gR.y-postH);x.lineTo(gR.x,gR.y);x.stroke();
   x.restore();
  }
 
@@ -1564,18 +1592,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   x.strokeStyle='#0f172a';x.lineWidth=1.2;
   x.beginPath();x.arc(0,0,r,0,TAU);x.stroke();
   x.restore();
- }
-
- function drawBoard(){
-  const bw=Math.min(200,W*.42), bh=40;
-  const bx=W/2-bw/2, by=H*.555;
-  x.fillStyle='rgba(2,6,23,.9)';
-  x.strokeStyle='rgba(212,175,55,.6)';x.lineWidth=1.6;
-  x.beginPath();
-  if(x.roundRect){x.roundRect(bx,by,bw,bh,8);}else{x.rect(bx,by,bw,bh);}
-  x.fill();x.stroke();
-  // Keep the original board design, but remove the New Year wording.
-
  }
 
  function frame(now){
