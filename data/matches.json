@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T17:56:34.599Z",
+  "updatedAt": "2026-12-31T23:40:40.554Z",
   "source": "football-data+highlightly",
   "matches": [
     {
@@ -71443,13 +71443,13 @@
       "competition": "Pro League",
       "competitionEmblem": "https://highlightly.net/soccer/images/leagues/262041.png",
       "date": "2026-12-31T17:00:00.000Z",
-      "status": "PAUSED",
+      "status": "FINISHED",
       "home": "Al-Ittihad FC",
       "homeCrest": "https://highlightly.net/soccer/images/teams/2501022.png",
       "away": "Al Taawoun FC",
       "awayCrest": "https://highlightly.net/soccer/images/teams/2499320.png",
-      "homeScore": 1,
-      "awayScore": 0,
+      "homeScore": 2,
+      "awayScore": 2,
       "homeHalfTimeScore": null,
       "awayHalfTimeScore": null
     },
