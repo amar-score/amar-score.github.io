@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T11:56:58.830Z",
+  "updatedAt": "2026-12-31T19:38:36.902Z",
   "lineups": {
     "560712": {
       "apiId": 1557541,
@@ -799,5 +799,7 @@
       "injuries": [],
       "substitutions": []
     }
-  }
+  },
+  "newlyConfirmed": [],
+  "newlyRated": []
 }
