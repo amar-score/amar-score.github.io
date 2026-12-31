@@ -1252,7 +1252,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  try{sessionStorage.setItem('ny2','1')}catch(e){}
  const en=(window.LANG==='en'), year=eve?d.getFullYear()+1:(first?d.getFullYear():d.getFullYear()+1);
  const g=document.createElement('div');g.className='ny';
- g.innerHTML=`<canvas></canvas><div class="count"></div><div class="msg"><h2>${en?'Happy New Year':'Selamat Tahun Baru'}</h2><strong>${year}</strong><p>SCORE PREDICT</p><span class="sub">${en?'Happy New Year from the Stadium':'Dari Stadion, Selamat Tahun Baru'}</span></div>`;
+ g.innerHTML=`<canvas></canvas><div class="count"></div><div class="msg"><h2>${en?'Happy New Year':'Selamat Tahun Baru'}</h2><strong>${year}</strong><p>SCORE PREDICT</p></div>`;
  document.body.appendChild(g);
 
  const canvas=g.querySelector('canvas'), x=canvas.getContext('2d');
@@ -1483,6 +1483,17 @@ document.addEventListener('DOMContentLoaded',()=>{
    x.beginPath();x.arc(cx,cy,12,0,TAU*.5);x.stroke();
   });
   x.restore();
+  // Goal frame and net at the far end of the original pitch.
+  const gx=W/2, gy=top+2, gw=W*.19, gh=Math.max(12,H*.035);
+  x.save();
+  x.strokeStyle='#f8fafc';x.lineWidth=Math.max(2,W*.004);
+  x.fillStyle='rgba(226,232,240,.10)';
+  x.beginPath();x.moveTo(gx-gw/2,gy);x.lineTo(gx+gw/2,gy);x.lineTo(gx+gw*.42,gy+gh);x.lineTo(gx-gw*.42,gy+gh);x.closePath();x.fill();
+  x.stroke();
+  x.strokeStyle='rgba(255,255,255,.48)';x.lineWidth=Math.max(.7,W*.001);
+  for(let i=1;i<8;i++){const q=i/8;x.beginPath();x.moveTo(gx-gw/2+gw*q,gy);x.lineTo(gx-gw*.42+gw*.84*q,gy+gh);x.stroke();}
+  for(let i=1;i<4;i++){const q=i/4;x.beginPath();x.moveTo(gx-gw/2+gw*q,gy+gh*q);x.lineTo(gx+gw/2-gw*q,gy+gh*q);x.stroke();}
+  x.restore();
  }
 
  function drawFlood(t){
@@ -1529,16 +1540,29 @@ document.addEventListener('DOMContentLoaded',()=>{
   x.fillStyle='rgba(0,0,0,.3)';
   x.beginPath();x.ellipse(bx, by+r+4, r*1.15, r*.32, 0,0,TAU);x.fill();
   x.save();x.translate(bx,by);x.rotate(ball.spin);
-  const bg=x.createRadialGradient(-r*.35,-r*.35,1,0,0,r);
-  bg.addColorStop(0,'#fff');bg.addColorStop(1,'#c4c9d1');
-  x.fillStyle=bg;x.beginPath();x.arc(0,0,r,0,TAU);x.fill();
-  x.strokeStyle='#0f172a';x.lineWidth=1.4;
-  x.beginPath();x.arc(0,0,r,0,TAU);x.stroke();
-  x.beginPath();x.arc(0,0,r*.52,0,TAU);x.stroke();
+  // Traditional white football with black pentagons; movement remains unchanged.
+  x.save();
+  x.beginPath();x.arc(0,0,r,0,TAU);x.clip();
+  const bg=x.createRadialGradient(-r*.35,-r*.4,1,0,0,r);
+  bg.addColorStop(0,'#fff');bg.addColorStop(.78,'#f1f2f4');bg.addColorStop(1,'#aeb6c2');
+  x.fillStyle=bg;x.fillRect(-r,-r,r*2,r*2);
+  const pent=(cx,cy,size,rot)=>{
+   x.beginPath();
+   for(let i=0;i<5;i++){const a=rot+i*TAU/5,px=cx+Math.cos(a)*size,py=cy+Math.sin(a)*size;if(i===0)x.moveTo(px,py);else x.lineTo(px,py);}
+   x.closePath();x.fillStyle='#111827';x.fill();
+   x.strokeStyle='#111827';x.lineWidth=Math.max(.7,r*.035);x.stroke();
+  };
+  pent(0,0,r*.29,-Math.PI/2);
   for(let i=0;i<5;i++){
-   const a=i/5*TAU;
-   x.beginPath();x.moveTo(Math.cos(a)*r*.15,Math.sin(a)*r*.15);x.lineTo(Math.cos(a)*r,Math.sin(a)*r);x.stroke();
+   const a=-Math.PI/2+i*TAU/5,cx=Math.cos(a)*r*.72,cy=Math.sin(a)*r*.72;
+   pent(cx,cy,r*.19,a+Math.PI/5);
+   x.strokeStyle='rgba(15,23,42,.85)';x.lineWidth=Math.max(.7,r*.035);
+   x.beginPath();x.moveTo(Math.cos(a)*r*.29,Math.sin(a)*r*.29);
+   x.quadraticCurveTo(Math.cos(a)*r*.5,Math.sin(a)*r*.5,cx-Math.cos(a)*r*.18,cy-Math.sin(a)*r*.18);x.stroke();
   }
+  x.restore();
+  x.strokeStyle='#0f172a';x.lineWidth=1.2;
+  x.beginPath();x.arc(0,0,r,0,TAU);x.stroke();
   x.restore();
  }
 
@@ -1550,12 +1574,8 @@ document.addEventListener('DOMContentLoaded',()=>{
   x.beginPath();
   if(x.roundRect){x.roundRect(bx,by,bw,bh,8);}else{x.rect(bx,by,bw,bh);}
   x.fill();x.stroke();
-  // LED look
-  x.fillStyle='#22c55e';x.font=`800 ${Math.max(12,W*.03)}px ui-monospace,monospace`;
-  x.textAlign='center';x.textBaseline='middle';
-  x.shadowColor='#22c55e';x.shadowBlur=8;
-  x.fillText(en?'HAPPY '+year:'TAHUN BARU '+year, W/2, by+bh/2);
-  x.shadowBlur=0;
+  // Keep the original board design, but remove the New Year wording.
+
  }
 
  function frame(now){
