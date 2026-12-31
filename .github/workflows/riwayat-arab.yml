@@ -1,0 +1,71 @@
+name: Isi Riwayat Liga Arab
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ambil riwayat
+        env:
+          HKEY: ${{ secrets.HIGHLIGHTLY_KEY }}
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const COMP = 'Pro League';
+          const key = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+            .replace(/\b(al|fc|sc|sfc|club|saudi)\b/g, ' ').replace(/[^a-z]/g, '');
+          (async () => {
+            const data = JSON.parse(fs.readFileSync('data/matches.json', 'utf8'));
+            const fresh = [], names = new Map();
+            for (const season of [2025, 2026]) {
+              for (let offset = 0; offset < 600; offset += 100) {
+                const res = await fetch(`https://soccer.highlightly.net/matches?leagueId=262041&season=${season}&limit=100&offset=${offset}`,
+                  { headers: { 'x-rapidapi-key': process.env.HKEY } });
+                const j = await res.json();
+                if (!res.ok || !Array.isArray(j.data)) throw new Error(`${res.status}: ${JSON.stringify(j).slice(0, 200)}`);
+                for (const f of j.data) {
+                  const d = f.state?.description || '';
+                  const [h, a] = String(f.state?.score?.current ?? '').split('-').map((x) => x.trim());
+                  const done = /^finished/i.test(d) && h !== '' && a !== undefined;
+                  if (!done && !/not started/i.test(d)) continue;
+                  names.set(key(f.homeTeam.name), f.homeTeam.name);
+                  fresh.push({ id: f.id, competition: COMP, competitionEmblem: f.league?.logo ?? null,
+                    date: f.date, status: done ? 'FINISHED' : 'TIMED',
+                    home: f.homeTeam.name, homeCrest: f.homeTeam.logo ?? null,
+                    away: f.awayTeam.name, awayCrest: f.awayTeam.logo ?? null,
+                    homeScore: done ? Number(h) : null, awayScore: done ? Number(a) : null,
+                    homeHalfTimeScore: null, awayHalfTimeScore: null });
+                }
+                if (offset + 100 >= (j.pagination?.totalCount || 0)) break;
+              }
+            }
+            if (!fresh.length) throw new Error('Tidak ada data.');
+            const name = (t) => names.get(key(t)) || t;
+            const same = (m) => `${String(m.date).slice(0, 10)}|${key(m.home)}`;
+            const seen = new Set(fresh.map(same));
+            const rest = data.matches.filter((m) => m.competition !== COMP || !seen.has(same(m)));
+            data.matches = [...rest, ...fresh]
+              .map((m) => (m.competition === COMP ? { ...m, home: name(m.home), away: name(m.away) } : m))
+              .sort((a, b) => new Date(a.date) - new Date(b.date));
+            data.updatedAt = new Date().toISOString();
+            fs.writeFileSync('data/matches.json', JSON.stringify(data, null, 2));
+            console.log('Laga Liga Arab:', fresh.length, '| tim:', names.size);
+          })().catch((e) => { console.error(e); process.exit(1); });
+          NODE
+      - name: Save data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/matches.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Backfill Saudi Pro League"
+            git pull --rebase origin main
+            git push
+          fi
