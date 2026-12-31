@@ -3038,6 +3038,35 @@ function renderLineup(match){
 }
 
 
+function showLineupNotice(){
+  const notice=lineupsData&&lineupsData.lineupNotice;
+  if(!notice||!notice.id||!Array.isArray(notice.matches)||!notice.matches.length)return;
+  const key="scorePredictLineupNoticeSeen";
+  let seen="";
+  try{seen=localStorage.getItem(key)||"";}catch(e){}
+  if(seen===String(notice.id))return;
+  const en=window.LANG==="en";
+  const rows=notice.matches.slice(0,8).map(m=>`<div style="padding:8px 0;border-top:1px solid rgba(148,163,184,.2);font-size:13px">${escapeHTML(m.home||"") } <b>vs</b> ${escapeHTML(m.away||"")}</div>`).join("");
+  const extra=notice.matches.length>8?`<div style="font-size:12px;opacity:.7;margin-top:6px">+${notice.matches.length-8} ${en?"more matches":"pertandingan lainnya"}</div>`:"";
+  const overlay=document.createElement("div");
+  overlay.id="lineupNoticeOverlay";
+  overlay.style.cssText="position:fixed;inset:0;z-index:10050;background:rgba(2,6,23,.78);display:flex;align-items:center;justify-content:center;padding:18px";
+  overlay.innerHTML=`<section role="dialog" aria-modal="true" aria-labelledby="lineupNoticeTitle" style="width:min(440px,100%);max-height:80vh;overflow:auto;background:var(--panel,#151f32);color:var(--text,#e5e7eb);border:1px solid var(--border,#26354d);border-radius:18px;padding:18px;box-shadow:0 20px 60px #0008">
+    <div style="font-size:25px;margin-bottom:8px">⚽</div>
+    <h2 id="lineupNoticeTitle" style="margin:0 0 8px;font-size:19px">${en?"Official line-ups updated":"Lineup resmi telah diperbarui"}</h2>
+    <p style="font-size:13px;line-height:1.5;opacity:.8;margin:0 0 10px">${en?`Official line-ups and formations are now available for ${notice.count} matches.`:`Lineup dan formasi resmi kini tersedia untuk ${notice.count} pertandingan.`}</p>
+    ${rows}${extra}
+    <button type="button" id="lineupNoticeClose" style="width:100%;margin-top:16px;padding:12px;border:0;border-radius:11px;background:#2563eb;color:#fff;font-weight:700">${en?"Got it":"Mengerti"}</button>
+  </section>`;
+  document.body.appendChild(overlay);
+  const close=()=>{
+    try{localStorage.setItem(key,String(notice.id));}catch(e){}
+    overlay.remove();
+  };
+  overlay.querySelector("#lineupNoticeClose").addEventListener("click",close);
+  overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
+}
+
 async function loadData(){
  try{
   const response=await fetch(DATA_URL+"?t="+Date.now());
@@ -3055,6 +3084,7 @@ async function loadData(){
    if(fr.ok){const fj=await fr.json();fbPreds=fj.predictions||{};}
   }catch(error){}
   try{await loadLineups(true);}catch(error){}
+  try{showLineupNotice();}catch(error){console.warn('lineup notice',error);}
   try{renderReport();}catch(error){console.warn(error);}
 
   dateInput.value=localDate(new Date());
