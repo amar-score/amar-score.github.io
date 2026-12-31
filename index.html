@@ -1213,7 +1213,6 @@ document.addEventListener('DOMContentLoaded',()=>{
 @keyframes hop{to{transform:translateY(-5px)}}
 </style>
 <style>
-/* ===== TAHUN BARU TEMA STADION BOLA (HD) ===== */
 .ny{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:linear-gradient(#01030f,#1e1b4b 65%,#312e81);transition:opacity .6s}
 .ny.out{opacity:0;pointer-events:none}
 .ny i{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 9px 2px var(--c);opacity:0;animation:boom 1.7s ease-out infinite}
@@ -1228,7 +1227,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 document.addEventListener('DOMContentLoaded',()=>{
  const d=new Date(), test=location.search.includes('tahunbaru'), eve=d.getMonth()===11&&d.getDate()===31, first=d.getMonth()===0&&d.getDate()===1;
  let seen=false;try{seen=sessionStorage.getItem('ny2')}catch(e){}
- if(!test&&!eve&&!first)return; // tampil otomatis pada malam Tahun Baru dan 1 Januari, atau lewat ?tahunbaru
+ if(!test)return; // animasi Tahun Baru hanya lewat ?tahunbaru
  try{sessionStorage.setItem('ny2','1')}catch(e){}
  const en=window.LANG==='en', year=eve?d.getFullYear()+1:d.getFullYear()+(test&&!first?1:0);
  const g=document.createElement('div');g.className='ny';
@@ -1262,7 +1261,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
  requestAnimationFrame(frame);
  const end=()=>{alive=false;g.classList.add('out');setTimeout(()=>g.remove(),600);};
- g.onclick=end;
+ g.onclick=end;setTimeout(end,11000);
 });
 </script>
 <style>
@@ -1546,30 +1545,13 @@ html.xmas .bnav.active::before{top:-18px;right:0}
 .tiles b.set{background:linear-gradient(160deg,#fff1b8,#d4af37);color:#1a1300;animation:hit .4s ease}
 @keyframes hit{50%{transform:scale(1.22)}}
 .tiles s{text-decoration:none}.tiles em{font-style:normal;font-size:36px;font-weight:900;color:#d4af37}
-#open h1{
-  margin:28px 0 0;font-size:30px;letter-spacing:4px;white-space:nowrap;
-  line-height:1.15;transform:none!important;perspective:none;
-}
-#open h1 span{
-  display:inline-block;color:#fde9a9;
-  text-shadow:0 0 18px rgba(212,175,55,.8);
-  transform:none;transform-origin:center bottom;
-  animation:letter .55s cubic-bezier(.2,1.4,.4,1) both;
-}
-/* tanpa rotateX supaya teks tidak miring */
-@keyframes letter{
-  from{opacity:0;transform:translateY(18px)}
-  to{opacity:1;transform:translateY(0)}
-}
-.line{
-  height:2px;width:min(240px,72vw);margin:10px auto 0;
-  background:linear-gradient(90deg,transparent,#d4af37,transparent);
-  animation:grow .8s 2.5s ease both;
-  transform-origin:center;
-}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-#open p{margin:12px 0 0;color:#cbd5e1;font-size:12px;letter-spacing:3px;text-transform:uppercase;animation:fade .8s 2.8s both}
-@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#open h1{margin:34px 0 0;font-size:30px;letter-spacing:4px;white-space:nowrap}
+#open h1 span{display:inline-block;color:#fde9a9;text-shadow:0 0 18px rgba(212,175,55,.8);animation:letter .6s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes letter{from{opacity:0;transform:translateY(30px) rotateX(90deg)}to{opacity:1;transform:none}}
+.line{height:2px;width:240px;margin:14px auto;background:linear-gradient(90deg,transparent,#d4af37,transparent);animation:grow .8s 2.5s ease both}
+@keyframes grow{from{transform:scaleX(0)}}
+#open p{margin:0;color:#cbd5e1;font-size:12px;letter-spacing:3px;text-transform:uppercase;animation:fade .8s 2.8s both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){.beam,.ring::before{animation:none}}
 </style>
 <div class="container">
@@ -4015,12 +3997,17 @@ h2{letter-spacing:.3px}
 @media (prefers-reduced-motion:reduce){.an-btn{animation:none}}
 </style>
 <style>
-.ny{background:#010208!important;display:block!important}
+.ny{background:#02031a!important;display:block!important}
 .ny canvas{position:absolute;inset:0;width:100%;height:100%}
-.ny .count{top:22%!important}
-.ny .msg{top:16%!important}
-.ny .msg h2{animation:none!important}
-.ny .msg strong{animation:gold 2s linear infinite!important}
+.ny .count{position:absolute;top:38%;left:0;right:0;text-align:center;font-size:150px;font-weight:900;color:#fff;text-shadow:0 0 40px #60a5fa;opacity:0}
+.ny .count.go{animation:cnt .8s ease-out both}
+@keyframes cnt{0%{opacity:0;transform:scale(2.4)}30%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.5)}}
+.ny .msg{position:absolute;top:34%;left:12px;right:12px;text-align:center;opacity:0}
+.ny.party .msg{animation:msgin 1s cubic-bezier(.2,1.6,.4,1) .2s both}
+@keyframes msgin{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+.ny .msg h2{animation:none!important;font-size:38px}
+.ny .msg strong{display:block;font-size:112px!important;line-height:1.1;animation:gold 2s linear infinite!important;background:linear-gradient(100deg,#f59e0b,#fef08a,#fff,#fbbf24,#f59e0b);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 0 18px rgba(251,191,36,.8))}
+@keyframes gold{to{background-position:-300% 0}}
 .ny .msg p{animation:none!important}
 </style>
 </body>
