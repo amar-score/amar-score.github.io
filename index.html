@@ -1491,36 +1491,36 @@ document.addEventListener('DOMContentLoaded',()=>{
   x.beginPath();x.arc(near.x,near.y,W*.045,Math.PI+0.18,TAU-.18);x.stroke();
   x.restore();
 
-  // Clearly visible football goal: white uprights, crossbar and a net behind it.
+  // 3D goal frame and visible net mesh.
   const gL=point(.405,.012),gR=point(.595,.012);
   const backL=point(.425,.075),backR=point(.575,.075);
-  const postH=Math.max(19,H*.052),postW=Math.max(3,W*.006);
+  const lift=Math.max(20,H*.05);
   x.save();
-  // Net first, behind the frame.
-  x.fillStyle='rgba(226,232,240,.16)';
-  x.beginPath();x.moveTo(gL.x,gL.y);x.lineTo(gR.x,gR.y);
+  x.fillStyle='rgba(235,245,255,.16)';
+  x.beginPath();x.moveTo(gL.x,gL.y-lift);x.lineTo(gR.x,gR.y-lift);
   x.lineTo(backR.x,backR.y);x.lineTo(backL.x,backL.y);x.closePath();x.fill();
-  x.strokeStyle='rgba(255,255,255,.68)';x.lineWidth=Math.max(1,W*.0015);
-  for(let i=1;i<7;i++){
-   const q=i/7;
-   x.beginPath();x.moveTo(gL.x+(gR.x-gL.x)*q,gL.y);
-   x.lineTo(backL.x+(backR.x-backL.x)*q,backL.y);x.stroke();
+  x.strokeStyle='rgba(255,255,255,.8)';x.lineWidth=Math.max(1,W*.0015);
+  for(let i=0;i<=8;i++){
+   const q=i/8,tx=gL.x+(gR.x-gL.x)*q,bx=backL.x+(backR.x-backL.x)*q;
+   x.beginPath();x.moveTo(tx,gL.y-lift);x.lineTo(bx,backL.y);x.stroke();
   }
-  for(let i=1;i<4;i++){
-   const q=i/4;
-   x.beginPath();x.moveTo(gL.x+(backL.x-gL.x)*q,gL.y+(backL.y-gL.y)*q);
-   x.lineTo(gR.x+(backR.x-gR.x)*q,gR.y+(backR.y-gR.y)*q);x.stroke();
+  for(let j=1;j<=5;j++){
+   const q=j/6;
+   x.beginPath();
+   x.moveTo(gL.x+(backL.x-gL.x)*q,gL.y-lift+(backL.y-gL.y+lift)*q);
+   x.lineTo(gR.x+(backR.x-gR.x)*q,gR.y-lift+(backR.y-gR.y+lift)*q);
+   x.stroke();
   }
-  // Uprights and crossbar have a dark edge so they read as goalposts, not text.
-  x.lineCap='square';x.lineJoin='round';
-  x.strokeStyle='rgba(15,23,42,.8)';x.lineWidth=postW+2;
-  x.beginPath();x.moveTo(gL.x,gL.y-postH);x.lineTo(gR.x,gR.y-postH);
-  x.moveTo(gL.x,gL.y-postH);x.lineTo(gL.x,gL.y);
-  x.moveTo(gR.x,gR.y-postH);x.lineTo(gR.x,gR.y);x.stroke();
-  x.strokeStyle='#ffffff';x.lineWidth=postW;
-  x.beginPath();x.moveTo(gL.x,gL.y-postH);x.lineTo(gR.x,gR.y-postH);
-  x.moveTo(gL.x,gL.y-postH);x.lineTo(gL.x,gL.y);
-  x.moveTo(gR.x,gR.y-postH);x.lineTo(gR.x,gR.y);x.stroke();
+  const frame=(color,width)=>{
+   x.strokeStyle=color;x.lineWidth=width;x.lineCap='square';x.lineJoin='round';
+   x.beginPath();x.moveTo(gL.x,gL.y);x.lineTo(gL.x,gL.y-lift);
+   x.lineTo(gR.x,gR.y-lift);x.lineTo(gR.x,gR.y);x.stroke();
+  };
+  frame('rgba(15,23,42,.9)',Math.max(5,W*.009));
+  frame('#fff',Math.max(3,W*.0055));
+  x.strokeStyle='#e2e8f0';x.lineWidth=Math.max(2,W*.0035);
+  x.beginPath();x.moveTo(gL.x,gL.y-lift);x.lineTo(backL.x,backL.y);
+  x.moveTo(gR.x,gR.y-lift);x.lineTo(backR.x,backR.y);x.stroke();
   x.restore();
  }
 
@@ -1601,7 +1601,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   drawSky(t);
   drawStadiumBowl(t);
   drawPitch(t);
-  drawBoard();
   drawFlood(t);
   drawBall(t);
 
