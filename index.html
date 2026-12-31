@@ -1546,7 +1546,7 @@ html.xmas .bnav.active::before{top:-18px;right:0}
 .tiles b.set{background:linear-gradient(160deg,#fff1b8,#d4af37);color:#1a1300;animation:hit .4s ease}
 @keyframes hit{50%{transform:scale(1.22)}}
 .tiles s{text-decoration:none}.tiles em{font-style:normal;font-size:36px;font-weight:900;color:#d4af37}
-#open h1{display:block;width:100%;text-align:center;margin:34px 0 0;font-size:30px;letter-spacing:4px;white-space:nowrap}
+#open h1{position:relative;left:50%;transform:translateX(-50%);display:block;width:max-content;max-width:100%;text-align:center;margin:34px 0 0;font-size:clamp(22px,5vw,30px);letter-spacing:clamp(2px,.6vw,4px);white-space:nowrap}
 #open h1 span{display:inline-block;color:#fde9a9;text-shadow:0 0 18px rgba(212,175,55,.8);animation:letter .6s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes letter{from{opacity:0;transform:translateY(30px) rotateX(90deg)}to{opacity:1;transform:none}}
 .line{height:2px;width:240px;margin:14px auto;background:linear-gradient(90deg,transparent,#d4af37,transparent);animation:grow .8s 2.5s ease both}
