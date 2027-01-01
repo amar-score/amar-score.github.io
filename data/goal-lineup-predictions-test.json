@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T18:47:11.362Z",
+  "updatedAt": "2027-01-01T18:56:11.341Z",
   "source": "GOAL API historical lineup prediction test",
   "note": "Predictions only; not official lineups. Production files are untouched.",
   "lineups": {
@@ -186,7 +186,7 @@
             "selectedPlayers": 11,
             "minStartsRequired": 1,
             "qualifiedPlayers": 11,
-            "method": "Minimum 2 official historical lineups; verified squad player IDs; flexible starter threshold (1 start for 2-match samples, otherwise about 35%); most common broad position group; tactical formation is not inferred"
+            "method": "Minimum 2 official historical lineups; squad membership checked by stable player ID; mismatching team IDs in squad/player metadata rejected when supplied; flexible starter threshold; most common broad position group; tactical formation is not inferred"
           }
         }
       ]
@@ -471,7 +471,7 @@
             "selectedPlayers": 11,
             "minStartsRequired": 2,
             "qualifiedPlayers": 21,
-            "method": "Minimum 2 official historical lineups; verified squad player IDs; flexible starter threshold (1 start for 2-match samples, otherwise about 35%); most common broad position group; tactical formation is not inferred"
+            "method": "Minimum 2 official historical lineups; squad membership checked by stable player ID; mismatching team IDs in squad/player metadata rejected when supplied; flexible starter threshold; most common broad position group; tactical formation is not inferred"
           }
         }
       ]
@@ -664,7 +664,7 @@
             "selectedPlayers": 11,
             "minStartsRequired": 2,
             "qualifiedPlayers": 15,
-            "method": "Minimum 2 official historical lineups; verified squad player IDs; flexible starter threshold (1 start for 2-match samples, otherwise about 35%); most common broad position group; tactical formation is not inferred"
+            "method": "Minimum 2 official historical lineups; squad membership checked by stable player ID; mismatching team IDs in squad/player metadata rejected when supplied; flexible starter threshold; most common broad position group; tactical formation is not inferred"
           }
         },
         {
@@ -844,7 +844,7 @@
             "selectedPlayers": 11,
             "minStartsRequired": 2,
             "qualifiedPlayers": 15,
-            "method": "Minimum 2 official historical lineups; verified squad player IDs; flexible starter threshold (1 start for 2-match samples, otherwise about 35%); most common broad position group; tactical formation is not inferred"
+            "method": "Minimum 2 official historical lineups; squad membership checked by stable player ID; mismatching team IDs in squad/player metadata rejected when supplied; flexible starter threshold; most common broad position group; tactical formation is not inferred"
           }
         }
       ]
@@ -1004,7 +1004,7 @@
             "selectedPlayers": 11,
             "minStartsRequired": 2,
             "qualifiedPlayers": 11,
-            "method": "Minimum 2 official historical lineups; verified squad player IDs; flexible starter threshold (1 start for 2-match samples, otherwise about 35%); most common broad position group; tactical formation is not inferred"
+            "method": "Minimum 2 official historical lineups; squad membership checked by stable player ID; mismatching team IDs in squad/player metadata rejected when supplied; flexible starter threshold; most common broad position group; tactical formation is not inferred"
           }
         },
         {
@@ -1178,7 +1178,7 @@
             "selectedPlayers": 11,
             "minStartsRequired": 2,
             "qualifiedPlayers": 13,
-            "method": "Minimum 2 official historical lineups; verified squad player IDs; flexible starter threshold (1 start for 2-match samples, otherwise about 35%); most common broad position group; tactical formation is not inferred"
+            "method": "Minimum 2 official historical lineups; squad membership checked by stable player ID; mismatching team IDs in squad/player metadata rejected when supplied; flexible starter threshold; most common broad position group; tactical formation is not inferred"
           }
         }
       ]
@@ -1376,7 +1376,7 @@
             "selectedPlayers": 11,
             "minStartsRequired": 2,
             "qualifiedPlayers": 15,
-            "method": "Minimum 2 official historical lineups; verified squad player IDs; flexible starter threshold (1 start for 2-match samples, otherwise about 35%); most common broad position group; tactical formation is not inferred"
+            "method": "Minimum 2 official historical lineups; squad membership checked by stable player ID; mismatching team IDs in squad/player metadata rejected when supplied; flexible starter threshold; most common broad position group; tactical formation is not inferred"
           }
         }
       ]
@@ -1584,7 +1584,7 @@
             "selectedPlayers": 11,
             "minStartsRequired": 1,
             "qualifiedPlayers": 13,
-            "method": "Minimum 2 official historical lineups; verified squad player IDs; flexible starter threshold (1 start for 2-match samples, otherwise about 35%); most common broad position group; tactical formation is not inferred"
+            "method": "Minimum 2 official historical lineups; squad membership checked by stable player ID; mismatching team IDs in squad/player metadata rejected when supplied; flexible starter threshold; most common broad position group; tactical formation is not inferred"
           }
         }
       ]
@@ -1809,7 +1809,7 @@
             "selectedPlayers": 11,
             "minStartsRequired": 1,
             "qualifiedPlayers": 19,
-            "method": "Minimum 2 official historical lineups; verified squad player IDs; flexible starter threshold (1 start for 2-match samples, otherwise about 35%); most common broad position group; tactical formation is not inferred"
+            "method": "Minimum 2 official historical lineups; squad membership checked by stable player ID; mismatching team IDs in squad/player metadata rejected when supplied; flexible starter threshold; most common broad position group; tactical formation is not inferred"
           }
         },
         {
