@@ -1,0 +1,80 @@
+name: Test GOAL API Lineups
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-goal-api:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check GOAL API and inspect lineup response
+        env:
+          GOAL_API_KEY: ${{ secrets.GOAL_API_KEY }}
+        run: |
+          node <<'NODE'
+          const BASE = "https://api.goal-api.com/v1";
+          const key = process.env.GOAL_API_KEY;
+          if (!key) throw new Error("GitHub Secret GOAL_API_KEY belum ditemukan.");
+
+          async function get(path) {
+            const res = await fetch(BASE + path, {
+              headers: { Authorization: `Bearer ${key}`, Accept: "application/json" }
+            });
+            const body = await res.json().catch(() => ({}));
+            if (!res.ok || body.success === false) {
+              throw new Error(`GOAL API gagal (${res.status}) pada ${path}: ${body.error?.message || body.message || "periksa konfigurasi API"}`);
+            }
+            return body;
+          }
+
+          (async () => {
+            const leagueResult = await get("/leagues?search=Premier%20League&limit=10");
+            const leagues = Array.isArray(leagueResult.data) ? leagueResult.data : [];
+            const league = leagues.find(x =>
+              /premier league/i.test(x.name || "") &&
+              /england/i.test(x.country?.name || x.countryName || "")
+            ) || leagues[0];
+
+            if (!league) throw new Error("Kompetisi Premier League tidak ditemukan pada hasil GET /leagues.");
+
+            console.log("GOAL API: autentikasi berhasil.");
+            console.log("Kompetisi uji:", league.name, "| ID:", league.id);
+
+            const fixtureResult = await get(`/leagues/${encodeURIComponent(league.id)}/fixtures?limit=20`);
+            const fixtures = Array.isArray(fixtureResult.data) ? fixtureResult.data : [];
+            console.log("Jumlah fixture pada halaman uji:", fixtures.length);
+
+            if (!fixtures.length) {
+              console.log("Belum ada fixture dari endpoint liga. Tes autentikasi berhasil; perlu periksa parameter/pagination fixture.");
+              return;
+            }
+
+            const fixture = fixtures.find(x => x.id) || fixtures[0];
+            console.log("Fixture contoh:", {
+              id: fixture.id,
+              apiId: fixture.apiId,
+              home: fixture.homeTeam?.name || fixture.homeTeamName,
+              away: fixture.awayTeam?.name || fixture.awayTeamName,
+              kickoffUtc: fixture.kickoffUtc,
+              matchStatus: fixture.matchStatus
+            });
+
+            const lineupResult = await get(`/fixtures/${encodeURIComponent(fixture.id)}/lineups`);
+            const data = lineupResult.data;
+            console.log("Bentuk data lineup:", Array.isArray(data) ? "array" : typeof data);
+            if (Array.isArray(data)) {
+              console.log("Jumlah tim pada respons lineup:", data.length);
+              console.log("Kunci tim pertama:", data[0] ? Object.keys(data[0]) : []);
+              console.log("Contoh struktur tim:", JSON.stringify(data[0] || {}).slice(0, 5000));
+            } else {
+              console.log("Kunci respons lineup:", data && typeof data === "object" ? Object.keys(data) : []);
+              console.log("Contoh struktur lineup:", JSON.stringify(data || {}).slice(0, 7000));
+            }
+            console.log("Tes selesai. Respons contoh di atas dipakai untuk membuat pemetaan data tanpa menebak nama field.");
+          })().catch(err => {
+            console.error(err.message);
+            process.exit(1);
+          });
+          NODE
