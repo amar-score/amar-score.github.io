@@ -83,17 +83,17 @@ jobs:
             const formation=[...formations].sort((a,b)=>b[1]-a[1])[0]?.[0]||null;
             const buckets={G:[],D:[],M:[],F:[],U:[]};
             for(const p of ranked) buckets[groupOf(p)||'U'].push(p);
+            const clubIdentityAvailable=sample.some(m=>{
+              const isHome=same(m.home,matchedName);
+              const side=isHome?m.homeStartingXI:m.awayStartingXI;
+              return (side||[]).some(p=>p.teamName||p.teamId);
+            });
             if(!clubIdentityAvailable) return {
               teamName,teamLogo:logo||null,available:false,
               reason:'Identitas klub pemain belum tersedia; jalankan ulang pengumpulan riwayat GOAL',
               sampleMatches:sample.length,startXI:[],substitutes:[]
             };
             const selected=[];
-            const clubIdentityAvailable=sample.some(m=>{
-              const isHome=same(m.home,matchedName);
-              const side=isHome?m.homeStartingXI:m.awayStartingXI;
-              return (side||[]).some(p=>p.teamName||p.teamId);
-            });
             const take=(key,n)=>{ for(const p of buckets[key]) if(selected.length<11&&selected.length<11&&!selected.some(x=>x.id===p.id&&x.name===p.name)&&n-->0) selected.push({...p,_group:key}); };
 
             // Prioritize a keeper and the modal formation's broad positional balance.
