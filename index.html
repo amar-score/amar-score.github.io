@@ -1536,6 +1536,7 @@ html.xmas .bnav.active::before{top:-18px;right:0}
  g.querySelectorAll('s').forEach((el,i)=>{let n=0;const iv=setInterval(()=>{el.textContent=n++%10;if(n>14+i*5){el.textContent=el.dataset.to;el.parentNode.classList.add('set');clearInterval(iv);}},80);});
  const end=()=>{if(g.classList.contains('out'))return;g.classList.add('out');setTimeout(()=>{on=false;g.remove();},900);};
  g.onclick=end;
+ setTimeout(end,5000); // tutup otomatis agar menu tidak tertutup layar pembuka
  const hint=document.createElement('div');hint.className='tap';hint.textContent=id?'Ketuk untuk masuk':'Tap to enter';g.appendChild(hint);
  document.addEventListener('DOMContentLoaded',()=>{if(document.querySelector('.ny,.intro')){on=false;g.remove();}});
 })();
