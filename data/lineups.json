@@ -1,6 +1,144 @@
 {
-  "updatedAt": "2027-01-01T16:22:29.124Z",
+  "updatedAt": "2027-01-02T00:00:00+07:00",
   "lineups": {
+    "558473": {
+      "apiId": null,
+      "kickoff": "2027-01-02T11:30:00Z",
+      "home": "Cagliari Calcio",
+      "away": "Genoa CFC",
+      "status": "TIMED",
+      "confirmed": false,
+      "predicted": true,
+      "manualPredicted": true,
+      "fetchedAt": "2027-01-02T00:00:00+07:00",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Cagliari Calcio",
+          "teamLogo": "https://crests.football-data.org/104.png",
+          "formation": "4-3-2-1",
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [
+            {
+              "name": "Elia Caprile",
+              "pos": "G"
+            },
+            {
+              "name": "Zé Pedro",
+              "pos": "D"
+            },
+            {
+              "name": "Alessandro Deiola",
+              "pos": "D"
+            },
+            {
+              "name": "Juan Rodríguez",
+              "pos": "D"
+            },
+            {
+              "name": "Adam Obert",
+              "pos": "D"
+            },
+            {
+              "name": "Michel Adopo",
+              "pos": "M"
+            },
+            {
+              "name": "Harry Winks",
+              "pos": "M"
+            },
+            {
+              "name": "Alessandro Romano",
+              "pos": "M"
+            },
+            {
+              "name": "Nicola Grandu",
+              "pos": "M"
+            },
+            {
+              "name": "Daniel Maldini",
+              "pos": "M"
+            },
+            {
+              "name": "Paul Mendy",
+              "pos": "F"
+            }
+          ],
+          "substitutes": [],
+          "predicted": true
+        },
+        {
+          "teamId": null,
+          "teamName": "Genoa CFC",
+          "teamLogo": "https://crests.football-data.org/107.png",
+          "formation": "3-5-1-1",
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [
+            {
+              "name": "Justin Bijlow",
+              "pos": "G"
+            },
+            {
+              "name": "Alessandro Marcandalli",
+              "pos": "D"
+            },
+            {
+              "name": "Leo Østigård",
+              "pos": "D"
+            },
+            {
+              "name": "Johan Vásquez",
+              "pos": "D"
+            },
+            {
+              "name": "Kingsley Ehizibue",
+              "pos": "M"
+            },
+            {
+              "name": "Morten Frendrup",
+              "pos": "M"
+            },
+            {
+              "name": "Djibril Sow",
+              "pos": "M"
+            },
+            {
+              "name": "Mikael Ellertsson",
+              "pos": "M"
+            },
+            {
+              "name": "Hamed Traorè",
+              "pos": "M"
+            },
+            {
+              "name": "Tommaso Baldanzi",
+              "pos": "M"
+            },
+            {
+              "name": "Milutin Osmajic",
+              "pos": "F"
+            }
+          ],
+          "substitutes": [],
+          "predicted": true
+        }
+      ],
+      "injuries": [],
+      "substitutions": [],
+      "sources": [
+        "https://sport.sky.it/calcio/serie-a/2027/01/01/cagliari-genoa-probabili-formazioni-17-giornata",
+        "https://www.rotowire.com/soccer/lineups.php?league=SERI&week=32",
+        "https://cagliaricalcio.com/en/news/cagliari-genoa-pisacanes-squad-list-2/"
+      ]
+    },
     "560712": {
       "apiId": 1557541,
       "kickoff": "2026-12-30T19:30:00+00:00",
