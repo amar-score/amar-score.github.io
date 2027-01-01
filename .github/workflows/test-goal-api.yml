@@ -81,17 +81,42 @@ jobs:
             });
 
             const lineupResult = await get(`/fixtures/${encodeURIComponent(fixture.id)}/lineups`);
-            const data = lineupResult.data;
+            const data = lineupResult.data || {};
             console.log("Bentuk data lineup:", Array.isArray(data) ? "array" : typeof data);
-            if (Array.isArray(data)) {
-              console.log("Jumlah tim pada respons lineup:", data.length);
-              console.log("Kunci tim pertama:", data[0] ? Object.keys(data[0]) : []);
-              console.log("Contoh struktur tim:", JSON.stringify(data[0] || {}).slice(0, 5000));
-            } else {
-              console.log("Kunci respons lineup:", data && typeof data === "object" ? Object.keys(data) : []);
-              console.log("Contoh struktur lineup:", JSON.stringify(data || {}).slice(0, 7000));
+            console.log("Kunci respons lineup:", data && typeof data === "object" ? Object.keys(data) : []);
+            for (const sideName of ["home", "away"]) {
+              const side = data[sideName] || {};
+              const starters = Array.isArray(side.startingLineups) ? side.startingLineups : [];
+              const substitutes = Array.isArray(side.substitutes) ? side.substitutes : [];
+              const coaches = Array.isArray(side.coach) ? side.coach : [];
+              console.log(`Ringkasan ${sideName}:`, JSON.stringify({
+                formation: data[sideName + "Formation"] ?? null,
+                startersCount: starters.length,
+                substitutesCount: substitutes.length,
+                coach: coaches.map(c => ({
+                  name: c.lineupPlayer || null,
+                  image: c.playerImage || null
+                })),
+                starterExamples: starters.slice(0, 2).map(p => ({
+                  name: p.lineupPlayer,
+                  number: p.lineupNumber,
+                  position: p.lineupPosition,
+                  positionGroup: p.playerPosition,
+                  image: p.playerImage,
+                  playerId: p.playerId
+                })),
+                substituteExamples: substitutes.slice(0, 2).map(p => ({
+                  name: p.lineupPlayer,
+                  number: p.lineupNumber,
+                  position: p.lineupPosition,
+                  positionGroup: p.playerPosition,
+                  image: p.playerImage,
+                  playerId: p.playerId
+                }))
+              }));
             }
-            console.log("Tes selesai. Respons contoh di atas dipakai untuk membuat pemetaan data tanpa menebak nama field.");
+            console.log("hasLineups:", data.hasLineups);
+            console.log("Tes selesai. Ringkasan kedua tim berhasil diperiksa.");
           })().catch(err => {
             console.error(err.message);
             process.exit(1);
