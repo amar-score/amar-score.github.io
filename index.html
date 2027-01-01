@@ -1304,6 +1304,16 @@ document.addEventListener('DOMContentLoaded',()=>{
   background:var(--soft,#12161c);color:var(--muted);font-size:13px;line-height:1.55;text-align:center
 }
 .lu-team{margin-bottom:16px;padding:14px;border-radius:16px;border:1px solid var(--border);background:var(--panel)}
+.lu-faceoff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.lu-faceoff-team{min-width:0;padding:10px}
+.lu-faceoff-team .lu-team-head{gap:6px}
+.lu-faceoff-team .lu-team-head img{width:23px;height:23px}
+.lu-faceoff-team .lu-team-head strong{font-size:12px}
+.lu-faceoff-team .lu-form{font-size:10px;padding:3px 7px}
+.lu-faceoff-team .lu-grid{grid-template-columns:1fr}
+.lu-faceoff-team .lu-player{padding:6px;gap:6px}
+.lu-faceoff-team .lu-player img,.lu-faceoff-team .lu-player .lu-avatar{width:32px;height:32px}
+@media(max-width:520px){.lu-faceoff{gap:6px}.lu-faceoff-team{padding:7px}.lu-faceoff-team .lu-team-head strong{font-size:11px}.lu-faceoff-team .lu-form{font-size:9px}.lu-faceoff-team .lu-sec{font-size:10px}.lu-faceoff-team .lu-player .name{font-size:10px}.lu-faceoff-team .lu-player .sub{font-size:9px}}
 .lu-team-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
 .lu-team-head img{width:28px;height:28px;object-fit:contain}
 .lu-team-head strong{font-size:14px;font-weight:800;flex:1;min-width:0}
@@ -2930,21 +2940,17 @@ function renderPlayers(list){
 
 function renderPitch(list,formation){
   if(!list||!list.length)return '<p class="muted" style="font-size:12px">Tidak tersedia</p>';
-  const nums=String(formation||"").split("-").map(Number).filter(n=>Number.isFinite(n)&&n>0);
-  const rows=nums.length?nums:[4,3,3];
   const players=list.slice(0,11);
-  const rowHtml=[];
+  const isGK=p=>/goalkeeper|keeper|\\bGK\\b/i.test(String(p.pos||""));
+  const goalkeeper=players.find(isGK)||players[0];
+  const outfield=players.filter(p=>p!==goalkeeper).slice(0,10);
+  let rows=String(formation||"").split("-").map(Number).filter(n=>Number.isFinite(n)&&n>0);
+  if(rows.reduce((a,b)=>a+b,0)!==10)rows=[4,3,3];
+  const marker=(p,gk=false)=>`<div style="display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;flex:1;text-align:center;color:#fff"><span style="display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:${gk?"#f4c542":"#e8f0ff"};color:#14243a;font-size:10px;font-weight:800;border:2px solid #fff">${p.number!=null?escapeHTML(String(p.number)):(gk?"GK":"•")}</span><span style="font-size:9px;line-height:1.15;text-shadow:0 1px 3px #000;max-width:64px;overflow-wrap:anywhere">${escapeHTML((p.name||"").split(" ").slice(-1)[0])}</span></div>`;
   let cursor=0;
-  for(const count of rows){
-    const group=players.slice(cursor,cursor+count);cursor+=count;
-    if(!group.length)continue;
-    rowHtml.push(`<div style="display:flex;justify-content:space-around;align-items:flex-start;gap:4px;width:100%">${group.map(p=>`<div style="display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;flex:1;text-align:center;color:#fff"><span style="display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#e8f0ff;color:#14243a;font-size:10px;font-weight:800;border:2px solid #fff">${p.number!=null?escapeHTML(String(p.number)):"•"}</span><span style="font-size:9px;line-height:1.15;text-shadow:0 1px 3px #000;max-width:64px;overflow-wrap:anywhere">${escapeHTML((p.name||"").split(" ").slice(-1)[0])}</span></div>`).join("")}</div>`);
-  }
-  const gk=players[cursor]||players.find(p=>String(p.pos||"").toLowerCase().includes("goal"));
-  const goalkeeper=gk?`<div style="display:flex;justify-content:center;width:100%"><div style="display:flex;flex-direction:column;align-items:center;color:#fff"><span style="display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#f4c542;color:#182033;font-size:10px;font-weight:800;border:2px solid #fff">${gk.number!=null?escapeHTML(String(gk.number)):"GK"}</span><span style="font-size:9px;margin-top:3px;text-shadow:0 1px 3px #000">${escapeHTML((gk.name||"").split(" ").slice(-1)[0])}</span></div></div>`:"";
-  return `<div style="position:relative;display:flex;flex-direction:column;justify-content:space-around;gap:13px;min-height:260px;padding:14px 8px;background:linear-gradient(180deg,#176b48,#12583e);border:1px solid #8bc5a1;border-radius:12px;overflow:hidden;margin:8px 0 14px"><div style="position:absolute;inset:8px;border:1px solid #ffffff75;border-radius:5px;pointer-events:none"></div><div style="position:absolute;left:8px;right:8px;top:50%;border-top:1px solid #ffffff75"></div><div style="position:absolute;left:50%;top:calc(50% - 28px);width:56px;height:56px;border:1px solid #ffffff75;border-radius:50%;transform:translateX(-50%)"></div>${goalkeeper}${rowHtml.reverse().join("")}</div>`;
+  const rowHtml=rows.map(count=>{const group=outfield.slice(cursor,cursor+count);cursor+=count;return group.length?`<div style="display:flex;justify-content:space-around;align-items:flex-start;gap:3px;width:100%">${group.map(p=>marker(p)).join("")}</div>`:"";}).filter(Boolean);
+  return `<div style="position:relative;display:flex;flex-direction:column;justify-content:space-around;gap:10px;min-height:250px;padding:14px 5px;background:linear-gradient(180deg,#176b48,#12583e);border:1px solid #8bc5a1;border-radius:12px;overflow:hidden;margin:8px 0 14px"><div style="position:absolute;inset:8px;border:1px solid #ffffff75;border-radius:5px;pointer-events:none"></div><div style="position:absolute;left:8px;right:8px;top:50%;border-top:1px solid #ffffff75"></div><div style="position:absolute;left:50%;top:calc(50% - 28px);width:56px;height:56px;border:1px solid #ffffff75;border-radius:50%;transform:translateX(-50%)"></div>${marker(goalkeeper,true)}${rowHtml.reverse().join("")}</div>`;
 }
-
 function renderLineup(match){
   const box=document.getElementById("lineupBox");
   if(!box||!match)return;
@@ -3021,25 +3027,12 @@ function renderLineup(match){
     note=`<p class="lu-note">${en?"Based on each team’s last starting XI and formation. Not the official team sheet — it may change.":"Berdasarkan starting XI dan formasi terakhir tiap tim. Bukan susunan resmi — bisa berubah."}</p>`;
   }
 
-  const teamBlocks=lu.teams.map((t,i)=>{
+  const teamBlocks=`<div class="lu-faceoff">`+lu.teams.slice(0,2).map((t,i)=>{
     const form=t.formation?`<span class="lu-form">${escapeHTML(t.formation)}</span>`:"";
-    const coach=t.coach&&t.coach.name?`<div class="lu-coach">${luAvatar(t.coach.photo,t.coach.name,36)}<div><span>${en?"Coach":"Pelatih"}</span><br><b>${escapeHTML(t.coach.name)}</b></div></div>`:"";
-    return `<div class="lu-team" data-lu-team-index="${i}" ${i===0?"":"hidden"}>
-      <div class="lu-team-head">
-        ${t.teamLogo?`<img src="${escapeHTML(t.teamLogo)}" alt="">`:""}
-        <strong>${escapeHTML(t.teamName||"")}</strong>
-        ${form}
-      </div>
-      ${coach}
-      <div class="lu-sec">${en?"Formation":"Formasi"} · ${escapeHTML(t.formation||"—")}</div>
-      ${renderPitch(t.startXI,t.formation)}
-      <div class="lu-sec">Starting XI</div>
-      ${renderPlayers(t.startXI)}
-      <div class="lu-sec">${en?"Substitutes":"Cadangan"}</div>
-      ${renderPlayers(t.substitutes)}
-    </div>`;
-  }).join("");
-  const teamTabs=`<div class="lu-team-tabs" role="tablist" aria-label="${en?"Choose team":"Pilih tim"}">`+lu.teams.map((t,i)=>`<button type="button" class="lu-team-tab ${i===0?"active":""}" data-lu-tab="${i}" role="tab" aria-selected="${i===0}">${t.teamLogo?`<img src="${escapeHTML(t.teamLogo)}" alt="">`:""}<span>${escapeHTML(t.teamName||((en?"Team ":"Tim ")+(i+1)))}</span></button>`).join("")+`</div>`;
+    const coach=t.coach&&t.coach.name?`<div class="lu-coach">${luAvatar(t.coach.photo,t.coach.name,30)}<div><span>${en?"Coach":"Pelatih"}</span><br><b>${escapeHTML(t.coach.name)}</b></div></div>`:"";
+    const bench=confirmed?`<div class="lu-sec">${en?"Substitutes":"Pemain Cadangan"}</div>${renderPlayers(t.substitutes)}`:"";
+    return `<div class="lu-team lu-faceoff-team"><div class="lu-team-head">${t.teamLogo?`<img src="${escapeHTML(t.teamLogo)}" alt="">`:""}<strong>${escapeHTML(t.teamName||((en?"Team ":"Tim ")+(i+1)))}</strong>${form}</div>${coach}<div class="lu-sec">${en?"Formation":"Formasi"} · ${escapeHTML(t.formation||"—")}</div>${renderPitch(t.startXI,t.formation)}<div class="lu-sec">Starting XI</div>${renderPlayers(t.startXI)}${bench}</div>`;
+  }).join("")+`</div>`;
 
   let injHtml="";
   if(lu.injuries&&lu.injuries.length){
@@ -3084,12 +3077,7 @@ function renderLineup(match){
   }else{
     ratingHtml=`<div class="lu-team"><div class="lu-sec" style="margin-top:0">${en?"Player Ratings":"Rating Pemain"}</div><p class="lu-note">${en?"Ratings will appear when official player statistics are available after the match.":"Rating akan muncul setelah statistik resmi pemain tersedia seusai pertandingan."}</p></div>`;
   }
-  box.innerHTML=`<h2>${title}</h2>${badge}${note}${teamTabs}${teamBlocks}${subHtml}${injHtml}${ratingHtml}${updated}`;
-  box.querySelectorAll("[data-lu-tab]").forEach(btn=>btn.addEventListener("click",()=>{
-    const index=Number(btn.getAttribute("data-lu-tab"));
-    box.querySelectorAll("[data-lu-tab]").forEach(tab=>{const on=Number(tab.getAttribute("data-lu-tab"))===index;tab.classList.toggle("active",on);tab.setAttribute("aria-selected",String(on));});
-    box.querySelectorAll("[data-lu-team-index]").forEach(team=>{team.hidden=Number(team.getAttribute("data-lu-team-index"))!==index;});
-  }));
+  box.innerHTML=`<h2>${title}</h2>${badge}${note}${teamBlocks}${subHtml}${injHtml}${ratingHtml}${updated}`;
 }
 
 
