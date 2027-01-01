@@ -1,0 +1,180 @@
+name: Test GOAL API Match Mapping
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test-mapping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Match GOAL fixtures to SCORE PREDICT and save isolated test data
+        env:
+          GOAL_API_KEY: ${{ secrets.GOAL_API_KEY }}
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const BASE = 'https://api.goal-api.com/v1';
+          const KEY = process.env.GOAL_API_KEY;
+          if (!KEY) throw new Error('GitHub Secret GOAL_API_KEY belum ditemukan.');
+
+          async function get(path) {
+            const res = await fetch(BASE + path, {
+              headers: { Authorization: `Bearer ${KEY}`, Accept: 'application/json' }
+            });
+            const body = await res.json().catch(() => ({}));
+            if (!res.ok || body.success === false) {
+              throw new Error(`GOAL API ${res.status} pada ${path}: ${body.error?.message || body.message || 'request gagal'}`);
+            }
+            return body.data;
+          }
+
+          const norm = value => String(value || '')
+            .normalize('NFD').replace(/[\\u0300-\\u036f]/g, '')
+            .toLowerCase()
+            .replace(/\\b(fc|cf|afc|sc|ac|ssc|club|de|the)\\b/g, ' ')
+            .replace(/[^a-z0-9]+/g, ' ')
+            .trim().replace(/\\s+/g, ' ');
+
+          const teamEqual = (a, b) => {
+            const x = norm(a), y = norm(b);
+            return !!x && !!y && x === y;
+          };
+
+          const dateKey = d => new Date(d).toISOString().slice(0, 10);
+
+          function mapPlayers(rows) {
+            return (Array.isArray(rows) ? rows : []).map(p => ({
+              id: p.playerId || null,
+              name: p.lineupPlayer || '',
+              number: p.lineupNumber ?? null,
+              pos: p.playerPosition || null,
+              grid: null,
+              photo: p.playerImage || null,
+              lineupPosition: p.lineupPosition ?? null
+            }));
+          }
+
+          function mapTeam(side, formation, localName, localLogo) {
+            const coachRow = Array.isArray(side.coach) ? side.coach[0] : null;
+            return {
+              teamId: null,
+              teamName: localName,
+              teamLogo: localLogo || null,
+              formation: formation || null,
+              coach: {
+                id: coachRow?.playerId || null,
+                name: coachRow?.lineupPlayer || null,
+                photo: coachRow?.playerImage || null
+              },
+              startXI: mapPlayers(side.startingLineups),
+              substitutes: mapPlayers(side.substitutes),
+              predicted: false
+            };
+          }
+
+          async function run() {
+            const raw = JSON.parse(fs.readFileSync('data/matches.json', 'utf8'));
+            const matches = Array.isArray(raw) ? raw : (raw.matches || []);
+            const now = Date.now();
+            const from = now - 3 * 3600000;
+            const to = now + 7 * 86400000;
+            const local = matches.filter(m => {
+              const t = new Date(m.date).getTime();
+              return Number.isFinite(t) && t >= from && t <= to && m.home && m.away;
+            });
+
+            const fixtures = [];
+            for (let day = 0; day <= 7; day++) {
+              const date = dateKey(now + day * 86400000);
+              const result = await get(`/fixtures/date/${date}`);
+              const list = Array.isArray(result) ? result : [];
+              fixtures.push(...list);
+              console.log('Fixture tanggal', date, ':', list.length);
+            }
+
+            const used = new Set();
+            const mapped = [];
+            for (const f of fixtures) {
+              const home = f.homeTeam?.name || f.homeTeamName || f.home || '';
+              const away = f.awayTeam?.name || f.awayTeamName || f.away || '';
+              const kickoff = f.kickoffUtc;
+              if (!f.id || !home || !away || !kickoff) continue;
+              const t = new Date(kickoff).getTime();
+              const candidates = local.filter(m =>
+                !used.has(String(m.id)) &&
+                teamEqual(m.home, home) &&
+                teamEqual(m.away, away) &&
+                Math.abs(new Date(m.date).getTime() - t) <= 30 * 60000
+              );
+              if (candidates.length !== 1) continue;
+
+              const match = candidates[0];
+              used.add(String(match.id));
+              const result = await get(`/fixtures/${encodeURIComponent(f.id)}/lineups`);
+              const data = result || {};
+              const homeSide = data.home || {};
+              const awaySide = data.away || {};
+              const homeXI = Array.isArray(homeSide.startingLineups) ? homeSide.startingLineups : [];
+              const awayXI = Array.isArray(awaySide.startingLineups) ? awaySide.startingLineups : [];
+              const official = data.hasLineups === true && homeXI.length >= 11 && awayXI.length >= 11;
+
+              mapped.push({
+                apiId: f.apiId || null,
+                goalFixtureId: f.id,
+                kickoff,
+                home: match.home,
+                away: match.away,
+                status: f.matchStatus || '',
+                confirmed: official,
+                predicted: !official,
+                fetchedAt: new Date().toISOString(),
+                teams: [
+                  mapTeam(homeSide, data.homeFormation, match.home, match.homeCrest),
+                  mapTeam(awaySide, data.awayFormation, match.away, match.awayCrest)
+                ],
+                injuries: [],
+                substitutions: []
+              });
+
+              console.log('Cocok:', match.home, 'vs', match.away,
+                '| resmi:', official,
+                '| XI:', homeXI.length, '/', awayXI.length,
+                '| formasi:', data.homeFormation || '-', '/', data.awayFormation || '-');
+              if (mapped.length >= 15) break;
+            }
+
+            const output = {
+              updatedAt: new Date().toISOString(),
+              source: 'GOAL API isolated mapping test',
+              matchCount: mapped.length,
+              lineups: Object.fromEntries(mapped.map((v, i) => [String(local.find(m =>
+                teamEqual(m.home, v.home) && teamEqual(m.away, v.away) &&
+                Math.abs(new Date(m.date).getTime() - new Date(v.kickoff).getTime()) <= 30 * 60000
+              )?.id || `unmatched-${i}`), v]))
+            };
+
+            fs.writeFileSync('data/goal-lineups-test.json', JSON.stringify(output, null, 2) + '\\n');
+            console.log('Selesai. Cocok:', mapped.length, '| file uji: data/goal-lineups-test.json');
+            console.log('File ini TERPISAH; data/lineups.json dan index.html tidak diubah.');
+          }
+
+          run().catch(error => {
+            console.error(error.message);
+            process.exit(1);
+          });
+          NODE
+
+      - name: Commit isolated test data
+        run: |
+          if [ -f data/goal-lineups-test.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/goal-lineups-test.json
+            git diff --cached --quiet || git commit -m "Add isolated GOAL API lineup mapping test data"
+            git push
+          fi
