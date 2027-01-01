@@ -34,11 +34,11 @@ jobs:
           }
 
           const norm = value => String(value || '')
-            .normalize('NFD').replace(/[\\u0300-\\u036f]/g, '')
+            .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
             .toLowerCase()
-            .replace(/\\b(fc|cf|afc|sc|ac|ssc|club|de|the)\\b/g, ' ')
+            .replace(/\b(fc|cf|afc|sc|ac|ssc|club|de|the)\b/g, ' ')
             .replace(/[^a-z0-9]+/g, ' ')
-            .trim().replace(/\\s+/g, ' ');
+            .trim().replace(/\s+/g, ' ');
 
           const teamEqual = (a, b) => {
             const x = norm(a), y = norm(b);
@@ -158,7 +158,7 @@ jobs:
               )?.id || `unmatched-${i}`), v]))
             };
 
-            fs.writeFileSync('data/goal-lineups-test.json', JSON.stringify(output, null, 2) + '\\n');
+            fs.writeFileSync('data/goal-lineups-test.json', JSON.stringify(output, null, 2) + '\n');
             console.log('Selesai. Cocok:', mapped.length, '| file uji: data/goal-lineups-test.json');
             console.log('File ini TERPISAH; data/lineups.json dan index.html tidak diubah.');
           }
