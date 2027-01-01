@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2027-01-02T02:10:00+07:00",
+  "updatedAt": "2027-01-02T02:14:00+07:00",
   "title": "SCORE PREDICT - Manual Predicted XI Test V2",
   "source": "Manually curated from published pre-match predicted lineups and team-news reports; no lineup API used.",
-  "note": "All entries are predictions, not official team sheets. Formations are estimated. Player names and club associations were cross-checked against the cited match previews where available. Conflicting or weakly sourced selections are marked low confidence. This is isolated test data only; it is not connected to production index.html or data/lineups.json. Replace a prediction with an Official XI only after the club or a trusted live match source confirms it.",
+  "note": "All entries are predictions, not official team sheets. Formations are estimated. Player names and club associations were cross-checked against the cited match previews where available. Conflicting or weakly sourced selections are marked low confidence. This is isolated test data only; it is not connected to production index.html or data/lineups.json. Replace a prediction with an Official XI only after the club or a trusted live match source confirms it. Al-Faisaly vs Al-Riyadh was held back because I could not validate a reliable independent predicted-XI source for both clubs.",
   "skippedFixtures": [
     {
       "id": "1364257606",
@@ -115,7 +115,7 @@
               "pos": "M"
             },
             {
-              "name": "Morten Thorsby",
+              "name": "Morten Ellertsson",
               "pos": "M"
             },
             {
@@ -854,125 +854,15 @@
         "https://tactix.football/saudi-arabia/pro-league/al-diriyah-vs-al-shabab-2027-01-02",
         "https://m.dongqiudi.com/en/live/4599685"
       ]
-    },
-    "1364255053": {
+    }
+  },
+  "heldBackFixtures": [
+    {
+      "id": "1364255053",
       "home": "Al-Faisaly",
       "away": "Al Riyadh",
       "kickoff": "2027-01-02T13:30:00Z",
-      "teams": [
-        {
-          "teamName": "Al-Faisaly",
-          "formation": "4-3-3",
-          "predicted": true,
-          "confirmed": false,
-          "confidence": "low",
-          "startXI": [
-            {
-              "name": "Mohammed Al-Hasawi",
-              "pos": "G"
-            },
-            {
-              "name": "Yaseen Barnawi",
-              "pos": "D"
-            },
-            {
-              "name": "Abdoulaye Seck",
-              "pos": "D"
-            },
-            {
-              "name": "Andrei Girotto",
-              "pos": "D"
-            },
-            {
-              "name": "Mohammed Ali Alshanqiti",
-              "pos": "D"
-            },
-            {
-              "name": "Théo Bongonda",
-              "pos": "M"
-            },
-            {
-              "name": "Flávio",
-              "pos": "M"
-            },
-            {
-              "name": "Jaime Seoane",
-              "pos": "M"
-            },
-            {
-              "name": "Christian Bassogog",
-              "pos": "F"
-            },
-            {
-              "name": "Alexandre Mendy",
-              "pos": "F"
-            },
-            {
-              "name": "Abdulaziz Al-Bishi",
-              "pos": "F"
-            }
-          ],
-          "note": "Low confidence: only limited independent pre-match coverage was found."
-        },
-        {
-          "teamName": "Al Riyadh",
-          "formation": "4-4-2",
-          "predicted": true,
-          "confirmed": false,
-          "confidence": "low",
-          "startXI": [
-            {
-              "name": "Milan Borjan",
-              "pos": "G"
-            },
-            {
-              "name": "Yahya Hazazi",
-              "pos": "D"
-            },
-            {
-              "name": "Mohammed Al-Kaibari",
-              "pos": "D"
-            },
-            {
-              "name": "Hussain Salem",
-              "pos": "D"
-            },
-            {
-              "name": "Awad Dahal",
-              "pos": "D"
-            },
-            {
-              "name": "Kader Keïta",
-              "pos": "M"
-            },
-            {
-              "name": "Bernard Mensah",
-              "pos": "M"
-            },
-            {
-              "name": "Hussain Al-Shurafa",
-              "pos": "M"
-            },
-            {
-              "name": "Victor Lekhal",
-              "pos": "M"
-            },
-            {
-              "name": "Teddy Lia Okou",
-              "pos": "F"
-            },
-            {
-              "name": "Leandro Antunes",
-              "pos": "F"
-            }
-          ],
-          "note": "Low confidence: names follow the cited model preview, but should be checked against the official team sheet."
-        }
-      ],
-      "sources": [
-        "https://betimate.com/en/news/previews/al-faisaly-harmah-vs-al-riyadh-prediction-odds-betting-tips-01022027-3067703",
-        "https://m.dongqiudi.com/en/live/al-riyadh-vs-al-faisaly/50002904-50005175"
-      ]
+      "reason": "Held back: not enough independently verifiable predicted-lineup information to publish a responsible XI."
     }
-  }
+  ]
 }
