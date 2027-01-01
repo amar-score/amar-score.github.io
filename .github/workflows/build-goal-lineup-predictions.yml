@@ -105,9 +105,9 @@ jobs:
               }
             }
 
-            if(!rosterChecks || pool.size<11) return {
+            if(rosterChecks<2 || pool.size<11) return {
               teamName,teamLogo:logo||null,available:false,
-              reason:'ID pemain belum cocok dengan daftar skuad GOAL',
+              reason:'ID pemain belum cocok dengan daftar skuad GOAL pada minimal 2 riwayat',
               sampleMatches:sample.length,verifiedPlayers:pool.size,startXI:[],substitutes:[]
             };
             const ranked=[...pool.values()].sort((a,b)=>b.starts-a.starts);
