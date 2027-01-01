@@ -42,28 +42,40 @@ jobs:
             console.log("GOAL API: autentikasi berhasil.");
             console.log("Kompetisi uji:", league.name, "| ID:", league.id);
 
-            const fixtureResult = await get(`/leagues/${encodeURIComponent(league.id)}/fixtures?limit=20`);
-            const fixtures = Array.isArray(fixtureResult.data) ? fixtureResult.data : [];
-            console.log("Jumlah fixture pada halaman uji:", fixtures.length);
-
-            if (!fixtures.length) {
-              console.log("Belum ada fixture dari endpoint liga. Tes autentikasi berhasil; perlu periksa parameter/pagination fixture.");
-              return;
+            // Ambil fixture dari beberapa rentang tanggal ke belakang agar menemukan pertandingan selesai.
+            const dates = [];
+            for (let daysAgo = 1; daysAgo <= 45; daysAgo++) {
+              const d = new Date(Date.now() - daysAgo * 86400000);
+              dates.push(d.toISOString().slice(0, 10));
             }
 
-            const fixture = fixtures.find(x =>
-              x.id && /^(FINISHED|FT|AET|PEN)$/i.test(String(x.matchStatus || ""))
-            );
+            let fixture = null;
+            for (const date of dates) {
+              const fixtureResult = await get(`/fixtures/date/${date}`);
+              const fixtures = Array.isArray(fixtureResult.data) ? fixtureResult.data : [];
+              const found = fixtures.find(x =>
+                x.id &&
+                /arsenal|brighton|liverpool|chelsea|manchester|tottenham|newcastle|aston villa|fulham/i.test(
+                  [x.homeTeam?.name, x.awayTeam?.name, x.homeTeamName, x.awayTeamName].filter(Boolean).join(" ")
+                ) &&
+                /^(FINISHED|FT|AET|PEN)$/i.test(String(x.matchStatus || ""))
+              );
+              if (found) {
+                fixture = found;
+                console.log("Fixture selesai ditemukan pada tanggal:", date);
+                break;
+              }
+            }
+
             if (!fixture) {
-              console.log("Belum ada pertandingan selesai pada halaman pertama.");
-              console.log("Status fixture yang ditemukan:", [...new Set(fixtures.map(x => x.matchStatus || "UNKNOWN"))]);
-              throw new Error("Belum menemukan fixture selesai untuk memeriksa lineup pemain. Perlu perluas pencarian fixture.");
+              throw new Error("Tidak menemukan fixture selesai dalam pencarian 45 hari. Perlu periksa format status atau endpoint tanggal.");
             }
+
             console.log("Fixture contoh:", {
               id: fixture.id,
               apiId: fixture.apiId,
-              home: fixture.homeTeam?.name || fixture.homeTeamName,
-              away: fixture.awayTeam?.name || fixture.awayTeamName,
+              home: fixture.homeTeam?.name || fixture.homeTeamName || fixture.home,
+              away: fixture.awayTeam?.name || fixture.awayTeamName || fixture.away,
               kickoffUtc: fixture.kickoffUtc,
               matchStatus: fixture.matchStatus
             });
