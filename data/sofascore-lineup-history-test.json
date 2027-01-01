@@ -1,0 +1,157 @@
+{
+  "updatedAt": "2027-01-01T16:59:21.758Z",
+  "source": "SofaScore historical match/lineup research",
+  "note": "Research only. Predicted lineups are not published by this test; do not treat as official.",
+  "matches": {
+    "562049": {
+      "home": "Middlesbrough FC",
+      "away": "Preston North End FC",
+      "kickoff": "2027-01-01T15:00:00Z",
+      "teams": [
+        {
+          "team": "Middlesbrough FC",
+          "error": "Klub tidak ditemukan secara tepat di SofaScore"
+        },
+        {
+          "team": "Preston North End FC",
+          "error": "Klub tidak ditemukan secara tepat di SofaScore"
+        }
+      ]
+    },
+    "562050": {
+      "home": "Southampton FC",
+      "away": "Cardiff City FC",
+      "kickoff": "2027-01-01T15:00:00Z",
+      "teams": [
+        {
+          "team": "Southampton FC",
+          "error": "Klub tidak ditemukan secara tepat di SofaScore"
+        },
+        {
+          "team": "Cardiff City FC",
+          "error": "Klub tidak ditemukan secara tepat di SofaScore"
+        }
+      ]
+    },
+    "562051": {
+      "home": "Watford FC",
+      "away": "Queens Park Rangers FC",
+      "kickoff": "2027-01-01T15:00:00Z",
+      "teams": [
+        {
+          "team": "Watford FC",
+          "error": "Klub tidak ditemukan secara tepat di SofaScore"
+        },
+        {
+          "team": "Queens Park Rangers FC",
+          "error": "Klub tidak ditemukan secara tepat di SofaScore"
+        }
+      ]
+    },
+    "562053": {
+      "home": "Derby County FC",
+      "away": "Blackburn Rovers FC",
+      "kickoff": "2027-01-01T15:00:00Z",
+      "teams": [
+        {
+          "team": "Derby County FC",
+          "error": "Klub tidak ditemukan secara tepat di SofaScore"
+        },
+        {
+          "team": "Blackburn Rovers FC",
+          "error": "Klub tidak ditemukan secara tepat di SofaScore"
+        }
+      ]
+    },
+    "562054": {
+      "home": "Birmingham City FC",
+      "away": "Portsmouth FC",
+      "kickoff": "2027-01-01T15:00:00Z",
+      "teams": [
+        {
+          "team": "Birmingham City FC",
+          "error": "Klub tidak ditemukan secara tepat di SofaScore"
+        },
+        {
+          "team": "Portsmouth FC",
+          "error": "Klub tidak ditemukan secara tepat di SofaScore"
+        }
+      ]
+    },
+    "562055": {
+      "home": "West Bromwich Albion FC",
+      "away": "Stoke City FC",
+      "kickoff": "2027-01-01T15:00:00Z",
+      "teams": [
+        {
+          "team": "West Bromwich Albion FC",
+          "error": "Klub tidak ditemukan secara tepat di SofaScore"
+        },
+        {
+          "team": "Stoke City FC",
+          "error": "Klub tidak ditemukan secara tepat di SofaScore"
+        }
+      ]
+    },
+    "562056": {
+      "home": "Norwich City FC",
+      "away": "Lincoln City FC",
+      "kickoff": "2027-01-01T15:00:00Z",
+      "teams": [
+        {
+          "team": "Norwich City FC",
+          "error": "Klub tidak ditemukan secara tepat di SofaScore"
+        },
+        {
+          "team": "Lincoln City FC",
+          "error": "Klub tidak ditemukan secara tepat di SofaScore"
+        }
+      ]
+    },
+    "562057": {
+      "home": "Swansea City AFC",
+      "away": "Charlton Athletic FC",
+      "kickoff": "2027-01-01T15:00:00Z",
+      "teams": [
+        {
+          "team": "Swansea City AFC",
+          "error": "Klub tidak ditemukan secara tepat di SofaScore"
+        },
+        {
+          "team": "Charlton Athletic FC",
+          "error": "Klub tidak ditemukan secara tepat di SofaScore"
+        }
+      ]
+    },
+    "562058": {
+      "home": "Wrexham AFC",
+      "away": "Bolton Wanderers FC",
+      "kickoff": "2027-01-01T15:00:00Z",
+      "teams": [
+        {
+          "team": "Wrexham AFC",
+          "error": "Klub tidak ditemukan secara tepat di SofaScore"
+        },
+        {
+          "team": "Bolton Wanderers FC",
+          "error": "Klub tidak ditemukan secara tepat di SofaScore"
+        }
+      ]
+    },
+    "562060": {
+      "home": "Bristol City FC",
+      "away": "West Ham United FC",
+      "kickoff": "2027-01-01T15:00:00Z",
+      "teams": [
+        {
+          "team": "Bristol City FC",
+          "error": "Klub tidak ditemukan secara tepat di SofaScore"
+        },
+        {
+          "team": "West Ham United FC",
+          "error": "Klub tidak ditemukan secara tepat di SofaScore"
+        }
+      ]
+    }
+  }
+}
