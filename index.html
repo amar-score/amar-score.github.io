@@ -3121,30 +3121,35 @@ async function loadData(){
   matches=Array.isArray(data)?data:(data.matches||[]);
   if(data.updatedAt)lastDataAt=new Date(data.updatedAt).getTime();
   updateLed(data.updatedAt,false);
-  try{
-   const pr=await fetch("./data/predictions.json?t="+Date.now());
-   if(pr.ok){const pj=await pr.json();apiPreds=pj.predictions||{};}
-  }catch(error){}
-  try{
-   const fr=await fetch("./data/forebet.json?t="+Date.now());
-   if(fr.ok){const fj=await fr.json();fbPreds=fj.predictions||{};}
-  }catch(error){}
-  try{await loadLineups(true);}catch(error){}
-  try{showLineupNotice();}catch(error){console.warn('lineup notice',error);}
-  try{renderReport();}catch(error){console.warn(error);}
 
+  // Render jadwal segera setelah data pertandingan tersedia.
   dateInput.value=localDate(new Date());
   renderDayStrip();
   showSchedule();
-  try{renderAccuracy();}catch(error){}
-  try{const n=(matches||[]).filter(m=>isLiveStatus(m.status)).length;const lc=document.getElementById("liveCount");if(lc)lc.textContent=String(n);}catch(e){}
+  scheduleInfo.textContent=matches.length
+    ? scheduleInfo.textContent
+    : "Belum ada data pertandingan.";
+
+  // Data tambahan tidak boleh menahan tampilan jadwal/menu utama.
+  const extras=Promise.allSettled([
+    (async()=>{const pr=await fetch("./data/predictions.json?t="+Date.now());if(pr.ok){const pj=await pr.json();apiPreds=pj.predictions||{};}})(),
+    (async()=>{const fr=await fetch("./data/forebet.json?t="+Date.now());if(fr.ok){const fj=await fr.json();fbPreds=fj.predictions||{};}})(),
+    loadLineups(true)
+  ]);
+  extras.then(()=>{
+    try{showSchedule();}catch(error){console.warn("refresh schedule",error);}
+    try{renderReport();}catch(error){console.warn("report",error);}
+    try{renderAccuracy();}catch(error){}
+    try{const n=(matches||[]).filter(m=>isLiveStatus(m.status)).length;const lc=document.getElementById("liveCount");if(lc)lc.textContent=String(n);}catch(e){}
+    try{showLineupNotice();}catch(error){console.warn("lineup notice",error);}
+  });
  }catch(error){
+  console.error("loadData",error);
   scheduleInfo.textContent="Data pertandingan belum dapat dimuat. Coba lagi nanti.";
   updateLed(null,true);
   schedule.innerHTML="";
  }
 }
-
 
 
 /* ===== MENU, LIVE, FILTER ===== */
