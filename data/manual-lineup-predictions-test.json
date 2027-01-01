@@ -2,7 +2,7 @@
   "updatedAt": "2027-01-02T02:01:00+07:00",
   "title": "SCORE PREDICT - Manual Predicted XI Test",
   "source": "Manual research from published pre-match team news and predicted lineups; no lineup API used",
-  "note": "All lineups below are predictions, not official team sheets. Formation is an estimated tactical shape. Re-check availability close to kickoff. This file is isolated test data and is not connected to production index.html or data/lineups.json.",
+  "note": "All lineups below are predictions, not official team sheets. Formation is an estimated tactical shape. Re-check availability close to kickoff. This file is isolated test data and is not connected to production index.html or data/lineups.json. Names in this file are manually assembled candidate predictions from cited pre-match sources; some sources disagree, so lower-confidence teams require review. No official lineup is claimed.",
   "skippedFixtures": [
     {
       "id": "1364257606",
@@ -41,7 +41,7 @@
               "pos": "D"
             },
             {
-              "name": "Alberto Dossena",
+              "name": "Kofler",
               "pos": "D"
             },
             {
@@ -61,11 +61,11 @@
               "pos": "M"
             },
             {
-              "name": "Matteo Prati",
+              "name": "Alessandro Deiola",
               "pos": "M"
             },
             {
-              "name": "Marco Palestra",
+              "name": "Matteo Romano",
               "pos": "M"
             },
             {
@@ -95,7 +95,7 @@
               "pos": "D"
             },
             {
-              "name": "Leo Østigård",
+              "name": "Otoa",
               "pos": "D"
             },
             {
@@ -115,15 +115,15 @@
               "pos": "M"
             },
             {
+              "name": "Ellertsson",
+              "pos": "M"
+            },
+            {
               "name": "Traoré",
               "pos": "M"
             },
             {
-              "name": "Morten Thorsby",
-              "pos": "M"
-            },
-            {
-              "name": "Tommaso Baldanzi",
+              "name": "El Shaarawy",
               "pos": "M"
             },
             {
@@ -152,7 +152,7 @@
           "confidence": "medium",
           "startXI": [
             {
-              "name": "Franco Israel",
+              "name": "Perri",
               "pos": "G"
             },
             {
@@ -160,7 +160,7 @@
               "pos": "D"
             },
             {
-              "name": "Guillermo Maripán",
+              "name": "Coco",
               "pos": "D"
             },
             {
@@ -214,7 +214,7 @@
               "pos": "D"
             },
             {
-              "name": "Kevin Danso",
+              "name": "Bella-Kotchap",
               "pos": "D"
             },
             {
@@ -226,7 +226,7 @@
               "pos": "M"
             },
             {
-              "name": "Toma Bašić",
+              "name": "Kike Pérez",
               "pos": "M"
             },
             {
@@ -345,7 +345,7 @@
               "pos": "D"
             },
             {
-              "name": "Dele-Bashiru",
+              "name": "Matteo Guendouzi",
               "pos": "M"
             },
             {
@@ -353,7 +353,7 @@
               "pos": "M"
             },
             {
-              "name": "Nicolò Rovella",
+              "name": "Taylor",
               "pos": "M"
             },
             {
@@ -434,7 +434,7 @@
               "pos": "F"
             }
           ],
-          "note": "Pre-match projected XI; verify late changes and exact player availability."
+          "note": "Published projected XI; confirm the latest club squad and final team sheet."
         },
         {
           "teamName": "Everton FC",
