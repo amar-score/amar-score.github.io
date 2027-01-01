@@ -16,7 +16,7 @@ jobs:
           GOAL_API_KEY: ${{ secrets.GOAL_API_KEY }}
         run: |
           node <<'NODE'
-          const fs = require('fs');
+          import fs from 'node:fs';
           const history = JSON.parse(fs.readFileSync('data/goal-lineup-history-test.json','utf8'));
           const matches = history.upcoming || [];
           const teams = history.teams || {};
