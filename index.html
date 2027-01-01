@@ -3038,12 +3038,38 @@ function renderLineup(match){
 
   const ratingKey=String(lu.apiId||"");
   const ratingEntry=(lineupsData.ratings||{})["api-"+ratingKey]||(lineupsData.ratings||{})[id];
-  const teamBlocks=`<div class="lu-faceoff">`+lu.teams.slice(0,2).map((t,i)=>{
-    const form=t.formation?`<span class="lu-form">${escapeHTML(t.formation)}</span>`:"";
-    const coach=t.coach&&t.coach.name?`<div class="lu-coach">${luAvatar(t.coach.photo,t.coach.name,30)}<div><span>${en?"Coach":"Pelatih"}</span><br><b>${escapeHTML(t.coach.name)}</b></div></div>`:"";
-    const bench=confirmed?`<div class="lu-sec">${en?"Substitutes":"Pemain Cadangan"}</div>${renderPlayers(t.substitutes)}`:"";
-    return `<div class="lu-team lu-faceoff-team"><div class="lu-team-head">${t.teamLogo?`<img src="${escapeHTML(t.teamLogo)}" alt="">`:""}<strong>${escapeHTML(t.teamName||((en?"Team ":"Tim ")+(i+1)))}</strong>${form}</div>${coach}${renderPitch(t.startXI,t.formation,ratingEntry&&ratingEntry.players)}${bench}</div>`;
-  }).join("")+`</div>`;
+  const ratingKey=String(lu.apiId||"");
+  const ratingEntry=(lineupsData.ratings||{})["api-"+ratingKey]||(lineupsData.ratings||{})[id];
+  const ratingPlayers=ratingEntry&&Array.isArray(ratingEntry.players)?ratingEntry.players:[];
+  const ratingFor=p=>ratingPlayers.find(x=>(p.id!=null&&String(x.playerId||x.id)===String(p.id))||String(x.name||"").trim().toLowerCase()===String(p.name||"").trim().toLowerCase());
+  const teamHeading=t=>`<div class="lu-pitch-teamhead">${t.teamLogo?`<img src="${escapeHTML(t.teamLogo)}" alt="">`:""}<b>${escapeHTML(t.teamName||"")}</b><span>${escapeHTML(t.formation||"—")}</span></div>`;
+  const pitchPlayer=p=>{
+    const r=ratingFor(p),rv=r&&Number.isFinite(Number(r.rating))?Number(r.rating):null;
+    const color=rv==null?"":rv>=7.5?"#22c55e":rv>=6.5?"#eab308":"#f97316";
+    return `<div class="lu-pitch-player"><span class="lu-pitch-number">${p.number!=null?escapeHTML(String(p.number)):"•"}</span><span class="lu-pitch-name">${escapeHTML((p.name||"").split(" ").slice(-1)[0])}</span>${rv==null?"":`<b class="lu-pitch-rating" style="color:${color}">${rv.toFixed(1)}</b>`}</div>`;
+  };
+  const pitchRows=(t,reverse)=>{
+    const list=(t.startXI||[]).slice(0,11);
+    const keeper=list.find(p=>/^(G|GK|GOALKEEPER)$/i.test(String(p.pos||"")))||list[0];
+    const field=list.filter(p=>p!==keeper);
+    let counts=String(t.formation||"").split("-").map(Number).filter(n=>Number.isFinite(n)&&n>0);
+    if(counts.reduce((a,b)=>a+b,0)!==10)counts=[4,3,3];
+    let cursor=0;
+    const rows=counts.map(n=>{const group=field.slice(cursor,cursor+n);cursor+=n;return group;}).filter(x=>x.length);
+    if(reverse)rows.reverse();
+    return `<div class="lu-pitch-half ${reverse?"lu-pitch-home":"lu-pitch-away"}">${reverse?rows.map(row=>`<div class="lu-pitch-row">${row.map(pitchPlayer).join("")}</div>`).join(""):rows.map(row=>`<div class="lu-pitch-row">${row.map(pitchPlayer).join("")}</div>`).join("")}</div>`;
+  };
+  const awayTeam=lu.teams[1],homeTeam=lu.teams[0];
+  const teamBlocks=`<div class="lu-combined-wrap">
+    ${teamHeading(awayTeam)}
+    <div class="lu-combined-pitch">
+      <div class="lu-pitch-half lu-pitch-away"><div class="lu-pitch-row">${(awayTeam.startXI||[]).slice(0,11).filter(p=>p===((awayTeam.startXI||[]).find(x=>/^(G|GK|GOALKEEPER)$/i.test(String(x.pos||"")))||(awayTeam.startXI||[])[0])).map(pitchPlayer).join("")}</div>${pitchRows(awayTeam,false).replace(/^<div class="lu-pitch-half lu-pitch-away">|<\/div>$/g,"")}</div>
+      <div class="lu-pitch-midline"></div>
+      <div class="lu-pitch-half lu-pitch-home">${pitchRows(homeTeam,true).replace(/^<div class="lu-pitch-half lu-pitch-home">|<\/div>$/g,"")}<div class="lu-pitch-row">${(homeTeam.startXI||[]).slice(0,11).filter(p=>p===((homeTeam.startXI||[]).find(x=>/^(G|GK|GOALKEEPER)$/i.test(String(x.pos||"")))||(homeTeam.startXI||[])[0])).map(pitchPlayer).join("")}</div></div>
+    </div>
+    ${teamHeading(homeTeam)}
+  </div>`+
+  (confirmed?lu.teams.slice(0,2).map(t=>t.substitutes&&t.substitutes.length?`<div class="lu-team"><div class="lu-team-head">${t.teamLogo?`<img src="${escapeHTML(t.teamLogo)}" alt="">`:""}<strong>${escapeHTML(t.teamName||"")}</strong></div><div class="lu-sec">${en?"Substitutes":"Pemain Cadangan"}</div>${renderPlayers(t.substitutes)}</div>`:"").join(""):"");
 
   let injHtml="";
   if(lu.injuries&&lu.injuries.length){
@@ -4102,6 +4128,28 @@ h2{letter-spacing:.3px}
 .lu-faceoff-team .lu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:650px){.lu-pitch{min-height:430px}.lu-pitch-number{width:36px;height:36px;font-size:13px}.lu-pitch-name{font-size:12px}}
 @media(max-width:420px){.lu-pitch{min-height:370px;padding:14px 7px;gap:11px}.lu-pitch-row{gap:3px}.lu-pitch-number{width:29px;height:29px;font-size:11px}.lu-pitch-name{font-size:10px}.lu-pitch-rating{font-size:10px}.lu-faceoff-team{padding:9px}}
+
+</style>
+<style>
+
+/* SofaScore-style shared pitch with both teams facing each other */
+.lu-combined-wrap{width:100%;padding:12px;border:1px solid var(--border);border-radius:16px;background:var(--panel);box-sizing:border-box}
+.lu-pitch-teamhead{display:flex;align-items:center;justify-content:center;gap:9px;padding:5px 0 10px;font-size:14px}
+.lu-pitch-teamhead img{width:28px;height:28px;object-fit:contain}
+.lu-pitch-teamhead span{font-size:11px;font-weight:800;padding:4px 8px;border-radius:20px;background:rgba(34,197,94,.15);color:#4ade80}
+.lu-combined-pitch{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:590px;padding:14px 8px;border:2px solid #a6d8b7;border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#176b48,#12583e 48%,#176b48);box-sizing:border-box}
+.lu-combined-pitch:before{content:"";position:absolute;inset:8px;border:1px solid #ffffff75;border-radius:4px;pointer-events:none}
+.lu-combined-pitch:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#ffffff9c}
+.lu-pitch-midline{position:absolute;left:50%;top:50%;width:94px;height:94px;border:1px solid #ffffff9c;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.lu-pitch-half{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-around;gap:12px;flex:1;min-height:0}
+.lu-pitch-row{display:flex;justify-content:space-evenly;align-items:flex-start;gap:3px;width:100%}
+.lu-pitch-player{display:flex;flex:1;min-width:0;max-width:92px;flex-direction:column;align-items:center;gap:3px;text-align:center;color:#fff}
+.lu-pitch-number{display:grid;place-items:center;width:31px;height:31px;border-radius:50%;background:#e8f0ff;color:#14243a;font-size:11px;font-weight:900;border:2px solid #fff;box-shadow:0 2px 5px #0006}
+.lu-pitch-away .lu-pitch-number{background:#f4c542}
+.lu-pitch-name{font-size:10px;font-weight:800;line-height:1.15;text-shadow:0 1px 3px #000;max-width:100%;overflow-wrap:anywhere}
+.lu-pitch-rating{font-size:10px;line-height:1;padding:2px 5px;border-radius:5px;background:#07130ddd;font-variant-numeric:tabular-nums}
+@media(min-width:600px){.lu-combined-pitch{min-height:700px;padding:20px}.lu-pitch-number{width:37px;height:37px;font-size:13px}.lu-pitch-name{font-size:12px}.lu-pitch-rating{font-size:11px}}
+@media(max-width:390px){.lu-combined-pitch{min-height:560px;padding:10px 4px}.lu-pitch-row{gap:1px}.lu-pitch-number{width:27px;height:27px;font-size:10px}.lu-pitch-name{font-size:9px}.lu-pitch-rating{font-size:9px}}
 
 </style>
 </body>
