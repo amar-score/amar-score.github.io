@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T18:11:38.387Z",
+  "updatedAt": "2027-01-01T18:21:53.814Z",
   "source": "GOAL API historical lineup prediction test",
   "note": "Predictions only; not official lineups. Production files are untouched.",
   "lineups": {
@@ -50,7 +50,21 @@
           "teamName": "Venezia FC",
           "teamLogo": null,
           "available": true,
-          "formation": "4-2-3-1",
+          "formation": null,
+          "formationStatus": "Tidak dapat dipastikan dari data posisi umum",
+          "historicalFormation": "3-5-2",
+          "positionCounts": {
+            "G": 1,
+            "D": 4,
+            "M": 5,
+            "F": 1
+          },
+          "positionAllocation": {
+            "G": 1,
+            "D": 4,
+            "M": 5,
+            "F": 1
+          },
           "coach": {
             "id": null,
             "name": null,
@@ -170,7 +184,7 @@
               }
             ],
             "selectedPlayers": 11,
-            "method": "Minimum 2 official historical lineups, verified squad player IDs, known positions, and a compatible historical/common formation"
+            "method": "Minimum 2 official historical lineups, verified squad player IDs, known positions, and a compatible position-group allocation; tactical formation is not inferred"
           }
         }
       ]
@@ -213,9 +227,10 @@
           "teamName": "Leeds United FC",
           "teamLogo": null,
           "available": false,
-          "reason": "Bukti pemain per posisi belum cukup untuk mengisi formasi historis",
+          "reason": "Bukti pemain per posisi belum cukup untuk membentuk XI yang layak",
           "sampleMatches": 2,
           "verifiedPlayers": 12,
+          "historicalFormation": "3-4-2-1",
           "positionCounts": {
             "G": 1,
             "D": 7,
@@ -230,7 +245,21 @@
           "teamName": "Everton FC",
           "teamLogo": null,
           "available": true,
-          "formation": "4-2-3-1",
+          "formation": null,
+          "formationStatus": "Tidak dapat dipastikan dari data posisi umum",
+          "historicalFormation": "4-2-3-1",
+          "positionCounts": {
+            "G": 2,
+            "D": 9,
+            "M": 11,
+            "F": 8
+          },
+          "positionAllocation": {
+            "G": 1,
+            "D": 4,
+            "M": 5,
+            "F": 1
+          },
           "coach": {
             "id": null,
             "name": null,
@@ -436,7 +465,7 @@
               }
             ],
             "selectedPlayers": 11,
-            "method": "Minimum 2 official historical lineups, verified squad player IDs, known positions, and a compatible historical/common formation"
+            "method": "Minimum 2 official historical lineups, verified squad player IDs, known positions, and a compatible position-group allocation; tactical formation is not inferred"
           }
         }
       ]
@@ -452,7 +481,21 @@
           "teamName": "Brighton & Hove Albion FC",
           "teamLogo": null,
           "available": true,
-          "formation": "4-2-3-1",
+          "formation": null,
+          "formationStatus": "Tidak dapat dipastikan dari data posisi umum",
+          "historicalFormation": "4-2-3-1",
+          "positionCounts": {
+            "G": 2,
+            "D": 8,
+            "M": 6,
+            "F": 3
+          },
+          "positionAllocation": {
+            "G": 1,
+            "D": 4,
+            "M": 5,
+            "F": 1
+          },
           "coach": {
             "id": null,
             "name": null,
@@ -649,14 +692,28 @@
               }
             ],
             "selectedPlayers": 11,
-            "method": "Minimum 2 official historical lineups, verified squad player IDs, known positions, and a compatible historical/common formation"
+            "method": "Minimum 2 official historical lineups, verified squad player IDs, known positions, and a compatible position-group allocation; tactical formation is not inferred"
           }
         },
         {
           "teamName": "Manchester United FC",
           "teamLogo": null,
           "available": true,
-          "formation": "4-2-3-1",
+          "formation": null,
+          "formationStatus": "Tidak dapat dipastikan dari data posisi umum",
+          "historicalFormation": "4-2-3-1",
+          "positionCounts": {
+            "G": 1,
+            "D": 9,
+            "M": 5,
+            "F": 5
+          },
+          "positionAllocation": {
+            "G": 1,
+            "D": 4,
+            "M": 5,
+            "F": 1
+          },
           "coach": {
             "id": null,
             "name": null,
@@ -858,7 +915,7 @@
               }
             ],
             "selectedPlayers": 11,
-            "method": "Minimum 2 official historical lineups, verified squad player IDs, known positions, and a compatible historical/common formation"
+            "method": "Minimum 2 official historical lineups, verified squad player IDs, known positions, and a compatible position-group allocation; tactical formation is not inferred"
           }
         }
       ]
@@ -874,7 +931,21 @@
           "teamName": "Burnley FC",
           "teamLogo": null,
           "available": true,
-          "formation": "3-4-3",
+          "formation": null,
+          "formationStatus": "Tidak dapat dipastikan dari data posisi umum",
+          "historicalFormation": "3-4-3",
+          "positionCounts": {
+            "G": 1,
+            "D": 8,
+            "M": 5,
+            "F": 4
+          },
+          "positionAllocation": {
+            "G": 1,
+            "D": 3,
+            "M": 4,
+            "F": 3
+          },
           "coach": {
             "id": null,
             "name": null,
@@ -1066,14 +1137,28 @@
               }
             ],
             "selectedPlayers": 11,
-            "method": "Minimum 2 official historical lineups, verified squad player IDs, known positions, and a compatible historical/common formation"
+            "method": "Minimum 2 official historical lineups, verified squad player IDs, known positions, and a compatible position-group allocation; tactical formation is not inferred"
           }
         },
         {
           "teamName": "Sheffield United FC",
           "teamLogo": null,
           "available": true,
-          "formation": "5-3-2",
+          "formation": null,
+          "formationStatus": "Tidak dapat dipastikan dari data posisi umum",
+          "historicalFormation": "3-4-2-1",
+          "positionCounts": {
+            "G": 2,
+            "D": 7,
+            "M": 4,
+            "F": 3
+          },
+          "positionAllocation": {
+            "G": 1,
+            "D": 5,
+            "M": 3,
+            "F": 2
+          },
           "coach": {
             "id": null,
             "name": null,
@@ -1251,7 +1336,7 @@
               }
             ],
             "selectedPlayers": 11,
-            "method": "Minimum 2 official historical lineups, verified squad player IDs, known positions, and a compatible historical/common formation"
+            "method": "Minimum 2 official historical lineups, verified squad player IDs, known positions, and a compatible position-group allocation; tactical formation is not inferred"
           }
         }
       ]
@@ -1276,7 +1361,21 @@
           "teamName": "Club Atlético de Madrid",
           "teamLogo": null,
           "available": true,
-          "formation": "4-4-2",
+          "formation": null,
+          "formationStatus": "Tidak dapat dipastikan dari data posisi umum",
+          "historicalFormation": "4-4-2",
+          "positionCounts": {
+            "G": 2,
+            "D": 7,
+            "M": 6,
+            "F": 6
+          },
+          "positionAllocation": {
+            "G": 1,
+            "D": 4,
+            "M": 4,
+            "F": 2
+          },
           "coach": {
             "id": null,
             "name": null,
@@ -1478,7 +1577,7 @@
               }
             ],
             "selectedPlayers": 11,
-            "method": "Minimum 2 official historical lineups, verified squad player IDs, known positions, and a compatible historical/common formation"
+            "method": "Minimum 2 official historical lineups, verified squad player IDs, known positions, and a compatible position-group allocation; tactical formation is not inferred"
           }
         }
       ]
@@ -1531,7 +1630,21 @@
           "teamName": "Al Riyadh",
           "teamLogo": null,
           "available": true,
-          "formation": "4-3-3",
+          "formation": null,
+          "formationStatus": "Tidak dapat dipastikan dari data posisi umum",
+          "historicalFormation": "4-2-3-1",
+          "positionCounts": {
+            "G": 1,
+            "D": 5,
+            "M": 4,
+            "F": 3
+          },
+          "positionAllocation": {
+            "G": 1,
+            "D": 4,
+            "M": 3,
+            "F": 3
+          },
           "coach": {
             "id": null,
             "name": null,
@@ -1670,7 +1783,7 @@
               }
             ],
             "selectedPlayers": 11,
-            "method": "Minimum 2 official historical lineups, verified squad player IDs, known positions, and a compatible historical/common formation"
+            "method": "Minimum 2 official historical lineups, verified squad player IDs, known positions, and a compatible position-group allocation; tactical formation is not inferred"
           }
         }
       ]
@@ -1686,7 +1799,21 @@
           "teamName": "Al-Nassr",
           "teamLogo": null,
           "available": true,
-          "formation": "4-3-3",
+          "formation": null,
+          "formationStatus": "Tidak dapat dipastikan dari data posisi umum",
+          "historicalFormation": "4-2-3-1",
+          "positionCounts": {
+            "G": 2,
+            "D": 5,
+            "M": 4,
+            "F": 8
+          },
+          "positionAllocation": {
+            "G": 1,
+            "D": 4,
+            "M": 3,
+            "F": 3
+          },
           "coach": {
             "id": null,
             "name": null,
@@ -1879,7 +2006,7 @@
               }
             ],
             "selectedPlayers": 11,
-            "method": "Minimum 2 official historical lineups, verified squad player IDs, known positions, and a compatible historical/common formation"
+            "method": "Minimum 2 official historical lineups, verified squad player IDs, known positions, and a compatible position-group allocation; tactical formation is not inferred"
           }
         },
         {
