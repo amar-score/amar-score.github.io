@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T17:29:53.509Z",
+  "updatedAt": "2027-01-01T17:48:29.680Z",
   "source": "GOAL API historical lineup prediction test",
   "note": "Predictions only; not official lineups. Production files are untouched.",
   "lineups": {
@@ -1649,11 +1649,11 @@
               "appearances": 2
             },
             {
-              "id": "cmr7wtoxz9gmbrx06ub7t8qin",
-              "name": "Qasim Lajami",
-              "number": "87",
+              "id": "cmr7m6ctu5tberx06cjnkgjyj",
+              "name": "Berat Djimsiti",
+              "number": "19",
               "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/57862_q-lajami.jpg",
+              "photo": "https://media.goal-api.com/badges/players/15186_b-djimsiti.jpg",
               "starts": 1,
               "appearances": 2
             },
@@ -1703,15 +1703,6 @@
               "appearances": 2
             },
             {
-              "id": "cmr7m6ctu5tberx06cjnkgjyj",
-              "name": "Berat Djimsiti",
-              "number": "19",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/15186_b-djimsiti.jpg",
-              "starts": 1,
-              "appearances": 2
-            },
-            {
               "id": "cmtyvhpo13xdhpf073elf758y",
               "name": "Sultan Farhan",
               "number": "6",
@@ -1719,9 +1710,7 @@
               "photo": null,
               "starts": 2,
               "appearances": 2
-            }
-          ],
-          "substitutes": [
+            },
             {
               "id": "cmtyvhhhl1t2dpf076kxfxx4i",
               "name": "Abdulaziz Al-Faraj",
@@ -1730,7 +1719,9 @@
               "photo": null,
               "starts": 1,
               "appearances": 2
-            },
+            }
+          ],
+          "substitutes": [
             {
               "id": "cmtyvhmic38c0pf07r4m9zl6i",
               "name": "Taher Wadi",
