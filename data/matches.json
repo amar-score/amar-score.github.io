@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T16:45:39.868Z",
+  "updatedAt": "2027-01-01T23:45:20.642Z",
   "source": "football-data+highlightly",
   "matches": [
     {
@@ -71653,13 +71653,13 @@
       "competition": "Pro League",
       "competitionEmblem": "https://highlightly.net/soccer/images/leagues/262041.png",
       "date": "2027-01-01T16:30:00.000Z",
-      "status": "IN_PLAY",
+      "status": "FINISHED",
       "home": "Al-Nassr",
       "homeCrest": "https://highlightly.net/soccer/images/teams/2501873.png",
       "away": "Al-Hilal Saudi",
       "awayCrest": "https://highlightly.net/soccer/images/teams/2495916.png",
       "homeScore": 0,
-      "awayScore": 0,
+      "awayScore": 1,
       "homeHalfTimeScore": null,
       "awayHalfTimeScore": null
     },
