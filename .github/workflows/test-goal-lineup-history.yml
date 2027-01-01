@@ -1,0 +1,179 @@
+name: Test GOAL Historical Lineup Research
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  goal-history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Collect recent official GOAL lineups for upcoming clubs
+        env:
+          GOAL_API_KEY: ${{ secrets.GOAL_API_KEY }}
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const BASE = 'https://api.goal-api.com/v1';
+          const KEY = process.env.GOAL_API_KEY;
+          if (!KEY) throw new Error('GitHub Secret GOAL_API_KEY belum ditemukan.');
+
+          const sleep = ms => new Promise(r => setTimeout(r, ms));
+          const norm = s => String(s || '').normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '').toLowerCase()
+            .replace(/\b(fc|cf|afc|sc|ac|ssc|club|de|the)\b/g, ' ')
+            .replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
+          const sameTeam = (a,b) => {
+            const x=norm(a), y=norm(b);
+            return !!x && !!y && (x===y || x.replace(/ city$/, '')===y || y.replace(/ city$/, '')===x);
+          };
+
+          async function get(path) {
+            const res = await fetch(BASE + path, {
+              headers: { Authorization: `Bearer ${KEY}`, Accept: 'application/json' }
+            });
+            const body = await res.json().catch(() => ({}));
+            if (!res.ok || body.success === false) {
+              throw new Error(`GOAL API HTTP ${res.status} pada ${path}: ${body.error?.message || body.message || 'request gagal'}`);
+            }
+            return body.data;
+          }
+
+          function players(rows) {
+            return (Array.isArray(rows)?rows:[]).map(p=>({
+              id:p.playerId||null,
+              name:p.lineupPlayer||'',
+              number:p.lineupNumber??null,
+              position:p.playerPosition||null,
+              photo:p.playerImage||null
+            })).filter(p=>p.name);
+          }
+
+          async function main() {
+            const raw=JSON.parse(fs.readFileSync('data/matches.json','utf8'));
+            const all=Array.isArray(raw)?raw:(raw.matches||[]);
+            const now=Date.now(), end=now+7*86400000;
+            const upcoming=all.filter(m=>{
+              const t=new Date(m.date).getTime();
+              return Number.isFinite(t)&&t>=now-2*3600000&&t<=end&&m.home&&m.away;
+            }).slice(0,10);
+
+            const teams=[...new Set(upcoming.flatMap(m=>[m.home,m.away]))];
+            const historyByTeam=Object.fromEntries(teams.map(t=>[t,[]]));
+            const fixturesById=new Map();
+
+            // Scan 45 past dates using the documented date-fixtures endpoint.
+            for(let daysAgo=1;daysAgo<=45;daysAgo++) {
+              const date=new Date(now-daysAgo*86400000).toISOString().slice(0,10);
+              try {
+                const result=await get(`/fixtures/date/${date}`);
+                const list=Array.isArray(result)?result:[];
+                for(const f of list) {
+                  const status=String(f.matchStatus||'').toUpperCase();
+                  if(!f.id||!(/FINISHED|FT|AET|PEN/.test(status))) continue;
+                  const home=f.homeTeam?.name||f.homeTeamName||f.home||'';
+                  const away=f.awayTeam?.name||f.awayTeamName||f.away||'';
+                  if(!home||!away) continue;
+                  for(const team of teams) {
+                    if(sameTeam(team,home)||sameTeam(team,away)) {
+                      if(!fixturesById.has(String(f.id))) fixturesById.set(String(f.id),f);
+                    }
+                  }
+                }
+              } catch(e) {
+                console.log('Tanggal dilewati',date,'-',e.message);
+              }
+              if(daysAgo%10===0) console.log('Riwayat dipindai:',daysAgo,'hari');
+              await sleep(180);
+            }
+
+            const fixtures=[...fixturesById.values()].sort((a,b)=>
+              new Date(b.kickoffUtc||b.date||0)-new Date(a.kickoffUtc||a.date||0));
+            const needed=new Set(teams);
+            for(const f of fixtures) {
+              if([...needed].every(t=>historyByTeam[t].length>=5)) break;
+              const home=f.homeTeam?.name||f.homeTeamName||f.home||'';
+              const away=f.awayTeam?.name||f.awayTeamName||f.away||'';
+              if(!teams.some(t=>(sameTeam(t,home)&&historyByTeam[t].length<5)||(sameTeam(t,away)&&historyByTeam[t].length<5))) continue;
+              try {
+                const data=await get(`/fixtures/${encodeURIComponent(f.id)}/lineups`);
+                const hs=data.home||{}, as=data.away||{};
+                const hxi=players(hs.startingLineups), axi=players(as.startingLineups);
+                const official=data.hasLineups===true&&hxi.length>=11&&axi.length>=11;
+                if(!official) { await sleep(180); continue; }
+                const record={
+                  fixtureId:f.id,
+                  apiId:f.apiId||null,
+                  kickoff:f.kickoffUtc||f.date||null,
+                  home,away,
+                  homeFormation:data.homeFormation||null,
+                  awayFormation:data.awayFormation||null,
+                  homeStartingXI:hxi,
+                  awayStartingXI:axi
+                };
+                for(const team of teams) {
+                  if(sameTeam(team,home)&&historyByTeam[team].length<5) historyByTeam[team].push(record);
+                  if(sameTeam(team,away)&&historyByTeam[team].length<5) historyByTeam[team].push(record);
+                }
+                console.log('Lineup resmi:',home,'vs',away,'|',hxi.length,'/',axi.length);
+              } catch(e) {
+                console.log('Lineup tidak tersedia:',home,'vs',away,'-',e.message);
+              }
+              await sleep(220);
+            }
+
+            const summaries={};
+            for(const team of teams) {
+              const rows=historyByTeam[team];
+              const appearances=new Map(), formations=new Map();
+              for(const match of rows) {
+                const isHome=sameTeam(team,match.home);
+                const xi=isHome?match.homeStartingXI:match.awayStartingXI;
+                const formation=isHome?match.homeFormation:match.awayFormation;
+                if(formation) formations.set(formation,(formations.get(formation)||0)+1);
+                for(const p of xi) {
+                  const key=String(p.id||p.name);
+                  const old=appearances.get(key)||{...p,starts:0};
+                  old.starts++;
+                  appearances.set(key,old);
+                }
+              }
+              summaries[team]={
+                officialMatches:rows.length,
+                mostUsedFormation:[...formations].sort((a,b)=>b[1]-a[1])[0]?.[0]||null,
+                formationCounts:[...formations].map(([formation,count])=>({formation,count})).sort((a,b)=>b.count-a.count),
+                players:[...appearances.values()].sort((a,b)=>b.starts-a.starts),
+                matches:rows
+              };
+              console.log('Ringkasan',team,'-',rows.length,'lineup resmi; formasi:',summaries[team].mostUsedFormation||'belum ada');
+            }
+
+            const output={
+              updatedAt:new Date().toISOString(),
+              source:'GOAL API historical official lineups',
+              sampleWindowDays:45,
+              maxMatchesPerTeam:5,
+              predictionPolicy:'Research only. No predicted XI is generated in this test. Require >=3 official historical lineups and sufficient positional evidence before prediction.',
+              upcoming:upcoming.map(m=>({id:m.id,home:m.home,away:m.away,kickoff:m.date})),
+              teams:summaries
+            };
+            fs.writeFileSync('data/goal-lineup-history-test.json',JSON.stringify(output,null,2)+'\n');
+            console.log('Selesai. File uji: data/goal-lineup-history-test.json');
+            console.log('Tidak mengubah data/lineups.json atau index.html.');
+          }
+          main().catch(e=>{console.error(e);process.exit(1);});
+          NODE
+
+      - name: Commit isolated GOAL history data
+        run: |
+          if [ -f data/goal-lineup-history-test.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/goal-lineup-history-test.json
+            git diff --cached --quiet || git commit -m "Add isolated GOAL historical lineup research"
+            git push
+          fi
