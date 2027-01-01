@@ -94,8 +94,9 @@ jobs:
                 if(hasRealTeamName && !same(p.teamName,sideName)) continue;
                 if(p.teamId && sideId && String(p.teamId)!==String(sideId)) continue;
                 const key=String(p.id);
-                const old=pool.get(key)||{...p,starts:0,groups:{}};
+                const old=pool.get(key)||{...p,starts:0,appearances:0,groups:{}};
                 old.starts++;
+                old.appearances++;
                 const g=group(p.position);
                 if(g) old.groups[g]=(old.groups[g]||0)+1;
                 if(!old.position && p.position) old.position=p.position;
@@ -110,8 +111,20 @@ jobs:
               reason:'ID pemain belum cocok dengan daftar skuad GOAL',
               sampleMatches:sample.length,verifiedPlayers:pool.size,startXI:[],substitutes:[]
             };
-            const ranked=[...pool.values()].sort((a,b)=>b.starts-a.starts);
-            const groupOf=p=>Object.entries(p.groups||{}).sort((a,b)=>b[1]-a[1])[0]?.[0]||group(p.position);
+            // Require repeat evidence, not a single appearance in a tiny sample.
+            // Position must also be consistent across the player's historical records.
+            const minStarts=Math.max(2,Math.ceil(sample.length*0.6));
+            const groupOf=p=>{
+              const entries=Object.entries(p.groups||{}).sort((a,b)=>b[1]-a[1]);
+              const best=entries[0];
+              if(!best || !p.appearances || best[1]/p.appearances<0.6) return null;
+              return best[0];
+            };
+            const ranked=[...pool.values()]
+              .filter(p=>p.starts>=minStarts && groupOf(p))
+              .sort((a,b)=>(b.starts-a.starts) ||
+                ((b.starts/Math.max(1,b.appearances))-(a.starts/Math.max(1,a.appearances))) ||
+                (b.appearances-a.appearances));
             const historicalFormations=[...formations].sort((a,b)=>b[1]-a[1]);
             const buckets={G:[],D:[],M:[],F:[]};
             for(const p of ranked) {
@@ -129,8 +142,9 @@ jobs:
             const slots=slotFor(formation||historicalFormation||'4-3-3');
             if(!formation) return {
               teamName,teamLogo:logo||null,available:false,
-              reason:'Bukti pemain per posisi belum cukup untuk membentuk XI yang layak',
+              reason:'Pemain dengan bukti starter berulang belum cukup untuk membentuk XI yang layak',
               sampleMatches:sample.length,verifiedPlayers:pool.size,
+              qualifiedPlayers:ranked.length,minStartsRequired:minStarts,
               historicalFormation,positionCounts,
               formation:null,startXI:[],substitutes:[]
             };
@@ -147,7 +161,7 @@ jobs:
               pos:p.position||({G:'Goalkeepers',D:'Defenders',M:'Midfielders',F:'Forwards'}[p._group]||null),
               photo:p.photo||null,
               starts:p.starts,
-              appearances:sample.length
+              appearances:p.appearances
             });
             const xi=selected.slice(0,11).map(map);
             const used=new Set(xi.map(p=>p.id||norm(p.name)));
@@ -162,7 +176,9 @@ jobs:
               startXI:xi,substitutes:subs,predicted:true,confirmed:false,
               evidence:{source:'GOAL API historical official lineups',historicalMatches:sample.length,
                 formationCounts:[...formations].map(([name,count])=>({name,count})),
-                selectedPlayers:xi.length,method:'Minimum 2 official historical lineups, verified squad player IDs, known positions, and a compatible position-group allocation; tactical formation is not inferred'}
+                selectedPlayers:xi.length,minStartsRequired:minStarts,
+                qualifiedPlayers:ranked.length,
+                method:'Minimum 2 official historical lineups; verified squad player IDs; players must start in at least 60% of sampled matches (minimum 2) and have a consistent broad position; tactical formation is not inferred'}
             };
           }
 
