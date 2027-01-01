@@ -1,0 +1,140 @@
+name: Build Predicted Lineups From GOAL History
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-predictions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate isolated predicted XIs
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const history = JSON.parse(fs.readFileSync('data/goal-lineup-history-test.json','utf8'));
+          const matches = history.upcoming || [];
+          const teams = history.teams || {};
+
+          const norm = s => String(s || '').normalize('NFD')
+            .replace(/[\u0300-\u036f]/g,'').toLowerCase()
+            .replace(/\b(fc|cf|afc|sc|ac|ssc|club|de|the)\b/g,' ')
+            .replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
+          const same = (a,b) => {
+            const x=norm(a), y=norm(b);
+            return !!x && !!y && (x===y || x.replace(/ city$/,'')===y || y.replace(/ city$/,'')===x);
+          };
+
+          function group(pos) {
+            const p=String(pos||'').toLowerCase();
+            if (/goalkeeper|keeper|\bgk\b/.test(p)) return 'G';
+            if (/defender|\bdef\b|\bback\b/.test(p)) return 'D';
+            if (/midfielder|\bmid\b/.test(p)) return 'M';
+            if (/forward|striker|attacker|\bwinger\b/.test(p)) return 'F';
+            return null;
+          }
+
+          function predictTeam(teamName, logo) {
+            const source = Object.entries(teams).find(([name])=>same(name,teamName));
+            if(!source) return {teamName,teamLogo:logo||null,available:false,reason:'Riwayat lineup resmi belum ditemukan',startXI:[],substitutes:[]};
+            const [matchedName, data] = source;
+            const sample = data.matches || [];
+            if(sample.length < 2) return {
+              teamName,teamLogo:logo||null,available:false,
+              reason:'Riwayat resmi masih kurang dari 2 pertandingan',
+              sampleMatches:sample.length,startXI:[],substitutes:[]
+            };
+
+            const pool=new Map(), formations=new Map();
+            for(const match of sample) {
+              const home=same(match.home,matchedName);
+              const xi=home?match.homeStartingXI:match.awayStartingXI;
+              const formation=home?match.homeFormation:match.awayFormation;
+              if(formation) formations.set(formation,(formations.get(formation)||0)+1);
+              for(const p of (xi||[])) {
+                const key=String(p.id||norm(p.name));
+                const old=pool.get(key)||{...p,starts:0,groups:{}};
+                old.starts++;
+                const g=group(p.position);
+                if(g) old.groups[g]=(old.groups[g]||0)+1;
+                if(!old.position && p.position) old.position=p.position;
+                if(!old.photo && p.photo) old.photo=p.photo;
+                if(old.number==null && p.number!=null) old.number=p.number;
+                pool.set(key,old);
+              }
+            }
+
+            const ranked=[...pool.values()].sort((a,b)=>b.starts-a.starts);
+            const groupOf=p=>Object.entries(p.groups||{}).sort((a,b)=>b[1]-a[1])[0]?.[0]||group(p.position);
+            const formation=[...formations].sort((a,b)=>b[1]-a[1])[0]?.[0]||null;
+            const buckets={G:[],D:[],M:[],F:[],U:[]};
+            for(const p of ranked) buckets[groupOf(p)||'U'].push(p);
+            const selected=[];
+            const take=(key,n)=>{ for(const p of buckets[key]) if(selected.length<11&&selected.length<11&&!selected.some(x=>x.id===p.id&&x.name===p.name)&&n-->0) selected.push({...p,_group:key}); };
+
+            // Prioritize a keeper and the modal formation's broad positional balance.
+            const parts=(formation||'4-3-3').split('-').map(Number);
+            if(buckets.G.length) take('G',1);
+            const slots={D:parts[0]||4,M:parts.slice(1,-1).reduce((a,b)=>a+b,0)||3,F:parts.at(-1)||3};
+            for(const key of ['D','M','F']) take(key,slots[key]);
+            for(const key of ['D','M','F','U','G']) {
+              for(const p of buckets[key]) {
+                if(selected.length>=11) break;
+                if(!selected.some(x=>x.id===p.id&&x.name===p.name)) selected.push({...p,_group:key});
+              }
+            }
+
+            const map=p=>({
+              id:p.id||null,name:p.name,number:p.number??null,
+              pos:p.position||({G:'Goalkeepers',D:'Defenders',M:'Midfielders',F:'Forwards'}[p._group]||null),
+              photo:p.photo||null,
+              starts:p.starts,
+              appearances:sample.length
+            });
+            const xi=selected.slice(0,11).map(map);
+            const used=new Set(xi.map(p=>p.id||norm(p.name)));
+            const subs=ranked.filter(p=>!used.has(p.id||norm(p.name))).slice(0,9).map(p=>map({...p,_group:groupOf(p)}));
+            return {
+              teamName,teamLogo:logo||null,available:xi.length===11,
+              formation:formation||null,coach:{id:null,name:null,photo:null},
+              startXI:xi,substitutes:subs,predicted:true,confirmed:false,
+              evidence:{source:'GOAL API historical official lineups',historicalMatches:sample.length,
+                formationCounts:[...formations].map(([name,count])=>({name,count})),
+                selectedPlayers:xi.length,method:'Starter frequency with position/formation balancing'}
+            };
+          }
+
+          const output={updatedAt:new Date().toISOString(),source:'GOAL API historical lineup prediction test',note:'Predictions only; not official lineups. Production files are untouched.',lineups:{}};
+          for(const match of matches) {
+            const homeData=(Object.entries(teams).find(([n])=>same(n,match.home))||[])[1];
+            const awayData=(Object.entries(teams).find(([n])=>same(n,match.away))||[])[1];
+            const homeLogo=match.homeCrest||null, awayLogo=match.awayCrest||null;
+            output.lineups[String(match.id)]={
+              home:match.home,away:match.away,kickoff:match.kickoff,
+              confirmed:false,predicted:true,
+              teams:[
+                predictTeam(match.home,homeLogo),
+                predictTeam(match.away,awayLogo)
+              ]
+            };
+            const row=output.lineups[String(match.id)];
+            console.log(match.home,'vs',match.away,
+              '| XI:',row.teams.map(t=>t.available?t.startXI.length+'/11':'belum cukup data').join(' / '));
+          }
+          fs.writeFileSync('data/goal-lineup-predictions-test.json',JSON.stringify(output,null,2)+'\n');
+          console.log('Selesai. Hasil uji: data/goal-lineup-predictions-test.json');
+          console.log('Tidak mengubah data/lineups.json atau index.html.');
+          NODE
+
+      - name: Commit isolated predicted lineups
+        run: |
+          if [ -f data/goal-lineup-predictions-test.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/goal-lineup-predictions-test.json
+            git diff --cached --quiet || git commit -m "Add isolated GOAL history predicted lineups"
+            git push
+          fi
