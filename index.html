@@ -3040,8 +3040,6 @@ function renderLineup(match){
 
   const ratingKey=String(lu.apiId||"");
   const ratingEntry=(lineupsData.ratings||{})["api-"+ratingKey]||(lineupsData.ratings||{})[id];
-  const ratingKey=String(lu.apiId||"");
-  const ratingEntry=(lineupsData.ratings||{})["api-"+ratingKey]||(lineupsData.ratings||{})[id];
   const ratingPlayers=ratingEntry&&Array.isArray(ratingEntry.players)?ratingEntry.players:[];
   const ratingFor=p=>ratingPlayers.find(x=>(p.id!=null&&String(x.playerId||x.id)===String(p.id))||String(x.name||"").trim().toLowerCase()===String(p.name||"").trim().toLowerCase());
   const teamHeading=t=>`<div class="lu-pitch-teamhead">${t.teamLogo?`<img src="${escapeHTML(t.teamLogo)}" alt="">`:""}<b>${escapeHTML(t.teamName||"")}</b><span>${escapeHTML(t.formation||"—")}</span></div>`;
