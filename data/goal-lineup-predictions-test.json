@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T17:48:29.680Z",
+  "updatedAt": "2027-01-01T18:01:06.085Z",
   "source": "GOAL API historical lineup prediction test",
   "note": "Predictions only; not official lineups. Production files are untouched.",
   "lineups": {
@@ -14,7 +14,7 @@
           "teamName": "Cagliari Calcio",
           "teamLogo": null,
           "available": false,
-          "reason": "Riwayat resmi masih kurang dari 2 pertandingan",
+          "reason": "Riwayat resmi masih kurang dari 3 pertandingan",
           "sampleMatches": 0,
           "startXI": [],
           "substitutes": []
@@ -23,7 +23,7 @@
           "teamName": "Genoa CFC",
           "teamLogo": null,
           "available": false,
-          "reason": "Riwayat resmi masih kurang dari 2 pertandingan",
+          "reason": "Riwayat resmi masih kurang dari 3 pertandingan",
           "sampleMatches": 0,
           "startXI": [],
           "substitutes": []
@@ -41,7 +41,7 @@
           "teamName": "Torino FC",
           "teamLogo": null,
           "available": false,
-          "reason": "Riwayat resmi masih kurang dari 2 pertandingan",
+          "reason": "Riwayat resmi masih kurang dari 3 pertandingan",
           "sampleMatches": 0,
           "startXI": [],
           "substitutes": []
@@ -49,129 +49,11 @@
         {
           "teamName": "Venezia FC",
           "teamLogo": null,
-          "available": true,
-          "formation": "3-5-2",
-          "coach": {
-            "id": null,
-            "name": null,
-            "photo": null
-          },
-          "startXI": [
-            {
-              "id": "cmr7m6gvw5ue4rx06g56vvobx",
-              "name": "F. Stankovic",
-              "number": "1",
-              "pos": "Goalkeepers",
-              "photo": "https://media.goal-api.com/badges/players/105227_f-stankovic.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7m6cbs5t8grx065wj0dtji",
-              "name": "Juan Jesus",
-              "number": "15",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/1520_j-juan.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7dk7sc1uvvrx06lx86c10i",
-              "name": "R. Haps",
-              "number": "5",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/27129_r-haps.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7be4lv0qyarx06mrkx3g6u",
-              "name": "R. Halhal",
-              "number": "25",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/141723_r-halhal.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7m6gwd5ueerx060yk7au9n",
-              "name": "K. Perez",
-              "number": "71",
-              "pos": "Midfielders",
-              "photo": "https://media.goal-api.com/badges/players/76233_k-perez.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7bee5a0uq6rx06gqkav2zt",
-              "name": "J. Yeboah",
-              "number": "10",
-              "pos": "Midfielders",
-              "photo": "https://media.goal-api.com/badges/players/80515_j-yeboah.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7fpsuf2wq5rx06togbfo4w",
-              "name": "G. Busio",
-              "number": "6",
-              "pos": "Midfielders",
-              "photo": "https://media.goal-api.com/badges/players/86455_g-busio.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7m6e1n5tl2rx067ii93rza",
-              "name": "S. Sohm",
-              "number": "19",
-              "pos": "Midfielders",
-              "photo": "https://media.goal-api.com/badges/players/92091_s-sohm.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7m6gvz5ue6rx06twclwpi3",
-              "name": "A. Hainaut",
-              "number": "18",
-              "pos": "Midfielders",
-              "photo": "https://media.goal-api.com/badges/players/104433_a-hainaut.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7beabf0t7grx066ol935r9",
-              "name": "A. Adams",
-              "number": "45",
-              "pos": "Forwards",
-              "photo": "https://media.goal-api.com/badges/players/121269_a-adams.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7m5anc5g37rx0610xl4dxy",
-              "name": "M. Moreno",
-              "number": "2",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/240040_m-moreno.jpg",
-              "starts": 2,
-              "appearances": 2
-            }
-          ],
-          "substitutes": [],
-          "predicted": true,
-          "confirmed": false,
-          "evidence": {
-            "source": "GOAL API historical official lineups",
-            "historicalMatches": 2,
-            "formationCounts": [
-              {
-                "name": "3-5-2",
-                "count": 2
-              }
-            ],
-            "selectedPlayers": 11,
-            "method": "Starter frequency with position/formation balancing and club-identity validation"
-          }
+          "available": false,
+          "reason": "Riwayat resmi masih kurang dari 3 pertandingan",
+          "sampleMatches": 2,
+          "startXI": [],
+          "substitutes": []
         }
       ]
     },
@@ -186,7 +68,7 @@
           "teamName": "ACF Fiorentina",
           "teamLogo": null,
           "available": false,
-          "reason": "Riwayat resmi masih kurang dari 2 pertandingan",
+          "reason": "Riwayat resmi masih kurang dari 3 pertandingan",
           "sampleMatches": 0,
           "startXI": [],
           "substitutes": []
@@ -195,7 +77,7 @@
           "teamName": "SS Lazio",
           "teamLogo": null,
           "available": false,
-          "reason": "Riwayat resmi masih kurang dari 2 pertandingan",
+          "reason": "Riwayat resmi masih kurang dari 3 pertandingan",
           "sampleMatches": 0,
           "startXI": [],
           "substitutes": []
@@ -212,139 +94,11 @@
         {
           "teamName": "Leeds United FC",
           "teamLogo": null,
-          "available": true,
-          "formation": "3-4-2-1",
-          "coach": {
-            "id": null,
-            "name": null,
-            "photo": null
-          },
-          "startXI": [
-            {
-              "id": "cmr7fpy3l2yjprx06l254a1qx",
-              "name": "James Trafford",
-              "number": "1",
-              "pos": "Goalkeepers",
-              "photo": "https://media.goal-api.com/badges/players/95255_j-trafford.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7hvib140wirx06k2r3vv77",
-              "name": "Joe Rodon",
-              "number": "6",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/65635_j-rodon.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr79jd6d050krx06i9b4a65n",
-              "name": "Nico Elvedi",
-              "number": "30",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/31501_n-elvedi.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7fqjmq35zqrx06bzy8cgtp",
-              "name": "Tarik Muharemović",
-              "number": "5",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/209024_t-muharemovic.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7be20r0qenrx06vb1xjrqy",
-              "name": "Ao Tanaka",
-              "number": "22",
-              "pos": "Midfielders",
-              "photo": "https://media.goal-api.com/badges/players/79322_a-tanaka.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7hvi9s40vwrx06bwstezh9",
-              "name": "Sean Longstaff",
-              "number": "8",
-              "pos": "Midfielders",
-              "photo": "https://media.goal-api.com/badges/players/72514_s-longstaff.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7hvib340wkrx06whxj5w8g",
-              "name": "Noah Okafor",
-              "number": "19",
-              "pos": "Forwards",
-              "photo": "https://media.goal-api.com/badges/players/74489_n-okafor.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7hvi9340virx068h0ueexb",
-              "name": "Ethan Ampadu",
-              "number": "4",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/68106_e-ampadu.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7hviam40warx06nxdu9ugf",
-              "name": "James Justin",
-              "number": "24",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/65397_j-justin.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7hvi9k40vqrx06o5ert0ng",
-              "name": "Jayden Bogle",
-              "number": "2",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/72284_j-bogle.jpg",
-              "starts": 1,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7oa3gt6gf0rx06wi40lopl",
-              "name": "Melvin Bard",
-              "number": "26",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/85236_m-bard.jpg",
-              "starts": 1,
-              "appearances": 2
-            }
-          ],
-          "substitutes": [
-            {
-              "id": "cmr7hviag40w8rx067p25lut2",
-              "name": "Dominic Calvert-Lewin",
-              "number": "9",
-              "pos": "Forwards",
-              "photo": "https://media.goal-api.com/badges/players/43635_d-calvert-lewin.jpg",
-              "starts": 2,
-              "appearances": 2
-            }
-          ],
-          "predicted": true,
-          "confirmed": false,
-          "evidence": {
-            "source": "GOAL API historical official lineups",
-            "historicalMatches": 2,
-            "formationCounts": [
-              {
-                "name": "3-4-2-1",
-                "count": 2
-              }
-            ],
-            "selectedPlayers": 11,
-            "method": "Starter frequency with position/formation balancing and club-identity validation"
-          }
+          "available": false,
+          "reason": "Riwayat resmi masih kurang dari 3 pertandingan",
+          "sampleMatches": 2,
+          "startXI": [],
+          "substitutes": []
         },
         {
           "teamName": "Everton FC",
@@ -556,7 +310,7 @@
               }
             ],
             "selectedPlayers": 11,
-            "method": "Starter frequency with position/formation balancing and club-identity validation"
+            "method": "Minimum 3 official historical lineups, verified squad player IDs, known positions, and strict modal-formation role coverage"
           }
         }
       ]
@@ -769,7 +523,7 @@
               }
             ],
             "selectedPlayers": 11,
-            "method": "Starter frequency with position/formation balancing and club-identity validation"
+            "method": "Minimum 3 official historical lineups, verified squad player IDs, known positions, and strict modal-formation role coverage"
           }
         },
         {
@@ -978,7 +732,7 @@
               }
             ],
             "selectedPlayers": 11,
-            "method": "Starter frequency with position/formation balancing and club-identity validation"
+            "method": "Minimum 3 official historical lineups, verified squad player IDs, known positions, and strict modal-formation role coverage"
           }
         }
       ]
@@ -1186,193 +940,25 @@
               }
             ],
             "selectedPlayers": 11,
-            "method": "Starter frequency with position/formation balancing and club-identity validation"
+            "method": "Minimum 3 official historical lineups, verified squad player IDs, known positions, and strict modal-formation role coverage"
           }
         },
         {
           "teamName": "Sheffield United FC",
           "teamLogo": null,
-          "available": true,
-          "formation": "3-4-2-1",
-          "coach": {
-            "id": null,
-            "name": null,
-            "photo": null
+          "available": false,
+          "reason": "Bukti pemain per posisi belum cukup untuk mengisi formasi historis",
+          "sampleMatches": 4,
+          "verifiedPlayers": 16,
+          "positionCounts": {
+            "G": 2,
+            "D": 7,
+            "M": 4,
+            "F": 3
           },
-          "startXI": [
-            {
-              "id": "cmr7huwkr3tfirx06ucpt3dh5",
-              "name": "Michael Cooper",
-              "number": "1",
-              "pos": "Goalkeepers",
-              "photo": "https://media.goal-api.com/badges/players/87841_m-cooper.jpg",
-              "starts": 3,
-              "appearances": 4
-            },
-            {
-              "id": "cmr7huwrp3tgnrx06zgmpepge",
-              "name": "Japhet Tanganga",
-              "number": "5",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/68306_j-tanganga.jpg",
-              "starts": 4,
-              "appearances": 4
-            },
-            {
-              "id": "cmr7hv3jn3vxjrx06wx16e88y",
-              "name": "Liam Kitching",
-              "number": "15",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/93445_l-kitching.jpg",
-              "starts": 4,
-              "appearances": 4
-            },
-            {
-              "id": "cmr7huwn73tfvrx06uhe3plwe",
-              "name": "Harrison Burrows",
-              "number": "14",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/88087_h-burrows.jpg",
-              "starts": 4,
-              "appearances": 4
-            },
-            {
-              "id": "cmr7bf69l1481rx06al46ej85",
-              "name": "Hamza Choudhury",
-              "number": "8",
-              "pos": "Midfielders",
-              "photo": "https://media.goal-api.com/badges/players/67284_h-choudhury.jpg",
-              "starts": 4,
-              "appearances": 4
-            },
-            {
-              "id": "cmr7fqklk36esrx06abkdxm4t",
-              "name": "Sydie Peck",
-              "number": "42",
-              "pos": "Midfielders",
-              "photo": "https://media.goal-api.com/badges/players/221342_s-peck.jpg",
-              "starts": 3,
-              "appearances": 4
-            },
-            {
-              "id": "cmr7huwsq3tgrrx068wpwe3nc",
-              "name": "Oliver Arblaster",
-              "number": "4",
-              "pos": "Midfielders",
-              "photo": "https://media.goal-api.com/badges/players/145715_o-arblaster.jpg",
-              "starts": 3,
-              "appearances": 4
-            },
-            {
-              "id": "cmtfak7ck3381o8074e37rxx9",
-              "name": "Kalvin Phillips",
-              "number": "27",
-              "pos": "Midfielders",
-              "photo": "https://media.goal-api.com/badges/players/54459_k-phillips.jpg",
-              "starts": 2,
-              "appearances": 4
-            },
-            {
-              "id": "cmr7djajo1irnrx069ch1dncp",
-              "name": "Jordan Ayew",
-              "number": "10",
-              "pos": "Forwards",
-              "photo": "https://media.goal-api.com/badges/players/110738_j-ayew.jpg",
-              "starts": 4,
-              "appearances": 4
-            },
-            {
-              "id": "cmr7huy9x3tobrx06wziuzbt9",
-              "name": "Rhys Norrington-Davies",
-              "number": "30",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/82844_r-norrington-davies.jpg",
-              "starts": 2,
-              "appearances": 4
-            },
-            {
-              "id": "cmr7huwqb3tgfrx06bt1yg7xa",
-              "name": "Jaïro Riedewald",
-              "number": "44",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/32055_j-riedewald.jpg",
-              "starts": 2,
-              "appearances": 4
-            }
-          ],
-          "substitutes": [
-            {
-              "id": "cmr7bedr90umerx06p3dajnvm",
-              "name": "Ben Brereton Díaz",
-              "number": "22",
-              "pos": "Forwards",
-              "photo": "https://media.goal-api.com/badges/players/78185_b-brereton-diaz.jpg",
-              "starts": 4,
-              "appearances": 4
-            },
-            {
-              "id": "cmr7hux023ti3rx06ooylth2p",
-              "name": "Patrick Bamford",
-              "number": "45",
-              "pos": "Forwards",
-              "photo": "https://media.goal-api.com/badges/players/19627_p-bamford.jpg",
-              "starts": 2,
-              "appearances": 4
-            },
-            {
-              "id": "cmr7huwks3tfjrx06kfyca300",
-              "name": "Adam Davies",
-              "number": "17",
-              "pos": "Goalkeepers",
-              "photo": "https://media.goal-api.com/badges/players/32048_a-davies.jpg",
-              "starts": 1,
-              "appearances": 4
-            },
-            {
-              "id": "cmr7huwos3tg8rx06teca90t7",
-              "name": "Mark McGuinness",
-              "number": "25",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/71955_m-mcguinness.jpg",
-              "starts": 1,
-              "appearances": 4
-            },
-            {
-              "id": "cmr7huwny3tfzrx061wgoycc8",
-              "name": "Sam McCallum",
-              "number": "3",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/108279_s-mccallum.jpg",
-              "starts": 1,
-              "appearances": 4
-            }
-          ],
-          "predicted": true,
-          "confirmed": false,
-          "evidence": {
-            "source": "GOAL API historical official lineups",
-            "historicalMatches": 4,
-            "formationCounts": [
-              {
-                "name": "3-4-2-1",
-                "count": 1
-              },
-              {
-                "name": "3-1-4-2",
-                "count": 1
-              },
-              {
-                "name": "5-3-2",
-                "count": 1
-              },
-              {
-                "name": "4-4-2",
-                "count": 1
-              }
-            ],
-            "selectedPlayers": 11,
-            "method": "Starter frequency with position/formation balancing and club-identity validation"
-          }
+          "formation": "3-4-2-1",
+          "startXI": [],
+          "substitutes": []
         }
       ]
     },
@@ -1387,7 +973,7 @@
           "teamName": "Rayo Vallecano de Madrid",
           "teamLogo": null,
           "available": false,
-          "reason": "Riwayat resmi masih kurang dari 2 pertandingan",
+          "reason": "Riwayat resmi masih kurang dari 3 pertandingan",
           "sampleMatches": 0,
           "startXI": [],
           "substitutes": []
@@ -1598,7 +1184,7 @@
               }
             ],
             "selectedPlayers": 11,
-            "method": "Starter frequency with position/formation balancing and club-identity validation"
+            "method": "Minimum 3 official historical lineups, verified squad player IDs, known positions, and strict modal-formation role coverage"
           }
         }
       ]
@@ -1613,158 +1199,17 @@
         {
           "teamName": "Al Diriyah",
           "teamLogo": null,
-          "available": true,
-          "formation": "3-4-3",
-          "coach": {
-            "id": null,
-            "name": null,
-            "photo": null
-          },
-          "startXI": [
-            {
-              "id": "cmr79jcx104v4rx064meqn4x8",
-              "name": "Nikola Vasilj",
-              "number": "22",
-              "pos": "Goalkeepers",
-              "photo": "https://media.goal-api.com/badges/players/35956_n-vasilj.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7be5jz0rberx06bm08ozfx",
-              "name": "Chancel Mbemba",
-              "number": "99",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/16308_c-mbemba.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7bfrgt1caarx06zjvam9kk",
-              "name": "Khalid Al-Asiri",
-              "number": "78",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/248635_k-al-asiri.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7m6ctu5tberx06cjnkgjyj",
-              "name": "Berat Djimsiti",
-              "number": "19",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/15186_b-djimsiti.jpg",
-              "starts": 1,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7be5u50rgorx06fud58xpl",
-              "name": "Idrissa Gana Gueye",
-              "number": "5",
-              "pos": "Midfielders",
-              "photo": "https://media.goal-api.com/badges/players/335982_i-gueye.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7be89o0s5krx06d88u68sa",
-              "name": "Enzo Millot",
-              "number": "20",
-              "pos": "Midfielders",
-              "photo": "https://media.goal-api.com/badges/players/131921_e-millot.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7be5i00ragrx061s75vtbe",
-              "name": "Adil Boulbina",
-              "number": "10",
-              "pos": "Midfielders",
-              "photo": "https://media.goal-api.com/badges/players/178997_a-boulbina.jpg",
-              "starts": 1,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7bg0yl1fu9rx061a9p9elv",
-              "name": "Clayton Diandy",
-              "number": "17",
-              "pos": "Forwards",
-              "photo": "https://media.goal-api.com/badges/players/408039_c-diandy.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7bea4t0t3yrx06xdukl4v3",
-              "name": "Darwin Núñez",
-              "number": "29",
-              "pos": "Forwards",
-              "photo": "https://media.goal-api.com/badges/players/91499_d-nunez.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmtyvhpo13xdhpf073elf758y",
-              "name": "Sultan Farhan",
-              "number": "6",
-              "pos": null,
-              "photo": null,
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmtyvhhhl1t2dpf076kxfxx4i",
-              "name": "Abdulaziz Al-Faraj",
-              "number": "2",
-              "pos": null,
-              "photo": null,
-              "starts": 1,
-              "appearances": 2
-            }
-          ],
-          "substitutes": [
-            {
-              "id": "cmtyvhmic38c0pf07r4m9zl6i",
-              "name": "Taher Wadi",
-              "number": "12",
-              "pos": null,
-              "photo": null,
-              "starts": 1,
-              "appearances": 2
-            },
-            {
-              "id": "cmtyvhgzz1nwvpf07174l4zh6",
-              "name": "Óscar Rodríguez",
-              "number": "14",
-              "pos": null,
-              "photo": null,
-              "starts": 1,
-              "appearances": 2
-            }
-          ],
-          "predicted": true,
-          "confirmed": false,
-          "evidence": {
-            "source": "GOAL API historical official lineups",
-            "historicalMatches": 2,
-            "formationCounts": [
-              {
-                "name": "3-4-3",
-                "count": 1
-              },
-              {
-                "name": "4-4-2",
-                "count": 1
-              }
-            ],
-            "selectedPlayers": 11,
-            "method": "Starter frequency with position/formation balancing and club-identity validation"
-          }
+          "available": false,
+          "reason": "Riwayat resmi masih kurang dari 3 pertandingan",
+          "sampleMatches": 2,
+          "startXI": [],
+          "substitutes": []
         },
         {
           "teamName": "Al Shabab",
           "teamLogo": null,
           "available": false,
-          "reason": "Riwayat resmi masih kurang dari 2 pertandingan",
+          "reason": "Riwayat resmi masih kurang dari 3 pertandingan",
           "sampleMatches": 1,
           "startXI": [],
           "substitutes": []
@@ -1782,7 +1227,7 @@
           "teamName": "Al-Faisaly",
           "teamLogo": null,
           "available": false,
-          "reason": "Riwayat resmi masih kurang dari 2 pertandingan",
+          "reason": "Riwayat resmi masih kurang dari 3 pertandingan",
           "sampleMatches": 0,
           "startXI": [],
           "substitutes": []
@@ -1790,148 +1235,11 @@
         {
           "teamName": "Al Riyadh",
           "teamLogo": null,
-          "available": true,
-          "formation": "4-2-3-1",
-          "coach": {
-            "id": null,
-            "name": null,
-            "photo": null
-          },
-          "startXI": [
-            {
-              "id": "cmr7wtrpw9hrlrx062mctnwjb",
-              "name": "Milan Borjan",
-              "number": "82",
-              "pos": "Goalkeepers",
-              "photo": "https://media.goal-api.com/badges/players/115933_m-borjan.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7wtpui9gylrx06fwmi9sib",
-              "name": "Awad Abdu Dahal",
-              "number": "32",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/337029_a-dahal.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7wtrqt9hs5rx06mgin5yam",
-              "name": "Mohammed Al-Khaibari",
-              "number": "67",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/104871_m-al-khaibari.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7wtopk9gihrx0660b9axgl",
-              "name": "Hussain Qasim",
-              "number": "23",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/101489_h-qasim.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7wtrrz9hsxrx06urubm6bi",
-              "name": "Sulaiman Hahya Hazazi",
-              "number": "12",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/104876_s-hazazi.jpg",
-              "starts": 1,
-              "appearances": 2
-            },
-            {
-              "id": "cmri6ve3jec9elb07na7b73pl",
-              "name": "Kader Keïta",
-              "number": "6",
-              "pos": "Midfielders",
-              "photo": "https://media.goal-api.com/badges/players/82899_k-keita.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmrib5kucfk0qlb07d6yz387o",
-              "name": "Bernard Mensah",
-              "number": "43",
-              "pos": "Midfielders",
-              "photo": "https://media.goal-api.com/badges/players/39543_b-mensah.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7wtunf9iqcrx06nw6xu8pi",
-              "name": "Hussain Al-Shurafa",
-              "number": "19",
-              "pos": "Midfielders",
-              "photo": null,
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7wtrr29hsbrx06exswb2xx",
-              "name": "Victor Lekhal",
-              "number": "22",
-              "pos": "Midfielders",
-              "photo": "https://media.goal-api.com/badges/players/26188_v-lekhal.jpg",
-              "starts": 1,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7wtrs89ht1rx0600bz0aji",
-              "name": "Teddy Okou",
-              "number": "10",
-              "pos": "Forwards",
-              "photo": "https://media.goal-api.com/badges/players/61388_t-okou.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7uphfk8xa5rx06yqfbrfn0",
-              "name": "Rodrigo Abascal",
-              "number": "26",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/49912_r-abascal-barros.jpg",
-              "starts": 1,
-              "appearances": 2
-            }
-          ],
-          "substitutes": [
-            {
-              "id": "cmr7wtrrx9hsvrx0612w8ap64",
-              "name": "Leandro Antunes",
-              "number": "77",
-              "pos": "Forwards",
-              "photo": "https://media.goal-api.com/badges/players/71704_m-curto-antunes-leandro.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7be5xx0rikrx068z21nb9h",
-              "name": "Mahmoud Trézéguet",
-              "number": "7",
-              "pos": "Forwards",
-              "photo": "https://media.goal-api.com/badges/players/27376_trezeguet.jpg",
-              "starts": 1,
-              "appearances": 2
-            }
-          ],
-          "predicted": true,
-          "confirmed": false,
-          "evidence": {
-            "source": "GOAL API historical official lineups",
-            "historicalMatches": 2,
-            "formationCounts": [
-              {
-                "name": "4-2-3-1",
-                "count": 2
-              }
-            ],
-            "selectedPlayers": 11,
-            "method": "Starter frequency with position/formation balancing and club-identity validation"
-          }
+          "available": false,
+          "reason": "Riwayat resmi masih kurang dari 3 pertandingan",
+          "sampleMatches": 2,
+          "startXI": [],
+          "substitutes": []
         }
       ]
     },
@@ -1945,208 +1253,17 @@
         {
           "teamName": "Al-Nassr",
           "teamLogo": null,
-          "available": true,
-          "formation": "4-2-3-1",
-          "coach": {
-            "id": null,
-            "name": null,
-            "photo": null
-          },
-          "startXI": [
-            {
-              "id": "cmr7be8560s3irx06fxrm61sl",
-              "name": "Raghed Al-Najjar",
-              "number": "36",
-              "pos": "Goalkeepers",
-              "photo": "https://media.goal-api.com/badges/players/94934_r-al-najjar.jpg",
-              "starts": 1,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7be86s0s46rx06uulbbhcg",
-              "name": "Ayman Yahya",
-              "number": "23",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/101499_a-yahya.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7be88h0s54rx0636sbrnci",
-              "name": "Awad Aman",
-              "number": "70",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/275711_a-aman.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7be87p0s4orx06weht141g",
-              "name": "Salem Alnajdi",
-              "number": "83",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/155601_s-al-najdi.jpg",
-              "starts": 2,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7wtoov9gibrx06ffc2vrwe",
-              "name": "Majed Mohammed",
-              "number": "50",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/185202_m-qasheesh.jpg",
-              "starts": 1,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7be8580s3krx06os2fgblt",
-              "name": "Abdullah Al-Khaibari",
-              "number": "17",
-              "pos": "Midfielders",
-              "photo": "https://media.goal-api.com/badges/players/77897_a-al-khaibari.jpg",
-              "starts": 1,
-              "appearances": 2
-            },
-            {
-              "id": "cmsfkchun4hx8ny07gpp0edd0",
-              "name": "Sami Al Naji",
-              "number": "14",
-              "pos": "Midfielders",
-              "photo": "https://media.goal-api.com/badges/players/67066_s-al-najei.jpg",
-              "starts": 1,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7bf4vl13zlrx06br4fnifj",
-              "name": "Samu Costa",
-              "number": "11",
-              "pos": "Midfielders",
-              "photo": "https://media.goal-api.com/badges/players/106261_c-samu.jpg",
-              "starts": 1,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7be8870s4yrx06wu4wa5ke",
-              "name": "R. Al Ghamdi",
-              "number": "56",
-              "pos": "Midfielders",
-              "photo": "https://media.goal-api.com/badges/players/337028_r-al-ghamdi.jpg",
-              "starts": 1,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7be87a0s4grx06dk2c7zzd",
-              "name": "Saad Haqawi",
-              "number": "60",
-              "pos": "Forwards",
-              "photo": "https://media.goal-api.com/badges/players/273602_s-haqawi.jpg",
-              "starts": 1,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7be87j0s4lrx06wgw6kolu",
-              "name": "M. Simakan",
-              "number": "3",
-              "pos": "Defenders",
-              "photo": "https://media.goal-api.com/badges/players/91906_m-simakan.jpg",
-              "starts": 1,
-              "appearances": 2
-            }
-          ],
-          "substitutes": [
-            {
-              "id": "cmr7be8710s4crx06bqm87b8w",
-              "name": "Kingsley Coman",
-              "number": "21",
-              "pos": "Forwards",
-              "photo": "https://media.goal-api.com/badges/players/30046_k-coman.jpg",
-              "starts": 1,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7be8770s4erx06adq1a9gl",
-              "name": "Abdulrahman Ghareeb",
-              "number": "29",
-              "pos": "Forwards",
-              "photo": "https://media.goal-api.com/badges/players/76142_a-ghareeb.jpg",
-              "starts": 1,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7be85n0s3srx06tfqi6tz4",
-              "name": "Abdullah Al-Hamdan",
-              "number": "9",
-              "pos": "Forwards",
-              "photo": "https://media.goal-api.com/badges/players/93298_a-al-hamdan.jpg",
-              "starts": 1,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7be86k0s42rx06a3ejxahz",
-              "name": "C. Ronaldo",
-              "number": "7",
-              "pos": "Forwards",
-              "photo": "https://media.goal-api.com/badges/players/52515_c-ronaldo.jpg",
-              "starts": 1,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7be5vz0rhkrx06s7awetne",
-              "name": "S. Mane",
-              "number": "10",
-              "pos": "Forwards",
-              "photo": "https://media.goal-api.com/badges/players/18031_s-mane.jpg",
-              "starts": 1,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7be8710s4brx0631f5ut0i",
-              "name": "Angelo",
-              "number": "20",
-              "pos": "Forwards",
-              "photo": "https://media.goal-api.com/badges/players/102255_angelo.jpg",
-              "starts": 1,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7be85u0s3wrx067vwnb0nb",
-              "name": "Bento",
-              "number": "24",
-              "pos": "Goalkeepers",
-              "photo": "https://media.goal-api.com/badges/players/102114_bento.jpg",
-              "starts": 1,
-              "appearances": 2
-            },
-            {
-              "id": "cmr7be87d0s4irx0693akba8n",
-              "name": "Joao Felix",
-              "number": "79",
-              "pos": "Forwards",
-              "photo": "https://media.goal-api.com/badges/players/74355_f-joao.jpg",
-              "starts": 1,
-              "appearances": 2
-            }
-          ],
-          "predicted": true,
-          "confirmed": false,
-          "evidence": {
-            "source": "GOAL API historical official lineups",
-            "historicalMatches": 2,
-            "formationCounts": [
-              {
-                "name": "4-2-3-1",
-                "count": 1
-              }
-            ],
-            "selectedPlayers": 11,
-            "method": "Starter frequency with position/formation balancing and club-identity validation"
-          }
+          "available": false,
+          "reason": "Riwayat resmi masih kurang dari 3 pertandingan",
+          "sampleMatches": 2,
+          "startXI": [],
+          "substitutes": []
         },
         {
           "teamName": "Al-Hilal Saudi",
           "teamLogo": null,
           "available": false,
-          "reason": "Riwayat resmi masih kurang dari 2 pertandingan",
+          "reason": "Riwayat resmi masih kurang dari 3 pertandingan",
           "sampleMatches": 0,
           "startXI": [],
           "substitutes": []
