@@ -2879,6 +2879,10 @@ function renderReport(){
 }
 
 
+
+/* ===== TAB LINEUP DUA TIM ===== */
+.lu-team-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;margin:12px 0;background:var(--field);border:1px solid var(--border);border-radius:12px}.lu-team-tab{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;padding:10px 7px;background:transparent;border:0;border-radius:9px;color:var(--muted);font-size:12px;font-weight:700;line-height:1.25}.lu-team-tab img{width:23px;height:23px;object-fit:contain;flex-shrink:0}.lu-team-tab span{overflow-wrap:anywhere}.lu-team-tab.active{background:#eef0f4;color:#171b22}.lu-team[hidden]{display:none!important}
+
 /* ===== LINEUPS ===== */
 let lineupsData={lineups:{}};
 
@@ -3006,7 +3010,7 @@ function renderLineup(match){
     note=`<p class="lu-note">${en?"Based on each team’s last starting XI and formation. Not the official team sheet — it may change.":"Berdasarkan starting XI dan formasi terakhir tiap tim. Bukan susunan resmi — bisa berubah."}</p>`;
   }
 
-  const teamBlocks=lu.teams.map(t=>{
+  const teamBlocks=lu.teams.map((t,i)=>{
     const form=t.formation?`<span class="lu-form">${escapeHTML(t.formation)}</span>`:"";
     const coach=t.coach&&t.coach.name?`<div class="lu-coach">${luAvatar(t.coach.photo,t.coach.name,36)}<div><span>${en?"Coach":"Pelatih"}</span><br><b>${escapeHTML(t.coach.name)}</b></div></div>`:"";
     return `<div class="lu-team">
@@ -3024,6 +3028,7 @@ function renderLineup(match){
       ${renderPlayers(t.substitutes)}
     </div>`;
   }).join("");
+  const teamTabs=`<div class="lu-team-tabs" role="tablist" aria-label="${en?"Choose team":"Pilih tim"}">`+lu.teams.map((t,i)=>`<button type="button" class="lu-team-tab ${i===0?"active":""}" data-lu-tab="${i}" role="tab" aria-selected="${i===0}">${t.teamLogo?`<img src="${escapeHTML(t.teamLogo)}" alt="">`:""}<span>${escapeHTML(t.teamName||((en?"Team ":"Tim ")+(i+1)))}</span></button>`).join("")+`</div>`;
 
   let injHtml="";
   if(lu.injuries&&lu.injuries.length){
@@ -3068,7 +3073,12 @@ function renderLineup(match){
   }else{
     ratingHtml=`<div class="lu-team"><div class="lu-sec" style="margin-top:0">${en?"Player Ratings":"Rating Pemain"}</div><p class="lu-note">${en?"Ratings will appear when official player statistics are available after the match.":"Rating akan muncul setelah statistik resmi pemain tersedia seusai pertandingan."}</p></div>`;
   }
-  box.innerHTML=`<h2>${title}</h2>${badge}${note}${teamBlocks}${subHtml}${injHtml}${ratingHtml}${updated}`;
+  box.innerHTML=`<h2>${title}</h2>${badge}${note}${teamTabs}${teamBlocks}${subHtml}${injHtml}${ratingHtml}${updated}`;
+  box.querySelectorAll("[data-lu-tab]").forEach(btn=>btn.addEventListener("click",()=>{
+    const index=Number(btn.getAttribute("data-lu-tab"));
+    box.querySelectorAll("[data-lu-tab]").forEach(tab=>{const on=Number(tab.getAttribute("data-lu-tab"))===index;tab.classList.toggle("active",on);tab.setAttribute("aria-selected",String(on));});
+    box.querySelectorAll("[data-lu-team-index]").forEach(team=>{team.hidden=Number(team.getAttribute("data-lu-team-index"))!==index;});
+  }));
 }
 
 
