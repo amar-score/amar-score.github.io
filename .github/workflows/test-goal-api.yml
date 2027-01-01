@@ -51,7 +51,14 @@ jobs:
               return;
             }
 
-            const fixture = fixtures.find(x => x.id) || fixtures[0];
+            const fixture = fixtures.find(x =>
+              x.id && /^(FINISHED|FT|AET|PEN)$/i.test(String(x.matchStatus || ""))
+            );
+            if (!fixture) {
+              console.log("Belum ada pertandingan selesai pada halaman pertama.");
+              console.log("Status fixture yang ditemukan:", [...new Set(fixtures.map(x => x.matchStatus || "UNKNOWN"))]);
+              throw new Error("Belum menemukan fixture selesai untuk memeriksa lineup pemain. Perlu perluas pencarian fixture.");
+            }
             console.log("Fixture contoh:", {
               id: fixture.id,
               apiId: fixture.apiId,
