@@ -40,8 +40,8 @@ jobs:
           }
 
           const squadCache=new Map();
-          async function getSquadIds(teamId) {
-            if(!teamId) return new Set();
+          async function getSquadData(teamId) {
+            if(!teamId) return {ids:new Set(),teamVerified:false};
             if(squadCache.has(String(teamId))) return squadCache.get(String(teamId));
             const promise=(async()=>{
               const res=await fetch('https://api.goal-api.com/v1/teams/'+encodeURIComponent(teamId)+'/players',{
@@ -50,8 +50,18 @@ jobs:
               const body=await res.json().catch(()=>({}));
               if(!res.ok || body.success===false) throw new Error('GOAL squad HTTP '+res.status);
               const data=body.data;
-              const rows=Array.isArray(data)?data:(data?.players||data?.squad||data?.team?.players||[]);
-              return new Set(rows.map(p=>String(p.id||p.playerId||'')).filter(Boolean));
+              const team=data?.team||body.team||{};
+              const returnedTeamId=team.id||team.teamId||data?.teamId||body.teamId||null;
+              // If GOAL returns team identity, reject a response for a different club.
+              if(returnedTeamId && String(returnedTeamId)!==String(teamId)) {
+                throw new Error('GOAL mengembalikan identitas klub yang berbeda');
+              }
+              const rows=Array.isArray(data)?data:(data?.players||data?.squad||team?.players||[]);
+              const ids=new Set(rows.filter(p=>{
+                const playerTeamId=p.teamId||p.team?.id||null;
+                return !playerTeamId || String(playerTeamId)===String(teamId);
+              }).map(p=>String(p.id||p.playerId||'')).filter(Boolean));
+              return {ids,teamVerified:!!returnedTeamId};
             })();
             squadCache.set(String(teamId),promise);
             return promise;
@@ -82,12 +92,14 @@ jobs:
               const sideId=home?match.homeTeamId:match.awayTeamId;
               const formation=home?match.homeFormation:match.awayFormation;
               if(formation) formations.set(formation,(formations.get(formation)||0)+1);
-              let squadIds;
-              try { squadIds=await getSquadIds(sideId); }
+              let squadData;
+              try { squadData=await getSquadData(sideId); }
               catch(e) { console.log('Skuad gagal diverifikasi:',teamName,'-',e.message); continue; }
+              const squadIds=squadData.ids;
               if(squadIds.size) rosterChecks++;
               for(const p of (xi||[])) {
-                // A predicted XI must have a known position and a stable ID verified in the club squad.
+                // Require a known position, stable ID, and membership in this side's
+                // squad response. Player-level team IDs, when supplied, must also match.
                 if(!group(p.position) || !p.id || !squadIds.has(String(p.id))) continue;
                 const playerTeamLabel=String(p.teamName||'').toLowerCase();
                 const hasRealTeamName=!!p.teamName && !['home','away'].includes(playerTeamLabel);
@@ -180,7 +192,7 @@ jobs:
                 formationCounts:[...formations].map(([name,count])=>({name,count})),
                 selectedPlayers:xi.length,minStartsRequired:minStarts,
                 qualifiedPlayers:ranked.length,
-                method:'Minimum 2 official historical lineups; verified squad player IDs; flexible starter threshold (1 start for 2-match samples, otherwise about 35%); most common broad position group; tactical formation is not inferred'}
+                method:'Minimum 2 official historical lineups; squad membership checked by stable player ID; mismatching team IDs in squad/player metadata rejected when supplied; flexible starter threshold; most common broad position group; tactical formation is not inferred'}
             };
           }
 
