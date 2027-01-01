@@ -3013,7 +3013,7 @@ function renderLineup(match){
   const teamBlocks=lu.teams.map((t,i)=>{
     const form=t.formation?`<span class="lu-form">${escapeHTML(t.formation)}</span>`:"";
     const coach=t.coach&&t.coach.name?`<div class="lu-coach">${luAvatar(t.coach.photo,t.coach.name,36)}<div><span>${en?"Coach":"Pelatih"}</span><br><b>${escapeHTML(t.coach.name)}</b></div></div>`:"";
-    return `<div class="lu-team">
+    return `<div class="lu-team" data-lu-team-index="${i}" ${i===0?"":"hidden"}>
       <div class="lu-team-head">
         ${t.teamLogo?`<img src="${escapeHTML(t.teamLogo)}" alt="">`:""}
         <strong>${escapeHTML(t.teamName||"")}</strong>
