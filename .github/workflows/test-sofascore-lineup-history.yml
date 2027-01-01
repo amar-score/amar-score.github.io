@@ -1,0 +1,188 @@
+name: Test SofaScore Historical Lineups
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sofascore-history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build isolated historical lineup research file
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+
+          const API = 'https://www.sofascore.com/api/v1';
+          const WIDGET = 'https://widgets.sofascore.com/embed/lineups?id=';
+          const sleep = ms => new Promise(r => setTimeout(r, ms));
+          const headers = {
+            'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36',
+            'Accept': 'application/json,text/html,*/*',
+            'Referer': 'https://www.sofascore.com/'
+          };
+
+          async function request(url, type='json') {
+            const res = await fetch(url, { headers });
+            if (!res.ok) throw new Error(`SofaScore HTTP ${res.status}: ${url}`);
+            return type === 'html' ? res.text() : res.json();
+          }
+
+          const norm = s => String(s || '').normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '').toLowerCase()
+            .replace(/\b(fc|cf|afc|sc|ac|ssc|club|de|the)\b/g, ' ')
+            .replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
+
+          function exactTeam(a,b) {
+            const x=norm(a), y=norm(b);
+            return !!x && !!y && (x===y || x.replace(/ city$/, '')===y || y.replace(/ city$/, '')===x);
+          }
+
+          function parseWidget(html) {
+            const m=html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
+            if(!m) return null;
+            const page=JSON.parse(m[1]).props?.pageProps || {};
+            return { lineups:page.initialLineups || {}, event:page.initialEvent || {} };
+          }
+
+          function sidePlayers(side) {
+            const rows=Array.isArray(side?.players)?side.players:[];
+            return rows.map(row=>{
+              const p=row.player || {};
+              return {
+                id:p.id || null,
+                name:p.name || '',
+                number:row.jerseyNumber ?? row.shirtNumber ?? null,
+                pos:row.position || null,
+                photo:p.id ? `https://api.sofascore.com/api/v1/player/${p.id}/image` : null,
+                substitute:row.substitute === true
+              };
+            }).filter(p=>p.name);
+          }
+
+          async function teamSearch(name) {
+            const data=await request(`${API}/search/all?q=${encodeURIComponent(name)}`);
+            const teams=data.results || [];
+            const exact=teams.filter(x=>x.type==='team' && exactTeam(x.entity?.name,name));
+            return exact.length===1 ? exact[0].entity : null;
+          }
+
+          async function recentEvents(teamId) {
+            const data=await request(`${API}/team/${teamId}/events/last/0`);
+            return (data.events || []).filter(e=>e.id && e.homeTeam && e.awayTeam &&
+              (e.status?.type==='finished' || e.status?.code===100)).slice(0,5);
+          }
+
+          async function eventLineup(event) {
+            const html=await request(WIDGET + encodeURIComponent(event.id),'html');
+            const parsed=parseWidget(html);
+            if(!parsed) return null;
+            const l=parsed.lineups;
+            const home=sidePlayers(l.home);
+            const away=sidePlayers(l.away);
+            if(home.filter(p=>!p.substitute).length<11 || away.filter(p=>!p.substitute).length<11) return null;
+            return {
+              eventId:event.id,
+              date:event.startTimestamp ? new Date(event.startTimestamp*1000).toISOString() : null,
+              home:event.homeTeam?.name || '',
+              away:event.awayTeam?.name || '',
+              confirmed:l.confirmed===true,
+              homeFormation:l.home?.formation || null,
+              awayFormation:l.away?.formation || null,
+              homePlayers:home,
+              awayPlayers:away
+            };
+          }
+
+          function summarizeHistory(teamName, events, lineups) {
+            const appearances=new Map(), formations=new Map();
+            for(const item of lineups) {
+              const isHome=exactTeam(item.home,teamName);
+              const side=isHome?item.homePlayers:item.awayPlayers;
+              const formation=isHome?item.homeFormation:item.awayFormation;
+              if(formation) formations.set(formation,(formations.get(formation)||0)+1);
+              for(const p of side.filter(x=>!x.substitute)) {
+                const key=String(p.id || p.name);
+                const old=appearances.get(key) || {...p,starts:0};
+                old.starts++;
+                appearances.set(key,old);
+              }
+            }
+            return {
+              team:teamName,
+              historyMatches:events.length,
+              lineupsFound:lineups.length,
+              mostUsedFormation:[...formations].sort((a,b)=>b[1]-a[1])[0]?.[0] || null,
+              formationEvidence:[...formations].map(([formation,count])=>({formation,count})).sort((a,b)=>b.count-a.count),
+              starters:[...appearances.values()].sort((a,b)=>b.starts-a.starts)
+            };
+          }
+
+          async function main() {
+            const raw=JSON.parse(fs.readFileSync('data/matches.json','utf8'));
+            const matches=Array.isArray(raw)?raw:(raw.matches||[]);
+            const now=Date.now(), until=now+7*86400000;
+            const upcoming=matches.filter(m=>{
+              const t=new Date(m.date).getTime();
+              return Number.isFinite(t) && t>=now-2*3600000 && t<=until && m.home && m.away;
+            }).slice(0,10);
+            const output={updatedAt:new Date().toISOString(),source:'SofaScore historical match/lineup research',note:'Research only. Predicted lineups are not published by this test; do not treat as official.',matches:{}};
+            const eventCache=new Map(), teamCache=new Map();
+
+            for(const match of upcoming) {
+              const teamResults=[];
+              for(const teamName of [match.home,match.away]) {
+                let team=teamCache.get(teamName);
+                if(team===undefined) {
+                  try { team=await teamSearch(teamName); } catch(e) { console.log('Search gagal',teamName,e.message); team=null; }
+                  teamCache.set(teamName,team);
+                  await sleep(900);
+                }
+                if(!team?.id) {
+                  teamResults.push({team:teamName,error:'Klub tidak ditemukan secara tepat di SofaScore'});
+                  continue;
+                }
+                let events=[];
+                try { events=await recentEvents(team.id); }
+                catch(e) {
+                  teamResults.push({team:teamName,sofascoreTeamId:team.id,error:e.message});
+                  continue;
+                }
+                const history=[];
+                for(const event of events) {
+                  if(!eventCache.has(event.id)) {
+                    try { eventCache.set(event.id,await eventLineup(event)); }
+                    catch(e) { console.log('Lineup gagal event',event.id,e.message); eventCache.set(event.id,null); }
+                    await sleep(1100);
+                  }
+                  const lineup=eventCache.get(event.id);
+                  if(lineup) history.push(lineup);
+                }
+                const summary=summarizeHistory(teamName,events,history);
+                teamResults.push({sofascoreTeamId:team.id,...summary});
+              }
+              output.matches[String(match.id)]={
+                home:match.home,away:match.away,kickoff:match.date,teams:teamResults
+              };
+              console.log(match.home,'vs',match.away,teamResults.map(t=>t.team+': '+(t.lineupsFound||0)+' lineups').join(' | '));
+            }
+            fs.writeFileSync('data/sofascore-lineup-history-test.json',JSON.stringify(output,null,2)+'\n');
+            console.log('Tersimpan: data/sofascore-lineup-history-test.json');
+          }
+
+          main().catch(e=>{console.error(e);process.exit(1);});
+          NODE
+
+      - name: Commit isolated research data
+        run: |
+          if [ -f data/sofascore-lineup-history-test.json ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/sofascore-lineup-history-test.json
+            git diff --cached --quiet || git commit -m "Add isolated SofaScore historical lineup research"
+            git push
+          fi
