@@ -2350,6 +2350,13 @@ function showAnalysis(){
  try{renderRecentHistory();}catch(e){}
  try{calculate();}catch(e){}
  try{renderLineup(selected);}catch(e){}
+ // Muat ulang data lineup saat panel analisis dibuka agar prediksi terbaru langsung terbaca.
+ const lineupMatchId=String(selected.id);
+ loadLineups(true).then(()=>{
+  if(selected&&String(selected.id)===lineupMatchId){
+   try{renderLineup(selected);}catch(e){console.warn("render lineup",e);}
+  }
+ });
  openAnalysisModal();
 }
 
