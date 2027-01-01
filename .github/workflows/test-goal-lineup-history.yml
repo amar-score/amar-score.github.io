@@ -49,7 +49,9 @@ jobs:
               name:p.lineupPlayer||'',
               number:p.lineupNumber??null,
               position:p.playerPosition||null,
-              photo:p.playerImage||null
+              photo:p.playerImage||null,
+              teamId:p.team?.id||p.teamId||null,
+              teamName:(typeof p.team==='string'?p.team:(p.team?.name||p.team?.teamName||p.teamName||null))
             })).filter(p=>p.name);
           }
 
@@ -110,6 +112,8 @@ jobs:
                   apiId:f.apiId||null,
                   kickoff:f.kickoffUtc||f.date||null,
                   home,away,
+                  homeTeamId:f.homeTeam?.id||f.homeTeamId||null,
+                  awayTeamId:f.awayTeam?.id||f.awayTeamId||null,
                   homeFormation:data.homeFormation||null,
                   awayFormation:data.awayFormation||null,
                   homeStartingXI:hxi,
