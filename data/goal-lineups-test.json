@@ -1,0 +1,4292 @@
+{
+  "updatedAt": "2027-01-01T16:44:41.557Z",
+  "source": "GOAL API isolated mapping test",
+  "matchCount": 15,
+  "lineups": {
+    "558475": {
+      "apiId": "808019",
+      "goalFixtureId": "cmu75jxhe4e70km084ihqgctv",
+      "kickoff": "2027-01-02T19:45:00.000Z",
+      "home": "AC Monza",
+      "away": "AC Milan",
+      "status": "SCHEDULED",
+      "confirmed": false,
+      "predicted": true,
+      "fetchedAt": "2027-01-01T16:44:41.346Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "AC Monza",
+          "teamLogo": "https://crests.football-data.org/5911.png",
+          "formation": null,
+          "coach": {
+            "id": "cmtyvhfmk1abqpf076qybi62z",
+            "name": "Ivan Juric",
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": false
+        },
+        {
+          "teamId": null,
+          "teamName": "AC Milan",
+          "teamLogo": "https://crests.football-data.org/98.png",
+          "formation": null,
+          "coach": {
+            "id": "cmtyvhgdq1huqpf07zkolwj9b",
+            "name": "Ruben Amorim",
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": false
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "559589": {
+      "apiId": "810039",
+      "goalFixtureId": "cmu75jvyl4dq5km08at2j9ug9",
+      "kickoff": "2027-01-02T20:00:00.000Z",
+      "home": "Toulouse FC",
+      "away": "Angers SCO",
+      "status": "SCHEDULED",
+      "confirmed": false,
+      "predicted": true,
+      "fetchedAt": "2027-01-01T16:44:41.140Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Toulouse FC",
+          "teamLogo": "https://crests.football-data.org/511.png",
+          "formation": null,
+          "coach": {
+            "id": "cmtyvhu7k4sn4pf0700c0w9pn",
+            "name": "Jens Askou",
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": false
+        },
+        {
+          "teamId": null,
+          "teamName": "Angers SCO",
+          "teamLogo": "https://crests.football-data.org/532.png",
+          "formation": null,
+          "coach": {
+            "id": "cmtyvhua34t4wpf07yc0qsucz",
+            "name": "Stephane Gilli",
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": false
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "560722": {
+      "apiId": "812831",
+      "goalFixtureId": "cmu75jw1h4dr3km086gtya4fx",
+      "kickoff": "2027-01-02T17:30:00.000Z",
+      "home": "AFC Bournemouth",
+      "away": "Aston Villa FC",
+      "status": "SCHEDULED",
+      "confirmed": false,
+      "predicted": true,
+      "fetchedAt": "2027-01-01T16:44:41.557Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "AFC Bournemouth",
+          "teamLogo": "https://crests.football-data.org/bournemouth.png",
+          "formation": null,
+          "coach": {
+            "id": "cmr7upjno8ycvrx066c891vgv",
+            "name": "Marco Rose",
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": false
+        },
+        {
+          "teamId": null,
+          "teamName": "Aston Villa FC",
+          "teamLogo": "https://crests.football-data.org/58.png",
+          "formation": null,
+          "coach": {
+            "id": "cmtyvhrku4ciupf07ttupr1de",
+            "name": "Unai Emery",
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": false
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "560724": {
+      "apiId": "812835",
+      "goalFixtureId": "cmu75jtp74ctlkm08b95bw6ch",
+      "kickoff": "2027-01-01T20:00:00.000Z",
+      "home": "Leeds United FC",
+      "away": "Everton FC",
+      "status": "SCHEDULED",
+      "confirmed": false,
+      "predicted": true,
+      "fetchedAt": "2027-01-01T16:44:38.239Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Leeds United FC",
+          "teamLogo": "https://crests.football-data.org/341.png",
+          "formation": null,
+          "coach": {
+            "id": "cmtyvhuz4509fpf07qahdku6c",
+            "name": "Daniel Farke",
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": false
+        },
+        {
+          "teamId": null,
+          "teamName": "Everton FC",
+          "teamLogo": "https://crests.football-data.org/62.png",
+          "formation": null,
+          "coach": {
+            "id": "cmxlxr3rejp11s107wnzrd7we",
+            "name": "David Moyes",
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": false
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "562049": {
+      "apiId": "812390",
+      "goalFixtureId": "cmu75jtjy4crfkm0819vou2a6",
+      "kickoff": "2027-01-01T15:00:00.000Z",
+      "home": "Middlesbrough FC",
+      "away": "Preston North End FC",
+      "status": "LIVE",
+      "confirmed": true,
+      "predicted": false,
+      "fetchedAt": "2027-01-01T16:44:39.443Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Middlesbrough FC",
+          "teamLogo": "https://crests.football-data.org/343.png",
+          "formation": "4-2-3-1",
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [
+            {
+              "id": "cmr7huxc33tkprx06gvfuybnn",
+              "name": "Radek Vitek",
+              "number": "1",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/137153_r-vitek.jpg",
+              "lineupPosition": "1"
+            },
+            {
+              "id": "cmr7hvi9y40vyrx061sudhf13",
+              "name": "Sam Byram",
+              "number": "3",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/28452_s-byram.jpg",
+              "lineupPosition": "2"
+            },
+            {
+              "id": "cmr7fqklm36eurx06mxp8oodb",
+              "name": "Ashley Phillips",
+              "number": "4",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/149754_a-phillips.jpg",
+              "lineupPosition": "3"
+            },
+            {
+              "id": "cmr7hv3eu3vuvrx06er291tt9",
+              "name": "Adilson Malanda",
+              "number": "29",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/115753_a-malanda.jpg",
+              "lineupPosition": "4"
+            },
+            {
+              "id": "cmr7huxcy3tl9rx06i4zmvrpo",
+              "name": "Neto Borges",
+              "number": "30",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/78421_b-neto.jpg",
+              "lineupPosition": "5"
+            },
+            {
+              "id": "cmr7bef6c0v4mrx0607c30xup",
+              "name": "Sebastian Berhalter",
+              "number": "6",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/88524_s-berhalter.jpg",
+              "lineupPosition": "6"
+            },
+            {
+              "id": "cmr7hv3d43vttrx06zxal1yol",
+              "name": "Aidan Morris",
+              "number": "10",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/88535_a-morris.jpg",
+              "lineupPosition": "7"
+            },
+            {
+              "id": "cmr7hvfrz3zy2rx06e9baf507",
+              "name": "Amario Cozier-Duberry",
+              "number": "11",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/151880_a-cozier-duberry.jpg",
+              "lineupPosition": "8"
+            },
+            {
+              "id": "cmr7hv3cg3vtjrx06gdyb94qg",
+              "name": "Riley McGree",
+              "number": "8",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/68159_r-mcgree.jpg",
+              "lineupPosition": "9"
+            },
+            {
+              "id": "cmr7befe40v5krx0646wylsji",
+              "name": "Max Arfsten",
+              "number": "17",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/178253_m-arfsten.jpg",
+              "lineupPosition": "10"
+            },
+            {
+              "id": "cmr7hv3cz3vtprx066q6whjqz",
+              "name": "Tommy Conway",
+              "number": "9",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/105897_t-conway.jpg",
+              "lineupPosition": "11"
+            }
+          ],
+          "substitutes": [
+            {
+              "id": "cmr7hv3ee3vulrx06s3o047qf",
+              "name": "Callum Brittain",
+              "number": "2",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/65612_c-brittain.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7bee8c0ursrx06qzgi195g",
+              "name": "Alfie Jones",
+              "number": "5",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/72428_a-jones.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hv3e73vuhrx0651kd6q8u",
+              "name": "Luke Ayling",
+              "number": "12",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/3156_l-ayling.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hv3dq3vu5rx06xyprfnnm",
+              "name": "Jeremy Sarmiento",
+              "number": "16",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/136838_j-sarmiento.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hv3be3vsxrx06jnm166y6",
+              "name": "Leo Castledine",
+              "number": "19",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/154533_l-castledine.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huzgu3u17rx064jnlcs9v",
+              "name": "Kyle Joseph",
+              "number": "22",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/105901_k-joseph.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hv3e03vubrx06vkb7csci",
+              "name": "Solomon Brynn",
+              "number": "31",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/72302_s-brynn.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hv3c23vtdrx0661qp1zne",
+              "name": "Cruz Ibeh",
+              "number": "44",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7k0j104unzrx06wre0mhtp",
+              "name": "Josh Dede",
+              "number": "49",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/218792_j-dede.jpg",
+              "lineupPosition": "0"
+            }
+          ],
+          "predicted": false
+        },
+        {
+          "teamId": null,
+          "teamName": "Preston North End FC",
+          "teamLogo": "https://crests.football-data.org/1081.png",
+          "formation": "3-4-2-1",
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [
+            {
+              "id": "cmr7hviie40zurx064rl9m52n",
+              "name": "Lee Nicholls",
+              "number": "21",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/5104_l-nicholls.jpg",
+              "lineupPosition": "1"
+            },
+            {
+              "id": "cmr7huzbe3tylrx06lbux1ti3",
+              "name": "Ed Nolan",
+              "number": "32",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "2"
+            },
+            {
+              "id": "cmr7huzap3ty7rx06t6zelk8k",
+              "name": "Lewis Gibson",
+              "number": "19",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/72293_l-gibson.jpg",
+              "lineupPosition": "3"
+            },
+            {
+              "id": "cmr7huzbj3tynrx06mnh6ab0z",
+              "name": "Odeluga Offiah",
+              "number": "24",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/95259_o-offiah.jpg",
+              "lineupPosition": "4"
+            },
+            {
+              "id": "cmr7huz653tw3rx06hga3xair",
+              "name": "Stanley Mills",
+              "number": "17",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/128452_s-mills.jpg",
+              "lineupPosition": "5"
+            },
+            {
+              "id": "cmr7huzec3tzzrx06mfzxywzm",
+              "name": "Jordan Thompson",
+              "number": "15",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/42898_j-thompson.jpg",
+              "lineupPosition": "6"
+            },
+            {
+              "id": "cmr7huwb03tdvrx06qxjz341s",
+              "name": "Greg Docherty",
+              "number": "5",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/34289_g-docherty.jpg",
+              "lineupPosition": "7"
+            },
+            {
+              "id": "cmr7fqkm236f2rx06zfxyuyut",
+              "name": "Thierry Small",
+              "number": "11",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/128450_t-small.jpg",
+              "lineupPosition": "8"
+            },
+            {
+              "id": "cmr7huzd63tzdrx06p7psx061",
+              "name": "Alfie Devine",
+              "number": "7",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/127627_a-devine.jpg",
+              "lineupPosition": "9"
+            },
+            {
+              "id": "cmr7huzdw3tzrrx06wu2m7dng",
+              "name": "Andrew Moran",
+              "number": "23",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/105001_a-moran.jpg",
+              "lineupPosition": "10"
+            },
+            {
+              "id": "cmri4qp27dohzlb07696i6ob0",
+              "name": "Jusef Erabi",
+              "number": "9",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/101375_j-erabi.jpg",
+              "lineupPosition": "11"
+            }
+          ],
+          "substitutes": [
+            {
+              "id": "cmr7huza73txxrx06mub318zs",
+              "name": "Daniel Iversen",
+              "number": "1",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/41121_d-iversen.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huzdq3tznrx06gbdfzrc7",
+              "name": "Ali McCann",
+              "number": "8",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/71413_a-mccann.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7fpsvo2wqlrx06vcikfpzy",
+              "name": "Caleb Wiley",
+              "number": "12",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/126898_c-wiley.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huzbt3tytrx06gbden2kd",
+              "name": "Jordan Storey",
+              "number": "14",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/71080_j-storey.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmrhybgqkb0iylb077qqrqkxk",
+              "name": "Leo Leroy",
+              "number": "27",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/121087_l-leroy.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr49zn7200fip407x587kmf0",
+              "name": "Clayton Lescott",
+              "number": "29",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cms1aotcf8bxmkw06pe31fch9",
+              "name": "George Gryba",
+              "number": "30",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hvl9v4260rx06e9xfe1lk",
+              "name": "Isaac Irwin",
+              "number": "35",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7fqjvb363arx065cqs6az4",
+              "name": "Cathal O'Sullivan",
+              "number": "39",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/256739_c-oapossullivan.jpg",
+              "lineupPosition": "0"
+            }
+          ],
+          "predicted": false
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "562050": {
+      "apiId": "812393",
+      "goalFixtureId": "cmu75jtk14crjkm08e0hlph0l",
+      "kickoff": "2027-01-01T15:00:00.000Z",
+      "home": "Southampton FC",
+      "away": "Cardiff City FC",
+      "status": "LIVE",
+      "confirmed": true,
+      "predicted": false,
+      "fetchedAt": "2027-01-01T16:44:39.991Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Southampton FC",
+          "teamLogo": "https://crests.football-data.org/340.png",
+          "formation": "4-2-3-1",
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [
+            {
+              "id": "cmr7hux5a3tj6rx063h3rp262",
+              "name": "Daniel Peretz",
+              "number": "1",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/77039_d-peretz.jpg",
+              "lineupPosition": "1"
+            },
+            {
+              "id": "cmr7huxbk3tknrx06qs472j2i",
+              "name": "Kuryu Matsuki",
+              "number": "27",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/165903_k-matsuki.jpg",
+              "lineupPosition": "2"
+            },
+            {
+              "id": "cmr7huxan3tk1rx06k9le4koe",
+              "name": "Nathan Wood",
+              "number": "15",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/86343_n-wood.jpg",
+              "lineupPosition": "3"
+            },
+            {
+              "id": "cmr79jbnz047erx0672ivk7sq",
+              "name": "Keven Schlotterbeck",
+              "number": "13",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/85010_k-schlotterbeck.jpg",
+              "lineupPosition": "4"
+            },
+            {
+              "id": "cmr7hux6j3tjbrx0623sfvd8p",
+              "name": "Ryan Manning",
+              "number": "3",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/35036_r-manning.jpg",
+              "lineupPosition": "5"
+            },
+            {
+              "id": "cmr7fq1c42zxxrx06ws1dyk3z",
+              "name": "Cameron Bragg",
+              "number": "26",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/151411_c-bragg.jpg",
+              "lineupPosition": "6"
+            },
+            {
+              "id": "cmr7huxbd3tkjrx06mxvky91h",
+              "name": "Caspar Jander",
+              "number": "8",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/157242_c-jander.jpg",
+              "lineupPosition": "7"
+            },
+            {
+              "id": "cmr7huxb73tkfrx06jplwqvcp",
+              "name": "Tom Fellows",
+              "number": "18",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/105048_t-fellows.jpg",
+              "lineupPosition": "8"
+            },
+            {
+              "id": "cmr7huxat3tk5rx06ruf8xukm",
+              "name": "Finn Azaz",
+              "number": "10",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/71958_f-azaz.jpg",
+              "lineupPosition": "9"
+            },
+            {
+              "id": "cmr7huxa43tjrrx06q15oulyw",
+              "name": "Leo Scienza",
+              "number": "7",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/108464_l-scienza.jpg",
+              "lineupPosition": "10"
+            },
+            {
+              "id": "cmr7huzd03tz9rx06jx0pgo55",
+              "name": "Lewis Dobbin",
+              "number": "11",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/128421_l-dobbin.jpg",
+              "lineupPosition": "11"
+            }
+          ],
+          "substitutes": [
+            {
+              "id": "cms1aoz4z8d7fkw064iz06mht",
+              "name": "Mads Roerslev",
+              "number": "2",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/62550_m-roerslev-rasmussen.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hux8g3tjprx06529theom",
+              "name": "Jack Stephens",
+              "number": "5",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/8626_j-stephens.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7fq0d62zfprx06q5xovtse",
+              "name": "Zach Abbott",
+              "number": "6",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/207773_z-abbott.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7bee8e0ururx06nmndnq4z",
+              "name": "Cyle Larin",
+              "number": "9",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/47038_c-larin.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huxb53tkdrx069jkpxvii",
+              "name": "Samuel Edozie",
+              "number": "23",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/105086_s-edozie.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hux3r3tixrx0642twuol0",
+              "name": "George Long",
+              "number": "25",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/11934_g-long.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hvhg240iorx06z9u1mv20",
+              "name": "James Ward-Prowse",
+              "number": "30",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/17865_j-ward-prowse.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hvgbi400urx06b7sqbbpr",
+              "name": "Princewill Ehibhatiomhan",
+              "number": "40",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/150435_p-ehibhatiomhan.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7fqfan34dgrx069zrqs4h1",
+              "name": "Max Little",
+              "number": "54",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "0"
+            }
+          ],
+          "predicted": false
+        },
+        {
+          "teamId": null,
+          "teamName": "Cardiff City FC",
+          "teamLogo": "https://crests.football-data.org/715.png",
+          "formation": "4-1-4-1",
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [
+            {
+              "id": "cmr7hvhh340j0rx06zt6bl9pz",
+              "name": "Nathan Trott",
+              "number": "1",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/72182_n-trott.jpg",
+              "lineupPosition": "1"
+            },
+            {
+              "id": "cmr7hvhi040jirx06wgf2sue2",
+              "name": "Alex Robertson",
+              "number": "18",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/121697_a-robertson.jpg",
+              "lineupPosition": "2"
+            },
+            {
+              "id": "cmr7huz0q3ttjrx06utk8inln",
+              "name": "Krystian Bielik",
+              "number": "5",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/47744_k-bielik.jpg",
+              "lineupPosition": "3"
+            },
+            {
+              "id": "cmr7hvhho40jcrx06voit7ihm",
+              "name": "Joel Bagan",
+              "number": "3",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/110911_j-bagan.jpg",
+              "lineupPosition": "4"
+            },
+            {
+              "id": "cmr7hvhls40l8rx06v8utz0qm",
+              "name": "Calum Scanlon",
+              "number": "23",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/246117_c-scanlon.jpg",
+              "lineupPosition": "5"
+            },
+            {
+              "id": "cmr7hvhig40jqrx06yzfe0hl7",
+              "name": "David Turnbull",
+              "number": "14",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/69606_d-turnbull.jpg",
+              "lineupPosition": "6"
+            },
+            {
+              "id": "cmr7hvhlh40l2rx06t4cc4qz8",
+              "name": "Ollie Tanner",
+              "number": "11",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/187393_o-tanner.jpg",
+              "lineupPosition": "7"
+            },
+            {
+              "id": "cmr7fqm7z3782rx068kq4jvc9",
+              "name": "Rubin Colwill",
+              "number": "10",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/110908_r-colwill.jpg",
+              "lineupPosition": "8"
+            },
+            {
+              "id": "cmr7hvj8541byrx06x82jrjl7",
+              "name": "Jack Moylan",
+              "number": "8",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/106048_j-moylan.jpg",
+              "lineupPosition": "9"
+            },
+            {
+              "id": "cmr7hvhj840k4rx06mhlhe430",
+              "name": "Chris Willock",
+              "number": "16",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/40813_c-willock.jpg",
+              "lineupPosition": "10"
+            },
+            {
+              "id": "cmr7hvhjv40k8rx06q6sufizl",
+              "name": "Isaak Davies",
+              "number": "39",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/91240_i-davies.jpg",
+              "lineupPosition": "11"
+            }
+          ],
+          "substitutes": [
+            {
+              "id": "cmr7hvhhn40jbrx06z6twkz6q",
+              "name": "Harry Tyrer",
+              "number": "30",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/96906_h-tyrer.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hvhi840jmrx06yyzrlhfk",
+              "name": "Rob Tankiewicz",
+              "number": "33",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmrhh51l34apslb07uie6ebkz",
+              "name": "Paul Moreno",
+              "number": "43",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hvhjd40k6rx06ydqkihjq",
+              "name": "Ronan Kpakio",
+              "number": "44",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/284166_r-kpakio.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7fqm7v3780rx06vm28n2pd",
+              "name": "Cian Ashford",
+              "number": "45",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/250388_c-ashford.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmtyvhk0z2gxepf07jgwodz5f",
+              "name": "Charlie Holt",
+              "number": "50",
+              "pos": null,
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7jysev4811rx06feaziy4f",
+              "name": "Troy Perret",
+              "number": "52",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/275274_t-perrett.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmwqfx2mcl9h6od08icljcg6v",
+              "name": "Jake Davies",
+              "number": "53",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmtyvhm1833urpf07mxs8tg2r",
+              "name": "Jac Thomas",
+              "number": "54",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "0"
+            }
+          ],
+          "predicted": false
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "562051": {
+      "apiId": "812395",
+      "goalFixtureId": "cmu75jtk54crnkm08qr2wloky",
+      "kickoff": "2027-01-01T15:00:00.000Z",
+      "home": "Watford FC",
+      "away": "Queens Park Rangers FC",
+      "status": "LIVE",
+      "confirmed": true,
+      "predicted": false,
+      "fetchedAt": "2027-01-01T16:44:40.475Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Watford FC",
+          "teamLogo": "https://crests.football-data.org/346.png",
+          "formation": "3-4-3",
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [
+            {
+              "id": "cmr7m6e175tkurx06tdkpfj7z",
+              "name": "Federico Ravaglia",
+              "number": "1",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/74221_f-ravaglia.jpg",
+              "lineupPosition": "1"
+            },
+            {
+              "id": "cmr7huz9l3txlrx061l8kg2w9",
+              "name": "Matthew Pollock",
+              "number": "6",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/115169_m-pollock.jpg",
+              "lineupPosition": "2"
+            },
+            {
+              "id": "cmr7huzcd3tyxrx069y8u6x9m",
+              "name": "Hector Kyprianou",
+              "number": "5",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/93500_h-kyprianou.jpg",
+              "lineupPosition": "3"
+            },
+            {
+              "id": "cmr7fqnjl37w8rx06zytkl1pb",
+              "name": "Branimir Mlačić",
+              "number": "29",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/345559_b-mlacic.jpg",
+              "lineupPosition": "4"
+            },
+            {
+              "id": "cmr79jbxv04cmrx06uwcojac9",
+              "name": "Omar Haktab Traore",
+              "number": "23",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/60649_h-traore-omar.jpg",
+              "lineupPosition": "5"
+            },
+            {
+              "id": "cmr7huza03txtrx06tf8npa0i",
+              "name": "Edoardo Bove",
+              "number": "8",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/130560_e-bove.jpg",
+              "lineupPosition": "6"
+            },
+            {
+              "id": "cmr7m6egv5tpyrx06e3fjc93e",
+              "name": "Martín Payero",
+              "number": "22",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/87353_m-payero.jpg",
+              "lineupPosition": "7"
+            },
+            {
+              "id": "cmr7be5wp0ri0rx06cwgxqnrb",
+              "name": "Krépin Diatta",
+              "number": "15",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/80225_k-diatta.jpg",
+              "lineupPosition": "8"
+            },
+            {
+              "id": "cmr7m56lf5ekprx06zbjjge9c",
+              "name": "Iker Bravo",
+              "number": "17",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/146176_i-bravo.jpg",
+              "lineupPosition": "9"
+            },
+            {
+              "id": "cmr7be61n0rkmrx064iel1b3m",
+              "name": "Mamadou Doumbia",
+              "number": "20",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/262171_m-doumbia.jpg",
+              "lineupPosition": "10"
+            },
+            {
+              "id": "cmr7fqjuq3630rx060269va7u",
+              "name": "Rocco Vata",
+              "number": "11",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/187827_r-vata.jpg",
+              "lineupPosition": "11"
+            }
+          ],
+          "substitutes": [
+            {
+              "id": "cmr7be3170qperx062ao9f6py",
+              "name": "Kévin Keben Biakolo",
+              "number": "4",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/161440_k-keben.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7qey8u75g5rx06fp7csrse",
+              "name": "Myron Boadu",
+              "number": "10",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/73917_m-boadu.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmrjf0rt594b0t507zaqfrov3",
+              "name": "Michail Antonio",
+              "number": "18",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/128714_m-antonio.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7bf66h146trx06tu5jixsq",
+              "name": "Amin Nabizada",
+              "number": "21",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/275532_a-nabizada.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hvge8401wrx068a6n2xfg",
+              "name": "Daniel Bachmann",
+              "number": "26",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/13903_d-bachmann.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7be3pa0qsorx065qv2quee",
+              "name": "Jordan Zemura",
+              "number": "33",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/93573_j-zemura.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7be5le0rc8rx06yfcje2ew",
+              "name": "Edo Kayembe",
+              "number": "39",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/93331_e-kayembe.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huz863tx1rx06936qumf5",
+              "name": "Jack Grieves",
+              "number": "43",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/182120_j-grieves.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huyr93tqlrx06rxlrpejz",
+              "name": "Stephy Mavididi",
+              "number": "45",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/51312_s-mavididi.jpg",
+              "lineupPosition": "0"
+            }
+          ],
+          "predicted": false
+        },
+        {
+          "teamId": null,
+          "teamName": "Queens Park Rangers FC",
+          "teamLogo": "https://crests.football-data.org/69.png",
+          "formation": "4-4-2",
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [
+            {
+              "id": "cmr7huywj3trhrx064xrtunee",
+              "name": "Pierce Charles",
+              "number": "1",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/218096_p-charles.jpg",
+              "lineupPosition": "1"
+            },
+            {
+              "id": "cmr7huye23toxrx06qedidqfa",
+              "name": "Kealey Adamson",
+              "number": "2",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/174509_k-adamson.jpg",
+              "lineupPosition": "2"
+            },
+            {
+              "id": "cmsba0qvnkc3rkw0658p7gaws",
+              "name": "Liam Morrison",
+              "number": "4",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/146121_l-morrison.jpg",
+              "lineupPosition": "3"
+            },
+            {
+              "id": "cmr7huyju3tpnrx06th1rrzby",
+              "name": "Ronnie Edwards",
+              "number": "5",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/111058_r-edwards.jpg",
+              "lineupPosition": "4"
+            },
+            {
+              "id": "cmr7qexfo750frx06p3bi3ld6",
+              "name": "Boy Kemper",
+              "number": "12",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/75481_b-kemper.jpg",
+              "lineupPosition": "5"
+            },
+            {
+              "id": "cmr7huya83todrx06hjoqywpq",
+              "name": "Harvey Vale",
+              "number": "20",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/105029_h-vale.jpg",
+              "lineupPosition": "6"
+            },
+            {
+              "id": "cmr7oa5tk6hmarx06zbwdntie",
+              "name": "Glen Kamara",
+              "number": "18",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/32589_g-kamara.jpg",
+              "lineupPosition": "7"
+            },
+            {
+              "id": "cmr7huyip3tphrx06kqvxyf70",
+              "name": "Nicolas Madsen",
+              "number": "24",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/75361_n-madsen.jpg",
+              "lineupPosition": "8"
+            },
+            {
+              "id": "cmr7huyfz3tp3rx062spqjfqc",
+              "name": "Koki Saito",
+              "number": "14",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/87865_k-saito.jpg",
+              "lineupPosition": "9"
+            },
+            {
+              "id": "cmr7huydt3totrx06cilhwiar",
+              "name": "Rumarn Burrell",
+              "number": "16",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/111350_r-burrell.jpg",
+              "lineupPosition": "10"
+            },
+            {
+              "id": "cmr7huyd93torrx06xca5b57c",
+              "name": "Ilias Chair",
+              "number": "10",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/60349_i-chair.jpg",
+              "lineupPosition": "11"
+            }
+          ],
+          "substitutes": [
+            {
+              "id": "cmr7huyf73tozrx06oszogg80",
+              "name": "Karamoko Dembélé",
+              "number": "7",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/111240_k-dembele.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huyhr3tpbrx069hpns66w",
+              "name": "Paul Smyth",
+              "number": "11",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/64885_p-smyth.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmri0h9nvc0cflb0763j8s43p",
+              "name": "Calum Ward",
+              "number": "13",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/94185_c-ward.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7fqmjg37durx06lqjdnu9u",
+              "name": "Isak Alemayehu Mulugeta",
+              "number": "23",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/214520_i-alemayehu-mulugeta.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmsba0qkbkc2rkw061maqsd6j",
+              "name": "Justin Obikwu",
+              "number": "25",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/248636_j-obikwu.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmtfakbn93558o807mepaos02",
+              "name": "Cory Adjetey-Brew",
+              "number": "29",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huygx3tp9rx06qcx0qvri",
+              "name": "Leon Scarlett",
+              "number": "33",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/386283_leon-scarlett.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huyb73tojrx065g68nye7",
+              "name": "Jonathan Varane",
+              "number": "40",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/113576_j-varane.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmsba0qpikc3jkw06z3g2znbl",
+              "name": "Tariq Lamptey",
+              "number": "48",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/74200_t-lamptey.jpg",
+              "lineupPosition": "0"
+            }
+          ],
+          "predicted": false
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "562052": {
+      "apiId": "812388",
+      "goalFixtureId": "cmu75jtp24ctjkm080xhdz8q0",
+      "kickoff": "2027-01-01T17:30:00.000Z",
+      "home": "Burnley FC",
+      "away": "Sheffield United FC",
+      "status": "SCHEDULED",
+      "confirmed": false,
+      "predicted": true,
+      "fetchedAt": "2027-01-01T16:44:38.448Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Burnley FC",
+          "teamLogo": "https://crests.football-data.org/328.png",
+          "formation": null,
+          "coach": {
+            "id": "cmtyvhtak4lvzpf0764jnx4dd",
+            "name": "Fabio Celestini",
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": false
+        },
+        {
+          "teamId": null,
+          "teamName": "Sheffield United FC",
+          "teamLogo": "https://crests.football-data.org/356.png",
+          "formation": null,
+          "coach": {
+            "id": "cmtyvhepl12ixpf07rattlrpr",
+            "name": "Chris Wilder",
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": false
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "562053": {
+      "apiId": "812389",
+      "goalFixtureId": "cmu75jtjn4crdkm08wznll29s",
+      "kickoff": "2027-01-01T15:00:00.000Z",
+      "home": "Derby County FC",
+      "away": "Blackburn Rovers FC",
+      "status": "LIVE",
+      "confirmed": true,
+      "predicted": false,
+      "fetchedAt": "2027-01-01T16:44:39.192Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Derby County FC",
+          "teamLogo": "https://crests.football-data.org/342.png",
+          "formation": "5-4-1",
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [
+            {
+              "id": "cmr7huznv3u4frx0651dsg7m2",
+              "name": "Jacob Widell Zetterström",
+              "number": "1",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/99978_j-widell-zetterstrom.jpg",
+              "lineupPosition": "1"
+            },
+            {
+              "id": "cmr7huzor3u4xrx06mg28tmmd",
+              "name": "Joe Ward",
+              "number": "23",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/34325_j-ward.jpg",
+              "lineupPosition": "2"
+            },
+            {
+              "id": "cmr7huzte3u75rx06na5t9hoe",
+              "name": "Shane Duffy",
+              "number": "25",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/115182_s-duffy.jpg",
+              "lineupPosition": "3"
+            },
+            {
+              "id": "cmr7huzm43u3nrx06bk6yay91",
+              "name": "Dion Sanderson",
+              "number": "28",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/72183_d-sanderson.jpg",
+              "lineupPosition": "4"
+            },
+            {
+              "id": "cmr7huzkq3u2zrx060g7i654d",
+              "name": "Eiran Cashin",
+              "number": "44",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/91466_e-cashin.jpg",
+              "lineupPosition": "5"
+            },
+            {
+              "id": "cmr7huzj33u29rx06q52wt3cb",
+              "name": "Ryan Hedges",
+              "number": "26",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/35078_r-hedges.jpg",
+              "lineupPosition": "6"
+            },
+            {
+              "id": "cmr7huznm3u4brx06p2to29vx",
+              "name": "Oscar Fraulo",
+              "number": "29",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/104396_o-fraulo.jpg",
+              "lineupPosition": "7"
+            },
+            {
+              "id": "cmr7huzmm3u3xrx06yu5x7olm",
+              "name": "Bobby Clark",
+              "number": "8",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/157841_b-clark.jpg",
+              "lineupPosition": "8"
+            },
+            {
+              "id": "cmr7huzo33u4jrx06miv1g9c6",
+              "name": "Sammie Szmodics",
+              "number": "11",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/41246_s-szmodics.jpg",
+              "lineupPosition": "9"
+            },
+            {
+              "id": "cmr7huzow3u51rx0614d0h2nv",
+              "name": "Carlton Morris",
+              "number": "9",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/41761_c-morris.jpg",
+              "lineupPosition": "10"
+            },
+            {
+              "id": "cmr7huzp83u57rx06z0eop3bj",
+              "name": "Lars-Jørgen Salvesen",
+              "number": "15",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/49985_l-salvesen.jpg",
+              "lineupPosition": "11"
+            }
+          ],
+          "substitutes": [
+            {
+              "id": "cmr7huzpi3u5drx065ghcbvrn",
+              "name": "Rhian Brewster",
+              "number": "10",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/72491_r-brewster.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr79j64b024brx06ju3nxks5",
+              "name": "Filip Bilbija",
+              "number": "13",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/120589_f-bilbija.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmri4qoyndofxlb077nnif8ip",
+              "name": "Mohammed Fuseini",
+              "number": "16",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/173469_m-fuseini.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huz093tt9rx06ykuzey2z",
+              "name": "Charlie Taylor",
+              "number": "18",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/17922_c-taylor.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7m6eay5tmyrx06hqxv65rj",
+              "name": "Henrik Wendel Meister",
+              "number": "19",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/159501_h-meister.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huzpp3u5hrx06mg6eguv1",
+              "name": "Max Johnston",
+              "number": "22",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/111292_m-johnston.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hvhsk40nsrx06kv10cd0l",
+              "name": "Ryan Nyambe",
+              "number": "24",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/57121_r-nyambe.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huzn03u45rx06hau0avzj",
+              "name": "Josh Vickers",
+              "number": "31",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/29840_j-vickers.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hvfk43zx2rx06e577hthj",
+              "name": "Corey Blackett-Taylor",
+              "number": "33",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/61091_c-blackett-taylor.jpg",
+              "lineupPosition": "0"
+            }
+          ],
+          "predicted": false
+        },
+        {
+          "teamId": null,
+          "teamName": "Blackburn Rovers FC",
+          "teamLogo": "https://crests.football-data.org/59.png",
+          "formation": "3-5-1-1",
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [
+            {
+              "id": "cmr7huzik3u1xrx061t3c9j7x",
+              "name": "Aynsley Pears",
+              "number": "1",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/64028_a-pears.jpg",
+              "lineupPosition": "1"
+            },
+            {
+              "id": "cmr7huzl13u33rx06s4hjl0m0",
+              "name": "Matthew Litherland",
+              "number": "40",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/277583_m-litherland.jpg",
+              "lineupPosition": "2"
+            },
+            {
+              "id": "cmr7huzl73u35rx06gg9yoc5s",
+              "name": "Sean McLoughlin",
+              "number": "15",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/85036_s-mcloughlin.jpg",
+              "lineupPosition": "3"
+            },
+            {
+              "id": "cmr7huzlz3u3lrx068gp1cl6q",
+              "name": "Harry Pickering",
+              "number": "3",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/71074_h-pickering.jpg",
+              "lineupPosition": "4"
+            },
+            {
+              "id": "cmr7m6h7x5ujmrx06f51z8u3c",
+              "name": "Gady Beyuku",
+              "number": "27",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/340755_g-beyuku.jpg",
+              "lineupPosition": "5"
+            },
+            {
+              "id": "cmr7fqlrd36xsrx063iliumlc",
+              "name": "Kristi Montgomery",
+              "number": "31",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/139779_k-montgomery.jpg",
+              "lineupPosition": "6"
+            },
+            {
+              "id": "cmr7huxcj3tkzrx06epx1wwsv",
+              "name": "Sam Morsy",
+              "number": "8",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/110978_s-morsy.jpg",
+              "lineupPosition": "7"
+            },
+            {
+              "id": "cmr7huzne3u47rx06weshgl5p",
+              "name": "Moussa Baradji",
+              "number": "24",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/253789_m-baradji.jpg",
+              "lineupPosition": "8"
+            },
+            {
+              "id": "cmr7huzmk3u3vrx06ccrr5vki",
+              "name": "Yuri Ribeiro",
+              "number": "4",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/41649_y-ribeiro.jpg",
+              "lineupPosition": "9"
+            },
+            {
+              "id": "cmr7huzns3u4drx06cc0yqwom",
+              "name": "Todd Cantwell",
+              "number": "10",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/72520_t-cantwell.jpg",
+              "lineupPosition": "10"
+            },
+            {
+              "id": "cmr7huzlz3u3jrx06elbc4yg0",
+              "name": "Andri Guðjohnsen",
+              "number": "9",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/134022_a-gudjohnsen.jpg",
+              "lineupPosition": "11"
+            }
+          ],
+          "substitutes": [
+            {
+              "id": "cms1aowih8clhkw06aj5nd5xx",
+              "name": "Augustus Kargbo",
+              "number": "7",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/125374_a-kargbo.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cms1aoy718d0dkw06k1yb5oxo",
+              "name": "Jayden Fevrier",
+              "number": "11",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/91832_j-fevrier.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huzo53u4lrx068t08mpny",
+              "name": "Dion De Neve",
+              "number": "14",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/121853_d-de-neve.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huzle3u39rx06lethovbr",
+              "name": "Oladapo Afolayan",
+              "number": "21",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/79127_o-afolayan.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huzju3u2orx06ekmljalj",
+              "name": "Yuki Ohashi",
+              "number": "23",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/107540_y-ohashi.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huzj13u27rx068pre8g1h",
+              "name": "Ryoya Morishita",
+              "number": "25",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/120034_r-morishita.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7k0gqi4thvrx06a23n0krs",
+              "name": "Jake Garrett",
+              "number": "30",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/95269_j-garrett.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huzl83u37rx0695b0x2r5",
+              "name": "Lewis Miller",
+              "number": "33",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/92575_l-miller.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cms1aowdf8ckfkw065z3ryfmg",
+              "name": "Felix Goddard",
+              "number": "37",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/131094_f-goddard.jpg",
+              "lineupPosition": "0"
+            }
+          ],
+          "predicted": false
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "562054": {
+      "apiId": "812386",
+      "goalFixtureId": "cmu75jtji4cr9km08cy4rnrve",
+      "kickoff": "2027-01-01T15:00:00.000Z",
+      "home": "Birmingham City FC",
+      "away": "Portsmouth FC",
+      "status": "LIVE",
+      "confirmed": true,
+      "predicted": false,
+      "fetchedAt": "2027-01-01T16:44:38.687Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Birmingham City FC",
+          "teamLogo": "https://crests.football-data.org/332.png",
+          "formation": "4-2-3-1",
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [
+            {
+              "id": "cmr7fqkj436dsrx06ej896blr",
+              "name": "James Beadle",
+              "number": "1",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/144678_j-beadle.jpg",
+              "lineupPosition": "1"
+            },
+            {
+              "id": "cmr7huzky3u31rx06wn52avom",
+              "name": "Taylor Gardner-Hickman",
+              "number": "19",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/92890_t-gardner-hickman.jpg",
+              "lineupPosition": "2"
+            },
+            {
+              "id": "cmr7hv39g3vrxrx06u49l2y4l",
+              "name": "Phil Neumann",
+              "number": "5",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/49473_p-neumann.jpg",
+              "lineupPosition": "3"
+            },
+            {
+              "id": "cmr7hv3ai3vsbrx06mvwjefs1",
+              "name": "Christoph Klarer",
+              "number": "4",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/74163_c-klarer.jpg",
+              "lineupPosition": "4"
+            },
+            {
+              "id": "cmsba0oykkbw6kw06ldpikz5u",
+              "name": "Lee Buchanan",
+              "number": "3",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/73980_l-buchanan.jpg",
+              "lineupPosition": "5"
+            },
+            {
+              "id": "cmr7hv3aw3vslrx06zxt4omdd",
+              "name": "Tomoki Iwata",
+              "number": "24",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/56028_t-iwata.jpg",
+              "lineupPosition": "6"
+            },
+            {
+              "id": "cmr7hv3bh3vszrx06abbk33zo",
+              "name": "Jhon Solís",
+              "number": "14",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/167754_e-solis-romero-jhon.jpg",
+              "lineupPosition": "7"
+            },
+            {
+              "id": "cmr7hv3b83vstrx06wspvv9iw",
+              "name": "Patrick Roberts",
+              "number": "16",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/42348_p-roberts.jpg",
+              "lineupPosition": "8"
+            },
+            {
+              "id": "cmr7hv3cr3vtlrx067ksn8uwl",
+              "name": "Jay Stansfield",
+              "number": "28",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/105054_j-stansfield.jpg",
+              "lineupPosition": "9"
+            },
+            {
+              "id": "cmr7bee8l0uryrx06t2zc9omm",
+              "name": "Liam Millar",
+              "number": "17",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/72503_l-millar.jpg",
+              "lineupPosition": "10"
+            },
+            {
+              "id": "cmr7fqm043742rx064jyy9kek",
+              "name": "August Priske",
+              "number": "9",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/155814_a-priske.jpg",
+              "lineupPosition": "11"
+            }
+          ],
+          "substitutes": [
+            {
+              "id": "cmr7hv3dg3vtzrx06umw3es7c",
+              "name": "Carlos Vicente",
+              "number": "7",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/90314_c-vicente.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hv3d43vtsrx06kw28nygr",
+              "name": "Demarai Gray",
+              "number": "10",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/41386_d-gray.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmrhh4ttx47milb070fadwbjk",
+              "name": "Scott Wright",
+              "number": "11",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/45799_s-wright.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hv3ac3vs7rx06jzb93n7h",
+              "name": "Alex Cochrane",
+              "number": "20",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/72259_a-cochrane.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hv3973vrrrx06htglxxlm",
+              "name": "Ryan Allsop",
+              "number": "21",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/110976_r-allsop.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hv3ek3vuprx062k32plhk",
+              "name": "Dael Fry",
+              "number": "23",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/45898_d-fry.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr79jdrd05cwrx06vp9r8due",
+              "name": "Kristoffer Lund",
+              "number": "25",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/163460_k-lund.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7beacx0t86rx06uwx1rylz",
+              "name": "Bright Osayi-Samuel",
+              "number": "26",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/55639_b-osayi-samuel.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7m5ada5fxxrx06nznd0e6s",
+              "name": "Luis Vázquez",
+              "number": "32",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/118904_l-vazquez.jpg",
+              "lineupPosition": "0"
+            }
+          ],
+          "predicted": false
+        },
+        {
+          "teamId": null,
+          "teamName": "Portsmouth FC",
+          "teamLogo": "https://crests.football-data.org/325.png",
+          "formation": "4-2-3-1",
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [
+            {
+              "id": "cmr7hv3fm3vv5rx06bxzm4z1o",
+              "name": "Ben Killip",
+              "number": "30",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/29865_b-killip.jpg",
+              "lineupPosition": "1"
+            },
+            {
+              "id": "cmr7fqml837enrx06r8lsbfdh",
+              "name": "Terry Devlin",
+              "number": "24",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/132076_t-devlin.jpg",
+              "lineupPosition": "2"
+            },
+            {
+              "id": "cmr7hv3h83vw7rx06lxkfadp6",
+              "name": "Regan Poole",
+              "number": "5",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/51240_r-poole.jpg",
+              "lineupPosition": "3"
+            },
+            {
+              "id": "cmr7hv3hk3vwfrx0647fysc02",
+              "name": "Zak Swanson",
+              "number": "22",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/71944_z-swanson.jpg",
+              "lineupPosition": "4"
+            },
+            {
+              "id": "cmr7hvgx740a6rx069xxvti82",
+              "name": "Odin Bailey",
+              "number": "27",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/94203_o-bailey.jpg",
+              "lineupPosition": "5"
+            },
+            {
+              "id": "cmr7qegl76z32rx06te396s0i",
+              "name": "Rocco Robert Shein",
+              "number": "19",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/100986_r-shein-rocco.jpg",
+              "lineupPosition": "6"
+            },
+            {
+              "id": "cmr7hv3fr3vv9rx06kh5jyl9y",
+              "name": "Marlon Pack",
+              "number": "7",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/110919_m-pack.jpg",
+              "lineupPosition": "7"
+            },
+            {
+              "id": "cmr7fq0z32zr1rx06hw38n8fw",
+              "name": "Ryan Kavuma-McQueen",
+              "number": "25",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/343748_r-kavuma-mcqueen.jpg",
+              "lineupPosition": "8"
+            },
+            {
+              "id": "cmr7m5aeh5fylrx063w8m9tom",
+              "name": "Abu Kamara",
+              "number": "11",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/105141_a-kamara.jpg",
+              "lineupPosition": "9"
+            },
+            {
+              "id": "cmr7hvmtr42xkrx06d0qi6zbg",
+              "name": "Tyrese Shade",
+              "number": "17",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/81169_t-shade.jpg",
+              "lineupPosition": "10"
+            },
+            {
+              "id": "cms1aow0m8chlkw06mqbmbt8i",
+              "name": "Eoin Kenny",
+              "number": "32",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/230409_e-kenny.jpg",
+              "lineupPosition": "11"
+            }
+          ],
+          "substitutes": [
+            {
+              "id": "cmr7hv3hi3vwdrx06ott8nld9",
+              "name": "Conor Shaughnessy",
+              "number": "6",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/85579_c-shaughnessy.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hv3gb3vvlrx065rnfcc5u",
+              "name": "John Swift",
+              "number": "8",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/20957_j-swift.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hv3fw3vvdrx064xne2yab",
+              "name": "Adrian Segečić",
+              "number": "10",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/150707_a-segecic.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hv3h03vw3rx06xqy30sel",
+              "name": "Franco Umeh",
+              "number": "15",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/184859_f-umeh.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hv3go3vvtrx06l7y3fk5j",
+              "name": "Keshi Anderson",
+              "number": "21",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/62844_k-anderson.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7qexe274zhrx06lin58g3f",
+              "name": "Daniel Bielica",
+              "number": "31",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/132402_d-bielica.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hv3ht3vwlrx06visgw1tv",
+              "name": "Ebou Adams",
+              "number": "38",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/46448_e-adams.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cms1aow058chhkw06fqlcxtty",
+              "name": "Brandon Downey",
+              "number": "42",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmtyvhe500y56pf07wzw8n5sb",
+              "name": "Madiodio Dia",
+              "number": "55",
+              "pos": null,
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "0"
+            }
+          ],
+          "predicted": false
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "562055": {
+      "apiId": "812396",
+      "goalFixtureId": "cmu75jtk74crpkm08ciha95v7",
+      "kickoff": "2027-01-01T15:00:00.000Z",
+      "home": "West Bromwich Albion FC",
+      "away": "Stoke City FC",
+      "status": "LIVE",
+      "confirmed": true,
+      "predicted": false,
+      "fetchedAt": "2027-01-01T16:44:40.707Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "West Bromwich Albion FC",
+          "teamLogo": "https://crests.football-data.org/74.png",
+          "formation": "4-4-2",
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [
+            {
+              "id": "cmr7huyxw3ts7rx06r4nfthog",
+              "name": "Max O'Leary",
+              "number": "1",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/42304_m-oaposleary.jpg",
+              "lineupPosition": "1"
+            },
+            {
+              "id": "cmr7huyyq3tsdrx06bl325mk0",
+              "name": "George Campbell",
+              "number": "6",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/86277_g-campbell.jpg",
+              "lineupPosition": "2"
+            },
+            {
+              "id": "cmr7huyzv3tt1rx06fk60mek7",
+              "name": "Chris Mepham",
+              "number": "2",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/78037_c-mepham.jpg",
+              "lineupPosition": "3"
+            },
+            {
+              "id": "cmr7huz003tt5rx06hr3itg9b",
+              "name": "Nathaniel Phillips",
+              "number": "3",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/73101_n-phillips.jpg",
+              "lineupPosition": "4"
+            },
+            {
+              "id": "cmr7huz2r3tufrx06c4ndml50",
+              "name": "Callum Styles",
+              "number": "4",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/69322_c-styles.jpg",
+              "lineupPosition": "5"
+            },
+            {
+              "id": "cmr7m5aog5g3nrx06aig2pvgk",
+              "name": "Kareem Tunde",
+              "number": "26",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/338855_k-tunde.jpg",
+              "lineupPosition": "6"
+            },
+            {
+              "id": "cmr79j5us01ynrx06dvlj2c2z",
+              "name": "Rabby Nzingoula",
+              "number": "20",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/245565_r-nzingoula.jpg",
+              "lineupPosition": "7"
+            },
+            {
+              "id": "cmr7qehew6zh0rx06gdejiau4",
+              "name": "Felix Horn Myhre",
+              "number": "7",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/63834_f-myhre.jpg",
+              "lineupPosition": "8"
+            },
+            {
+              "id": "cmr7huz2p3tudrx06bhbpj3ol",
+              "name": "Isaac Price",
+              "number": "21",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/128442_i-price.jpg",
+              "lineupPosition": "9"
+            },
+            {
+              "id": "cmsba0lb9kbhjkw062jffjdo0",
+              "name": "Barney Stewart",
+              "number": "9",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "10"
+            },
+            {
+              "id": "cmtyvhdxv0w61pf070flg2snj",
+              "name": "Jimmy-Jay Morgan",
+              "number": "11",
+              "pos": null,
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "11"
+            }
+          ],
+          "substitutes": [
+            {
+              "id": "cmr7huz533tvhrx060iljbmrm",
+              "name": "Mikey Johnston",
+              "number": "10",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/63214_m-johnston.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huz7d3twlrx060tbpfvj9",
+              "name": "Matt Ingram",
+              "number": "13",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/9041_m-ingram.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huz4p3tv9rx063ayvrz05",
+              "name": "Aune Selland Heggebø",
+              "number": "19",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/99159_a-heggebo.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7fq14q2ztxrx06t5vfnbxx",
+              "name": "Harry Whitwell",
+              "number": "29",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/240411_h-whitwell.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7fq14z2zu3rx06oj6ge9nx",
+              "name": "Alfie Maughan",
+              "number": "31",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7jzoqd4j6mrx063cavwz69",
+              "name": "Carter Pinnington",
+              "number": "34",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/335724_c-pinnington.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7fq16c2zuxrx06179x3ngh",
+              "name": "Matthew Crowther",
+              "number": "35",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7fq14j2zttrx06ng9rgdsi",
+              "name": "Idrissa Dauda Amihere",
+              "number": "36",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/340039_d-iddrisa.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7fq15o2zujrx06dcxmv6lo",
+              "name": "Oliver Bostock",
+              "number": "37",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/274803_o-bostock.jpg",
+              "lineupPosition": "0"
+            }
+          ],
+          "predicted": false
+        },
+        {
+          "teamId": null,
+          "teamName": "Stoke City FC",
+          "teamLogo": "https://crests.football-data.org/70.png",
+          "formation": "3-4-3",
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [
+            {
+              "id": "cmr7huxwl3tmbrx06du9lkaf2",
+              "name": "Viktor Johansson",
+              "number": "1",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/47429_v-johansson.jpg",
+              "lineupPosition": "1"
+            },
+            {
+              "id": "cmr7hv3mu3vz9rx06r2ffkvy4",
+              "name": "Ben Johnson",
+              "number": "2",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/72271_b-johnson.jpg",
+              "lineupPosition": "2"
+            },
+            {
+              "id": "cmr7huy7l3tnxrx06dhvsjvjs",
+              "name": "Ben Wilmot",
+              "number": "16",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/75981_b-wilmot.jpg",
+              "lineupPosition": "3"
+            },
+            {
+              "id": "cmr7fqlri36xurx06inv8oj7u",
+              "name": "Luke Graham",
+              "number": "5",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/188453_l-graham.jpg",
+              "lineupPosition": "4"
+            },
+            {
+              "id": "cmr7huy7m3tnzrx06a2x53tca",
+              "name": "Junior Tchamadeu",
+              "number": "22",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/111512_j-tchamadeu.jpg",
+              "lineupPosition": "5"
+            },
+            {
+              "id": "cmtyvhm4134lipf07uovqvdqm",
+              "name": "Bosun Lawal",
+              "number": "18",
+              "pos": null,
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "6"
+            },
+            {
+              "id": "cmr7huwos3tg9rx0615vciiga",
+              "name": "Ethan Galbraith",
+              "number": "8",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/74873_e-galbraith.jpg",
+              "lineupPosition": "7"
+            },
+            {
+              "id": "cmr7fqmmv37fkrx06hn46ohmw",
+              "name": "Justin Devenny",
+              "number": "13",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/145476_j-devenny.jpg",
+              "lineupPosition": "8"
+            },
+            {
+              "id": "cmr7huy1h3tmzrx0640wo3plt",
+              "name": "Million Manhoef",
+              "number": "42",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/101531_m-manhoef.jpg",
+              "lineupPosition": "9"
+            },
+            {
+              "id": "cmr7hv3na3vzjrx06qam0r6c8",
+              "name": "George Hirst",
+              "number": "15",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/69297_g-hirst.jpg",
+              "lineupPosition": "10"
+            },
+            {
+              "id": "cmr7be28l0qinrx06oq5bh583",
+              "name": "Jun-Ho Bae",
+              "number": "10",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/170058_j-bae.jpg",
+              "lineupPosition": "11"
+            }
+          ],
+          "substitutes": [
+            {
+              "id": "cmr7huy3z3tndrx063d6cn505",
+              "name": "Aaron Cresswell",
+              "number": "3",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/90488_a-cresswell.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huy2e3tn5rx06c9huiua6",
+              "name": "Ben Pearson",
+              "number": "4",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/20955_b-pearson.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huywt3trlrx06s11doh3q",
+              "name": "Svante Ingelsson",
+              "number": "6",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/52255_s-ingelsson.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huxyr3tmlrx0633a3l1i3",
+              "name": "Róbert Boženík",
+              "number": "9",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/68553_r-bozenik.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huy5h3tnnrx06rb0g6rc7",
+              "name": "Tomáš Rigo",
+              "number": "19",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/103432_t-rigo.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huxzk3tmqrx0664kvozjp",
+              "name": "Sam Gallagher",
+              "number": "20",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/42694_s-gallagher.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7dl4m023ntrx06zvy03cgn",
+              "name": "Luca Bombino",
+              "number": "21",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/239187_l-bombino.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huz323tulrx06zn6qx34j",
+              "name": "Joshua Griffiths",
+              "number": "24",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/91464_j-griffiths.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7fpsyj2ws3rx06w6unn5sk",
+              "name": "Maksym Talovierov",
+              "number": "40",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/122041_m-talovierov.jpg",
+              "lineupPosition": "0"
+            }
+          ],
+          "predicted": false
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "562056": {
+      "apiId": "812392",
+      "goalFixtureId": "cmu75jtjz4crhkm08ggw8z6g5",
+      "kickoff": "2027-01-01T15:00:00.000Z",
+      "home": "Norwich City FC",
+      "away": "Lincoln City FC",
+      "status": "LIVE",
+      "confirmed": true,
+      "predicted": false,
+      "fetchedAt": "2027-01-01T16:44:39.740Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Norwich City FC",
+          "teamLogo": "https://crests.football-data.org/68.png",
+          "formation": "4-2-3-1",
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [
+            {
+              "id": "cmr7huzqe3u5nrx06lywo4hh5",
+              "name": "Daniel Grimshaw",
+              "number": "32",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/51763_d-grimshaw.jpg",
+              "lineupPosition": "1"
+            },
+            {
+              "id": "cmr7huzty3u7frx065hd0pldb",
+              "name": "Jack Stacey",
+              "number": "3",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/48983_j-stacey.jpg",
+              "lineupPosition": "2"
+            },
+            {
+              "id": "cmr7fqmly37f2rx061jesxfdf",
+              "name": "Ruairi McConville",
+              "number": "15",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/154673_r-mcconville.jpg",
+              "lineupPosition": "3"
+            },
+            {
+              "id": "cmr7huztb3u73rx067qg6688t",
+              "name": "Harry Darling",
+              "number": "6",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/75969_h-darling.jpg",
+              "lineupPosition": "4"
+            },
+            {
+              "id": "cmr7huzrh3u69rx06b79fqyp9",
+              "name": "Ben Chrisene",
+              "number": "14",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/105107_b-chrisene.jpg",
+              "lineupPosition": "5"
+            },
+            {
+              "id": "cmr7huzqj3u5qrx06wr3boi96",
+              "name": "Sam Field",
+              "number": "26",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/69290_s-field.jpg",
+              "lineupPosition": "6"
+            },
+            {
+              "id": "cmr7huzsa3u6prx06ggcc9vh3",
+              "name": "Pelle Mattsson",
+              "number": "7",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/104390_p-mattsson.jpg",
+              "lineupPosition": "7"
+            },
+            {
+              "id": "cmr7bejok0wtcrx06fsgo3m6a",
+              "name": "Andre Brooks",
+              "number": "11",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/192735_a-brooks.jpg",
+              "lineupPosition": "8"
+            },
+            {
+              "id": "cmr7huzrr3u6frx06jlq4oa2a",
+              "name": "Jacob Wright",
+              "number": "16",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/269037_j-wright.jpg",
+              "lineupPosition": "9"
+            },
+            {
+              "id": "cmri0f3ccb8lklb07wfbtyy09",
+              "name": "Anthony Musaba",
+              "number": "49",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/95418_a-musaba.jpg",
+              "lineupPosition": "10"
+            },
+            {
+              "id": "cmr7huzrk3u6brx0642wtuepb",
+              "name": "Mathias Kvistgaarden",
+              "number": "30",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/114360_m-kvistgaarden.jpg",
+              "lineupPosition": "11"
+            }
+          ],
+          "substitutes": [
+            {
+              "id": "cmr7huzqj3u5rrx06elj2umcn",
+              "name": "Vladan Kovačević",
+              "number": "1",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/83547_v-kovacevic.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7be36w0qqarx06ho5eq2wb",
+              "name": "Darlin Yongwa",
+              "number": "13",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/115717_d-yongwa.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmsvb4puqc6iepg075qx61iz9",
+              "name": "Ante Crnac",
+              "number": "17",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/159672_a-crnac.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huzre3u67rx06f60hrn1q",
+              "name": "Papa Amadou Diallo",
+              "number": "19",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/238382_a-diallo-papa.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huztt3u7drx06wgh1wvok",
+              "name": "Mirko Topić",
+              "number": "22",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/122479_m-topic.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huzrx3u6hrx067o2pptwf",
+              "name": "Jovon Makama",
+              "number": "24",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/111363_j-makama.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huzrr3u6erx06d73wl3fe",
+              "name": "Paris Maghoma",
+              "number": "25",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/72993_p-maghoma.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7bee2h0uoqrx06akdll8bp",
+              "name": "José Córdoba",
+              "number": "33",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/124439_j-cordoba.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7fqkne36fmrx066m50w8y2",
+              "name": "Kellen Fisher",
+              "number": "35",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/153255_k-fisher.jpg",
+              "lineupPosition": "0"
+            }
+          ],
+          "predicted": false
+        },
+        {
+          "teamId": null,
+          "teamName": "Lincoln City FC",
+          "teamLogo": "https://crests.football-data.org/1126.png",
+          "formation": "3-4-2-1",
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [
+            {
+              "id": "cmr7hvj8g41c4rx06i88t3lss",
+              "name": "George Wickens",
+              "number": "1",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/87824_g-wickens.jpg",
+              "lineupPosition": "1"
+            },
+            {
+              "id": "cmtyvhney3fzapf072so7vcr7",
+              "name": "Tom Hamer",
+              "number": "22",
+              "pos": null,
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "2"
+            },
+            {
+              "id": "cmr7hvja741cwrx06ukk0288d",
+              "name": "Sonny Bradley",
+              "number": "15",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/10378_s-bradley.jpg",
+              "lineupPosition": "3"
+            },
+            {
+              "id": "cmr7hvj9z41csrx063gjmc0zk",
+              "name": "Ryley Towler",
+              "number": "6",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/139225_r-towler.jpg",
+              "lineupPosition": "4"
+            },
+            {
+              "id": "cmr7m6di75tggrx06rqj2le2t",
+              "name": "Daniel Oyegoke",
+              "number": "33",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/99006_d-oyegoke.jpg",
+              "lineupPosition": "5"
+            },
+            {
+              "id": "cmri0gq0jbsq2lb07uv0uilx9",
+              "name": "Andrei Coubiș",
+              "number": "4",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/188590_a-coubis.jpg",
+              "lineupPosition": "6"
+            },
+            {
+              "id": "cmtyvhpy53zaipf07wx3zmnl8",
+              "name": "Ivan Varfolomeev",
+              "number": "24",
+              "pos": null,
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "7"
+            },
+            {
+              "id": "cmr7hvj8b41c2rx0678s6recl",
+              "name": "Adam Reach",
+              "number": "3",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/15324_a-reach.jpg",
+              "lineupPosition": "8"
+            },
+            {
+              "id": "cmri0gx88bvtalb07uw69wqxb",
+              "name": "Chiedozie Ogbene",
+              "number": "27",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/61304_c-ogbene.jpg",
+              "lineupPosition": "9"
+            },
+            {
+              "id": "cmr7hvjad41d0rx06afvfhl5f",
+              "name": "Ben House",
+              "number": "18",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/73533_b-house.jpg",
+              "lineupPosition": "10"
+            },
+            {
+              "id": "cmr7hvj9741ccrx06w42i4tf5",
+              "name": "Robert Street",
+              "number": "17",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/104955_r-street.jpg",
+              "lineupPosition": "11"
+            }
+          ],
+          "substitutes": [
+            {
+              "id": "cmr7dlenz275zrx06a02s3n44",
+              "name": "Reeco Hackett-Fairchild",
+              "number": "7",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/73078_r-hackett-fairchild.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hvja441curx06vo1fcyzg",
+              "name": "Tom Bayliss",
+              "number": "8",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/84917_t-bayliss.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7fqjuh362urx06dilhedca",
+              "name": "Mason Melia",
+              "number": "10",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/238270_m-melia.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hu1o43hqqrx06htl5iijj",
+              "name": "Mikkel Ladefoged",
+              "number": "11",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/190474_m-ladefoged.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hvjak41d4rx06vvdiq4wj",
+              "name": "Dom Jefferies",
+              "number": "16",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/185939_d-jefferies.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huzp43u55rx06cbmqe9ub",
+              "name": "Callum Elder",
+              "number": "20",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/44679_c-elder.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7fqjat35ufrx06ms6pu7jw",
+              "name": "Yunus Konak",
+              "number": "26",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/249712_e-konak-yunus.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hvj9m41ckrx061j5f0mzn",
+              "name": "Freddie Draper",
+              "number": "34",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/111361_f-draper.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hvgz540awrx0686j11uxp",
+              "name": "Joe Gauci",
+              "number": "46",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/142342_j-gauci.jpg",
+              "lineupPosition": "0"
+            }
+          ],
+          "predicted": false
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "562057": {
+      "apiId": "812394",
+      "goalFixtureId": "cmu75jtk34crlkm08wxv5s4xm",
+      "kickoff": "2027-01-01T15:00:00.000Z",
+      "home": "Swansea City AFC",
+      "away": "Charlton Athletic FC",
+      "status": "LIVE",
+      "confirmed": true,
+      "predicted": false,
+      "fetchedAt": "2027-01-01T16:44:40.241Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Swansea City AFC",
+          "teamLogo": "https://crests.football-data.org/72.png",
+          "formation": "4-3-3",
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [
+            {
+              "id": "cmr7bednk0ulkrx06br4glt19",
+              "name": "Lawrence Vigouroux",
+              "number": "22",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/29269_l-vigouroux.jpg",
+              "lineupPosition": "1"
+            },
+            {
+              "id": "cmr7huwg73tenrx06nrzh3d4y",
+              "name": "Josh Key",
+              "number": "2",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/88091_j-key.jpg",
+              "lineupPosition": "2"
+            },
+            {
+              "id": "cmr7huwez3tefrx0678hikeml",
+              "name": "Ben Cabango",
+              "number": "5",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/71888_b-cabango.jpg",
+              "lineupPosition": "3"
+            },
+            {
+              "id": "cmr79jdcv054arx06edqvc266",
+              "name": "Jenson Seelt",
+              "number": "3",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/128496_j-seelt.jpg",
+              "lineupPosition": "4"
+            },
+            {
+              "id": "cmr7huwjn3tfbrx06xtfe9xph",
+              "name": "Josh Tymon",
+              "number": "14",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/66087_j-tymon.jpg",
+              "lineupPosition": "5"
+            },
+            {
+              "id": "cmr7hve623zfwrx06abq9g7ub",
+              "name": "Tom Iorpenda",
+              "number": "16",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/261806_t-iorpenda.jpg",
+              "lineupPosition": "6"
+            },
+            {
+              "id": "cmr7fqliw36tkrx069n3pe8xy",
+              "name": "Filip Lissah",
+              "number": "26",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "7"
+            },
+            {
+              "id": "cmr7huw7r3tdfrx062qviyij1",
+              "name": "Melker Widell",
+              "number": "7",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/145306_m-widell.jpg",
+              "lineupPosition": "8"
+            },
+            {
+              "id": "cmrikzhphfhkcs107x1m5sw9s",
+              "name": "Joseph Opoku",
+              "number": "30",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/374275_j-opoku.jpg",
+              "lineupPosition": "9"
+            },
+            {
+              "id": "cmr7huw873tdhrx06sv9m48i6",
+              "name": "Žan Vipotnik",
+              "number": "9",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/90080_z-vipotnik.jpg",
+              "lineupPosition": "10"
+            },
+            {
+              "id": "cmr7be28r0qirrx06qwupdfq4",
+              "name": "Ji-sung Eom",
+              "number": "10",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/102617_j-eom.jpg",
+              "lineupPosition": "11"
+            }
+          ],
+          "substitutes": [
+            {
+              "id": "cmr7huw3o3tcsrx06kwuh4je2",
+              "name": "Andrew Fisher",
+              "number": "1",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/72539_a-fisher.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7bf4ja13wprx06z3new4n3",
+              "name": "Elijah Just",
+              "number": "8",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/79114_h-just-elijah.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huyo63tq5rx06pxhqyfmz",
+              "name": "Jeremy Monga",
+              "number": "12",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/335306_j-monga.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cms1aoyfb8d27kw063xre3a4t",
+              "name": "Stephen Welsh",
+              "number": "23",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/71211_s-welsh.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huw3q3tctrx06rsfpen68",
+              "name": "Paul Farman",
+              "number": "29",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/111430_p-farman.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7k165p52durx06vswk3hhr",
+              "name": "Yori Griffith",
+              "number": "43",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huw8d3tdjrx06aa7d3oez",
+              "name": "Thomas Woodward",
+              "number": "44",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr49zn7200fip407x587kmf0",
+              "name": "Kaven Bloniarczyk",
+              "number": "48",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmtfak3dx319ro807r71i29qa",
+              "name": "Carter Heywood",
+              "number": "50",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/396442_carter-heywood.jpg",
+              "lineupPosition": "0"
+            }
+          ],
+          "predicted": false
+        },
+        {
+          "teamId": null,
+          "teamName": "Charlton Athletic FC",
+          "teamLogo": "https://crests.football-data.org/348.png",
+          "formation": "4-3-3",
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [
+            {
+              "id": "cmr7bea9o0t6irx06aw4sfmst",
+              "name": "Arthur Okonkwo",
+              "number": "13",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/74162_a-okonkwo.jpg",
+              "lineupPosition": "1"
+            },
+            {
+              "id": "cmr7huwir3tf3rx06s6jd1pum",
+              "name": "Kayne Ramsay",
+              "number": "2",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/74204_k-ramsay.jpg",
+              "lineupPosition": "2"
+            },
+            {
+              "id": "cmr7bf4dl13vvrx06uv47lp9v",
+              "name": "Tyler Bindon",
+              "number": "44",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/249965_t-bindon.jpg",
+              "lineupPosition": "3"
+            },
+            {
+              "id": "cmrhh4xe4496ulb07o8frkzs8",
+              "name": "Billy Koumetio",
+              "number": "12",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/128429_b-koumetio.jpg",
+              "lineupPosition": "4"
+            },
+            {
+              "id": "cmtyvhlby2vjwpf072a1mh469",
+              "name": "Josh Edwards",
+              "number": "3",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/87876_j-edwards.jpg",
+              "lineupPosition": "5"
+            },
+            {
+              "id": "cmr7huwiv3tf5rx06q1x429l9",
+              "name": "Joe Rankin-Costello",
+              "number": "26",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/72558_j-rankin-costello.jpg",
+              "lineupPosition": "6"
+            },
+            {
+              "id": "cmr7huwa93tdrrx06wfxko86r",
+              "name": "Conor Coventry",
+              "number": "6",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/72827_c-coventry.jpg",
+              "lineupPosition": "7"
+            },
+            {
+              "id": "cmr7huw9k3tdnrx06hid2g31a",
+              "name": "Sonny Carey",
+              "number": "14",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/71880_s-carey.jpg",
+              "lineupPosition": "8"
+            },
+            {
+              "id": "cmtyvhoep3njtpf0706fomqhs",
+              "name": "Tyreece Campbell",
+              "number": "7",
+              "pos": null,
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "9"
+            },
+            {
+              "id": "cmr7huwg83teprx06ij2b2gh7",
+              "name": "Matt Godden",
+              "number": "24",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/110949_m-godden.jpg",
+              "lineupPosition": "10"
+            },
+            {
+              "id": "cmr7huz463tuzrx06aejiyh81",
+              "name": "Karlan Grant",
+              "number": "9",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/52049_k-grant.jpg",
+              "lineupPosition": "11"
+            }
+          ],
+          "substitutes": [
+            {
+              "id": "cmr7huwgq3tetrx06m4hlm72v",
+              "name": "Lloyd Jones",
+              "number": "5",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/20549_l-jones.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7fq03r2zb5rx06l5knqzhl",
+              "name": "Solly March",
+              "number": "10",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/33015_s-march.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huwi23texrx06obep7lmb",
+              "name": "Miles Leaburn",
+              "number": "11",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/191533_m-leaburn.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7qexsv757nrx06h402asra",
+              "name": "Ivan Mesík",
+              "number": "18",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/90792_i-mesik.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hv3gh3vvprx06e6u1nzno",
+              "name": "Millenic Alli",
+              "number": "19",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/111688_m-alli.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hv3q23w13rx06eu02qlss",
+              "name": "Danny McNamara",
+              "number": "20",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/85571_d-mcnamara.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huw8g3tdlrx06j0hbpn11",
+              "name": "Tiernan Brooks",
+              "number": "21",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/111602_t-brooks.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmrhh4xgo498clb07r3attl09",
+              "name": "Alan Mwamba",
+              "number": "32",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huys13tqprx06xhwet3wv",
+              "name": "Oliver Skipp",
+              "number": "34",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/74166_o-skipp.jpg",
+              "lineupPosition": "0"
+            }
+          ],
+          "predicted": false
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "562058": {
+      "apiId": "812397",
+      "goalFixtureId": "cmu75jtk94crrkm089b5bje61",
+      "kickoff": "2027-01-01T15:00:00.000Z",
+      "home": "Wrexham AFC",
+      "away": "Bolton Wanderers FC",
+      "status": "LIVE",
+      "confirmed": true,
+      "predicted": false,
+      "fetchedAt": "2027-01-01T16:44:40.931Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Wrexham AFC",
+          "teamLogo": "https://crests.football-data.org/404.png",
+          "formation": "3-5-1-1",
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [
+            {
+              "id": "cmr7hv3oq3w09rx06idbaf3mi",
+              "name": "Anthony Patterson",
+              "number": "22",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/72205_a-patterson.jpg",
+              "lineupPosition": "1"
+            },
+            {
+              "id": "cmr7huwrz3tgprx06flmldlr0",
+              "name": "Dominic Hyam",
+              "number": "5",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/47202_d-hyam.jpg",
+              "lineupPosition": "2"
+            },
+            {
+              "id": "cmr7hvhip40jurx06rvs5ybbi",
+              "name": "Joe Worrall",
+              "number": "6",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/65603_j-worrall.jpg",
+              "lineupPosition": "3"
+            },
+            {
+              "id": "cmr7huwr53tglrx06bkc6r0x2",
+              "name": "Callum Doyle",
+              "number": "2",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/111333_c-doyle.jpg",
+              "lineupPosition": "4"
+            },
+            {
+              "id": "cmr7huyzp3tsxrx068kor6mn8",
+              "name": "Daniel Imray",
+              "number": "30",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/104973_d-imray.jpg",
+              "lineupPosition": "5"
+            },
+            {
+              "id": "cmr7huwye3thnrx069ti3v221",
+              "name": "George Dobson",
+              "number": "15",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/40814_g-dobson.jpg",
+              "lineupPosition": "6"
+            },
+            {
+              "id": "cmr7huzee3u01rx06t1qetksn",
+              "name": "Ben Whiteman",
+              "number": "8",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/53734_b-whiteman.jpg",
+              "lineupPosition": "7"
+            },
+            {
+              "id": "cmr7huww83th9rx06siadqj73",
+              "name": "George Thomason",
+              "number": "14",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/111182_g-thomason.jpg",
+              "lineupPosition": "8"
+            },
+            {
+              "id": "cmr7dj4i91gmerx06sg1sv6ue",
+              "name": "Jacques Ekomié",
+              "number": "3",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/153746_j-ekomie.jpg",
+              "lineupPosition": "9"
+            },
+            {
+              "id": "cmr7hux0z3ti9rx06j7n6oox9",
+              "name": "Lewis O'Brien",
+              "number": "27",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/93778_l-oaposbrien.jpg",
+              "lineupPosition": "10"
+            },
+            {
+              "id": "cmr7bejmz0wscrx067pbzphkh",
+              "name": "Bailey Cadamarteri",
+              "number": "11",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/218101_b-cadamarteri.jpg",
+              "lineupPosition": "11"
+            }
+          ],
+          "substitutes": [
+            {
+              "id": "cmr7bf4fj13w3rx06cgqtjvam",
+              "name": "Liberato Cacace",
+              "number": "13",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/76706_l-cacace.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huwx03thdrx06xgdpva2n",
+              "name": "Kieffer Moore",
+              "number": "19",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/29118_k-moore.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hux1u3tikrx06xosur2es",
+              "name": "Danny Ward",
+              "number": "21",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/10241_d-ward.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huwu23th1rx06khksw6of",
+              "name": "Zak Vyner",
+              "number": "26",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/65768_z-vyner.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr49zr8p01q8p407od3rxlok",
+              "name": "Aaron James",
+              "number": "34",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/225707_a-james.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huwzb3thtrx06np9dn2kv",
+              "name": "Matty James",
+              "number": "37",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/94718_m-james.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huwzw3ti1rx06150v0rae",
+              "name": "Ryan Longman",
+              "number": "47",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/77072_r-longman.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr49zn7200fip407x587kmf0",
+              "name": "Oliver McTweed",
+              "number": "49",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmv2jpt5p3g5mo607yfzzgsua",
+              "name": "Samuel Chesworth",
+              "number": "50",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "0"
+            }
+          ],
+          "predicted": false
+        },
+        {
+          "teamId": null,
+          "teamName": "Bolton Wanderers FC",
+          "teamLogo": "https://crests.football-data.org/60.png",
+          "formation": "4-2-3-1",
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [
+            {
+              "id": "cmr7huxuw3tm5rx06a6lk88gc",
+              "name": "Gavin Bazunu",
+              "number": "31",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/99176_g-bazunu.jpg",
+              "lineupPosition": "1"
+            },
+            {
+              "id": "cmr7uph098x39rx060f5jwptd",
+              "name": "Gaizka Larrazabal",
+              "number": "22",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/70073_g-larrazabal.jpg",
+              "lineupPosition": "2"
+            },
+            {
+              "id": "cmsba0lhmkbi7kw06fql5fhck",
+              "name": "Luca Stephenson",
+              "number": "27",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/128443_l-stephenson.jpg",
+              "lineupPosition": "3"
+            },
+            {
+              "id": "cmr7dler72779rx06u5apuvvu",
+              "name": "Chris Forino",
+              "number": "3",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/150674_c-forino-joseph.jpg",
+              "lineupPosition": "4"
+            },
+            {
+              "id": "cmr7hvfmh3zxarx063qyrd8sg",
+              "name": "Max Conway",
+              "number": "25",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/111175_m-conway.jpg",
+              "lineupPosition": "5"
+            },
+            {
+              "id": "cmr7hvfhb3zwqrx06qygmugkh",
+              "name": "Xavier Simons",
+              "number": "4",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/99005_x-simons.jpg",
+              "lineupPosition": "6"
+            },
+            {
+              "id": "cmr7hvffv3zwmrx06kyl2kz22",
+              "name": "Josh Sheehan",
+              "number": "8",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/31456_j-sheehan.jpg",
+              "lineupPosition": "7"
+            },
+            {
+              "id": "cmri0h772bz6nlb07v38gq4gg",
+              "name": "Atsuki Ito",
+              "number": "17",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/107616_a-ito.jpg",
+              "lineupPosition": "8"
+            },
+            {
+              "id": "cmr7hvflj3zx8rx06001h8u8v",
+              "name": "Rúben Rodrigues",
+              "number": "20",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/87098_r-rodrigues.jpg",
+              "lineupPosition": "9"
+            },
+            {
+              "id": "cmr7m6ecq5tnmrx063v0xf8m9",
+              "name": "Samuel Iling Junior",
+              "number": "16",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/124209_s-iling-junior.jpg",
+              "lineupPosition": "10"
+            },
+            {
+              "id": "cmr7hvfqv3zxwrx06ec36si5c",
+              "name": "Sam Dalby",
+              "number": "10",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/73755_s-dalby.jpg",
+              "lineupPosition": "11"
+            }
+          ],
+          "substitutes": [
+            {
+              "id": "cmr7hvfeh3zwgrx062zdy6jyp",
+              "name": "Jack Bonham",
+              "number": "1",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/22003_j-bonham.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hux1z3tinrx06rrt1ej66",
+              "name": "Lewis Brunt",
+              "number": "5",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/79887_l-brunt.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmrjeze3n8nvot507qxz420to",
+              "name": "Theo Bair",
+              "number": "9",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/81656_t-bair.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7dllge29wjrx0680ecu31x",
+              "name": "Thierry Gale",
+              "number": "11",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/97084_t-gale.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7fqlqu36xgrx064jb8k2pj",
+              "name": "David Watson",
+              "number": "12",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/151959_d-watson.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hvfr83zy0rx06iwfcdfuz",
+              "name": "Ethan Erhahon",
+              "number": "21",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/84519_e-erhahon.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7bee8r0us2rx06mwn9ey9g",
+              "name": "Jayden Nelson",
+              "number": "26",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/86465_j-nelson.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7jzoo34j5irx061t1wm9mm",
+              "name": "Max Lott",
+              "number": "35",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr49zn7200fip407x587kmf0",
+              "name": "Sam O'Neill",
+              "number": "53",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "0"
+            }
+          ],
+          "predicted": false
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "562060": {
+      "apiId": "812387",
+      "goalFixtureId": "cmu75jtjl4crbkm084ejk87xf",
+      "kickoff": "2027-01-01T15:00:00.000Z",
+      "home": "Bristol City FC",
+      "away": "West Ham United FC",
+      "status": "LIVE",
+      "confirmed": true,
+      "predicted": false,
+      "fetchedAt": "2027-01-01T16:44:38.905Z",
+      "teams": [
+        {
+          "teamId": null,
+          "teamName": "Bristol City FC",
+          "teamLogo": "https://crests.football-data.org/387.png",
+          "formation": "4-4-2",
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [
+            {
+              "id": "cmr7hvmqq42w4rx06jvg0xo0s",
+              "name": "Brad Collins",
+              "number": "40",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/42249_b-collins.jpg",
+              "lineupPosition": "1"
+            },
+            {
+              "id": "cmr7dk8qn1vctrx06p1x8bq9f",
+              "name": "Rio Cardines",
+              "number": "21",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/281930_r-cardines.jpg",
+              "lineupPosition": "2"
+            },
+            {
+              "id": "cmr7huxcg3tkxrx063o173fls",
+              "name": "Noah Eile",
+              "number": "38",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/109550_n-eile.jpg",
+              "lineupPosition": "3"
+            },
+            {
+              "id": "cmtyvhkwd2qufpf07jdoh0w15",
+              "name": "Luke McNally",
+              "number": "15",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/111146_l-mcnally.jpg",
+              "lineupPosition": "4"
+            },
+            {
+              "id": "cmr7fqmzi37lsrx06nqpmn8ck",
+              "name": "Lisav Naif Eissat",
+              "number": "2",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/315345_l-eissat.jpg",
+              "lineupPosition": "5"
+            },
+            {
+              "id": "cmr7huxeb3tm3rx06wesdabmf",
+              "name": "Tomi Horvat",
+              "number": "14",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/52161_t-horvat.jpg",
+              "lineupPosition": "6"
+            },
+            {
+              "id": "cmr7huxcd3tkvrx06qm2ss291",
+              "name": "Jason Knight",
+              "number": "12",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/86189_j-knight.jpg",
+              "lineupPosition": "7"
+            },
+            {
+              "id": "cmr7huxcq3tl3rx064047ehph",
+              "name": "Adam Randell",
+              "number": "4",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/93550_a-randell.jpg",
+              "lineupPosition": "8"
+            },
+            {
+              "id": "cmr7jz54l4c7irx06sroyggf1",
+              "name": "Elijah Morrison",
+              "number": "31",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/221098_e-morrison.jpg",
+              "lineupPosition": "9"
+            },
+            {
+              "id": "cmr7hvgf04028rx06znju5f7d",
+              "name": "Dominic Ballard",
+              "number": "23",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/140463_d-ballard.jpg",
+              "lineupPosition": "10"
+            },
+            {
+              "id": "cmsba0oimkbu2kw06u3b2ls0d",
+              "name": "Sam Greenwood",
+              "number": "20",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/79857_s-greenwood.jpg",
+              "lineupPosition": "11"
+            }
+          ],
+          "substitutes": [
+            {
+              "id": "cmr7hvi4x40tsrx067faj63ca",
+              "name": "Sam Tickle",
+              "number": "1",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/137553_s-tickle.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huxc83tkrrx06il8dx45o",
+              "name": "Robert Atkinson",
+              "number": "5",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/87239_r-atkinson.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huzgr3u15rx06ah42hmw1",
+              "name": "Yu Hirakawa",
+              "number": "7",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/166775_y-hirakawa.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huxd93tlfrx06z9jq1qw8",
+              "name": "Joe Williams",
+              "number": "8",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/54190_j-williams.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huxdl3tlnrx06kkgrknoo",
+              "name": "Sam Bell",
+              "number": "11",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/105894_s-bell.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huxcb3tktrx065wyfmfxb",
+              "name": "Rob Dickie",
+              "number": "16",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/52773_r-dickie.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huxdc3tlhrx06sutmezlu",
+              "name": "George Tanner",
+              "number": "19",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/72060_g-tanner.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7huxe33tlzrx06qpkz0nno",
+              "name": "Daniel Ezendu",
+              "number": "42",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hvlp442derx06fmw0r46n",
+              "name": "Elijah Adebayo",
+              "number": "45",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/72554_e-adebayo.jpg",
+              "lineupPosition": "0"
+            }
+          ],
+          "predicted": false
+        },
+        {
+          "teamId": null,
+          "teamName": "West Ham United FC",
+          "teamLogo": "https://crests.football-data.org/563.png",
+          "formation": "4-1-4-1",
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [
+            {
+              "id": "cmr7fpy9d2ymrrx06vzsa8oz2",
+              "name": "Mads Hermansen",
+              "number": "1",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/75710_m-hermansen.jpg",
+              "lineupPosition": "1"
+            },
+            {
+              "id": "cmr7fpyae2yn7rx06et25zgco",
+              "name": "Airidas Golambeckis",
+              "number": "58",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/334059_a-golambeckis.jpg",
+              "lineupPosition": "2"
+            },
+            {
+              "id": "cmr7fpyas2ynfrx06ucw8sp1i",
+              "name": "Konstantinos Mavropanos",
+              "number": "15",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/65656_k-mavropanos.jpg",
+              "lineupPosition": "3"
+            },
+            {
+              "id": "cmr7hvh5f40dsrx06t5sau8gd",
+              "name": "Morato",
+              "number": "5",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/115909_morato.jpg",
+              "lineupPosition": "4"
+            },
+            {
+              "id": "cmr7fpycj2yocrx06err8vnsb",
+              "name": "Oliver Scarles",
+              "number": "30",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/215337_o-scarles.jpg",
+              "lineupPosition": "5"
+            },
+            {
+              "id": "cmr7fptx72wxtrx06m5rp6f6b",
+              "name": "Soungoutou Magassa",
+              "number": "27",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/150361_s-magassa.jpg",
+              "lineupPosition": "6"
+            },
+            {
+              "id": "cmr7huyoe3tq7rx06sud27d55",
+              "name": "Divine Mukasa",
+              "number": "14",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/251266_d-mukasa.jpg",
+              "lineupPosition": "7"
+            },
+            {
+              "id": "cmrib4o2uf7t1lb07fcbpsxtx",
+              "name": "Arne Engels",
+              "number": "7",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/187971_a-engels.jpg",
+              "lineupPosition": "8"
+            },
+            {
+              "id": "cmr7fpyah2yn9rx061p5pc4ar",
+              "name": "Tomáš Souček",
+              "number": "28",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/41960_t-soucek.jpg",
+              "lineupPosition": "9"
+            },
+            {
+              "id": "cmr7fpyb02ynlrx06648djmo8",
+              "name": "Pablo Felipe",
+              "number": "19",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/105344_pablo.jpg",
+              "lineupPosition": "10"
+            },
+            {
+              "id": "cmr7fpyat2ynhrx06pika2f27",
+              "name": "Valentín Castellanos",
+              "number": "11",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/79136_t-castellanos.jpg",
+              "lineupPosition": "11"
+            }
+          ],
+          "substitutes": [
+            {
+              "id": "cmr7fpycv2yojrx0694lmyowh",
+              "name": "Kyle Walker-Peters",
+              "number": "2",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/63528_k-walker-peters.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7fpyal2ynbrx06kpl6h097",
+              "name": "Max Kilman",
+              "number": "3",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/80251_m-kilman.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7dk7rm1uvfrx06kosga226",
+              "name": "Joël Piroe",
+              "number": "9",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/74098_j-piroe.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7fpye72yp7rx0665j21ifo",
+              "name": "Mohamadou Kanté",
+              "number": "17",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/251809_m-kante.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7m6em65tsirx06252gk4go",
+              "name": "Maxwel Cornet",
+              "number": "22",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/29134_m-cornet.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7hveaj3zhwrx069pelw0o2",
+              "name": "Joël Veltman",
+              "number": "34",
+              "pos": "Defenders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/389_j-veltman.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7fpy9t2ymvrx06nvg7vkzw",
+              "name": "Finlay Herrick",
+              "number": "49",
+              "pos": "Goalkeepers",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/254448_f-herrick.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7fpya42yn1rx061rc2ls81",
+              "name": "Lewis Orford",
+              "number": "61",
+              "pos": "Midfielders",
+              "grid": null,
+              "photo": "https://media.goal-api.com/badges/players/218360_l-orford.jpg",
+              "lineupPosition": "0"
+            },
+            {
+              "id": "cmr7fpyan2yndrx06t9m1956c",
+              "name": "Joshua Ajala",
+              "number": "66",
+              "pos": "Forwards",
+              "grid": null,
+              "photo": null,
+              "lineupPosition": "0"
+            }
+          ],
+          "predicted": false
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    }
+  }
+}
