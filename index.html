@@ -3069,7 +3069,7 @@ function renderLineup(match){
     </div>
     ${teamHeading(homeTeam)}
   </div>`+
-  (!confirmed?lu.teams.slice(0,2).map(t=>t.startXI&&t.startXI.length?\`<div class="lu-team"><div class="lu-team-head">${t.teamLogo?\`<img src="${escapeHTML(t.teamLogo)}" alt="">\`:""}<strong>${escapeHTML(t.teamName||"")}</strong><span class="lu-badge-pred">${en?"Possible XI":"Perkiraan XI"}</span></div>${renderPlayers(t.startXI)}</div>\`:"").join(""):"")+\`
+  (!confirmed?lu.teams.slice(0,2).map(t=>t.startXI&&t.startXI.length?`<div class="lu-team"><div class="lu-team-head">${t.teamLogo?`<img src="${escapeHTML(t.teamLogo)}" alt="">`:""}<strong>${escapeHTML(t.teamName||"")}</strong><span class="lu-badge-pred">${en?"Possible XI":"Perkiraan XI"}</span></div>${renderPlayers(t.startXI)}</div>`:"").join(""):"")+`
   (confirmed?lu.teams.slice(0,2).map(t=>t.substitutes&&t.substitutes.length?`<div class="lu-team"><div class="lu-team-head">${t.teamLogo?`<img src="${escapeHTML(t.teamLogo)}" alt="">`:""}<strong>${escapeHTML(t.teamName||"")}</strong></div><div class="lu-sec">${en?"Substitutes":"Pemain Cadangan"}</div>${renderPlayers(t.substitutes)}</div>`:"").join(""):"");
 
   let injHtml="";
