@@ -63,7 +63,10 @@ jobs:
               if(formation) formations.set(formation,(formations.get(formation)||0)+1);
               for(const p of (xi||[])) {
                 // Do not accept a player explicitly attributed to another club.
-                if(p.teamName && !same(p.teamName,sideName)) continue;
+                // GOAL may return "home"/"away" as a side marker, not a club name.
+                const playerTeamLabel=String(p.teamName||'').toLowerCase();
+                const hasRealTeamName=!!p.teamName && !['home','away'].includes(playerTeamLabel);
+                if(hasRealTeamName && !same(p.teamName,sideName)) continue;
                 if(p.teamId && sideId && String(p.teamId)!==String(sideId)) continue;
                 // New history files must carry team identity; missing identity is flagged.
                 const key=String(p.id||norm(p.name));
@@ -86,13 +89,14 @@ jobs:
             const clubIdentityAvailable=sample.some(m=>{
               const isHome=same(m.home,matchedName);
               const side=isHome?m.homeStartingXI:m.awayStartingXI;
-              return (side||[]).some(p=>p.teamName||p.teamId);
+              return (side||[]).some(p=>{
+                const label=String(p.teamName||'').toLowerCase();
+                return (p.teamId && (isHome?m.homeTeamId:m.awayTeamId)) ||
+                  (p.teamName && !['home','away'].includes(label));
+              });
             });
-            if(!clubIdentityAvailable) return {
-              teamName,teamLogo:logo||null,available:false,
-              reason:'Identitas klub pemain belum tersedia; jalankan ulang pengumpulan riwayat GOAL',
-              sampleMatches:sample.length,startXI:[],substitutes:[]
-            };
+            // Side membership is known from the fixture, but GOAL's "home"/"away"
+            // marker is not independent proof of a player's registered club.
             const selected=[];
             const take=(key,n)=>{ for(const p of buckets[key]) if(selected.length<11&&selected.length<11&&!selected.some(x=>x.id===p.id&&x.name===p.name)&&n-->0) selected.push({...p,_group:key}); };
 
