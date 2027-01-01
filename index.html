@@ -3006,6 +3006,8 @@ function renderLineup(match){
   let note;
   if(confirmed){
     note=`<p class="lu-note">${en?"Official starting XI released by the clubs.":"Starting XI resmi yang dirilis klub."}</p>`;
+  }else if(lu.manualPredicted){
+    note=`<p class="lu-note">${en?"Manually researched predicted XI and estimated formation. Not official; subject to change when clubs confirm the teamsheet.":"Prediksi XI disusun manual dari pratinjau pertandingan dan berita tim. Formasi perkiraan, bukan susunan resmi, dan bisa berubah setelah klub mengumumkan line-up."}</p>`;
   }else if(fromSquad){
     note=`<p class="lu-note">${en?"Based on the current squad list (not the last match XI). Not official — it will change.":"Berdasarkan daftar skuad saat ini (bukan XI laga terakhir). Bukan resmi — bisa berubah."}</p>`;
   }else{
