@@ -111,14 +111,16 @@ jobs:
               reason:'ID pemain belum cocok dengan daftar skuad GOAL',
               sampleMatches:sample.length,verifiedPlayers:pool.size,startXI:[],substitutes:[]
             };
-            // Require repeat evidence, not a single appearance in a tiny sample.
-            // Position must also be consistent across the player's historical records.
-            const minStarts=Math.max(2,Math.ceil(sample.length*0.6));
+            // This is a prediction, so use a flexible evidence threshold.
+            // With only 2 sampled matches, one start is enough; with larger samples,
+            // prioritize players who started in roughly 35% or more of the matches.
+            const minStarts=sample.length<=2?1:Math.max(1,Math.ceil(sample.length*0.35));
+            // GOAL provides broad position groups only. Use the most common group
+            // instead of rejecting players for occasional historical position changes.
             const groupOf=p=>{
               const entries=Object.entries(p.groups||{}).sort((a,b)=>b[1]-a[1]);
               const best=entries[0];
-              if(!best || !p.appearances || best[1]/p.appearances<0.6) return null;
-              return best[0];
+              return best?best[0]:null;
             };
             const ranked=[...pool.values()]
               .filter(p=>p.starts>=minStarts && groupOf(p))
@@ -178,7 +180,7 @@ jobs:
                 formationCounts:[...formations].map(([name,count])=>({name,count})),
                 selectedPlayers:xi.length,minStartsRequired:minStarts,
                 qualifiedPlayers:ranked.length,
-                method:'Minimum 2 official historical lineups; verified squad player IDs; players must start in at least 60% of sampled matches (minimum 2) and have a consistent broad position; tactical formation is not inferred'}
+                method:'Minimum 2 official historical lineups; verified squad player IDs; flexible starter threshold (1 start for 2-match samples, otherwise about 35%); most common broad position group; tactical formation is not inferred'}
             };
           }
 
