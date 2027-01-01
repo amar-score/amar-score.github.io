@@ -12,7 +12,11 @@ main{max-width:720px;margin:auto}h1{font-size:23px;letter-spacing:1.5px;margin:1
 select{width:100%;padding:12px;border:1px solid var(--border);border-radius:9px;background:var(--field);color:var(--text);font-size:14px}
 .badge{display:inline-block;padding:6px 10px;border:1px solid #8b783a;border-radius:20px;color:#e8ca78;font-size:11px;font-weight:bold;letter-spacing:.4px}
 .warning{padding:12px;border-left:3px solid #d6a84b;background:#d6a84b12;color:#d7c69d;line-height:1.55;font-size:12px;margin:12px 0}
-.teams{display:grid;grid-template-columns:1fr 1fr;gap:10px}.team{min-width:0;padding:13px;border:1px solid var(--border);border-radius:12px;background:var(--field)}
+.team-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;background:#090c10;border-radius:14px;margin:12px 0}
+.team-tab{border:0;border-radius:11px;padding:12px 8px;background:transparent;color:var(--muted);font-weight:bold;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.team-tab.active{background:#eef0f4;color:#171b22}
+.team{min-width:0;padding:13px;border:1px solid var(--border);border-radius:12px;background:var(--field)}
+.team-note{font-size:11px;color:var(--muted);margin:8px 0 0;line-height:1.5}
 .team h3{font-size:14px;line-height:1.4;margin:0 0 7px}.formation{color:var(--blue);font-size:12px;font-weight:bold}
 .pitch{display:flex;flex-direction:column;justify-content:space-around;gap:13px;min-height:250px;padding:13px 7px;margin:12px 0;background:linear-gradient(180deg,#176b48,#12583e);border:1px solid #8bc5a1;border-radius:10px;position:relative}
 .pitch:before{content:"";position:absolute;inset:7px;border:1px solid #ffffff75;border-radius:5px;pointer-events:none}
@@ -22,7 +26,7 @@ select{width:100%;padding:12px;border:1px solid var(--border);border-radius:9px;
 .dot{width:18px;height:18px;border-radius:50%;background:#f8fafc;color:#14532d;display:grid;place-items:center;font-size:9px;font-weight:bold;margin-bottom:4px}
 .list{margin:0;padding-left:20px;color:var(--text);font-size:12px;line-height:1.7}
 .status{font-size:10px;color:var(--muted);margin-top:7px}
-@media(max-width:520px){body{padding:14px 10px}.panel{padding:13px}.teams{grid-template-columns:1fr}.pitch{min-height:230px}.player{font-size:10px}}
+@media(max-width:520px){body{padding:14px 10px}.panel{padding:13px}.pitch{min-height:230px}.player{font-size:10px}}
 </style>
 </head>
 <body>
@@ -53,17 +57,21 @@ function pitch(team){
  return html+'</div>';
 }
 function player(p){return '<div class="player"><span class="dot">'+esc((p.pos||"").slice(0,1))+'</span><span>'+esc(p.name)+'</span></div>';}
+let selectedTeam=0;
 function render(){
  const id=$("matchSelect").value,m=data.lineups[id];if(!m)return;
  $("matchInfo").textContent=new Date(m.kickoff).toLocaleString("id-ID",{dateStyle:"full",timeStyle:"short",timeZone:"Asia/Jakarta"})+" WIB";
- $("content").innerHTML='<h2>'+esc(m.home)+' vs '+esc(m.away)+'</h2><div class="teams">'+m.teams.map(t=>'<article class="team"><h3>'+esc(t.teamName)+'</h3><div class="formation">Formasi perkiraan: '+esc(t.formation)+'</div>'+pitch(t)+'<b>Starting XI ('+t.startXI.length+')</b><ol class="list">'+t.startXI.map(p=>'<li>'+esc(p.name)+' <span class="muted">('+esc(p.pos)+')</span></li>').join("")+'</ol><div class="status">Status: Predicted · Keyakinan: '+esc(t.confidence||"belum ditentukan")+'</div></article>').join("")+'</div>';
+ const team=m.teams[selectedTeam]||m.teams[0];
+ const tabs=m.teams.map((t,i)=>'<button type="button" class="team-tab '+(i===selectedTeam?'active':'')+'" data-team="'+i+'">'+esc(t.teamName)+'</button>').join("");
+ $("content").innerHTML='<h2>'+esc(m.home)+' vs '+esc(m.away)+'</h2><div class="team-tabs" role="tablist" aria-label="Pilih tim">'+tabs+'</div><article class="team"><h3>'+esc(team.teamName)+'</h3><div class="formation">Formasi perkiraan: '+esc(team.formation)+'</div>'+pitch(team)+'<b>Starting XI ('+team.startXI.length+')</b><ol class="list">'+team.startXI.map(p=>'<li>'+esc(p.name)+' <span class="muted">('+esc(p.pos)+')</span></li>').join("")+'</ol><div class="status">Status: Predicted · Keyakinan: '+esc(team.confidence||"belum ditentukan")+'</div><p class="team-note">'+esc(team.note||"Susunan ini merupakan perkiraan, bukan susunan resmi.")+'</p></article>';
+ $("content").querySelectorAll(".team-tab").forEach(btn=>btn.addEventListener("click",()=>{selectedTeam=Number(btn.dataset.team);render();}));
 }
 async function init(){
  try{
   const r=await fetch("./data/manual-lineup-predictions-test-v2.json");if(!r.ok)throw Error("HTTP "+r.status);
   data=await r.json();const entries=Object.entries(data.lineups);
   $("matchSelect").innerHTML=entries.map(([id,m])=>'<option value="'+esc(id)+'">'+esc(m.home+" vs "+m.away)+'</option>').join("");
-  $("matchSelect").onchange=render;render();
+  $("matchSelect").onchange=()=>{selectedTeam=0;render();};render();
   const allTeams=entries.flatMap(([,m])=>m.teams);
   $("summary").textContent=entries.length+" pertandingan, "+allTeams.length+" tim. Pemeriksaan struktur: "+(allTeams.every(t=>t.startXI.length===11)?"semua tim memiliki 11 pemain.":"ada tim yang belum memiliki 11 pemain.")+" Satu pertandingan ditahan dan tidak ditampilkan karena sumber belum cukup kuat.";
  }catch(e){$("content").textContent="Data gagal dimuat: "+e.message;$("summary").textContent="Periksa file JSON sumber.";}
