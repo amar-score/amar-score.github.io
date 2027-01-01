@@ -41,7 +41,12 @@ jobs:
             const source = Object.entries(teams).find(([name])=>same(name,teamName));
             if(!source) return {teamName,teamLogo:logo||null,available:false,reason:'Riwayat lineup resmi belum ditemukan',startXI:[],substitutes:[]};
             const [matchedName, data] = source;
-            const sample = data.matches || [];
+            const sample = (data.matches || []).filter(m => {
+              const isHome=same(m.home,matchedName);
+              const side=isHome?m.homeStartingXI:m.awayStartingXI;
+              const sideName=isHome?m.home:m.away;
+              return same(sideName,matchedName) && Array.isArray(side) && side.length>=11;
+            });
             if(sample.length < 2) return {
               teamName,teamLogo:logo||null,available:false,
               reason:'Riwayat resmi masih kurang dari 2 pertandingan',
@@ -52,9 +57,15 @@ jobs:
             for(const match of sample) {
               const home=same(match.home,matchedName);
               const xi=home?match.homeStartingXI:match.awayStartingXI;
+              const sideName=home?match.home:match.away;
+              const sideId=home?match.homeTeamId:match.awayTeamId;
               const formation=home?match.homeFormation:match.awayFormation;
               if(formation) formations.set(formation,(formations.get(formation)||0)+1);
               for(const p of (xi||[])) {
+                // Do not accept a player explicitly attributed to another club.
+                if(p.teamName && !same(p.teamName,sideName)) continue;
+                if(p.teamId && sideId && String(p.teamId)!==String(sideId)) continue;
+                // New history files must carry team identity; missing identity is flagged.
                 const key=String(p.id||norm(p.name));
                 const old=pool.get(key)||{...p,starts:0,groups:{}};
                 old.starts++;
@@ -72,7 +83,17 @@ jobs:
             const formation=[...formations].sort((a,b)=>b[1]-a[1])[0]?.[0]||null;
             const buckets={G:[],D:[],M:[],F:[],U:[]};
             for(const p of ranked) buckets[groupOf(p)||'U'].push(p);
+            if(!clubIdentityAvailable) return {
+              teamName,teamLogo:logo||null,available:false,
+              reason:'Identitas klub pemain belum tersedia; jalankan ulang pengumpulan riwayat GOAL',
+              sampleMatches:sample.length,startXI:[],substitutes:[]
+            };
             const selected=[];
+            const clubIdentityAvailable=sample.some(m=>{
+              const isHome=same(m.home,matchedName);
+              const side=isHome?m.homeStartingXI:m.awayStartingXI;
+              return (side||[]).some(p=>p.teamName||p.teamId);
+            });
             const take=(key,n)=>{ for(const p of buckets[key]) if(selected.length<11&&selected.length<11&&!selected.some(x=>x.id===p.id&&x.name===p.name)&&n-->0) selected.push({...p,_group:key}); };
 
             // Prioritize a keeper and the modal formation's broad positional balance.
@@ -103,7 +124,7 @@ jobs:
               startXI:xi,substitutes:subs,predicted:true,confirmed:false,
               evidence:{source:'GOAL API historical official lineups',historicalMatches:sample.length,
                 formationCounts:[...formations].map(([name,count])=>({name,count})),
-                selectedPlayers:xi.length,method:'Starter frequency with position/formation balancing'}
+                selectedPlayers:xi.length,method:'Starter frequency with position/formation balancing and club-identity validation'}
             };
           }
 
