@@ -1496,7 +1496,7 @@ html.xmas .bnav.active::before{top:-18px;right:0}
  const now=new Date(),ny=(now.getMonth()===11&&now.getDate()===31)||(now.getMonth()===0&&now.getDate()===1);
  let nySeen=false;try{nySeen=sessionStorage.getItem('ny2')}catch(e){}
  // jangan menimpa animasi Tahun Baru
- if(location.search.includes('tahunbaru')||(seen&&!location.search.includes('intro'))){g.remove();return;}
+ if(location.search.includes('tahunbaru')){g.remove();return;}
  try{sessionStorage.setItem('opening','1')}catch(e){}
  let id=false;try{id=(localStorage.getItem('lang')||(/^id/i.test(navigator.language)?'id':'en'))==='id'}catch(e){}
  [...'SCORE PREDICT'].forEach((ch,i)=>{const l=document.createElement('span');l.textContent=ch===' '?'\u00a0':ch;l.style.animationDelay=(1.5+i*.07)+'s';g.querySelector('h1').appendChild(l);});
@@ -1525,7 +1525,8 @@ html.xmas .bnav.active::before{top:-18px;right:0}
  // angka papan skor berputar
  g.querySelectorAll('s').forEach((el,i)=>{let n=0;const iv=setInterval(()=>{el.textContent=n++%10;if(n>14+i*5){el.textContent=el.dataset.to;el.parentNode.classList.add('set');clearInterval(iv);}},80);});
  const end=()=>{if(g.classList.contains('out'))return;g.classList.add('out');setTimeout(()=>{on=false;g.remove();},900);};
- g.onclick=end;setTimeout(end,4600);
+ g.onclick=end;
+ const hint=document.createElement('div');hint.className='tap';hint.textContent=id?'Ketuk untuk masuk':'Tap to enter';g.appendChild(hint);
  document.addEventListener('DOMContentLoaded',()=>{if(document.querySelector('.ny,.intro')){on=false;g.remove();}});
 })();
 </script>
@@ -3994,32 +3995,26 @@ document.addEventListener('DOMContentLoaded',()=>{
 
 
 <script>
-// analisis tertulis untuk setiap laga
+// penjelasan prediksi utama untuk setiap laga
 (function(){
- const base=window.showAnalysis;let timer=0;
- const E=v=>escapeHTML(String(v));
+ const base=window.showAnalysis,E=v=>escapeHTML(String(v));
  const fin=x=>String(x.status).toUpperCase()==='FINISHED'&&scoreFor(x,'FT');
- function stats(t,before){
+ function form(t,before){
   const r=matches.filter(x=>fin(x)&&(x.home===t||x.away===t)&&new Date(x.date)<before).sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,5);
-  let w=0,d=0,l=0,f=0,a=0;r.forEach(x=>{const [h,v]=scoreFor(x,'FT'),p=x.home===t?h:v,q=x.home===t?v:h;f+=p;a+=q;p>q?w++:p<q?l++:d++;});
-  return {n:r.length,w,d,l,f:r.length?f/r.length:0,a:r.length?a/r.length:0};
+  let w=0,d=0,l=0;r.forEach(x=>{const [h,v]=scoreFor(x,'FT'),p=x.home===t?h:v,q=x.home===t?v:h;p>q?w++:p<q?l++:d++;});return {n:r.length,w,d,l};
  }
- function write(m){
-  const en=window.LANG==='en',date=new Date(m.date),H=stats(m.home,date),A=stats(m.away,date),out=[];
-  const one=(t,s)=>!s.n?(en?`No recent results are recorded for ${t} yet, so their form cannot be judged.`:`Belum ada hasil laga ${t} yang tercatat, jadi performanya belum bisa dinilai.`)
-   :(en?`${t} have ${s.w} wins, ${s.d} draws and ${s.l} defeats in their last ${s.n}, scoring ${s.f.toFixed(1)} and conceding ${s.a.toFixed(1)} goals per match.`
-       :`${t} mencatat ${s.w} menang, ${s.d} seri, dan ${s.l} kalah dari ${s.n} laga terakhir, rata-rata mencetak ${s.f.toFixed(1)} gol dan kebobolan ${s.a.toFixed(1)} gol per laga.`);
-  out.push([en?'Home form':'Performa tuan rumah',one(m.home,H)],[en?'Away form':'Performa tamu',one(m.away,A)]);
-  if(H.n&&A.n){
-   const hp=H.w*3+H.d,ap=A.w*3+A.d,pa=hp/H.n-ap/A.n,best=pa>0?m.home:m.away;
-   out.push([en?'Comparison':'Perbandingan',Math.abs(pa)<.35?(en?'Recent form is very even, so small moments could decide this one.':'Performa keduanya sangat berimbang, sehingga momen kecil bisa menentukan laga ini.'):(en?`${best} come in with the stronger recent form.`:`${best} datang dengan performa terkini yang lebih baik.`)]);
-   const g=(H.f+H.a+A.f+A.a)/2;
-   out.push([en?'Goals':'Peluang gol',(en?`Their recent matches average ${g.toFixed(1)} goals, `:`Laga-laga terakhir mereka rata-rata menghasilkan ${g.toFixed(1)} gol, `)+(g>=2.8?(en?'pointing to an open game.':'mengarah ke laga yang terbuka.'):g<=2.2?(en?'pointing to a tight game.':'mengarah ke laga yang ketat.'):(en?'a moderate level.':'tergolong sedang.'))]);
-  }
-  const h2h=matches.filter(x=>fin(x)&&new Date(x.date)<date&&[x.home,x.away].includes(m.home)&&[x.home,x.away].includes(m.away)).sort((a,b)=>new Date(b.date)-new Date(a.date))[0];
-  if(h2h){const sc=scoreFor(h2h,'FT');out.push([en?'Last meeting':'Pertemuan terakhir',`${h2h.home} ${sc[0]} - ${sc[1]} ${h2h.away}.`]);}
-  const sc=document.querySelector('#analysisModal .score'),txt=sc&&sc.textContent.trim();
-  out.push([en?'Conclusion':'Kesimpulan',txt&&/\d/.test(txt)?(en?`The predicted score is ${txt}. Treat it as an estimate, because football can always surprise.`:`Skor yang diprediksi adalah ${txt}. Anggap sebagai perkiraan, karena sepak bola selalu bisa memberi kejutan.`):(en?'There is not enough data for a score prediction for this match.':'Data belum cukup untuk memprediksi skor laga ini.')]);
+ function explain(m){
+  const en=window.LANG==='en',r=predictMatch(m,'FT');
+  if(!r||r.error)return [en?'There is not enough match history for these teams to explain a main prediction yet.':'Riwayat laga kedua tim belum cukup untuk menjelaskan prediksi utamanya.'];
+  const tp=pickTip(m,r),pct=v=>Math.round(v*100)+'%',date=new Date(m.date),out=[];
+  let eh=0,ea=0;r.M.forEach((row,h)=>row.forEach((q,a)=>{eh+=h*q;ea+=a*q;}));
+  const win=[],lose=[];r.M.forEach((row,h)=>row.forEach((q,a)=>(tp.hit(h,a)?win:lose).push({s:h+'-'+a,q})));
+  const top=l=>l.sort((a,b)=>b.q-a.q).slice(0,3).map(x=>x.s).join(', ');
+  out.push(en?`Our main prediction for ${m.home} vs ${m.away} is "${tp.label}", with an estimated chance of ${pct(tp.p)}.`:`Prediksi utama untuk laga ${m.home} melawan ${m.away} adalah "${tp.label}", dengan perkiraan peluang ${pct(tp.p)}.`);
+  out.push(en?`The model gives ${m.home} a ${pct(r.pHome)} chance to win, the draw ${pct(r.pDraw)}, and ${m.away} ${pct(r.pAway)}. Expected goals are about ${eh.toFixed(1)} for the home side and ${ea.toFixed(1)} for the visitors.`:`Model memberi ${m.home} peluang menang ${pct(r.pHome)}, seri ${pct(r.pDraw)}, dan ${m.away} ${pct(r.pAway)}. Perkiraan gol sekitar ${eh.toFixed(1)} untuk tuan rumah dan ${ea.toFixed(1)} untuk tim tamu.`);
+  const f=[m.home,m.away].map(t=>{const x=form(t,date);return x.n?(en?`${t} have ${x.w} wins, ${x.d} draws and ${x.l} defeats in their last ${x.n}`:`${t} mencatat ${x.w} menang, ${x.d} seri, dan ${x.l} kalah dari ${x.n} laga terakhir`):'';}).filter(Boolean);
+  if(f.length)out.push(f.join(en?', while ':', sedangkan ')+'.');
+  out.push(en?`The prediction comes true with results such as ${top(win)}, and misses with results such as ${top(lose)} (home score first). It is an estimate, not a guarantee.`:`Prediksi ini tepat jika hasilnya misalnya ${top(win)}, dan meleset jika hasilnya misalnya ${top(lose)} (angka depan untuk tuan rumah). Ini perkiraan, bukan jaminan.`);
   return out;
  }
  window.showAnalysis=function(){
@@ -4028,15 +4023,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    if(!selected)return;
    let box=document.getElementById('story');
    if(!box){box=document.createElement('section');box.id='story';const at=document.getElementById('lineupBox');if(!at)return;(at.previousElementSibling&&/^H/.test(at.previousElementSibling.tagName)?at.previousElementSibling:at).before(box);}
-   const parts=write(selected);clearInterval(timer);
-   box.innerHTML=`<h3>${window.LANG==='en'?'Analysis & Explanation':'Analisis & Penjelasan'}</h3>`+parts.map(x=>`<div class="st"><h4>${E(x[0])}</h4><p></p></div>`).join('');
-   const ps=box.querySelectorAll('p');let i=0,n=0;
-   if(matchMedia('(prefers-reduced-motion:reduce)').matches){parts.forEach((x,k)=>ps[k].textContent=x[1]);return;}
-   timer=setInterval(()=>{
-    if(i>=parts.length){clearInterval(timer);return;}
-    n+=3;ps[i].textContent=parts[i][1].slice(0,n);ps[i].className='typing';
-    if(n>=parts[i][1].length){ps[i].className='';i++;n=0;}
-   },18);
+   box.innerHTML=`<h3>${window.LANG==='en'?'Analysis & Explanation':'Analisis & Penjelasan'}</h3>`+explain(selected).map(t=>`<p>${E(t)}</p>`).join('');
   }catch(e){console.warn(e);}
  };
 })();
@@ -4073,6 +4060,12 @@ h2{letter-spacing:.3px}
 .ny .msg strong{display:block;font-size:112px!important;line-height:1.1;animation:gold 2s linear infinite!important;background:linear-gradient(100deg,#f59e0b,#fef08a,#fff,#fbbf24,#f59e0b);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;text-shadow:none!important;filter:drop-shadow(0 0 18px rgba(251,191,36,.8))}
 @keyframes gold{to{background-position:-300% 0}}
 .ny .msg p{animation:none!important}
+</style>
+<style>
+.pick-box:has(> .fb-row),.pick-note{display:none!important}
+#story p{margin:0 0 10px!important;font-size:14px}
+#open .tap{position:absolute;bottom:42px;left:0;right:0;text-align:center;color:#fde9a9;font-size:13px;letter-spacing:3px;text-transform:uppercase;animation:fade .8s 3.4s both,blink 1.6s 4.2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
 </style>
 </body>
 </html>
