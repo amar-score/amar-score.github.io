@@ -2881,7 +2881,9 @@ function renderReport(){
 
 
 /* ===== TAB LINEUP DUA TIM ===== */
-.lu-team-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;margin:12px 0;background:var(--field);border:1px solid var(--border);border-radius:12px}.lu-team-tab{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;padding:10px 7px;background:transparent;border:0;border-radius:9px;color:var(--muted);font-size:12px;font-weight:700;line-height:1.25}.lu-team-tab img{width:23px;height:23px;object-fit:contain;flex-shrink:0}.lu-team-tab span{overflow-wrap:anywhere}.lu-team-tab.active{background:#eef0f4;color:#171b22}.lu-team[hidden]{display:none!important}
+const lineupTabsStyle=document.createElement("style");
+lineupTabsStyle.textContent=".lu-team-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;margin:12px 0;background:var(--field);border:1px solid var(--border);border-radius:12px}.lu-team-tab{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;padding:10px 7px;background:transparent;border:0;border-radius:9px;color:var(--muted);font-size:12px;font-weight:700;line-height:1.25}.lu-team-tab img{width:23px;height:23px;object-fit:contain;flex-shrink:0}.lu-team-tab span{overflow-wrap:anywhere}.lu-team-tab.active{background:#eef0f4;color:#171b22}.lu-team[hidden]{display:none!important}";
+document.head.appendChild(lineupTabsStyle);
 
 /* ===== LINEUPS ===== */
 let lineupsData={lineups:{}};
