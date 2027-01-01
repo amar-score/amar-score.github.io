@@ -1,0 +1,976 @@
+{
+  "updatedAt": "2027-01-02T02:01:00+07:00",
+  "title": "SCORE PREDICT - Manual Predicted XI Test",
+  "source": "Manual research from published pre-match team news and predicted lineups; no lineup API used",
+  "note": "All lineups below are predictions, not official team sheets. Formation is an estimated tactical shape. Re-check availability close to kickoff. This file is isolated test data and is not connected to production index.html or data/lineups.json.",
+  "skippedFixtures": [
+    {
+      "id": "1364257606",
+      "home": "Al-Nassr",
+      "away": "Al-Hilal Saudi",
+      "kickoff": "2027-01-01T16:30:00Z",
+      "reason": "Kick-off time had passed when this test was prepared."
+    },
+    {
+      "id": "562052",
+      "home": "Burnley FC",
+      "away": "Sheffield United FC",
+      "kickoff": "2027-01-01T17:30:00Z",
+      "reason": "Kick-off time had passed when this test was prepared."
+    }
+  ],
+  "lineups": {
+    "558473": {
+      "home": "Cagliari Calcio",
+      "away": "Genoa CFC",
+      "kickoff": "2027-01-02T11:30:00Z",
+      "teams": [
+        {
+          "teamName": "Cagliari Calcio",
+          "formation": "4-4-2",
+          "predicted": true,
+          "confirmed": false,
+          "confidence": "medium",
+          "startXI": [
+            {
+              "name": "Elia Caprile",
+              "pos": "G"
+            },
+            {
+              "name": "Zé Pedro",
+              "pos": "D"
+            },
+            {
+              "name": "Alberto Dossena",
+              "pos": "D"
+            },
+            {
+              "name": "Juan Rodríguez",
+              "pos": "D"
+            },
+            {
+              "name": "Adam Obert",
+              "pos": "D"
+            },
+            {
+              "name": "Michel Adopo",
+              "pos": "M"
+            },
+            {
+              "name": "Billy Gilmour",
+              "pos": "M"
+            },
+            {
+              "name": "Matteo Prati",
+              "pos": "M"
+            },
+            {
+              "name": "Marco Palestra",
+              "pos": "M"
+            },
+            {
+              "name": "Daniel Maldini",
+              "pos": "F"
+            },
+            {
+              "name": "Mendy",
+              "pos": "F"
+            }
+          ],
+          "note": "Projected from published pre-match team news; midfield/forward choices may change."
+        },
+        {
+          "teamName": "Genoa CFC",
+          "formation": "3-5-1-1",
+          "predicted": true,
+          "confirmed": false,
+          "confidence": "medium",
+          "startXI": [
+            {
+              "name": "Justin Bijlow",
+              "pos": "G"
+            },
+            {
+              "name": "Alessandro Marcandalli",
+              "pos": "D"
+            },
+            {
+              "name": "Leo Østigård",
+              "pos": "D"
+            },
+            {
+              "name": "Johan Vásquez",
+              "pos": "D"
+            },
+            {
+              "name": "Kingsley Ehizibue",
+              "pos": "M"
+            },
+            {
+              "name": "Morten Frendrup",
+              "pos": "M"
+            },
+            {
+              "name": "Sow",
+              "pos": "M"
+            },
+            {
+              "name": "Traoré",
+              "pos": "M"
+            },
+            {
+              "name": "Morten Thorsby",
+              "pos": "M"
+            },
+            {
+              "name": "Tommaso Baldanzi",
+              "pos": "M"
+            },
+            {
+              "name": "Osman Osmajic",
+              "pos": "F"
+            }
+          ],
+          "note": "Projected XI based on published team-news reports; check final team sheet."
+        }
+      ],
+      "sources": [
+        "https://www.tuttomercatoweb.com/probabili-formazioni/probabili-formazioni-serie-a-ultime-17a-giornata-campionato-2308610",
+        "https://www.goal.com/it/notizie/probabili-formazioni-serie-a-giornata-17-wesley-e-di-lorenzo-recuperati-rabiot-ancora-out-dybala-e-cisse-verso-una-maglia-da-titolare-yildiz-in-panchina/blteb82d4a88fc2770c"
+      ]
+    },
+    "558474": {
+      "home": "Torino FC",
+      "away": "Venezia FC",
+      "kickoff": "2027-01-02T14:00:00Z",
+      "teams": [
+        {
+          "teamName": "Torino FC",
+          "formation": "4-4-2",
+          "predicted": true,
+          "confirmed": false,
+          "confidence": "medium",
+          "startXI": [
+            {
+              "name": "Franco Israel",
+              "pos": "G"
+            },
+            {
+              "name": "Patterson",
+              "pos": "D"
+            },
+            {
+              "name": "Guillermo Maripán",
+              "pos": "D"
+            },
+            {
+              "name": "Pietro Comuzzo",
+              "pos": "D"
+            },
+            {
+              "name": "Gvidas Gineitis",
+              "pos": "D"
+            },
+            {
+              "name": "Gaetano Oristanio",
+              "pos": "M"
+            },
+            {
+              "name": "Cesare Casadei",
+              "pos": "M"
+            },
+            {
+              "name": "Bragança",
+              "pos": "M"
+            },
+            {
+              "name": "Cacciamani",
+              "pos": "M"
+            },
+            {
+              "name": "Che Adams",
+              "pos": "F"
+            },
+            {
+              "name": "Giovanni Simeone",
+              "pos": "F"
+            }
+          ],
+          "note": "Projected XI based on current pre-match reports; exact defensive selection may vary."
+        },
+        {
+          "teamName": "Venezia FC",
+          "formation": "3-5-2",
+          "predicted": true,
+          "confirmed": false,
+          "confidence": "medium",
+          "startXI": [
+            {
+              "name": "Filip Stanković",
+              "pos": "G"
+            },
+            {
+              "name": "Rayan Halhal",
+              "pos": "D"
+            },
+            {
+              "name": "Kevin Danso",
+              "pos": "D"
+            },
+            {
+              "name": "Marcos Moreno",
+              "pos": "D"
+            },
+            {
+              "name": "Antoine Hainaut",
+              "pos": "M"
+            },
+            {
+              "name": "Toma Bašić",
+              "pos": "M"
+            },
+            {
+              "name": "Dagasso",
+              "pos": "M"
+            },
+            {
+              "name": "Gianluca Busio",
+              "pos": "M"
+            },
+            {
+              "name": "Ridgeciano Haps",
+              "pos": "M"
+            },
+            {
+              "name": "John Yeboah",
+              "pos": "F"
+            },
+            {
+              "name": "Andrea Adorante",
+              "pos": "F"
+            }
+          ],
+          "note": "Juan Jesus omitted because reports list him as suspended; Adorante/Yeboah is a reported selection contest."
+        }
+      ],
+      "sources": [
+        "https://www.tuttomercatoweb.com/probabili-formazioni/probabili-formazioni-serie-a-ultime-17a-giornata-campionato-2308610",
+        "https://www.gianlucadimarzio.com/news-calcio/serie-a-probabili-formazioni-17-giornata-501333"
+      ]
+    },
+    "558478": {
+      "home": "ACF Fiorentina",
+      "away": "SS Lazio",
+      "kickoff": "2027-01-02T14:00:00Z",
+      "teams": [
+        {
+          "teamName": "ACF Fiorentina",
+          "formation": "4-3-2-1",
+          "predicted": true,
+          "confirmed": false,
+          "confidence": "low",
+          "startXI": [
+            {
+              "name": "David de Gea",
+              "pos": "G"
+            },
+            {
+              "name": "Dodô",
+              "pos": "D"
+            },
+            {
+              "name": "Radu Drăgușin",
+              "pos": "D"
+            },
+            {
+              "name": "Viery",
+              "pos": "D"
+            },
+            {
+              "name": "Álvaro Jiménez",
+              "pos": "D"
+            },
+            {
+              "name": "Cher Ndour",
+              "pos": "M"
+            },
+            {
+              "name": "Nicolò Fagioli",
+              "pos": "M"
+            },
+            {
+              "name": "Marco Brescianini",
+              "pos": "M"
+            },
+            {
+              "name": "Atta",
+              "pos": "M"
+            },
+            {
+              "name": "Wilfried Gnonto",
+              "pos": "M"
+            },
+            {
+              "name": "Mariano Pellegrino",
+              "pos": "F"
+            }
+          ],
+          "note": "Low confidence because reports disagree on several attacking and midfield starters."
+        },
+        {
+          "teamName": "SS Lazio",
+          "formation": "4-3-3",
+          "predicted": true,
+          "confirmed": false,
+          "confidence": "medium",
+          "startXI": [
+            {
+              "name": "Christos Mandas",
+              "pos": "G"
+            },
+            {
+              "name": "Floriani Mussolini",
+              "pos": "D"
+            },
+            {
+              "name": "Diego Leite",
+              "pos": "D"
+            },
+            {
+              "name": "Oliver Provstgaard",
+              "pos": "D"
+            },
+            {
+              "name": "Nuno Tavares",
+              "pos": "D"
+            },
+            {
+              "name": "Dele-Bashiru",
+              "pos": "M"
+            },
+            {
+              "name": "Reda Belahyane",
+              "pos": "M"
+            },
+            {
+              "name": "Nicolò Rovella",
+              "pos": "M"
+            },
+            {
+              "name": "Jesper Isaksen",
+              "pos": "F"
+            },
+            {
+              "name": "Tijjani Noslin",
+              "pos": "F"
+            },
+            {
+              "name": "Mattia Zaccagni",
+              "pos": "F"
+            }
+          ],
+          "note": "Projected XI; central-midfield choice remains subject to late fitness update."
+        }
+      ],
+      "sources": [
+        "https://www.tuttomercatoweb.com/probabili-formazioni/probabili-formazioni-serie-a-ultime-17a-giornata-campionato-2308610",
+        "https://www.goal.com/it/notizie/probabili-formazioni-serie-a-giornata-17-wesley-e-di-lorenzo-recuperati-rabiot-ancora-out-dybala-e-cisse-verso-una-maglia-da-titolare-yildiz-in-panchina/blteb82d4a88fc2770c"
+      ]
+    },
+    "560724": {
+      "home": "Leeds United FC",
+      "away": "Everton FC",
+      "kickoff": "2027-01-01T20:00:00Z",
+      "teams": [
+        {
+          "teamName": "Leeds United FC",
+          "formation": "3-4-1-2",
+          "predicted": true,
+          "confirmed": false,
+          "confidence": "medium",
+          "startXI": [
+            {
+              "name": "Illan Meslier",
+              "pos": "G"
+            },
+            {
+              "name": "Joe Rodon",
+              "pos": "D"
+            },
+            {
+              "name": "Maximilian Wöber",
+              "pos": "D"
+            },
+            {
+              "name": "Jaka Bijol",
+              "pos": "D"
+            },
+            {
+              "name": "Jayden Bogle",
+              "pos": "M"
+            },
+            {
+              "name": "Ethan Ampadu",
+              "pos": "M"
+            },
+            {
+              "name": "Anton Stach",
+              "pos": "M"
+            },
+            {
+              "name": "James Justin",
+              "pos": "M"
+            },
+            {
+              "name": "Sean Longstaff",
+              "pos": "M"
+            },
+            {
+              "name": "Dominic Calvert-Lewin",
+              "pos": "F"
+            },
+            {
+              "name": "Harry Wilson",
+              "pos": "F"
+            }
+          ],
+          "note": "Pre-match projected XI; verify late changes and exact player availability."
+        },
+        {
+          "teamName": "Everton FC",
+          "formation": "4-2-3-1",
+          "predicted": true,
+          "confirmed": false,
+          "confidence": "medium",
+          "startXI": [
+            {
+              "name": "Jordan Pickford",
+              "pos": "G"
+            },
+            {
+              "name": "Jake O'Brien",
+              "pos": "D"
+            },
+            {
+              "name": "James Tarkowski",
+              "pos": "D"
+            },
+            {
+              "name": "Jarrad Branthwaite",
+              "pos": "D"
+            },
+            {
+              "name": "Vitaliy Mykolenko",
+              "pos": "D"
+            },
+            {
+              "name": "Harrison Armstrong",
+              "pos": "M"
+            },
+            {
+              "name": "James Garner",
+              "pos": "M"
+            },
+            {
+              "name": "Carlos Alcaraz",
+              "pos": "M"
+            },
+            {
+              "name": "Kiernan Dewsbury-Hall",
+              "pos": "M"
+            },
+            {
+              "name": "Tyrique George",
+              "pos": "M"
+            },
+            {
+              "name": "Thierno Barry",
+              "pos": "F"
+            }
+          ],
+          "note": "Everton confirmed Harrison Armstrong fit; published projected XI used for remaining selections."
+        }
+      ],
+      "sources": [
+        "https://www.evertonfc.com/news/2026/december/31/everton-team-news-for-2027-opener-at-leeds/",
+        "https://www.sportsmole.co.uk/football/leeds-united/top-four-race/team-news/leeds-vs-everton-injury-suspension-list-predicted-xis_612103.html"
+      ]
+    },
+    "560730": {
+      "home": "Brighton & Hove Albion FC",
+      "away": "Manchester United FC",
+      "kickoff": "2027-01-02T12:30:00Z",
+      "teams": [
+        {
+          "teamName": "Brighton & Hove Albion FC",
+          "formation": "4-2-3-1",
+          "predicted": true,
+          "confirmed": false,
+          "confidence": "medium",
+          "startXI": [
+            {
+              "name": "Bart Verbruggen",
+              "pos": "G"
+            },
+            {
+              "name": "Ferdi Kadıoğlu",
+              "pos": "D"
+            },
+            {
+              "name": "Luka Vušković",
+              "pos": "D"
+            },
+            {
+              "name": "Strahinja Pavlović",
+              "pos": "D"
+            },
+            {
+              "name": "Olivier Boscagli",
+              "pos": "D"
+            },
+            {
+              "name": "Pascal Groß",
+              "pos": "M"
+            },
+            {
+              "name": "Chema Andrés",
+              "pos": "M"
+            },
+            {
+              "name": "Diego Gómez",
+              "pos": "M"
+            },
+            {
+              "name": "Jack Hinshelwood",
+              "pos": "M"
+            },
+            {
+              "name": "Maxim De Cuyper",
+              "pos": "M"
+            },
+            {
+              "name": "Charalampos Kostoulas",
+              "pos": "F"
+            }
+          ],
+          "note": "Published projected XI; Boscagli had a late fitness check."
+        },
+        {
+          "teamName": "Manchester United FC",
+          "formation": "4-2-3-1",
+          "predicted": true,
+          "confirmed": false,
+          "confidence": "medium",
+          "startXI": [
+            {
+              "name": "Senne Lammens",
+              "pos": "G"
+            },
+            {
+              "name": "Noussair Mazraoui",
+              "pos": "D"
+            },
+            {
+              "name": "Harry Maguire",
+              "pos": "D"
+            },
+            {
+              "name": "Luke Shaw",
+              "pos": "D"
+            },
+            {
+              "name": "Patrick Dorgu",
+              "pos": "D"
+            },
+            {
+              "name": "Youri Tielemans",
+              "pos": "M"
+            },
+            {
+              "name": "Kobbie Mainoo",
+              "pos": "M"
+            },
+            {
+              "name": "Bryan Mbeumo",
+              "pos": "M"
+            },
+            {
+              "name": "Bruno Fernandes",
+              "pos": "M"
+            },
+            {
+              "name": "Amad Diallo",
+              "pos": "M"
+            },
+            {
+              "name": "Marcus Rashford",
+              "pos": "F"
+            }
+          ],
+          "note": "Andrey Santos excluded due to suspension; Mason Mount excluded due to reported injury."
+        }
+      ],
+      "sources": [
+        "https://www.racingpost.com/sport/football-tips/premier-league/brighton-vs-manchester-united-betting-tips-predictions-team-news-odds-bet-builder-aePGu5P6aXSi/"
+      ]
+    },
+    "564807": {
+      "home": "Rayo Vallecano de Madrid",
+      "away": "Club Atlético de Madrid",
+      "kickoff": "2027-01-02T13:00:00Z",
+      "teams": [
+        {
+          "teamName": "Rayo Vallecano de Madrid",
+          "formation": "4-2-3-1",
+          "predicted": true,
+          "confirmed": false,
+          "confidence": "medium",
+          "startXI": [
+            {
+              "name": "Emil Audero",
+              "pos": "G"
+            },
+            {
+              "name": "Andrei Rațiu",
+              "pos": "D"
+            },
+            {
+              "name": "Mujaid Sadick",
+              "pos": "D"
+            },
+            {
+              "name": "Pathé Ciss",
+              "pos": "D"
+            },
+            {
+              "name": "Adrià Pedrosa",
+              "pos": "D"
+            },
+            {
+              "name": "Óscar Valentín",
+              "pos": "M"
+            },
+            {
+              "name": "Unai López",
+              "pos": "M"
+            },
+            {
+              "name": "Jorge de Frutos",
+              "pos": "M"
+            },
+            {
+              "name": "Isi Palazón",
+              "pos": "M"
+            },
+            {
+              "name": "Álvaro García",
+              "pos": "M"
+            },
+            {
+              "name": "Sergio Camello",
+              "pos": "F"
+            }
+          ],
+          "note": "Projected lineup from multiple pre-match reports; Lejeune and Batalla reported unavailable."
+        },
+        {
+          "teamName": "Club Atlético de Madrid",
+          "formation": "4-3-3",
+          "predicted": true,
+          "confirmed": false,
+          "confidence": "medium",
+          "startXI": [
+            {
+              "name": "Jan Oblak",
+              "pos": "G"
+            },
+            {
+              "name": "Marcos Llorente",
+              "pos": "D"
+            },
+            {
+              "name": "Marc Pubill",
+              "pos": "D"
+            },
+            {
+              "name": "Cristian Romero",
+              "pos": "D"
+            },
+            {
+              "name": "Alejandro Grimaldo",
+              "pos": "D"
+            },
+            {
+              "name": "Pablo Barrios",
+              "pos": "M"
+            },
+            {
+              "name": "Koke",
+              "pos": "M"
+            },
+            {
+              "name": "Johnny Cardoso",
+              "pos": "M"
+            },
+            {
+              "name": "Giuliano Simeone",
+              "pos": "F"
+            },
+            {
+              "name": "Jonathan David",
+              "pos": "F"
+            },
+            {
+              "name": "Julián Álvarez",
+              "pos": "F"
+            }
+          ],
+          "note": "Predicted by cross-checking match previews; final attacking selection remains uncertain."
+        }
+      ],
+      "sources": [
+        "https://www.fotmob.com/matches/rayo-vallecano-vs-atletico-madrid/2rfxf0",
+        "https://www.sportsmole.co.uk/football/atletico-madrid/preview/rayo-vallecano-vs-atletico-prediction-team-news-lineups_612211.html",
+        "https://news.bet365.es/es-es/article/rayo-vallecano-vs-atletico-de-madrid-alineaciones-estadisticas-horario-y-donde-ver/2027010109451342052"
+      ]
+    },
+    "1364253351": {
+      "home": "Al Diriyah",
+      "away": "Al Shabab",
+      "kickoff": "2027-01-02T14:55:00Z",
+      "teams": [
+        {
+          "teamName": "Al Diriyah",
+          "formation": "4-4-2",
+          "predicted": true,
+          "confirmed": false,
+          "confidence": "low",
+          "startXI": [
+            {
+              "name": "Nikola Vasilj",
+              "pos": "G"
+            },
+            {
+              "name": "Khalid Al Asiri",
+              "pos": "D"
+            },
+            {
+              "name": "Chancel Mbemba",
+              "pos": "D"
+            },
+            {
+              "name": "Berat Djimsiti",
+              "pos": "D"
+            },
+            {
+              "name": "Qassem Lajami",
+              "pos": "D"
+            },
+            {
+              "name": "Sultan Al Farhan",
+              "pos": "M"
+            },
+            {
+              "name": "Idrissa Gueye",
+              "pos": "M"
+            },
+            {
+              "name": "Óscar Rodríguez",
+              "pos": "M"
+            },
+            {
+              "name": "Enzo Millot",
+              "pos": "M"
+            },
+            {
+              "name": "Darwin Núñez",
+              "pos": "F"
+            },
+            {
+              "name": "Clayton Diandy",
+              "pos": "F"
+            }
+          ],
+          "note": "Lower confidence due to limited independent coverage; verify club squad registration."
+        },
+        {
+          "teamName": "Al Shabab",
+          "formation": "4-4-2",
+          "predicted": true,
+          "confirmed": false,
+          "confidence": "low",
+          "startXI": [
+            {
+              "name": "M. Diaw",
+              "pos": "G"
+            },
+            {
+              "name": "Dhari Al Anazi",
+              "pos": "D"
+            },
+            {
+              "name": "Ali Al Bulayhi",
+              "pos": "D"
+            },
+            {
+              "name": "Mohammed Al Shwirekh",
+              "pos": "D"
+            },
+            {
+              "name": "Abdullah Al Hawsawi",
+              "pos": "D"
+            },
+            {
+              "name": "Yannick Carrasco",
+              "pos": "M"
+            },
+            {
+              "name": "Yacine Adli",
+              "pos": "M"
+            },
+            {
+              "name": "Josh Brownhill",
+              "pos": "M"
+            },
+            {
+              "name": "Daniel Podence",
+              "pos": "M"
+            },
+            {
+              "name": "Ricardo Mathias",
+              "pos": "F"
+            },
+            {
+              "name": "Roger Martínez",
+              "pos": "F"
+            }
+          ],
+          "note": "Lower confidence due to limited independent coverage; reported absentees must be checked before kickoff."
+        }
+      ],
+      "sources": [
+        "https://tactix.football/saudi-arabia/pro-league/al-diriyah-vs-al-shabab-2027-01-02",
+        "https://kickoffscore.com/match/al-diriyah-vs-al-shabab/1603117"
+      ]
+    },
+    "1364255053": {
+      "home": "Al-Faisaly",
+      "away": "Al Riyadh",
+      "kickoff": "2027-01-02T13:30:00Z",
+      "teams": [
+        {
+          "teamName": "Al-Faisaly",
+          "formation": "4-3-3",
+          "predicted": true,
+          "confirmed": false,
+          "confidence": "low",
+          "startXI": [
+            {
+              "name": "Mohammed Al-Hasawi",
+              "pos": "G"
+            },
+            {
+              "name": "Yaseen Barnawi",
+              "pos": "D"
+            },
+            {
+              "name": "Abdoulaye Seck",
+              "pos": "D"
+            },
+            {
+              "name": "Andrei Girotto",
+              "pos": "D"
+            },
+            {
+              "name": "Mohammed Al-Shanqiti",
+              "pos": "D"
+            },
+            {
+              "name": "Théo Bongonda",
+              "pos": "M"
+            },
+            {
+              "name": "Flávio",
+              "pos": "M"
+            },
+            {
+              "name": "Jaime Seoane",
+              "pos": "M"
+            },
+            {
+              "name": "Christian Bassogog",
+              "pos": "F"
+            },
+            {
+              "name": "Alexandre Mendy",
+              "pos": "F"
+            },
+            {
+              "name": "Abdulaziz Al-Bishi",
+              "pos": "F"
+            }
+          ],
+          "note": "Lower confidence: projected XI is based on limited independent pre-match sources."
+        },
+        {
+          "teamName": "Al Riyadh",
+          "formation": "4-4-2",
+          "predicted": true,
+          "confirmed": false,
+          "confidence": "low",
+          "startXI": [
+            {
+              "name": "Milan Borjan",
+              "pos": "G"
+            },
+            {
+              "name": "Awad Dahal",
+              "pos": "D"
+            },
+            {
+              "name": "Mohammed Al-Khaibari",
+              "pos": "D"
+            },
+            {
+              "name": "Hussain Qasim",
+              "pos": "D"
+            },
+            {
+              "name": "Sulaiman Hazazi",
+              "pos": "D"
+            },
+            {
+              "name": "Kader Keïta",
+              "pos": "M"
+            },
+            {
+              "name": "Bernard Mensah",
+              "pos": "M"
+            },
+            {
+              "name": "Hussain Al-Shurafa",
+              "pos": "M"
+            },
+            {
+              "name": "Victor Lekhal",
+              "pos": "M"
+            },
+            {
+              "name": "Teddy Okou",
+              "pos": "F"
+            },
+            {
+              "name": "Leandro Antunes",
+              "pos": "F"
+            }
+          ],
+          "note": "Lower confidence: verify player identities and starting roles against final club team sheet."
+        }
+      ],
+      "sources": [
+        "https://statz.ai/h2h/al-faisaly-vs-al-riyadh/19778846/lineups",
+        "https://betimate.com/en/news/previews/al-faisaly-harmah-vs-al-riyadh-prediction-odds-betting-tips-01022027-3067703"
+      ]
+    }
+  }
+}
