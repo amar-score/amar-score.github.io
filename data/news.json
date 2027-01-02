@@ -1,13 +1,29 @@
 {
- "updatedAt": "2027-01-02T00:17:21.553Z",
+ "updatedAt": "2027-01-02T07:15:45.890Z",
  "en": [
+  {
+   "title": "Who am I? Plus today's other quizzes",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cq788x075nzjo?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Sport",
+   "date": "Sat, 02 Jan 2027 06:37:08 GMT",
+   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/1fbf/live/38bd3c70-bda7-11f1-bc2e-018d645d8d21.png",
+   "summary": "Test your ball knowledge against today's Who Am I?, Five in Five and Brainteaser."
+  },
+  {
+   "title": "'I'm a dreamer' - Fabregas' rise from Arsenal teenager to exciting coach",
+   "link": "https://www.bbc.co.uk/sport/football/articles/cq9881xjl9l4o?at_medium=RSS&at_campaign=rss",
+   "source": "BBC Sport",
+   "date": "Sat, 02 Jan 2027 06:33:31 GMT",
+   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/210a/live/9a54d460-0506-11f2-b979-8da7a3a83feb.jpg",
+   "summary": "Cesc Fabregas was 16 when he joined Arsenal at the start of a glittering playing career. Now he is one of Europe's best young coaches."
+  },
   {
    "title": "Moyes 'knows Everton DNA' - but can he stop their slump?",
    "link": "https://www.bbc.co.uk/sport/football/articles/cv1jj5w51450o?at_medium=RSS&at_campaign=rss",
    "source": "BBC Sport",
    "date": "Fri, 01 Jan 2027 23:51:39 GMT",
    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/8e3b/live/d973e8d0-0627-11f2-9eb8-877b30e7c4ae.jpg",
-   "summary": "Defeat to Leeds United on Friday leaves Everton winless in nine games and fans venting their fury - can manager David Moyes turn things around?"
+   "summary": "Defeat by Leeds United on Friday leaves Everton winless in nine games and fans venting their fury - can manager David Moyes turn things around?"
   },
   {
    "title": "Key man Rice is Arsenal's 'thermostat', says Arteta",
@@ -112,25 +128,25 @@
    "date": "Fri, 01 Jan 2027 09:50:10 GMT",
    "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/495c/live/2f60e130-051f-11f2-8926-5b8e201ee494.jpg",
    "summary": "Lazio, Paris FC, Bayer Leverkusen and Sevilla are hunting titles or Champions League places, but some would say they are overperformers. Will they keep it going into 2027?"
-  },
-  {
-   "title": "Everton to open talks with Espanyol striker Fernandez",
-   "link": "https://www.bbc.co.uk/sport/football/articles/ckm225d7mn31o?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Sport",
-   "date": "Thu, 31 Dec 2026 20:03:49 GMT",
-   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/0b8b/live/77556910-0552-11f2-83aa-1be806eb3ef7.jpg",
-   "summary": "Espanyol have granted Everton permission to speak with striker Roberto Fernandez about a transfer in January."
-  },
-  {
-   "title": "Black football pioneer Stacey dies aged 82",
-   "link": "https://www.bbc.co.uk/sport/football/articles/c9144x2p6jllo?at_medium=RSS&at_campaign=rss",
-   "source": "BBC Sport",
-   "date": "Thu, 31 Dec 2026 19:48:17 GMT",
-   "image": "https://ichef.bbci.co.uk/ace/standard/240/cpsprodpb/3a5e/live/1f6473f0-0556-11f2-b5a2-f7416d5255fa.jpg",
-   "summary": "Steve Stacey, became the first footballer of African-American heritage to play in the English football league, when he appeared for Wrexham in 1966."
   }
  ],
  "id": [
+  {
+   "title": "Arema: Kehadiran Iwan Budianto di agenda Asia tak berkaitan kongres",
+   "link": "https://www.antaranews.com/berita/5947043/arema-kehadiran-iwan-budianto-di-agenda-asia-tak-berkaitan-kongres",
+   "source": "ANTARA",
+   "date": "Sat, 02 Jan 2027 13:13:12 +0700",
+   "image": "https://img.antaranews.com/cache/800x533/2027/01/02/1001718345.jpg",
+   "summary": "Manajemen klub Super League&nbsp;Arema FC menegaskan kehadiran CEO klub itu, Iwan Budianto dalam agenda sepak bola ..."
+  },
+  {
+   "title": "Pesepak bola Brasil wafat usai alami cedera kepala saat latihan",
+   "link": "https://www.antaranews.com/berita/5946891/pesepak-bola-brasil-wafat-usai-alami-cedera-kepala-saat-latihan",
+   "source": "ANTARA",
+   "date": "Sat, 02 Jan 2027 10:14:38 +0700",
+   "image": "https://img.antaranews.com/cache/800x533/2027/01/02/1000684888.jpg",
+   "summary": "Pesepak bola Brasil&nbsp;Arthur Sales meninggal dunia pada usia 24 tahun, Jumat (1/1), setelah hampir dua pekan ..."
+  },
   {
    "title": "Garudayaksa FC lepas Aldo Claudio ke Persipura demi jam terbang",
    "link": "https://www.antaranews.com/berita/5946039/garudayaksa-fc-lepas-aldo-claudio-ke-persipura-demi-jam-terbang",
@@ -242,22 +258,6 @@
    "date": "Tue, 29 Dec 2026 05:20:36 +0700",
    "image": "https://img.antaranews.com/cache/800x533/2026/11/25/image-2026-11-25T033132.666.jpg",
    "summary": "Cristiano Ronaldo yakin Kylian Mbappe akan meraih penghargaan Ballon d'Or pada masa mendatang karena memiliki semua ..."
-  },
-  {
-   "title": "Ronaldo diganjar penghargaan The Greatest di Globe Soccer Awards 2026",
-   "link": "https://www.antaranews.com/berita/5940557/ronaldo-diganjar-penghargaan-the-greatest-di-globe-soccer-awards-2026",
-   "source": "ANTARA",
-   "date": "Tue, 29 Dec 2026 04:57:23 +0700",
-   "image": "https://img.antaranews.com/cache/800x533/2026/12/29/1000104732.jpg",
-   "summary": "Megabintang&nbsp;Cristiano Ronaldo&nbsp;menjadi penerima pertama penghargaan khusus The Greatest dalam malam ..."
-  },
-  {
-   "title": "Delapan gol lagi capai 1.000, Cristiano Ronaldo berharap tidak cedera",
-   "link": "https://www.antaranews.com/berita/5940542/delapan-gol-lagi-capai-1000-cristiano-ronaldo-berharap-tidak-cedera",
-   "source": "ANTARA",
-   "date": "Tue, 29 Dec 2026 01:53:36 +0700",
-   "image": "https://img.antaranews.com/cache/800x533/2026/12/24/thumbs_b_c_26eab17bca9fbcc08ea88cfc9cc4d909.jpg",
-   "summary": "Megabintang Portugal Cristiano Ronaldo hanya membutuhkan delapan gol lagi untuk mencapai rekor 1.000 gol sepanjang ..."
   }
  ]
 }
