@@ -24,7 +24,7 @@ jobs:
         env:
           GOAL_API_KEY: ${{ secrets.GOAL_API_KEY }}
         run: |
-          node <<'NODE'
+          node --input-type=commonjs <<'NODE'
           const fs = require('fs');
           const KEY = process.env.GOAL_API_KEY;
           if (!KEY) throw new Error('Secret GOAL_API_KEY belum ada');
