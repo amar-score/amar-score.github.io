@@ -3045,9 +3045,11 @@ function renderLineup(match){
   const ratingFor=p=>ratingPlayers.find(x=>(p.id!=null&&String(x.playerId||x.id)===String(p.id))||String(x.name||"").trim().toLowerCase()===String(p.name||"").trim().toLowerCase());
   const teamHeading=t=>`<div class="lu-pitch-teamhead">${t.teamLogo?`<img src="${escapeHTML(t.teamLogo)}" alt="">`:""}<b>${escapeHTML(t.teamName||"")}</b><span>${escapeHTML(t.formation||"—")}</span></div>`;
   const pitchPlayer=p=>{
-    const r=ratingFor(p),rv=r&&Number.isFinite(Number(r.rating))?Number(r.rating):null;
+    const r=ratingFor(p),rv=r&&Number.isFinite(Number(r.rating))?Number(r.rating):(p.rating!=null&&Number.isFinite(Number(p.rating))?Number(p.rating):null);
     const color=rv==null?"":rv>=7.5?"#22c55e":rv>=6.5?"#eab308":"#f97316";
-    return `<div class="lu-pitch-player">${luAvatar(p.photo||p.playerImage,p.name,28)}<span class="lu-pitch-number">${p.number!=null?escapeHTML(String(p.number)):"•"}</span><span class="lu-pitch-name">${escapeHTML((p.name||"").split(" ").slice(-1)[0])}</span>${rv==null?"":`<b class="lu-pitch-rating" style="color:${color}">${rv.toFixed(1)}</b>`}</div>`;
+    const num=p.number!=null?escapeHTML(String(p.number)):"";
+    const short=escapeHTML(((p.name||"").trim().split(/\s+/).slice(-1)[0])||"?");
+    return `<div class="lu-pitch-player">${luAvatar(p.photo||p.playerImage,p.name,36)}${num?`<span class="lu-pitch-number">${num}</span>`:""}<span class="lu-pitch-name">${short}</span>${rv==null?"":`<b class="lu-pitch-rating" style="color:${color}">${rv.toFixed(1)}</b>`}</div>`;
   };
   const pitchRows=(t,reverse)=>{
     const list=(t.startXI||[]).slice(0,11);
@@ -3102,7 +3104,37 @@ function renderLineup(match){
 
   const updated=lu.fetchedAt?`<div class="lu-updated">${en?"Updated":"Diperbarui"}: ${new Date(lu.fetchedAt).toLocaleString(window.LOCALE,{dateStyle:"short",timeStyle:"short"})}</div>`:"";
   let ratingHtml="";
-  box.innerHTML=`<h2>${title}</h2>${badge}${note}${teamBlocks}${subHtml}${injHtml}${updated}`;
+  
+  // SofaScore-style: pelatih, cadangan (jika resmi), cedera
+  let sofaMeta="";
+  {
+    const coachRows=(lu.teams||[]).filter(t=>t.coach&&t.coach.name).map(t=>
+      `<div class="lu-coach-row">${luAvatar(t.coach.photo,t.coach.name,42)}<div><b>${escapeHTML(t.coach.name)}</b><span>${escapeHTML(t.teamName||"")} · ${en?"Coach":"Pelatih"}</span></div></div>`
+    ).join("");
+    if(coachRows) sofaMeta+=`<div class="lu-sofa-block"><h3>${en?"Coaches":"Pelatih"}</h3>${coachRows}</div>`;
+
+    if(confirmed){
+      const benchBlocks=(lu.teams||[]).map(t=>{
+        const list=t.substitutes||[];
+        if(!list.length) return "";
+        const rows=list.map(p=>
+          `<div class="lu-bench-player">${luAvatar(p.photo,p.name,32)}<div><div class="nm">${p.number!=null?escapeHTML(String(p.number))+". ":""}${escapeHTML(p.name||"")}</div><div class="meta">${escapeHTML(p.pos||"")}</div></div></div>`
+        ).join("");
+        return `<div style="margin-bottom:10px"><div style="display:flex;align-items:center;gap:6px;margin-bottom:8px">${t.teamLogo?`<img src="${escapeHTML(t.teamLogo)}" alt="" width="18" height="18">`:""}<strong style="font-size:12px">${escapeHTML(t.teamName||"")}</strong></div><div class="lu-bench-grid">${rows}</div></div>`;
+      }).join("");
+      if(benchBlocks.replace(/\s/g,"")) sofaMeta+=`<div class="lu-sofa-block"><h3>${en?"Substitutes":"Pemain cadangan"}</h3>${benchBlocks}</div>`;
+    }
+
+    if(lu.injuries&&lu.injuries.length){
+      const rows=lu.injuries.map(p=>
+        `<div class="lu-inj-item">${luAvatar(p.photo,p.player||p.name,36)}<div><div class="name">${escapeHTML(p.player||p.name||"—")}</div><div class="reason">${escapeHTML([p.type,p.reason].filter(Boolean).join(" · ")||(en?"Unavailable":"Tidak tersedia"))}</div><div style="font-size:10px;color:var(--muted)">${escapeHTML(p.team||"")}</div></div></div>`
+      ).join("");
+      sofaMeta+=`<div class="lu-sofa-block"><h3>${en?"Injuries & suspensions":"Cedera & sanksi"}</h3><div class="lu-inj-list">${rows}</div></div>`;
+    }
+    if(sofaMeta) sofaMeta=`<div class="lu-sofa-meta">${sofaMeta}</div>`;
+  }
+
+  box.innerHTML=`<h2>${title}</h2>${badge}${note}${teamBlocks}${sofaMeta}${subHtml}${injHtml}${updated}`;
 }
 
 
@@ -3668,7 +3700,7 @@ loadData();
 
 if("serviceWorker" in navigator){
  window.addEventListener("load",()=>{
-  navigator.serviceWorker.register("sw.js?v=20270102c").catch(()=>{});
+  navigator.serviceWorker.register("sw.js?v=20270102d").catch(()=>{});
  });
 }
 </script>
@@ -4151,6 +4183,71 @@ h2{letter-spacing:.3px}
 .lu-pitch-rating{font-size:10px;line-height:1;padding:2px 5px;border-radius:5px;background:#07130ddd;font-variant-numeric:tabular-nums}
 @media(min-width:600px){.lu-combined-pitch{min-height:700px;padding:20px}.lu-pitch-number{width:37px;height:37px;font-size:13px}.lu-pitch-name{font-size:12px}.lu-pitch-rating{font-size:11px}}
 @media(max-width:390px){.lu-combined-pitch{min-height:560px;padding:10px 4px}.lu-pitch-row{gap:1px}.lu-pitch-number{width:27px;height:27px;font-size:10px}.lu-pitch-name{font-size:9px}.lu-pitch-rating{font-size:9px}}
+
+</style>
+<style>
+
+/* ===== SOFASCORE-STYLE PLAYER PHOTOS ON PITCH ===== */
+.lu-pitch-player{position:relative}
+.lu-pitch-player .lu-avatar,
+.lu-pitch-player img{
+  width:36px!important;height:36px!important;border-radius:50%!important;
+  object-fit:cover;border:2px solid #fff;box-shadow:0 2px 6px #0007;
+  background:#0b3d2e;display:block;margin:0 auto
+}
+.lu-pitch-away .lu-pitch-player img,
+.lu-pitch-away .lu-pitch-player .lu-avatar{border-color:#f4c542}
+.lu-pitch-number{
+  position:absolute;top:22px;right:calc(50% - 28px);
+  min-width:16px;height:16px;padding:0 3px;font-size:9px!important;
+  border-radius:999px;background:#0b1120ee;color:#fff;border:1px solid #fff3;
+  display:grid;place-items:center;z-index:2
+}
+.lu-pitch-name{margin-top:2px;font-size:10px!important;max-width:72px}
+.lu-pitch-rating{
+  margin-top:1px;font-size:10px!important;font-weight:900;
+  padding:1px 5px;border-radius:4px;background:#07130dee
+}
+.lu-sofa-meta{margin-top:14px;display:flex;flex-direction:column;gap:12px}
+.lu-sofa-block{
+  border:1px solid var(--border);border-radius:14px;padding:12px;
+  background:var(--panel)
+}
+.lu-sofa-block h3{
+  margin:0 0 10px;font-size:13px;font-weight:800;color:var(--blue)
+}
+.lu-coach-row{
+  display:flex;align-items:center;gap:10px;padding:8px 0;
+  border-bottom:1px solid var(--line)
+}
+.lu-coach-row:last-child{border-bottom:0}
+.lu-coach-row img,.lu-coach-row .lu-avatar{
+  width:42px;height:42px;border-radius:50%;object-fit:cover
+}
+.lu-coach-row b{display:block;font-size:13px}
+.lu-coach-row span{font-size:11px;color:var(--muted)}
+.lu-inj-list{display:flex;flex-direction:column;gap:8px}
+.lu-inj-item{
+  display:flex;align-items:center;gap:10px;padding:8px;
+  border-radius:10px;background:var(--field);border:1px solid var(--border)
+}
+.lu-inj-item img,.lu-inj-item .lu-avatar{
+  width:36px;height:36px;border-radius:50%;object-fit:cover
+}
+.lu-inj-item .name{font-size:13px;font-weight:700}
+.lu-inj-item .reason{font-size:11px;color:#f87171}
+.lu-bench-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px
+}
+.lu-bench-player{
+  display:flex;align-items:center;gap:8px;padding:8px;
+  border-radius:10px;background:var(--field);border:1px solid var(--border)
+}
+.lu-bench-player img,.lu-bench-player .lu-avatar{
+  width:32px;height:32px;border-radius:50%;object-fit:cover
+}
+.lu-bench-player .nm{font-size:12px;font-weight:700;line-height:1.2}
+.lu-bench-player .meta{font-size:10px;color:var(--muted)}
 
 </style>
 </body>
