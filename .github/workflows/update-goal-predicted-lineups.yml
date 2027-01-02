@@ -108,7 +108,7 @@ jobs:
             for (const m of (history.upcoming || [])) {
               if (!m.id || !m.home || !m.away || !m.kickoff) continue;
               const t = new Date(m.kickoff).getTime();
-              if (!Number.isFinite(t) || t < now - 6 * 3600000 || t > now + 48 * 3600000) continue;
+              if (!Number.isFinite(t) || t < now - 6 * 3600000 || t > now + 96 * 3600000) continue;
               candidates.set(String(m.id), {
                 matchId: String(m.id),
                 home: m.home,
@@ -121,7 +121,7 @@ jobs:
             for (const m of localMatches) {
               if (!m.id || !m.home || !m.away || !m.date) continue;
               const t = new Date(m.date).getTime();
-              if (!Number.isFinite(t) || t < now - 6 * 3600000 || t > now + 48 * 3600000) continue;
+              if (!Number.isFinite(t) || t < now - 6 * 3600000 || t > now + 96 * 3600000) continue;
               const id = String(m.id);
               if (candidates.has(id)) continue;
               if (store.lineups[id]?.confirmed) continue;
@@ -160,6 +160,14 @@ jobs:
               }
             }
 
+            // pakai ulang line-up yang sudah tersimpan (tanpa kuota API)
+            for (const v of Object.values(store.lineups)) {
+              for (const s of (v.teams || [])) {
+                const name = teamNames.find(t => t === s.teamName);
+                if (!name || liveHistory[name].length || (s.startXI || []).length < 8) continue;
+                liveHistory[name].push({ kickoff: v.kickoff, formation: s.formation, startXI: s.startXI.map(p => ({ ...p, position: p.pos })), coach: s.coach || null });
+              }
+            }
             // ===== LIVE SCAN: isi tim yang masih kosong =====
             const needLive = teamNames.filter(t => liveHistory[t].length < 1);
             console.log('Tim tanpa riwayat file:', needLive.length, needLive.slice(0, 8).join(', '));
@@ -219,7 +227,7 @@ jobs:
                         formation: data.homeFormation || hs.formation || null,
                         teamId: f.homeTeam?.id || f.homeTeamId || null,
                         startXI: hxi,
-                        coach: hs.coach ? { id: hs.coach.id || null, name: hs.coach.name || hs.coach, photo: hs.coach.photo || null } : null
+                        coach: (typeof hs.coach?.name === 'string' && hs.coach.name) ? { id: hs.coach.id || null, name: hs.coach.name || hs.coach, photo: hs.coach.photo || null } : null
                       });
                     }
                     if (same(team, away) && axi.length >= 8) {
@@ -228,7 +236,7 @@ jobs:
                         formation: data.awayFormation || as_.formation || null,
                         teamId: f.awayTeam?.id || f.awayTeamId || null,
                         startXI: axi,
-                        coach: as_.coach ? { id: as_.coach.id || null, name: as_.coach.name || as_.coach, photo: as_.coach.photo || null } : null
+                        coach: (typeof as_.coach?.name === 'string' && as_.coach.name) ? { id: as_.coach.id || null, name: as_.coach.name || as_.coach, photo: as_.coach.photo || null } : null
                       });
                     }
                   }
