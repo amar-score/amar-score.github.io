@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T11:25:19.564Z",
+  "updatedAt": "2027-01-02T16:45:34.544Z",
   "lineups": {
     "558461": {
       "apiId": null,
@@ -13039,90 +13039,6 @@
           ],
           "predicted": true,
           "available": true
-        }
-      ],
-      "injuries": [],
-      "substitutions": []
-    },
-    "api-1603118": {
-      "apiId": 1603118,
-      "kickoff": "2026-12-31T13:10:00+00:00",
-      "home": "Al-Ettifaq",
-      "away": "Al-Fayha",
-      "status": "",
-      "confirmed": false,
-      "predicted": true,
-      "fetchedAt": "2026-12-30T17:46:36.144Z",
-      "teams": [
-        {
-          "teamId": null,
-          "teamName": "Al-Ettifaq",
-          "teamLogo": null,
-          "formation": null,
-          "coach": {
-            "id": null,
-            "name": null,
-            "photo": null
-          },
-          "startXI": [],
-          "substitutes": [],
-          "predicted": true
-        },
-        {
-          "teamId": null,
-          "teamName": "Al-Fayha",
-          "teamLogo": null,
-          "formation": null,
-          "coach": {
-            "id": null,
-            "name": null,
-            "photo": null
-          },
-          "startXI": [],
-          "substitutes": [],
-          "predicted": true
-        }
-      ],
-      "injuries": [],
-      "substitutions": []
-    },
-    "api-1603121": {
-      "apiId": 1603121,
-      "kickoff": "2026-12-31T15:10:00+00:00",
-      "home": "Al Kholood",
-      "away": "Al-Hazm",
-      "status": "",
-      "confirmed": false,
-      "predicted": true,
-      "fetchedAt": "2026-12-30T17:46:36.144Z",
-      "teams": [
-        {
-          "teamId": null,
-          "teamName": "Al Kholood",
-          "teamLogo": null,
-          "formation": null,
-          "coach": {
-            "id": null,
-            "name": null,
-            "photo": null
-          },
-          "startXI": [],
-          "substitutes": [],
-          "predicted": true
-        },
-        {
-          "teamId": null,
-          "teamName": "Al-Hazm",
-          "teamLogo": null,
-          "formation": null,
-          "coach": {
-            "id": null,
-            "name": null,
-            "photo": null
-          },
-          "startXI": [],
-          "substitutes": [],
-          "predicted": true
         }
       ],
       "injuries": [],
