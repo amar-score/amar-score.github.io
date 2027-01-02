@@ -3043,98 +3043,38 @@ function renderLineup(match){
   const ratingEntry=(lineupsData.ratings||{})["api-"+ratingKey]||(lineupsData.ratings||{})[id];
   const ratingPlayers=ratingEntry&&Array.isArray(ratingEntry.players)?ratingEntry.players:[];
   const ratingFor=p=>ratingPlayers.find(x=>(p.id!=null&&String(x.playerId||x.id)===String(p.id))||String(x.name||"").trim().toLowerCase()===String(p.name||"").trim().toLowerCase());
-  const teamHeading=t=>`<div class="lu-pitch-teamhead">${t.teamLogo?`<img src="${escapeHTML(t.teamLogo)}" alt="">`:""}<b>${escapeHTML(t.teamName||"")}</b><span>${escapeHTML(t.formation||"—")}</span></div>`;
-  const pitchPlayer=p=>{
-    const r=ratingFor(p),rv=r&&Number.isFinite(Number(r.rating))?Number(r.rating):(p.rating!=null&&Number.isFinite(Number(p.rating))?Number(p.rating):null);
-    const color=rv==null?"":rv>=7.5?"#22c55e":rv>=6.5?"#eab308":"#f97316";
-    const num=p.number!=null?escapeHTML(String(p.number)):"";
-    const short=escapeHTML(((p.name||"").trim().split(/\s+/).slice(-1)[0])||"?");
-    return `<div class="lu-pitch-player">${luAvatar(p.photo||p.playerImage,p.name,36)}${num?`<span class="lu-pitch-number">${num}</span>`:""}<span class="lu-pitch-name">${short}</span>${rv==null?"":`<b class="lu-pitch-rating" style="color:${color}">${rv.toFixed(1)}</b>`}</div>`;
+  const logos=[match.homeCrest,match.awayCrest];
+  const teams=lu.teams.slice(0,2).map((t,i)=>({...t,teamLogo:logos[i]||t.teamLogo,list:(t.startXI||[]).slice(0,11)}));
+  const img=(u,c)=>u?`<img class="${c||''}" src="${escapeHTML(u)}" alt="" loading="lazy">`:'';
+  const face=p=>`<span class="sf-face">${escapeHTML((p.name||'?')[0])}${p.photo?`<img src="${escapeHTML(p.photo)}" alt="" loading="lazy" onerror="this.remove()">`:''}</span>`;
+  const short=p=>{const a=String(p.name||'').trim().split(/\s+/);return a.length>1?a[0][0]+'. '+a.slice(1).join(' '):a[0];};
+  const dot=p=>{const r=ratingFor(p),v=Number(r?r.rating:p.rating);return `<div class="sf-p">${face(p)}${v?`<b style="background:${v>=7?'#16a34a':v>=6.5?'#d4a106':'#ea7a0c'}">${v.toFixed(2)}</b>`:''}<small><i>${escapeHTML(String(p.number??''))}</i> ${escapeHTML(short(p))}</small></div>`;};
+  // urutkan menurut posisi: kiper, bek, gelandang, penyerang
+  const rank=p=>({G:0,D:1,M:2,F:3})[String(p.pos||'M').toUpperCase()[0]]??2;
+  const lines=t=>{
+    if(!t.list.length)return [];
+    const l=[...t.list].sort((a,b)=>rank(a)-rank(b));
+    let n=String(t.formation||'').split('-').map(Number).filter(v=>v>0);
+    if(n.reduce((a,b)=>a+b,0)!==10)n=[4,3,3];
+    let c=1;return [[l[0]],...n.map(k=>l.slice(c,c+=k))].filter(r=>r.length);
   };
-  const pitchRows=(t,reverse)=>{
-    const list=(t.startXI||[]).slice(0,11);
-    const keeper=list.find(p=>/^(G|GK|GOALKEEPER)$/i.test(String(p.pos||"")))||list[0];
-    const field=list.filter(p=>p!==keeper);
-    let counts=String(t.formation||"").split("-").map(Number).filter(n=>Number.isFinite(n)&&n>0);
-    if(counts.reduce((a,b)=>a+b,0)!==10)counts=[4,3,3];
-    let cursor=0;
-    const rows=counts.map(n=>{const group=field.slice(cursor,cursor+n);cursor+=n;return group;}).filter(x=>x.length);
-    if(reverse)rows.reverse();
-    return `<div class="lu-pitch-half ${reverse?"lu-pitch-home":"lu-pitch-away"}">${reverse?rows.map(row=>`<div class="lu-pitch-row">${row.map(pitchPlayer).join("")}</div>`).join(""):rows.map(row=>`<div class="lu-pitch-row">${row.map(pitchPlayer).join("")}</div>`).join("")}</div>`;
+  const half=(t,flip)=>{const r=lines(t);if(flip)r.reverse();return `<div class="sf-half">${r.length?r.map(x=>`<div class="sf-row">${x.map(dot).join('')}</div>`).join(''):`<p class="sf-none">${en?'Line-up not available yet':'Line-up belum tersedia'}</p>`}</div>`;};
+  const head=t=>`<div class="sf-head">${img(t.teamLogo)}<b>${escapeHTML(t.teamName||'')}</b><span>${escapeHTML(t.formation||'')}</span></div>`;
+  const row=(p,extra)=>`<div class="sf-li">${face(p)}<div><b>${p.number!=null?'<i>'+escapeHTML(String(p.number))+'</i> ':''}${escapeHTML(p.name||p.player||'—')}</b>${extra?`<small>${escapeHTML(extra)}</small>`:''}</div></div>`;
+  const side=(t,i)=>{
+    const coach=t.coach&&typeof t.coach.name==='string'&&t.coach.name?t.coach:null;
+    const inj=(lu.injuries||[]).filter(p=>p.team===t.teamName);
+    return `<div class="sf-side" data-s="${i}" ${i?'hidden':''}>${coach?row(coach,en?'Coach':'Pelatih'):''}
+      <h4>${confirmed?(en?'Substitutes':'Pemain Cadangan'):(en?'Other squad players':'Pemain lain (perkiraan)')}</h4>${(t.substitutes||[]).map(p=>row(p,p.pos)).join('')||`<p class="sf-none">${en?'Not available':'Belum tersedia'}</p>`}
+      <h4>${en?'Injuries and suspensions':'Cedera dan sanksi'}</h4>${inj.map(p=>row(p,[p.type,p.reason].filter(Boolean).join(' · '))).join('')||`<p class="sf-none">${en?'No injury data for this match':'Data cedera belum tersedia untuk laga ini'}</p>`}</div>`;
   };
-  const awayTeam=lu.teams[1],homeTeam=lu.teams[0];
-  const teamBlocks=`<div class="lu-combined-wrap">
-    ${teamHeading(awayTeam)}
-    <div class="lu-combined-pitch">
-      <div class="lu-pitch-half lu-pitch-away"><div class="lu-pitch-row">${(awayTeam.startXI||[]).slice(0,11).filter(p=>p===((awayTeam.startXI||[]).find(x=>/^(G|GK|GOALKEEPER)$/i.test(String(x.pos||"")))||(awayTeam.startXI||[])[0])).map(pitchPlayer).join("")}</div>${pitchRows(awayTeam,false).replace(/^<div class="lu-pitch-half lu-pitch-away">|<\/div>$/g,"")}</div>
-      <div class="lu-pitch-midline"></div>
-      <div class="lu-pitch-half lu-pitch-home">${pitchRows(homeTeam,true).replace(/^<div class="lu-pitch-half lu-pitch-home">|<\/div>$/g,"")}<div class="lu-pitch-row">${(homeTeam.startXI||[]).slice(0,11).filter(p=>p===((homeTeam.startXI||[]).find(x=>/^(G|GK|GOALKEEPER)$/i.test(String(x.pos||"")))||(homeTeam.startXI||[])[0])).map(pitchPlayer).join("")}</div></div>
-    </div>
-    ${teamHeading(homeTeam)}
-  </div>`+
-  (confirmed?lu.teams.slice(0,2).map(t=>t.substitutes&&t.substitutes.length?`<div class="lu-team"><div class="lu-team-head">${t.teamLogo?`<img src="${escapeHTML(t.teamLogo)}" alt="">`:""}<strong>${escapeHTML(t.teamName||"")}</strong></div><div class="lu-sec">${en?"Substitutes":"Pemain Cadangan"}</div>${renderPlayers(t.substitutes)}</div>`:"").join(""):"");
-
-  let injHtml="";
-  if(lu.injuries&&lu.injuries.length){
-    injHtml=`<div class="lu-team lu-inj"><div class="lu-sec" style="margin-top:0">${en?"Injuries / Unavailable":"Cedera / Tidak tersedia"}</div><div class="lu-grid">`+
-      lu.injuries.map(p=>`<div class="lu-player">
-        ${luAvatar(p.photo,p.player,40)}
-        <div class="meta">
-          <div class="name">${escapeHTML(p.player||"—")}</div>
-          <div class="sub">${escapeHTML(p.team||"")}</div>
-          <div class="lu-inj-badge">${escapeHTML([p.type,p.reason].filter(Boolean).join(" · ")||(en?"Out":"Tidak main"))}</div>
-        </div>
-      </div>`).join("")+`</div></div>`;
-  }
-
-  let subHtml="";
-  if(lu.substitutions&&lu.substitutions.length){
-    const rows=lu.substitutions.slice().sort((a,b)=>(a.minute||0)-(b.minute||0)).map(s=>{
-      const min=s.minute!=null?(s.extra!=null?`${s.minute}+${s.extra}'`:`${s.minute}'`):"—";
-      return `<div class="lu-sub-row">
-        <span class="lu-sub-min">${escapeHTML(String(min))}</span>
-        ${s.team?`<span class="lu-sub-team">${escapeHTML(s.team)}</span>`:""}
-        <span class="lu-sub-out">↓ ${escapeHTML(s.playerOut||"—")}</span>
-        <span class="lu-sub-arrow">→</span>
-        <span class="lu-sub-in">↑ ${escapeHTML(s.playerIn||"—")}</span>
-      </div>`;
-    }).join("");
-    subHtml=`<div class="lu-team lu-subs"><div class="lu-sec" style="margin-top:0">${en?"Substitutions":"Pergantian pemain"}</div>${rows}</div>`;
-  }
-
-  const updated=lu.fetchedAt?`<div class="lu-updated">${en?"Updated":"Diperbarui"}: ${new Date(lu.fetchedAt).toLocaleString(window.LOCALE,{dateStyle:"short",timeStyle:"short"})}</div>`:"";
-  let ratingHtml="";
-  
-  // SofaScore-style: pelatih, cadangan (jika resmi), cedera
-  let sofaMeta="";
-  {
-    const coachRows=(lu.teams||[]).filter(t=>t.coach&&t.coach.name).map(t=>
-      `<div class="lu-coach-row">${luAvatar(t.coach.photo,t.coach.name,42)}<div><b>${escapeHTML(t.coach.name)}</b><span>${escapeHTML(t.teamName||"")} · ${en?"Coach":"Pelatih"}</span></div></div>`
-    ).join("");
-    if(coachRows) sofaMeta+=`<div class="lu-sofa-block"><h3>${en?"Coaches":"Pelatih"}</h3>${coachRows}</div>`;
-
-    if(confirmed){
-      const benchBlocks=(lu.teams||[]).map(t=>{
-        const list=t.substitutes||[];
-        if(!list.length) return "";
-        const rows=list.map(p=>
-          `<div class="lu-bench-player">${luAvatar(p.photo,p.name,32)}<div><div class="nm">${p.number!=null?escapeHTML(String(p.number))+". ":""}${escapeHTML(p.name||"")}</div><div class="meta">${escapeHTML(p.pos||"")}</div></div></div>`
-        ).join("");
-        return `<div style="margin-bottom:10px"><div style="display:flex;align-items:center;gap:6px;margin-bottom:8px">${t.teamLogo?`<img src="${escapeHTML(t.teamLogo)}" alt="" width="18" height="18">`:""}<strong style="font-size:12px">${escapeHTML(t.teamName||"")}</strong></div><div class="lu-bench-grid">${rows}</div></div>`;
-      }).join("");
-      if(benchBlocks.replace(/\s/g,"")) sofaMeta+=`<div class="lu-sofa-block"><h3>${en?"Substitutes":"Pemain cadangan"}</h3>${benchBlocks}</div>`;
-    }
-
-    if(lu.injuries&&lu.injuries.length){
-      const rows=lu.injuries.map(p=>
-        `<div class="lu-inj-item">${luAvatar(p.photo,p.player||p.name,36)}<div><div class="name">${escapeHTML(p.player||p.name||"—")}</div><div class="reason">${escapeHTML([p.type,p.reason].filter(Boolean).join(" · ")||(en?"Unavailable":"Tidak tersedia"))}</div><div style="font-size:10px;color:var(--muted)">${escapeHTML(p.team||"")}</div></div></div>`
-      ).join("");
-      sofaMeta+=`<div class="lu-sofa-block"><h3>${en?"Injuries & suspensions":"Cedera & sanksi"}</h3><div class="lu-inj-list">${rows}</div></div>`;
-    }
-    if(sofaMeta) sofaMeta=`<div class="lu-sofa-meta">${sofaMeta}</div>`;
-  }
-
-  box.innerHTML=`<h2>${title}</h2>${badge}${note}${teamBlocks}${sofaMeta}${subHtml}${injHtml}${updated}`;
+  const updated=lu.fetchedAt?`<div class="lu-updated">${en?'Updated':'Diperbarui'}: ${new Date(lu.fetchedAt).toLocaleString(window.LOCALE,{dateStyle:'short',timeStyle:'short'})}</div>`:'';
+  box.innerHTML=`<h2>${title}</h2>${badge}${note}<div class="sf">${head(teams[0])}<div class="sf-pitch">${half(teams[0],false)}${half(teams[1],true)}</div>${head(teams[1])}</div>
+   <div class="sf-panel"><div class="sf-tabs">${teams.map((t,i)=>`<button type="button" data-t="${i}" class="${i?'':'on'}">${img(t.teamLogo)||escapeHTML(t.teamName)}</button>`).join('')}</div>${teams.map(side).join('')}</div>${updated}`;
+  box.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{
+    box.querySelectorAll('[data-t]').forEach(x=>x.classList.toggle('on',x===b));
+    box.querySelectorAll('.sf-side').forEach(x=>x.hidden=x.dataset.s!==b.dataset.t);
+  });
 }
 
 
@@ -4075,17 +4015,28 @@ document.addEventListener('DOMContentLoaded',()=>{
   let w=0,d=0,l=0;r.forEach(x=>{const [h,v]=scoreFor(x,'FT'),p=x.home===t?h:v,q=x.home===t?v:h;p>q?w++:p<q?l++:d++;});return {n:r.length,w,d,l};
  }
  function explain(m){
-  const en=window.LANG==='en',r=predictMatch(m,'FT');
-  if(!r||r.error)return [en?'There is not enough match history for these teams to explain a main prediction yet.':'Riwayat laga kedua tim belum cukup untuk menjelaskan prediksi utamanya.'];
-  const tp=pickTip(m,r),pct=v=>Math.round(v*100)+'%',date=new Date(m.date),out=[];
-  let eh=0,ea=0;r.M.forEach((row,h)=>row.forEach((q,a)=>{eh+=h*q;ea+=a*q;}));
-  const win=[],lose=[];r.M.forEach((row,h)=>row.forEach((q,a)=>(tp.hit(h,a)?win:lose).push({s:h+'-'+a,q})));
-  const top=l=>l.sort((a,b)=>b.q-a.q).slice(0,3).map(x=>x.s).join(', ');
-  out.push(en?`Our main prediction for ${m.home} vs ${m.away} is "${tp.label}", with an estimated chance of ${pct(tp.p)}.`:`Prediksi utama untuk laga ${m.home} melawan ${m.away} adalah "${tp.label}", dengan perkiraan peluang ${pct(tp.p)}.`);
-  out.push(en?`The model gives ${m.home} a ${pct(r.pHome)} chance to win, the draw ${pct(r.pDraw)}, and ${m.away} ${pct(r.pAway)}. Expected goals are about ${eh.toFixed(1)} for the home side and ${ea.toFixed(1)} for the visitors.`:`Model memberi ${m.home} peluang menang ${pct(r.pHome)}, seri ${pct(r.pDraw)}, dan ${m.away} ${pct(r.pAway)}. Perkiraan gol sekitar ${eh.toFixed(1)} untuk tuan rumah dan ${ea.toFixed(1)} untuk tim tamu.`);
-  const f=[m.home,m.away].map(t=>{const x=form(t,date);return x.n?(en?`${t} have ${x.w} wins, ${x.d} draws and ${x.l} defeats in their last ${x.n}`:`${t} mencatat ${x.w} menang, ${x.d} seri, dan ${x.l} kalah dari ${x.n} laga terakhir`):'';}).filter(Boolean);
-  if(f.length)out.push(f.join(en?', while ':', sedangkan ')+'.');
-  out.push(en?`The prediction comes true with results such as ${top(win)}, and misses with results such as ${top(lose)} (home score first). It is an estimate, not a guarantee.`:`Prediksi ini tepat jika hasilnya misalnya ${top(win)}, dan meleset jika hasilnya misalnya ${top(lose)} (angka depan untuk tuan rumah). Ini perkiraan, bukan jaminan.`);
+  const en=window.LANG==='en',r=predictMatch(m,'FT'),T=(i,e)=>en?e:i;
+  if(!r||r.error)return [T('Riwayat laga kedua tim belum cukup untuk menjelaskan prediksi utamanya.','There is not enough match history for these teams to explain a main prediction yet.')];
+  const tp=pickTip(m,r),pct=v=>Math.round(v*100)+'%',n1=v=>v.toFixed(1),date=new Date(m.date),out=[];
+  const past=matches.filter(x=>fin(x)&&new Date(x.date)<date).sort((a,b)=>new Date(b.date)-new Date(a.date));
+  const stat=(t,list)=>{let w=0,d=0,l=0,f=0,a=0,cs=0,nf=0;list.forEach(x=>{const [h,v]=scoreFor(x,'FT'),p=x.home===t?h:v,q=x.home===t?v:h;f+=p;a+=q;if(!q)cs++;if(!p)nf++;p>q?w++:p<q?l++:d++;});return {n:list.length,w,d,l,f,a,cs,nf,list};};
+  const last=t=>stat(t,past.filter(x=>x.home===t||x.away===t).slice(0,5));
+  let eh=0,ea=0,o25=0,btts=0;const win=[],lose=[],all=[];
+  r.M.forEach((row,h)=>row.forEach((q,a)=>{eh+=h*q;ea+=a*q;if(h+a>2)o25+=q;if(h&&a)btts+=q;const c={s:h+'-'+a,q};all.push(c);(tp.hit(h,a)?win:lose).push(c);}));
+  const top=(l,k)=>l.sort((a,b)=>b.q-a.q).slice(0,k);
+  out.push(T(`Untuk laga ${m.home} melawan ${m.away}, prediksi utama kami adalah "${tp.label}" dengan peluang sekitar ${pct(tp.p)}. Artinya, dari 100 kemungkinan jalannya pertandingan menurut hitungan model, kira-kira ${Math.round(tp.p*100)} di antaranya berakhir sesuai pilihan ini.`,`For ${m.home} against ${m.away}, our main prediction is "${tp.label}" with a chance of about ${pct(tp.p)}. In other words, roughly ${Math.round(tp.p*100)} out of 100 ways this match could go in the model end the way this pick says.`));
+  const gap=Math.abs(r.pHome-r.pAway),fav=r.pHome>=r.pAway?m.home:m.away;
+  out.push(T(`Peluang menang ${m.home} ${pct(r.pHome)}, seri ${pct(r.pDraw)}, dan ${m.away} ${pct(r.pAway)}. ${gap<0.08?'Selisihnya sangat tipis, jadi laga ini diperkirakan berjalan imbang dan satu gol bisa mengubah segalanya.':gap<0.25?fav+' sedikit lebih diunggulkan, tetapi lawannya masih punya ruang untuk memberi perlawanan.':fav+' cukup jelas lebih diunggulkan dalam hitungan ini.'}`,`${m.home} have a ${pct(r.pHome)} chance to win, the draw is ${pct(r.pDraw)} and ${m.away} ${pct(r.pAway)}. ${gap<0.08?'The margin is very thin, so a single goal could change everything.':gap<0.25?fav+' are slightly favoured, but the opponent still has room to fight back.':fav+' are clearly favoured here.'}`));
+  [[m.home,true],[m.away,false]].forEach(([t,isHome])=>{
+   const s=last(t);if(!s.n)return;
+   const res=s.list.map(x=>{const [h,v]=scoreFor(x,'FT');return `${x.home} ${h}-${v} ${x.away}`;}).slice(0,3).join('; ');
+   const v=stat(t,past.filter(x=>(isHome?x.home:x.away)===t).slice(0,5));
+   out.push(T(`${t} meraih ${s.w} kemenangan, ${s.d} hasil seri, dan ${s.l} kekalahan dari ${s.n} laga terakhir. Mereka mencetak ${s.f} gol dan kebobolan ${s.a} gol, dengan ${s.cs} kali tidak kebobolan dan ${s.nf} kali gagal mencetak gol.${v.n?` Saat bermain ${isHome?'di kandang':'tandang'}, catatannya ${v.w} menang, ${v.d} seri, ${v.l} kalah dari ${v.n} laga.`:''} Hasil terbaru: ${res}.`,`${t} have ${s.w} wins, ${s.d} draws and ${s.l} defeats in their last ${s.n}. They scored ${s.f} and conceded ${s.a}, with ${s.cs} clean sheets and ${s.nf} games without scoring.${v.n?` ${isHome?'At home':'Away'}, their record is ${v.w} wins, ${v.d} draws, ${v.l} defeats in ${v.n}.`:''} Latest results: ${res}.`));
+  });
+  const h2h=past.filter(x=>[x.home,x.away].includes(m.home)&&[x.home,x.away].includes(m.away)).slice(0,3);
+  if(h2h.length)out.push(T('Pertemuan sebelumnya: ','Previous meetings: ')+h2h.map(x=>{const [h,v]=scoreFor(x,'FT');return `${x.home} ${h}-${v} ${x.away}`;}).join('; ')+'.');
+  out.push(T(`Dari sisi gol, ${m.home} diperkirakan mencetak sekitar ${n1(eh)} gol dan ${m.away} ${n1(ea)} gol. Peluang tercipta lebih dari 2 gol adalah ${pct(o25)}, sedangkan peluang kedua tim sama-sama mencetak gol ${pct(btts)}. Skor yang paling mungkin: ${top(all,3).map(c=>`${c.s} (${pct(c.q)})`).join(', ')}.`,`On goals, ${m.home} are expected to score about ${n1(eh)} and ${m.away} ${n1(ea)}. The chance of more than 2 goals is ${pct(o25)}, and of both teams scoring ${pct(btts)}. The most likely scores are ${top(all,3).map(c=>`${c.s} (${pct(c.q)})`).join(', ')}.`));
+  out.push(T(`Pilihan "${tp.label}" diambil karena peluangnya menonjol dibanding rata-rata pertandingan biasa. Prediksi ini kena jika skornya misalnya ${top(win,3).map(c=>c.s).join(', ')}, dan meleset jika skornya misalnya ${top(lose,3).map(c=>c.s).join(', ')} (angka depan untuk tuan rumah).`,`"${tp.label}" was chosen because its chance stands out compared with an average match. It lands with scores such as ${top(win,3).map(c=>c.s).join(', ')}, and misses with scores such as ${top(lose,3).map(c=>c.s).join(', ')} (home score first).`));
   return out;
  }
  window.showAnalysis=function(){
@@ -4249,6 +4200,28 @@ h2{letter-spacing:.3px}
 .lu-bench-player .nm{font-size:12px;font-weight:700;line-height:1.2}
 .lu-bench-player .meta{font-size:10px;color:var(--muted)}
 
+</style>
+<style>
+.sf{margin:10px -6px;border-radius:16px;overflow:hidden;background:#161b1d;color:#fff}
+.sf-head{display:flex;align-items:center;gap:10px;padding:12px}.sf-head img{width:30px;height:30px;object-fit:contain}.sf-head span{margin-left:auto;font-weight:800}
+.sf-pitch{position:relative;background:#1b2123;border-block:2px solid #4b5457}
+.sf-pitch::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid #4b5457}
+.sf-pitch::after{content:"";position:absolute;left:50%;top:50%;width:96px;height:96px;transform:translate(-50%,-50%);border:2px solid #4b5457;border-radius:50%}
+.sf-half{display:flex;flex-direction:column;justify-content:space-around;min-height:390px;padding:10px 0}
+.sf-row{display:flex;justify-content:space-around;position:relative;z-index:1}
+.sf-p{display:flex;flex-direction:column;align-items:center;flex:1;min-width:0;text-align:center}
+.sf-face{position:relative;display:inline-flex;flex:0 0 38px;width:38px;height:38px;align-items:center;justify-content:center;overflow:hidden;border-radius:50%;background:#e5e7eb;color:#111;font-weight:800}
+.sf-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sf-p b{margin-top:-7px;z-index:1;padding:0 5px;border-radius:3px;font-size:10px}
+.sf-p small{max-width:100%;font-size:10px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sf i{font-style:normal;color:#9ca3af}.sf-panel i{font-style:normal;color:#9ca3af}
+.sf-panel{padding:10px;border-radius:16px;background:#161b1d;color:#fff}
+.sf-tabs{display:grid;grid-template-columns:1fr 1fr;border-radius:999px;background:#0b0e0f;padding:3px}
+.sf-tabs button{border:0;border-radius:999px;padding:6px;background:none;color:#fff}.sf-tabs button.on{background:#e9ebee;color:#111}
+.sf-tabs img{width:24px;height:24px;object-fit:contain}
+.sf-panel h4{margin:16px 0 4px;text-align:center}
+.sf-li{display:flex;align-items:center;gap:12px;padding:8px 2px;border-bottom:1px solid #2a3134;font-size:13px}
+.sf-li small{display:block;color:#9ca3af}.sf-none{text-align:center;font-size:12px;opacity:.6;position:relative;z-index:1}
 </style>
 </body>
 </html>
