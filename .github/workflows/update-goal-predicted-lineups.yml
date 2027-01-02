@@ -1,7 +1,7 @@
 # .github/workflows/update-goal-predicted-lineups.yml
 # Secret: GOAL_API_KEY
-# Mengisi data/lineups.json (prediksi) untuk SEMUA laga upcoming
-# dari riwayat Goal + foto skuad. Tidak menimpa entry confirmed=true.
+# Prediksi line-up + foto untuk SEMUA laga upcoming.
+# Sumber: goal-lineup-history-test.json + scan live Goal API (fallback).
 
 name: Update Goal Predicted Lineups
 
@@ -16,7 +16,7 @@ permissions:
 jobs:
   predict:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -40,7 +40,7 @@ jobs:
             if (!res.ok || body.success === false) {
               throw new Error('GOAL ' + res.status + ' ' + path + ' ' + (body.error?.message || body.message || ''));
             }
-            return body.data;
+            return body.data !== undefined ? body.data : body;
           }
 
           const norm = s => String(s || '').normalize('NFD')
@@ -49,8 +49,12 @@ jobs:
             .replace(/[^a-z0-9]+/g, ' ').trim().replace(/\s+/g, ' ');
           const same = (a, b) => {
             const x = norm(a), y = norm(b);
-            return !!x && !!y && (x === y || x.replace(/ city$/, '') === y || y.replace(/ city$/, '') === x
-              || x.includes(y) || y.includes(x));
+            return !!x && !!y && (
+              x === y ||
+              x.replace(/ city$/, '') === y ||
+              y.replace(/ city$/, '') === x ||
+              x.includes(y) || y.includes(x)
+            );
           };
 
           function group(pos) {
@@ -60,6 +64,17 @@ jobs:
             if (/midfielder|\bmid\b|^m$/.test(p)) return 'M';
             if (/forward|striker|attacker|winger|^f$/.test(p)) return 'F';
             return null;
+          }
+
+          function mapPlayers(rows) {
+            return (Array.isArray(rows) ? rows : []).map(p => ({
+              id: p.playerId || p.id || null,
+              name: p.lineupPlayer || p.name || p.playerName || '',
+              number: p.lineupNumber != null ? p.lineupNumber : (p.number ?? null),
+              position: p.playerPosition || p.position || p.pos || null,
+              photo: p.playerImage || p.photo || p.image || null,
+              teamId: p.team?.id || p.teamId || null
+            })).filter(p => p.name);
           }
 
           async function main() {
@@ -88,6 +103,7 @@ jobs:
               if (t && t < now - 48 * 3600000 && !v.confirmed) delete store.lineups[k];
             }
 
+            // ===== kandidat: upcoming 48 jam =====
             const candidates = new Map();
             for (const m of (history.upcoming || [])) {
               if (!m.id || !m.home || !m.away || !m.kickoff) continue;
@@ -119,92 +135,136 @@ jobs:
               });
             }
 
-            console.log('Kandidat prediksi:', candidates.size);
+            const teamNames = [...new Set([...candidates.values()].flatMap(c => [c.home, c.away]))];
+            console.log('Kandidat prediksi:', candidates.size, '| tim unik:', teamNames.length);
 
-            const squadCache = new Map();
-            async function getSquad(teamId) {
-              if (!teamId) return [];
-              const key = String(teamId);
-              if (squadCache.has(key)) return squadCache.get(key);
-              try {
-                const data = await goal('/teams/' + encodeURIComponent(teamId) + '/players');
-                await sleep(350);
-                const rows = Array.isArray(data) ? data : (data?.players || data?.squad || data?.team?.players || []);
-                const list = rows.map(p => ({
-                  id: p.id || p.playerId || null,
-                  name: p.name || p.playerName || '',
-                  number: p.number ?? p.shirtNumber ?? null,
-                  position: p.position || p.pos || '',
-                  photo: p.photo || p.image || p.avatar || null
-                })).filter(p => p.name);
-                squadCache.set(key, list);
-                return list;
-              } catch (e) {
-                console.warn('squad', teamId, e.message);
-                squadCache.set(key, []);
-                return [];
+            // ===== kumpulkan riwayat per tim dari file history =====
+            const liveHistory = Object.fromEntries(teamNames.map(t => [t, []]));
+
+            for (const [name, data] of Object.entries(history.teams || {})) {
+              const matched = teamNames.find(t => same(t, name));
+              if (!matched) continue;
+              for (const m of (data.matches || [])) {
+                const isHome = same(m.home, matched);
+                const isAway = same(m.away, matched);
+                if (!isHome && !isAway) continue;
+                const xi = isHome ? m.homeStartingXI : m.awayStartingXI;
+                if (!Array.isArray(xi) || xi.length < 8) continue;
+                liveHistory[matched].push({
+                  kickoff: m.kickoff,
+                  formation: isHome ? m.homeFormation : m.awayFormation,
+                  teamId: isHome ? m.homeTeamId : m.awayTeamId,
+                  startXI: mapPlayers(xi),
+                  coach: null
+                });
               }
             }
 
-            function enrichPlayer(p) {
-              const out = {
-                id: p.id || null,
-                name: p.name || '',
-                number: p.number ?? null,
-                pos: group(p.position || p.pos) || p.pos || p.position || null,
-                photo: p.photo || null,
-                starts: p.starts || null
-              };
-              if (!out.photo || out.number == null) {
-                const n = norm(out.name);
-                for (const list of squadCache.values()) {
-                  const hit = list.find(x => {
-                    const xn = norm(x.name);
-                    return xn === n || (n.length > 4 && (xn.includes(n) || n.includes(xn)));
-                  });
-                  if (hit) {
-                    if (!out.photo && hit.photo) out.photo = hit.photo;
-                    if (out.number == null && hit.number != null) out.number = hit.number;
-                    if (!out.id && hit.id) out.id = hit.id;
-                    break;
+            // ===== LIVE SCAN: isi tim yang masih kosong =====
+            const needLive = teamNames.filter(t => liveHistory[t].length < 1);
+            console.log('Tim tanpa riwayat file:', needLive.length, needLive.slice(0, 8).join(', '));
+
+            if (needLive.length) {
+              const fixturesById = new Map();
+              const SCAN_DAYS = Math.min(30, 10 + needLive.length); // hemat: max 30 hari
+              for (let daysAgo = 1; daysAgo <= SCAN_DAYS; daysAgo++) {
+                if ([...needLive].every(t => liveHistory[t].length >= 2)) break;
+                const date = new Date(now - daysAgo * 86400000).toISOString().slice(0, 10);
+                try {
+                  const result = await goal('/fixtures/date/' + date);
+                  const list = Array.isArray(result) ? result : [];
+                  for (const f of list) {
+                    const status = String(f.matchStatus || '').toUpperCase();
+                    if (!f.id || !/(FINISHED|FT|AET|PEN)/.test(status)) continue;
+                    const home = f.homeTeam?.name || f.homeTeamName || f.home || '';
+                    const away = f.awayTeam?.name || f.awayTeamName || f.away || '';
+                    if (!needLive.some(t => same(t, home) || same(t, away))) continue;
+                    fixturesById.set(String(f.id), f);
                   }
+                } catch (e) {
+                  console.warn('scan date', date, e.message);
+                }
+                if (daysAgo % 5 === 0) console.log('Scan hari', daysAgo, '/', SCAN_DAYS, '| fixture cocok', fixturesById.size);
+                await sleep(200);
+              }
+
+              const fixtures = [...fixturesById.values()].sort(
+                (a, b) => new Date(b.kickoffUtc || b.date || 0) - new Date(a.kickoffUtc || a.date || 0)
+              );
+              console.log('Fixture selesai untuk fetch line-up:', fixtures.length);
+
+              for (const f of fixtures) {
+                if (needLive.every(t => liveHistory[t].length >= 2)) break;
+                const home = f.homeTeam?.name || f.homeTeamName || f.home || '';
+                const away = f.awayTeam?.name || f.awayTeamName || f.away || '';
+                const useful = needLive.some(
+                  t => (same(t, home) && liveHistory[t].length < 2) || (same(t, away) && liveHistory[t].length < 2)
+                );
+                if (!useful) continue;
+
+                try {
+                  const data = await goal('/fixtures/' + encodeURIComponent(f.id) + '/lineups');
+                  await sleep(220);
+                  const hs = data.home || {};
+                  const as_ = data.away || {};
+                  const hxi = mapPlayers(hs.startingLineups || hs.startXI || hs.startingXI);
+                  const axi = mapPlayers(as_.startingLineups || as_.startXI || as_.startingXI);
+                  if (hxi.length < 8 && axi.length < 8) continue;
+
+                  for (const team of needLive) {
+                    if (liveHistory[team].length >= 2) continue;
+                    if (same(team, home) && hxi.length >= 8) {
+                      liveHistory[team].push({
+                        kickoff: f.kickoffUtc || f.date || null,
+                        formation: data.homeFormation || hs.formation || null,
+                        teamId: f.homeTeam?.id || f.homeTeamId || null,
+                        startXI: hxi,
+                        coach: hs.coach ? { id: hs.coach.id || null, name: hs.coach.name || hs.coach, photo: hs.coach.photo || null } : null
+                      });
+                    }
+                    if (same(team, away) && axi.length >= 8) {
+                      liveHistory[team].push({
+                        kickoff: f.kickoffUtc || f.date || null,
+                        formation: data.awayFormation || as_.formation || null,
+                        teamId: f.awayTeam?.id || f.awayTeamId || null,
+                        startXI: axi,
+                        coach: as_.coach ? { id: as_.coach.id || null, name: as_.coach.name || as_.coach, photo: as_.coach.photo || null } : null
+                      });
+                    }
+                  }
+                  console.log('LINEUP', home, 'vs', away, hxi.length, axi.length);
+                } catch (e) {
+                  console.warn('lineup', f.id, e.message);
                 }
               }
-              return out;
             }
 
-            async function predictTeam(teamName, logo) {
-              const source = Object.entries(history.teams || {}).find(([name]) => same(name, teamName));
-              if (!source) {
+            // ===== bangun prediksi per tim =====
+            const teamCache = new Map();
+
+            function predictFromHistory(teamName, logo) {
+              const samples = (liveHistory[teamName] || []).slice().sort(
+                (a, b) => new Date(b.kickoff || 0) - new Date(a.kickoff || 0)
+              );
+              if (!samples.length) {
                 return {
-                  teamName, teamLogo: logo || null, formation: null,
+                  teamName,
+                  teamLogo: logo || null,
+                  formation: null,
                   coach: { id: null, name: null, photo: null },
-                  startXI: [], substitutes: [], predicted: true, available: false
+                  startXI: [],
+                  substitutes: [],
+                  predicted: true,
+                  available: false
                 };
               }
-              const [matchedName, data] = source;
-              const sample = (data.matches || []).filter(m => {
-                const isHome = same(m.home, matchedName);
-                const side = isHome ? m.homeStartingXI : m.awayStartingXI;
-                const sideName = isHome ? m.home : m.away;
-                return same(sideName, matchedName) && Array.isArray(side) && side.length >= 8;
-              });
 
-              let sideId = null;
-              if (sample[0]) {
-                const isHome = same(sample[0].home, matchedName);
-                sideId = isHome ? sample[0].homeTeamId : sample[0].awayTeamId;
-              }
-              if (sideId) await getSquad(sideId);
-
+              // pakai XI terakhir (paling relevan) + formasi paling sering
               const formCounts = new Map();
               const pool = new Map();
-              for (const match of sample) {
-                const home = same(match.home, matchedName);
-                const xi = home ? match.homeStartingXI : match.awayStartingXI;
-                const formation = home ? match.homeFormation : match.awayFormation;
-                if (formation) formCounts.set(formation, (formCounts.get(formation) || 0) + 1);
-                for (const p of (xi || [])) {
+              for (const s of samples) {
+                if (s.formation) formCounts.set(s.formation, (formCounts.get(s.formation) || 0) + 1);
+                for (const p of s.startXI) {
                   const key = String(p.id || norm(p.name));
                   if (!key) continue;
                   const old = pool.get(key) || { ...p, starts: 0 };
@@ -216,50 +276,47 @@ jobs:
                 }
               }
 
-              const formation = [...formCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || data.mostUsedFormation || null;
+              const formation =
+                samples[0].formation ||
+                [...formCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ||
+                null;
+
+              // Prioritas: XI laga terakhir, lengkapkan dari pool jika kurang
+              const lastXI = samples[0].startXI.slice(0, 11);
+              const used = new Set(lastXI.map(p => String(p.id || norm(p.name))));
               const ranked = [...pool.values()].sort((a, b) => (b.starts || 0) - (a.starts || 0));
-
-              const slots = (() => {
-                if (!formation) return null;
-                const parts = String(formation).split('-').map(Number).filter(n => Number.isFinite(n));
-                if (!parts.length) return null;
-                return { G: 1, D: parts[0] || 4, M: parts.slice(1, -1).reduce((a, b) => a + b, 0) || 3, F: parts[parts.length - 1] || 3 };
-              })();
-
-              const buckets = { G: [], D: [], M: [], F: [] };
-              for (const p of ranked) {
-                const g = group(p.position) || group(p.pos);
-                if (g && buckets[g]) buckets[g].push(p);
+              const startXI = lastXI.map(p => ({
+                id: p.id || null,
+                name: p.name,
+                number: p.number ?? null,
+                pos: group(p.position) || p.position || null,
+                photo: p.photo || null
+              }));
+              while (startXI.length < 11) {
+                const next = ranked.find(p => !used.has(String(p.id || norm(p.name))));
+                if (!next) break;
+                used.add(String(next.id || norm(next.name)));
+                startXI.push({
+                  id: next.id || null,
+                  name: next.name,
+                  number: next.number ?? null,
+                  pos: group(next.position) || next.position || null,
+                  photo: next.photo || null
+                });
               }
 
-              let selected = [];
-              if (slots) {
-                for (const key of ['G', 'D', 'M', 'F']) {
-                  for (const p of buckets[key].slice(0, slots[key])) selected.push(p);
-                }
-              }
-              if (selected.length < 11) {
-                selected = ranked.slice(0, 11);
-              }
-
-              const startXI = selected.slice(0, 11).map(enrichPlayer);
-              const used = new Set(startXI.map(p => String(p.id || norm(p.name))));
               const substitutes = ranked
                 .filter(p => !used.has(String(p.id || norm(p.name))))
                 .slice(0, 9)
-                .map(enrichPlayer);
+                .map(p => ({
+                  id: p.id || null,
+                  name: p.name,
+                  number: p.number ?? null,
+                  pos: group(p.position) || p.position || null,
+                  photo: p.photo || null
+                }));
 
-              let coach = { id: null, name: null, photo: null };
-              for (const match of sample) {
-                const home = same(match.home, matchedName);
-                const c = home ? match.homeCoach : match.awayCoach;
-                if (c && (c.name || typeof c === 'string')) {
-                  coach = typeof c === 'string'
-                    ? { id: null, name: c, photo: null }
-                    : { id: c.id || null, name: c.name || null, photo: c.photo || null };
-                  break;
-                }
-              }
+              const coach = samples[0].coach || { id: null, name: null, photo: null };
 
               return {
                 teamName,
@@ -282,45 +339,41 @@ jobs:
               }
               if (existing?.predicted && existing?.teams?.some(t => t.startXI?.length >= 8)) {
                 const age = existing.fetchedAt ? now - new Date(existing.fetchedAt).getTime() : 1e12;
-                if (age < 5 * 3600000) {
+                if (age < 4 * 3600000) {
                   console.log('skip fresh', c.home, 'vs', c.away);
                   continue;
                 }
               }
 
-              try {
-                const homeTeam = await predictTeam(c.home, c.homeCrest);
-                const awayTeam = await predictTeam(c.away, c.awayCrest);
+              const homeTeam = predictFromHistory(c.home, c.homeCrest);
+              const awayTeam = predictFromHistory(c.away, c.awayCrest);
 
-                if (!homeTeam.startXI.length && !awayTeam.startXI.length) {
-                  console.log('no data', c.home, 'vs', c.away);
-                  continue;
-                }
-
-                const entry = {
-                  apiId: existing?.apiId || null,
-                  kickoff: c.kickoff,
-                  home: c.home,
-                  away: c.away,
-                  status: existing?.status || '',
-                  confirmed: false,
-                  predicted: true,
-                  fetchedAt: new Date().toISOString(),
-                  teams: [homeTeam, awayTeam],
-                  injuries: existing?.injuries || [],
-                  substitutions: existing?.substitutions || []
-                };
-                store.lineups[c.matchId] = entry;
-                written++;
-                console.log(
-                  'PREDICTED', c.home, 'vs', c.away,
-                  '|', (homeTeam.formation || '-') + '(' + homeTeam.startXI.length + ')',
-                  '/', (awayTeam.formation || '-') + '(' + awayTeam.startXI.length + ')',
-                  '| photos', homeTeam.startXI.filter(p => p.photo).length + awayTeam.startXI.filter(p => p.photo).length
-                );
-              } catch (e) {
-                console.warn('fail', c.home, c.away, e.message);
+              if (!homeTeam.startXI.length && !awayTeam.startXI.length) {
+                console.log('no data', c.home, 'vs', c.away);
+                continue;
               }
+
+              store.lineups[c.matchId] = {
+                apiId: existing?.apiId || null,
+                kickoff: c.kickoff,
+                home: c.home,
+                away: c.away,
+                status: existing?.status || '',
+                confirmed: false,
+                predicted: true,
+                fetchedAt: new Date().toISOString(),
+                teams: [homeTeam, awayTeam],
+                injuries: existing?.injuries || [],
+                substitutions: existing?.substitutions || []
+              };
+              written++;
+              console.log(
+                'PREDICTED', c.home, 'vs', c.away,
+                '|', (homeTeam.formation || '-') + '(' + homeTeam.startXI.length + ')',
+                '/', (awayTeam.formation || '-') + '(' + awayTeam.startXI.length + ')',
+                '| photos',
+                homeTeam.startXI.filter(p => p.photo).length + awayTeam.startXI.filter(p => p.photo).length
+              );
             }
 
             store.updatedAt = new Date().toISOString();
@@ -333,6 +386,7 @@ jobs:
             process.exit(1);
           });
           NODE
+
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
