@@ -2931,7 +2931,7 @@ function renderPlayers(list){
     if(p.number!=null)bits.push("#"+String(p.number));
     if(p.pos)bits.push(String(p.pos));
     return `<div class="lu-player">
-      ${luAvatar(p.photo,p.name,40)}
+      ${luAvatar(p.photo||p.playerImage,p.name,40)}
       <div class="meta">
         <div class="name">${escapeHTML(p.name||"—")}</div>
         <div class="sub">${escapeHTML(bits.join(" · "))}</div>
@@ -2953,6 +2953,7 @@ function renderPitch(list,formation,ratings){
     const r=ratingFor(p),rv=r&&Number.isFinite(Number(r.rating))?Number(r.rating):null;
     const color=rv==null?"":rv>=7.5?"#22c55e":rv>=6.5?"#eab308":"#f97316";
     return `<div class="lu-pitch-player">
+      ${luAvatar(p.photo||p.playerImage,p.name,26)}
       <span class="lu-pitch-number" style="background:${gk?"#f4c542":"#e8f0ff"}">${p.number!=null?escapeHTML(String(p.number)):(gk?"GK":"•")}</span>
       <span class="lu-pitch-name">${escapeHTML((p.name||"").split(" ").slice(-1)[0])}</span>
       ${rv==null?"":`<b class="lu-pitch-rating" style="color:${color}">${rv.toFixed(1)}</b>`}
