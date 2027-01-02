@@ -396,5 +396,12 @@ jobs:
             echo "No changes"
           else
             git commit -m "chore: goal predicted lineups with photos $(date -u +%Y-%m-%dT%H:%MZ)"
-            git push
+            # Remote bisa berubah oleh workflow lain — rebase lalu push
+            for i in 1 2 3; do
+              git pull --rebase origin main && git push && exit 0
+              echo "Push conflict, retry $i..."
+              sleep 3
+            done
+            echo "Push gagal setelah 3 percobaan"
+            exit 1
           fi
