@@ -1,6 +1,204 @@
 {
-  "updatedAt": "2027-01-02T16:45:34.544Z",
+  "updatedAt": "2027-01-02T17:43:24.430Z",
   "lineups": {
+    "558459": {
+      "apiId": null,
+      "kickoff": "2027-01-06T14:00:00Z",
+      "home": "Frosinone Calcio",
+      "away": "Bologna FC 1909",
+      "status": "",
+      "confirmed": false,
+      "predicted": true,
+      "fetchedAt": "2027-01-02T17:43:24.430Z",
+      "teams": [
+        {
+          "teamName": "Frosinone Calcio",
+          "teamLogo": "https://crests.football-data.org/470.png",
+          "formation": "4-2-3-1",
+          "coach": {
+            "id": null,
+            "name": [],
+            "photo": null
+          },
+          "startXI": [
+            {
+              "id": "cmr7fqm91378orx06zi2ub5p3",
+              "name": "Lorenzo Palmisani",
+              "number": "22",
+              "pos": "G",
+              "photo": "https://media.goal-api.com/badges/players/105553_l-palmisani.jpg"
+            },
+            {
+              "id": "cmr7m6i2i5uxyrx06z1k8nmy3",
+              "name": "Anthony Oyono",
+              "number": "20",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/104412_a-oyono.jpg"
+            },
+            {
+              "id": "cmr7m6i265uxwrx06jprjaynf",
+              "name": "Ilario Monterisi",
+              "number": "30",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/125365_i-monterisi.jpg"
+            },
+            {
+              "id": "cmr7m6i145uxkrx06w1rrfagq",
+              "name": "Giorgio Cittadini",
+              "number": "2",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/151087_g-cittadini.jpg"
+            },
+            {
+              "id": "cmr7m6i095ux2rx061ztmyatf",
+              "name": "Gabriele Bracaglia",
+              "number": "79",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/207802_g-bracaglia.jpg"
+            },
+            {
+              "id": "cmr7m6elm5ts6rx06xfvu99jt",
+              "name": "Patrizio Masini",
+              "number": "73",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/123446_p-masini.jpg"
+            },
+            {
+              "id": "cmr7m6i2y5uy2rx069cz6moxh",
+              "name": "Giacomo Calò",
+              "number": "14",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/69149_g-calo.jpg"
+            },
+            {
+              "id": "cmr7be5ib0raorx06vcbdbxe1",
+              "name": "Farès Ghedjemis",
+              "number": "7",
+              "pos": "F",
+              "photo": "https://media.goal-api.com/badges/players/217448_f-ghedjemis.jpg"
+            },
+            {
+              "id": "cmr79jbz504dirx06yhdljsw8",
+              "name": "Romano Schmid",
+              "number": "10",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/67574_r-schmid.jpg"
+            },
+            {
+              "id": "cmr7m6ei25tqgrx061fbx7jcg",
+              "name": "Alessio Zerbin",
+              "number": "24",
+              "pos": "F",
+              "photo": "https://media.goal-api.com/badges/players/83045_a-zerbin.jpg"
+            },
+            {
+              "id": "cmri2ls4acsn7lb07vtipht7b",
+              "name": "Tomáš Bobček",
+              "number": "89",
+              "pos": "F",
+              "photo": "https://media.goal-api.com/badges/players/90796_t-bobcek.jpg"
+            }
+          ],
+          "substitutes": [],
+          "predicted": true,
+          "available": true
+        },
+        {
+          "teamName": "Bologna FC 1909",
+          "teamLogo": "https://crests.football-data.org/103.png",
+          "formation": "3-4-2-1",
+          "coach": {
+            "id": null,
+            "name": [],
+            "photo": null
+          },
+          "startXI": [
+            {
+              "id": "cmr7m6e1g5tkyrx06qwzzr9i1",
+              "name": "Łukasz Skorupski",
+              "number": "1",
+              "pos": "G",
+              "photo": "https://media.goal-api.com/badges/players/124171_l-skorupski.jpg"
+            },
+            {
+              "id": "cmr7m6e4u5tm2rx06obnb5lvg",
+              "name": "Torbjørn Heggem",
+              "number": "14",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/75642_t-lysaker-heggem.jpg"
+            },
+            {
+              "id": "cmr7m6e2e5tlcrx062kmptgd7",
+              "name": "Nicolò Casale",
+              "number": "16",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/77502_n-casale.jpg"
+            },
+            {
+              "id": "cmr79jdlt059krx06pt4wvzbw",
+              "name": "Arthur Theate",
+              "number": "3",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/105807_a-theate.jpg"
+            },
+            {
+              "id": "cmr7m6e2a5tlarx06yasu2108",
+              "name": "Nadir Zortea",
+              "number": "20",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/124166_n-zortea.jpg"
+            },
+            {
+              "id": "cmr7m6e125tksrx06r671ho0l",
+              "name": "Nikola Moro",
+              "number": "6",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/53172_n-moro.jpg"
+            },
+            {
+              "id": "cmr7m6e195tkwrx065tmi8p4e",
+              "name": "Tommaso Pobega",
+              "number": "4",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/73916_t-pobega.jpg"
+            },
+            {
+              "id": "cmr7fp45t2nzrrx06x4x8f6xd",
+              "name": "Matteo Darmian",
+              "number": "36",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/13375_m-darmian.jpg"
+            },
+            {
+              "id": "cmr7m6e3g5tlirx067vfy0czu",
+              "name": "Federico Bernardeschi",
+              "number": "10",
+              "pos": "F",
+              "photo": "https://media.goal-api.com/badges/players/32742_f-bernardeschi.jpg"
+            },
+            {
+              "id": "cmr79jc0e04e2rx06r6cphl8s",
+              "name": "Samuel Mbangula",
+              "number": "11",
+              "pos": "F",
+              "photo": "https://media.goal-api.com/badges/players/221930_s-mbangula.jpg"
+            },
+            {
+              "id": "cmr7fp3vm2nuxrx06p6udsjkx",
+              "name": "Roberto Piccoli",
+              "number": "91",
+              "pos": "F",
+              "photo": "https://media.goal-api.com/badges/players/132297_r-piccoli.jpg"
+            }
+          ],
+          "substitutes": [],
+          "predicted": true,
+          "available": true
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
     "558461": {
       "apiId": null,
       "kickoff": "2027-01-05T17:30:00Z",
@@ -9,7 +207,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T11:25:19.563Z",
+      "fetchedAt": "2027-01-02T17:43:24.429Z",
       "teams": [
         {
           "teamName": "Genoa CFC",
@@ -207,7 +405,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T11:25:19.564Z",
+      "fetchedAt": "2027-01-02T17:43:24.429Z",
       "teams": [
         {
           "teamName": "Venezia FC",
@@ -405,7 +603,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T11:25:19.564Z",
+      "fetchedAt": "2027-01-02T17:43:24.429Z",
       "teams": [
         {
           "teamName": "AC Milan",
@@ -595,6 +793,522 @@
       "injuries": [],
       "substitutions": []
     },
+    "558465": {
+      "apiId": null,
+      "kickoff": "2027-01-06T11:30:00Z",
+      "home": "Juventus FC",
+      "away": "Torino FC",
+      "status": "",
+      "confirmed": false,
+      "predicted": true,
+      "fetchedAt": "2027-01-02T17:43:24.429Z",
+      "teams": [
+        {
+          "teamName": "Juventus FC",
+          "teamLogo": "https://crests.football-data.org/109.png",
+          "formation": "3-4-2-1",
+          "coach": {
+            "id": null,
+            "name": [],
+            "photo": null
+          },
+          "startXI": [
+            {
+              "id": "cmr7fp4qu2ocurx06ftf1rhoy",
+              "name": "Guglielmo Vicario",
+              "number": "25",
+              "pos": "G",
+              "photo": "https://media.goal-api.com/badges/players/46452_g-vicario.jpg"
+            },
+            {
+              "id": "cmr7dkr5x223zrx06owk2udfs",
+              "name": "Pierre Kalulu",
+              "number": "15",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/97480_p-kalulu.jpg"
+            },
+            {
+              "id": "cmr7beeah0uswrx06ijr62vof",
+              "name": "Gleison Bremer",
+              "number": "3",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/75436_bremer.jpg"
+            },
+            {
+              "id": "cmr7becwl0ufcrx06qvokpwtn",
+              "name": "Jhon Lucumí",
+              "number": "26",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/54791_j-lucumi.jpg"
+            },
+            {
+              "id": "cmr7m6fgs5tzmrx06qicw2u72",
+              "name": "Zeki Çelik",
+              "number": "2",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/42872_z-celik.jpg"
+            },
+            {
+              "id": "cmr7bef7p0v4qrx06vvhh0ovq",
+              "name": "Weston McKennie",
+              "number": "22",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/74235_w-mckennie.jpg"
+            },
+            {
+              "id": "cmr7dkr43222rrx06g8jx6pv7",
+              "name": "Teun Koopmeiners",
+              "number": "8",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/56451_t-koopmeiners.jpg"
+            },
+            {
+              "id": "cmr7dkr5d223lrx062n0rdfiw",
+              "name": "Andrea Cambiaso",
+              "number": "20",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/115214_a-cambiaso.jpg"
+            },
+            {
+              "id": "cmr7bedce0uikrx06lfqn1nd0",
+              "name": "Nicolás González",
+              "number": "31",
+              "pos": "F",
+              "photo": "https://media.goal-api.com/badges/players/71110_n-gonzalez.jpg"
+            },
+            {
+              "id": "cmr7fp4rp2odgrx068k96hiv1",
+              "name": "Randal Kolo Muani",
+              "number": "9",
+              "pos": "F",
+              "photo": "https://media.goal-api.com/badges/players/70036_r-kolo-muani.jpg"
+            },
+            {
+              "id": "cmr7bf4yw1415rx06sx52fohu",
+              "name": "Nick Woltemade",
+              "number": "27",
+              "pos": "F",
+              "photo": "https://media.goal-api.com/badges/players/108297_n-woltemade.jpg"
+            }
+          ],
+          "substitutes": [],
+          "predicted": true,
+          "available": true
+        },
+        {
+          "teamName": "Torino FC",
+          "teamLogo": "https://crests.football-data.org/586.png",
+          "formation": null,
+          "coach": {
+            "id": null,
+            "name": null,
+            "photo": null
+          },
+          "startXI": [],
+          "substitutes": [],
+          "predicted": true,
+          "available": false
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "558466": {
+      "apiId": null,
+      "kickoff": "2027-01-06T17:00:00Z",
+      "home": "Atalanta BC",
+      "away": "Como 1907",
+      "status": "",
+      "confirmed": false,
+      "predicted": true,
+      "fetchedAt": "2027-01-02T17:43:24.430Z",
+      "teams": [
+        {
+          "teamName": "Atalanta BC",
+          "teamLogo": "https://crests.football-data.org/102.png",
+          "formation": "4-2-3-1",
+          "coach": {
+            "id": null,
+            "name": [],
+            "photo": null
+          },
+          "startXI": [
+            {
+              "id": "cmr7m6cs15tayrx062ah4txog",
+              "name": "Marco Sportiello",
+              "number": "57",
+              "pos": "G",
+              "photo": "https://media.goal-api.com/badges/players/16526_m-sportiello.jpg"
+            },
+            {
+              "id": "cmr7m6cx15tcarx06l907lu94",
+              "name": "Raoul Bellanova",
+              "number": "16",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/63912_r-bellanova.jpg"
+            },
+            {
+              "id": "cmr7m6d265tderx06wa6wukgg",
+              "name": "Thomas Kristensen",
+              "number": "31",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/123757_t-kristensen.jpg"
+            },
+            {
+              "id": "cmr7foodj2k7jrx06xqutb6xy",
+              "name": "Giorgio Scalvini",
+              "number": "42",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/132298_g-scalvini.jpg"
+            },
+            {
+              "id": "cmr7m6cwi5tc5rx06408zkuzo",
+              "name": "Davide Zappacosta",
+              "number": "77",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/18823_d-zappacosta.jpg"
+            },
+            {
+              "id": "cmr7be4fi0qworx06rscjs55l",
+              "name": "Franck Kessié",
+              "number": "19",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/41828_f-kessie.jpg"
+            },
+            {
+              "id": "cmr7m6csv5tb2rx062rqfnmw1",
+              "name": "Mario Pašalić",
+              "number": "8",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/20922_m-pasalic.jpg"
+            },
+            {
+              "id": "cmr7m6c535t7crx06kq9tko8c",
+              "name": "Eljif Elmas",
+              "number": "99",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/63504_e-elmas.jpg"
+            },
+            {
+              "id": "cmr7m6cpq5taorx06x2hybil1",
+              "name": "Charles De Ketelaere",
+              "number": "17",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/124147_c-de-ketelaere.jpg"
+            },
+            {
+              "id": "cmr7m6ctm5tbcrx06fu80nyd9",
+              "name": "Nicola Zalewski",
+              "number": "59",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/130559_n-zalewski.jpg"
+            },
+            {
+              "id": "cmr7m6cui5tbmrx06vs64ni2q",
+              "name": "Nikola Krstović",
+              "number": "90",
+              "pos": "F",
+              "photo": "https://media.goal-api.com/badges/players/69022_n-krstovic.jpg"
+            }
+          ],
+          "substitutes": [],
+          "predicted": true,
+          "available": true
+        },
+        {
+          "teamName": "Como 1907",
+          "teamLogo": "https://crests.football-data.org/7397.png",
+          "formation": "4-2-3-1",
+          "coach": {
+            "id": null,
+            "name": [],
+            "photo": null
+          },
+          "startXI": [
+            {
+              "id": "cmr7m6ece5tngrx0609xgp1xv",
+              "name": "Jean Butez",
+              "number": "1",
+              "pos": "G",
+              "photo": "https://media.goal-api.com/badges/players/29603_j-butez.jpg"
+            },
+            {
+              "id": "cmr7hvli8429wrx06w3lb91nz",
+              "name": "Trevoh Chalobah",
+              "number": "99",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/51833_t-chalobah.jpg"
+            },
+            {
+              "id": "cmr7fqng337ucrx06jqva51s2",
+              "name": "Jacobo Ramón",
+              "number": "4",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/248873_j-ramon.jpg"
+            },
+            {
+              "id": "cmr7m6ee15toerx06fyhd4adb",
+              "name": "Marc Oliver Kempf",
+              "number": "2",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/24396_o-kempf-marc.jpg"
+            },
+            {
+              "id": "cmr7bf1av12w9rx06y8hgibs8",
+              "name": "Kaiki",
+              "number": "16",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/160688_kaiki.jpg"
+            },
+            {
+              "id": "cmr7m6eg85tpkrx060br6qx1i",
+              "name": "Lucas Da Cunha",
+              "number": "7",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/91725_l-da-cunha.jpg"
+            },
+            {
+              "id": "cmr7fp3jh2nozrx06jtn2phr3",
+              "name": "Samuele Ricci",
+              "number": "21",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/96370_s-ricci.jpg"
+            },
+            {
+              "id": "cmr7fqn4u37oirx06ighl01xu",
+              "name": "Jayden Addai",
+              "number": "42",
+              "pos": "F",
+              "photo": "https://media.goal-api.com/badges/players/175059_j-addai.jpg"
+            },
+            {
+              "id": "cmr7bed7s0uhsrx065ijep9w5",
+              "name": "Nico Paz",
+              "number": "10",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/156811_n-paz.jpg"
+            },
+            {
+              "id": "cmr7m6efy5tperx06t9rfd3bq",
+              "name": "Martin Baturina",
+              "number": "20",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/103220_m-baturina.jpg"
+            },
+            {
+              "id": "cmr7m6eey5tosrx06v7wandmv",
+              "name": "Anastasios Douvikas",
+              "number": "9",
+              "pos": "F",
+              "photo": "https://media.goal-api.com/badges/players/87002_a-douvikas.jpg"
+            }
+          ],
+          "substitutes": [],
+          "predicted": true,
+          "available": true
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
+    "558468": {
+      "apiId": null,
+      "kickoff": "2027-01-06T14:00:00Z",
+      "home": "US Lecce",
+      "away": "Parma Calcio 1913",
+      "status": "",
+      "confirmed": false,
+      "predicted": true,
+      "fetchedAt": "2027-01-02T17:43:24.429Z",
+      "teams": [
+        {
+          "teamName": "US Lecce",
+          "teamLogo": "https://crests.football-data.org/5890.png",
+          "formation": "5-3-2",
+          "coach": {
+            "id": null,
+            "name": [],
+            "photo": null
+          },
+          "startXI": [
+            {
+              "id": "cmr7m6fpd5u42rx06xbshjwkn",
+              "name": "Wladimiro Falcone",
+              "number": "30",
+              "pos": "G",
+              "photo": "https://media.goal-api.com/badges/players/29243_w-falcone.jpg"
+            },
+            {
+              "id": "cmr7m6ipf5v9mrx06vs9cpr8k",
+              "name": "Ali Dembélé",
+              "number": "2",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/222196_a-dembele.jpg"
+            },
+            {
+              "id": "cmr7m6fsv5u5mrx06q9s254ms",
+              "name": "Danilo Veiga",
+              "number": "17",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/123982_d-veiga.jpg"
+            },
+            {
+              "id": "cmr7be5cq0r7yrx06bkmf81ic",
+              "name": "Kialonda Gaspar",
+              "number": "4",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/133791_k-gaspar.jpg"
+            },
+            {
+              "id": "cmr79kdgz0i8krx06ay21sw1m",
+              "name": "Jamil Siebert",
+              "number": "5",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/103715_j-siebert.jpg"
+            },
+            {
+              "id": "cmr7m6fqq5u4mrx06gahnxri9",
+              "name": "Antonino Gallo",
+              "number": "25",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/125358_a-gallo.jpg"
+            },
+            {
+              "id": "cmr7be62c0rl0rx063ezdrq6l",
+              "name": "Lassana Coulibaly",
+              "number": "29",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/54636_l-coulibaly.jpg"
+            },
+            {
+              "id": "cmr7djbbu1j4erx06g4e7ucj6",
+              "name": "Oumar Ngom",
+              "number": "79",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/160398_o-ngom.jpg"
+            },
+            {
+              "id": "cmr7m6ego5tpurx06fitzov9f",
+              "name": "Youssef Maleh",
+              "number": "14",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/73705_y-maleh.jpg"
+            },
+            {
+              "id": "cmr7oa64u6hrsrx0699wywmgf",
+              "name": "Willem Geubbels",
+              "number": "69",
+              "pos": "F",
+              "photo": "https://media.goal-api.com/badges/players/80518_w-geubbels.jpg"
+            },
+            {
+              "id": "cmr7fqmir37dgrx06s8hejh8m",
+              "name": "Amar Fatah",
+              "number": "7",
+              "pos": "F",
+              "photo": "https://media.goal-api.com/badges/players/148114_a-fatah.jpg"
+            }
+          ],
+          "substitutes": [],
+          "predicted": true,
+          "available": true
+        },
+        {
+          "teamName": "Parma Calcio 1913",
+          "teamLogo": "https://crests.football-data.org/112.png",
+          "formation": "3-5-2",
+          "coach": {
+            "id": null,
+            "name": [],
+            "photo": null
+          },
+          "startXI": [
+            {
+              "id": "cmr7fqm8k378erx06if7c8xsq",
+              "name": "Giovanni Daffara",
+              "number": "30",
+              "pos": "G",
+              "photo": "https://media.goal-api.com/badges/players/157335_g-daffara.jpg"
+            },
+            {
+              "id": "cmr7m6ed85tnxrx06yne0bjz6",
+              "name": "Diego Carlos",
+              "number": "34",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/38987_c-diego.jpg"
+            },
+            {
+              "id": "cmr7m6dz75tkcrx06606nm0hw",
+              "name": "Mariano Troilo",
+              "number": "37",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/251806_m-troilo.jpg"
+            },
+            {
+              "id": "cmr7m6dz75tkbrx06o0drxk94",
+              "name": "Abdoulaye Ndiaye",
+              "number": "3",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/187050_a-ndiaye.jpg"
+            },
+            {
+              "id": "cmr7m6dxc5tjwrx066pwqngda",
+              "name": "Enrico Delprato",
+              "number": "15",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/96930_e-delprato.jpg"
+            },
+            {
+              "id": "cmr7m6dwl5tjmrx06otvgszlf",
+              "name": "Christian Ordoñez",
+              "number": "32",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/176461_c-ordonez.jpg"
+            },
+            {
+              "id": "cmr7m6dvg5tj6rx061s5f6b1r",
+              "name": "Hans Nicolussi Caviglia",
+              "number": "41",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/74563_h-nicolussi-caviglia.jpg"
+            },
+            {
+              "id": "cmr7m6dug5tiyrx061wpigl8i",
+              "name": "Mandela Keita",
+              "number": "16",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/115135_m-keita.jpg"
+            },
+            {
+              "id": "cmr7m6dy15tjzrx06qxnf9jmt",
+              "name": "Emanuele Valeri",
+              "number": "14",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/85716_e-valeri.jpg"
+            },
+            {
+              "id": "cmr7m6dvs5tjarx06pn89k907",
+              "name": "Nesta Elphege",
+              "number": "23",
+              "pos": "F",
+              "photo": "https://media.goal-api.com/badges/players/235111_n-elphege.jpg"
+            },
+            {
+              "id": "cmr7o97ks6553rx0676npctj5",
+              "name": "Simone Lontani",
+              "number": "76",
+              "pos": "F",
+              "photo": "https://media.goal-api.com/badges/players/337624_s-lontani.jpg"
+            }
+          ],
+          "substitutes": [],
+          "predicted": true,
+          "available": true
+        }
+      ],
+      "injuries": [],
+      "substitutions": []
+    },
     "558469": {
       "apiId": null,
       "kickoff": "2027-01-03T14:00:00Z",
@@ -603,7 +1317,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.299Z",
+      "fetchedAt": "2027-01-02T17:43:24.428Z",
       "teams": [
         {
           "teamName": "Udinese Calcio",
@@ -785,57 +1499,7 @@
               "photo": "https://media.goal-api.com/badges/players/69022_n-krstovic.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7m6cuz5tborx06n66mmg2w",
-              "name": "Sead Kolašinac",
-              "number": "23",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/20126_s-kolasinac.jpg"
-            },
-            {
-              "id": "cmr7m6cwj5tc6rx06fmkbnpp8",
-              "name": "Lorenzo Bernasconi",
-              "number": "47",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/236605_l-bernasconi.jpg"
-            },
-            {
-              "id": "cmr7m6du05tiprx06hji6bbzc",
-              "name": "Gianluca Gaetano",
-              "number": "70",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/74313_g-gaetano.jpg"
-            },
-            {
-              "id": "cmr7beea10usnrx0608uo37un",
-              "name": "Éderson",
-              "number": "13",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/80760_ederson.jpg"
-            },
-            {
-              "id": "cmr7m6ctc5tb8rx06zpdfbhxr",
-              "name": "Lazar Samardžić",
-              "number": "10",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/124182_l-samardzic.jpg"
-            },
-            {
-              "id": "cmr7m6e2m5tlerx062awc0zii",
-              "name": "Jonathan Rowe",
-              "number": "11",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/105139_j-rowe.jpg"
-            },
-            {
-              "id": "cmr7m6cve5tburx06lpek8kde",
-              "name": "Gianluca Scamacca",
-              "number": "9",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/51914_g-scamacca.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -851,7 +1515,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.299Z",
+      "fetchedAt": "2027-01-02T17:43:24.428Z",
       "teams": [
         {
           "teamName": "Como 1907",
@@ -1033,22 +1697,7 @@
               "photo": "https://media.goal-api.com/badges/players/148114_a-fatah.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7m6ftm5u62rx06va7al3y5",
-              "name": "Medon Berisha",
-              "number": "10",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/192966_m-berisha.jpg"
-            },
-            {
-              "id": "cmr7dj9ew1i8crx06dkj4mt24",
-              "name": "Konan N'Dri",
-              "number": "11",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/115118_k-ndri.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -1064,7 +1713,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.298Z",
+      "fetchedAt": "2027-01-02T17:43:24.427Z",
       "teams": [
         {
           "teamName": "AS Roma",
@@ -1154,29 +1803,7 @@
               "photo": "https://media.goal-api.com/badges/players/56453_d-malen.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7fptwt2wxlrx06vih26uef",
-              "name": "Manu Koné",
-              "number": "17",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/115199_m-kone.jpg"
-            },
-            {
-              "id": "cmr7bed8a0uhwrx0672w5zkwx",
-              "name": "Nahuel Molina",
-              "number": "20",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/65834_n-molina.jpg"
-            },
-            {
-              "id": "cmr7fqnoo37yurx06uuucqbbd",
-              "name": "Rodrigo Mora",
-              "number": "86",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/224010_r-mora.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         },
@@ -1284,7 +1911,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.300Z",
+      "fetchedAt": "2027-01-02T17:43:24.428Z",
       "teams": [
         {
           "teamName": "Parma Calcio 1913",
@@ -1466,57 +2093,7 @@
               "photo": "https://media.goal-api.com/badges/players/101621_r-hojlund.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7m6ezi5twcrx06li6ycckj",
-              "name": "Luca Marianucci",
-              "number": "35",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/250599_l-marianucci.jpg"
-            },
-            {
-              "id": "cmr7m6cap5t86rx064yu6tv0h",
-              "name": "Frank Anguissa",
-              "number": "99",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/54816_f-anguissa.jpg"
-            },
-            {
-              "id": "cmr7m6c7y5t7mrx06ybaofcyx",
-              "name": "Stanislav Lobotka",
-              "number": "68",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/23898_s-lobotka.jpg"
-            },
-            {
-              "id": "cmr7foodr2k7nrx069yuj9934",
-              "name": "Leonardo Spinazzola",
-              "number": "37",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/14200_l-spinazzola.jpg"
-            },
-            {
-              "id": "cmr7foi352hkdrx06onnrg9y3",
-              "name": "Giovane",
-              "number": "23",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/177378_giovane.jpg"
-            },
-            {
-              "id": "cmr7m6c3n5t72rx06lz8gwtd0",
-              "name": "Alisson Santos",
-              "number": "27",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/154357_s-alisson.jpg"
-            },
-            {
-              "id": "cmr7hvh6l40e8rx06d2hsjr03",
-              "name": "Lorenzo Lucca",
-              "number": "20",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/94828_l-lucca.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -1730,7 +2307,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T09:26:46.233Z",
+      "fetchedAt": "2027-01-02T17:43:24.426Z",
       "teams": [
         {
           "teamName": "Torino FC",
@@ -1761,88 +2338,77 @@
               "name": "Juan Jesus",
               "number": "15",
               "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/1520_j-juan.jpg",
-              "starts": 2
+              "photo": "https://media.goal-api.com/badges/players/1520_j-juan.jpg"
             },
             {
               "id": "cmr7dk7sc1uvvrx06lx86c10i",
               "name": "R. Haps",
               "number": "5",
               "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/27129_r-haps.jpg",
-              "starts": 2
+              "photo": "https://media.goal-api.com/badges/players/27129_r-haps.jpg"
             },
             {
               "id": "cmr7m6gwd5ueerx060yk7au9n",
               "name": "K. Perez",
               "number": "71",
               "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/76233_k-perez.jpg",
-              "starts": 2
+              "photo": "https://media.goal-api.com/badges/players/76233_k-perez.jpg"
             },
             {
               "id": "cmr7bee5a0uq6rx06gqkav2zt",
               "name": "J. Yeboah",
               "number": "10",
               "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/80515_j-yeboah.jpg",
-              "starts": 2
+              "photo": "https://media.goal-api.com/badges/players/80515_j-yeboah.jpg"
             },
             {
               "id": "cmr7fpsuf2wq5rx06togbfo4w",
               "name": "G. Busio",
               "number": "6",
               "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/86455_g-busio.jpg",
-              "starts": 2
+              "photo": "https://media.goal-api.com/badges/players/86455_g-busio.jpg"
             },
             {
               "id": "cmr7m6e1n5tl2rx067ii93rza",
               "name": "S. Sohm",
               "number": "19",
               "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/92091_s-sohm.jpg",
-              "starts": 2
+              "photo": "https://media.goal-api.com/badges/players/92091_s-sohm.jpg"
             },
             {
               "id": "cmr7beabf0t7grx066ol935r9",
               "name": "A. Adams",
               "number": "45",
               "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/121269_a-adams.jpg",
-              "starts": 2
+              "photo": "https://media.goal-api.com/badges/players/121269_a-adams.jpg"
             },
             {
               "id": "cmr7m6gvw5ue4rx06g56vvobx",
               "name": "F. Stankovic",
               "number": "1",
               "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/105227_f-stankovic.jpg",
-              "starts": 2
+              "photo": "https://media.goal-api.com/badges/players/105227_f-stankovic.jpg"
             },
             {
               "id": "cmr7m6gvz5ue6rx06twclwpi3",
               "name": "A. Hainaut",
               "number": "18",
               "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/104433_a-hainaut.jpg",
-              "starts": 2
+              "photo": "https://media.goal-api.com/badges/players/104433_a-hainaut.jpg"
             },
             {
               "id": "cmr7be4lv0qyarx06mrkx3g6u",
               "name": "R. Halhal",
               "number": "25",
               "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/141723_r-halhal.jpg",
-              "starts": 2
+              "photo": "https://media.goal-api.com/badges/players/141723_r-halhal.jpg"
             },
             {
               "id": "cmr7m5anc5g37rx0610xl4dxy",
               "name": "M. Moreno",
               "number": "2",
               "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/240040_m-moreno.jpg",
-              "starts": 2
+              "photo": "https://media.goal-api.com/badges/players/240040_m-moreno.jpg"
             }
           ],
           "substitutes": [],
@@ -1861,7 +2427,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.299Z",
+      "fetchedAt": "2027-01-02T17:43:24.427Z",
       "teams": [
         {
           "teamName": "AC Monza",
@@ -2043,43 +2609,7 @@
               "photo": "https://media.goal-api.com/badges/players/96436_g-ramos.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7m6ehe5tq2rx06rs8t9ri3",
-              "name": "Filippo Terracciano",
-              "number": "42",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/149472_f-terracciano.jpg"
-            },
-            {
-              "id": "cmr7fp3lm2nq1rx0624l03qla",
-              "name": "Ardon Jashari",
-              "number": "30",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/132907_a-jashari.jpg"
-            },
-            {
-              "id": "cmr7fp3ji2np1rx06ou3zc0on",
-              "name": "Davide Bartesaghi",
-              "number": "33",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/188591_d-bartesaghi.jpg"
-            },
-            {
-              "id": "cmr7fqmaz379krx06mq3sbog4",
-              "name": "Alphadjo Cisse",
-              "number": "70",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/228562_a-cisse.jpg"
-            },
-            {
-              "id": "cmr7fqmah379arx06gkzq1nhm",
-              "name": "Francesco Camarda",
-              "number": "73",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/264798_f-camarda.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -2095,7 +2625,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.299Z",
+      "fetchedAt": "2027-01-02T17:43:24.428Z",
       "teams": [
         {
           "teamName": "FC Internazionale Milano",
@@ -2185,36 +2715,7 @@
               "photo": "https://media.goal-api.com/badges/players/45653_m-thuram.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7fp4562nzfrx06zwv2p3t0",
-              "name": "Yann Bisseck",
-              "number": "31",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/86367_y-bisseck.jpg"
-            },
-            {
-              "id": "cmri0gxprbw2ilb07r0sztwi5",
-              "name": "Aleksandar Stanković",
-              "number": "5",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/215117_a-stankovic.jpg"
-            },
-            {
-              "id": "cmr7fp44j2nz3rx061bdof0e8",
-              "name": "Henrikh Mkhitaryan",
-              "number": "22",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/55793_h-mkhitaryan.jpg"
-            },
-            {
-              "id": "cmr7food72k7drx06y4d6co48",
-              "name": "Francesco Pio Esposito",
-              "number": "94",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/240401_p-esposito-francesco.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         },
@@ -2325,71 +2826,7 @@
               "photo": "https://media.goal-api.com/badges/players/277125_d-bakola.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7m6fwi5u7krx066sjpwbdr",
-              "name": "Stefano Turati",
-              "number": "80",
-              "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/85698_s-turati.jpg"
-            },
-            {
-              "id": "cmr7m6efs5tparx06f1vxqyft",
-              "name": "Ignace Van der Brempt",
-              "number": "20",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/124146_i-van-der-brempt.jpg"
-            },
-            {
-              "id": "cmr7m6h065ug2rx06znrtmrc4",
-              "name": "Cas Odenthal",
-              "number": "26",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/95562_c-odenthal.jpg"
-            },
-            {
-              "id": "cmr7dja3x1ikarx06p0kilflj",
-              "name": "Fali Candé",
-              "number": "5",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/79528_f-cande.jpg"
-            },
-            {
-              "id": "cmr7fp45g2nzlrx06ny841kt4",
-              "name": "Simone Cinquegrano",
-              "number": "46",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/332404_s-cinquegrano.jpg"
-            },
-            {
-              "id": "cmr7m6dod5thlrx06blc0qx7o",
-              "name": "Ibrahim Sulemana",
-              "number": "55",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/193191_i-sulemana.jpg"
-            },
-            {
-              "id": "cmr7fqm8r378irx06x2bp9ss7",
-              "name": "Luca Lipani",
-              "number": "35",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/206723_l-lipani.jpg"
-            },
-            {
-              "id": "cmr7fqnfq37u4rx06pueg3gvp",
-              "name": "Rafael Obrador",
-              "number": "33",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/143814_r-obrador.jpg"
-            },
-            {
-              "id": "cmr7m6dsf5ti6rx06718xwqdg",
-              "name": "Sebastiano Esposito",
-              "number": "94",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/101360_s-esposito.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -2405,7 +2842,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.300Z",
+      "fetchedAt": "2027-01-02T17:43:24.429Z",
       "teams": [
         {
           "teamName": "Bologna FC 1909",
@@ -2495,43 +2932,7 @@
               "photo": "https://media.goal-api.com/badges/players/132297_r-piccoli.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7m6dzx5tkkrx065p8vuhze",
-              "name": "Lewis Ferguson",
-              "number": "19",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/71253_l-ferguson.jpg"
-            },
-            {
-              "id": "cmr7fpswn2wr7rx0690m7vb2y",
-              "name": "Juan Miranda",
-              "number": "33",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/74840_j-miranda.jpg"
-            },
-            {
-              "id": "cmr7m6e2n5tlgrx06cgnd75sd",
-              "name": "Riccardo Orsolini",
-              "number": "7",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/57000_r-orsolini.jpg"
-            },
-            {
-              "id": "cmr7m6e235tl8rx06k53gjlok",
-              "name": "Jens Odgaard",
-              "number": "21",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/62557_j-odgaard.jpg"
-            },
-            {
-              "id": "cmr7m6e3q5tlmrx06mkx0hn6u",
-              "name": "Nicolò Cambiaghi",
-              "number": "28",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/114405_n-cambiaghi.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         },
@@ -2623,71 +3024,7 @@
               "photo": "https://media.goal-api.com/badges/players/108297_n-woltemade.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7bes1y0zijrx06yeqoei80",
-              "name": "Larissa Rusek",
-              "number": "21",
-              "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/330942_l-rusek.jpg"
-            },
-            {
-              "id": "cmr7beqk00yvtrx0669u67cxa",
-              "name": "Kysha Sylla",
-              "number": "4",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/286304_k-sylla.jpg"
-            },
-            {
-              "id": "cmr7bes1w0zihrx06rich9sq6",
-              "name": "Martina Rosucci",
-              "number": "8",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/312591_m-rosucci.jpg"
-            },
-            {
-              "id": "cmr7bes4c0zjnrx06c4sazkz3",
-              "name": "Cecilia Salvai",
-              "number": "23",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/245383_c-salvai.jpg"
-            },
-            {
-              "id": "cmr7bes3b0zj3rx06rjj5flez",
-              "name": "Estela Carbonell",
-              "number": "3",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/353240_e-carbonell.jpg"
-            },
-            {
-              "id": "cmri0exipb6bqlb076ov28p2o",
-              "name": "Cristina Libràn Quiroga",
-              "number": "46",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/353242_c-libran.jpg"
-            },
-            {
-              "id": "cmr7bes240zilrx067x35uj1y",
-              "name": "Eva Schatzer",
-              "number": "6",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/315889_e-schatzer.jpg"
-            },
-            {
-              "id": "cmr79jmqq08rorx066s79utho",
-              "name": "Remina Chiba",
-              "number": "22",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/243448_r-chiba.jpg"
-            },
-            {
-              "id": "cmr7bevf71087rx06ai2lqt43",
-              "name": "Júlia Bartel",
-              "number": "14",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/334027_j-bartel.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -2703,7 +3040,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.297Z",
+      "fetchedAt": "2027-01-02T17:43:24.426Z",
       "teams": [
         {
           "teamName": "ACF Fiorentina",
@@ -2793,57 +3130,7 @@
               "photo": "https://media.goal-api.com/badges/players/249877_a-njie.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7fp3yt2nwfrx06vowz7si2",
-              "name": "Luca Ranieri",
-              "number": "6",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/86801_l-ranieri.jpg"
-            },
-            {
-              "id": "cmtyvhp0q3shbpf0798ld7g1d",
-              "name": "Víctor Valdepeñas",
-              "number": "21",
-              "pos": null,
-              "photo": null
-            },
-            {
-              "id": "cmr7fp3w72nv5rx06pwzftrsl",
-              "name": "Cher Ndour",
-              "number": "27",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/153681_c-ndour.jpg"
-            },
-            {
-              "id": "cmr7be4f30qwlrx06u57t6qg9",
-              "name": "Christ Inao Oulaï",
-              "number": "42",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/283565_c-inao-oulai.jpg"
-            },
-            {
-              "id": "cmr7fp47q2o0prx067c1xdz3k",
-              "name": "Franco Mastantuono",
-              "number": "30",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/270481_f-mastantuono.jpg"
-            },
-            {
-              "id": "cmr7m6dwc5tjirx06hqmcb480",
-              "name": "Mateo Pellegrino",
-              "number": "32",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/117352_m-pellegrino.jpg"
-            },
-            {
-              "id": "cmr7uph2o8x49rx06hjf1g8ol",
-              "name": "Pedro Gonçalves",
-              "number": "28",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/86659_pote.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         },
@@ -2935,71 +3222,7 @@
               "photo": "https://media.goal-api.com/badges/players/32916_m-zaccagni.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7fqn3j37nwrx06qb752yjr",
-              "name": "Rome Jayden Owusu-Oduro",
-              "number": "1",
-              "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/154651_r-owusu-oduro.jpg"
-            },
-            {
-              "id": "cmr7qey1x75cnrx068hvistdn",
-              "name": "Denso Kasius",
-              "number": "30",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/105226_d-kasius.jpg"
-            },
-            {
-              "id": "cmr7fqn5a37osrx06qbsm1jkj",
-              "name": "Wouter Goes",
-              "number": "3",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/154650_w-goes.jpg"
-            },
-            {
-              "id": "cmr7bfsqm1cn6rx06skdpxj01",
-              "name": "Rion Ichihara",
-              "number": "31",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/346874_r-ichihara.jpg"
-            },
-            {
-              "id": "cmr7qey3275d3rx06htphdfv4",
-              "name": "Mees De Wit",
-              "number": "34",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/63094_m-de-wit.jpg"
-            },
-            {
-              "id": "cmr7qey0m75btrx06vwlzrt8l",
-              "name": "Peer Koopmeiners",
-              "number": "6",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/94269_p-koopmeiners.jpg"
-            },
-            {
-              "id": "cmr7fqn6k37pkrx06g45ljb0l",
-              "name": "Dave Kwakman",
-              "number": "21",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/192268_d-kwakman.jpg"
-            },
-            {
-              "id": "cmr7qfbzj7a9drx066kw1am8t",
-              "name": "Jasper Hartog",
-              "number": "63",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/197806_j-hartog.jpg"
-            },
-            {
-              "id": "cmri0folsbgd0lb07m0gxnftj",
-              "name": "Valdemar Byskov",
-              "number": "17",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/186911_v-byskov.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -3015,7 +3238,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.300Z",
+      "fetchedAt": "2027-01-02T17:43:24.429Z",
       "teams": [
         {
           "teamName": "Racing Club de Lens",
@@ -3105,71 +3328,7 @@
               "photo": "https://media.goal-api.com/badges/players/101251_a-sima.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7fq8ad32htrx06tu43dr3g",
-              "name": "Robin Risser",
-              "number": "40",
-              "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/186862_r-risser.jpg"
-            },
-            {
-              "id": "cmr7fq89i32hdrx062is37ce8",
-              "name": "Ismaelo Ganiou",
-              "number": "25",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/215081_i-ganiou.jpg"
-            },
-            {
-              "id": "cmr7fpycp2yofrx0682jeuq63",
-              "name": "Jean-Clair Todibo",
-              "number": "20",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/81307_j-todibo.jpg"
-            },
-            {
-              "id": "cmr7bf8yu15eprx062ehlljpu",
-              "name": "Saud Abdulhamid",
-              "number": "23",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/118019_s-abdulhamid.jpg"
-            },
-            {
-              "id": "cmr7be5hb0ra2rx06sult6nxn",
-              "name": "Yassine Titraoui",
-              "number": "8",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/150554_y-titraoui.jpg"
-            },
-            {
-              "id": "cmr7fqj2h35tcrx06w4nd87gw",
-              "name": "Andrija Bulatović",
-              "number": "5",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/245321_a-bulatovic.jpg"
-            },
-            {
-              "id": "cmr7oa6016hporx06kx0fhg4z",
-              "name": "Matthieu Udol",
-              "number": "14",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/42323_m-udol.jpg"
-            },
-            {
-              "id": "cmr7oa63c6hr2rx06vq26uvzj",
-              "name": "Florian Thauvin",
-              "number": "10",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/14137_f-thauvin.jpg"
-            },
-            {
-              "id": "cmr7fp4kj2o9grx06se7eamxu",
-              "name": "Franjo Ivanović",
-              "number": "29",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/108719_f-ivanovic.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         },
@@ -3261,71 +3420,7 @@
               "photo": "https://media.goal-api.com/badges/players/60128_t-kadewere.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7oa63w6hr8rx0674he1pkt",
-              "name": "Kevin Trapp",
-              "number": "1",
-              "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/100037_k-trapp.jpg"
-            },
-            {
-              "id": "cmr7oa65z6hsirx061h6l7hnb",
-              "name": "Adama Camara",
-              "number": "17",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/57507_a-camara.jpg"
-            },
-            {
-              "id": "cmr7be5ia0ramrx06aap2b56b",
-              "name": "Samir Chergui",
-              "number": "31",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/73097_s-chergui.jpg"
-            },
-            {
-              "id": "cmr7oa64f6hrirx06jbcq45u9",
-              "name": "Diego Coppola",
-              "number": "42",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/149211_d-coppola.jpg"
-            },
-            {
-              "id": "cmr7be61s0rkorx06nuxy5ckv",
-              "name": "Hamari Traoré",
-              "number": "14",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/28132_h-traore.jpg"
-            },
-            {
-              "id": "cmr7oa63h6hr6rx06hgd6xlcm",
-              "name": "Maxime López",
-              "number": "20",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/40810_m-lopez.jpg"
-            },
-            {
-              "id": "cmr7oa67d6ht4rx06xpr0lzqt",
-              "name": "Pierre Lees Melou",
-              "number": "33",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/40270_p-lees-melou.jpg"
-            },
-            {
-              "id": "cmr7oa66k6hsorx06szcgyu3o",
-              "name": "Ilan Kebbal",
-              "number": "10",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/73901_i-kebbal.jpg"
-            },
-            {
-              "id": "cmr7oa5kr6hi2rx06y5h169kf",
-              "name": "Pablo Pagis",
-              "number": "7",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/161857_p-pagis.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -3341,7 +3436,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.299Z",
+      "fetchedAt": "2027-01-02T17:43:24.428Z",
       "teams": [
         {
           "teamName": "Le Mans FC",
@@ -3431,15 +3526,7 @@
               "photo": "https://media.goal-api.com/badges/players/39121_l-mafouta.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmri0gqnjbt12lb078tj5qecm",
-              "name": "Raúl Torrente",
-              "number": "16",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/105838_r-torrente.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         },
@@ -3531,43 +3618,7 @@
               "photo": "https://media.goal-api.com/badges/players/323245_k-merah.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7oa3nv6gierx06ofbjf2by",
-              "name": "Rémy Descamps",
-              "number": "40",
-              "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/40721_r-descamps.jpg"
-            },
-            {
-              "id": "cmr7oa3ps6gjcrx067q749xlt",
-              "name": "Ruben Kluivert",
-              "number": "21",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/105200_r-kluivert.jpg"
-            },
-            {
-              "id": "cmr7fqlzl373srx06tq6fvxw3",
-              "name": "Noah Nartey",
-              "number": "99",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/246183_n-nartey.jpg"
-            },
-            {
-              "id": "cmr7oa3ho6gf8rx06gjo5qre3",
-              "name": "Kaïl Boudache",
-              "number": "26",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/269305_k-boudache.jpg"
-            },
-            {
-              "id": "cmr7oa3p86gj6rx06wbzcz4bo",
-              "name": "Rémi Himbert",
-              "number": "45",
-              "pos": "F",
-              "photo": null
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -3583,7 +3634,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.298Z",
+      "fetchedAt": "2027-01-02T17:43:24.427Z",
       "teams": [
         {
           "teamName": "Stade Brestois 29",
@@ -3784,71 +3835,7 @@
               "photo": "https://media.goal-api.com/badges/players/290535_s-elisor.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7oa5l96hierx06txtwruhk",
-              "name": "Jeffrey De Lange",
-              "number": "1",
-              "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/52975_j-de-lange.jpg"
-            },
-            {
-              "id": "cmr7befbr0v5arx06h7rjtbc2",
-              "name": "Timothy Weah",
-              "number": "22",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/74379_t-weah.jpg"
-            },
-            {
-              "id": "cmr7oa5nu6hjsrx06kb6gzf85",
-              "name": "CJ Egan-Riley",
-              "number": "4",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/105057_c-egan-riley.jpg"
-            },
-            {
-              "id": "cmr7be4kx0qxsrx06c8nd8xcb",
-              "name": "Nayef Aguerd",
-              "number": "21",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/58084_n-aguerd.jpg"
-            },
-            {
-              "id": "cmr7m6frf5u50rx069tyf9ybf",
-              "name": "Ulisses Garcia",
-              "number": "25",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/46931_u-garcia.jpg"
-            },
-            {
-              "id": "cmr7oa5ot6hkcrx0664be1fqg",
-              "name": "Pierre-Emile Højbjerg",
-              "number": "23",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/14476_p-hojbjerg.jpg"
-            },
-            {
-              "id": "cmr7bea8g0t5yrx062oohad4x",
-              "name": "Tochukwu Nnadi",
-              "number": "6",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/167271_t-nnadi.jpg"
-            },
-            {
-              "id": "cmsfkmef55xsrny07psvyapli",
-              "name": "Amine Harit",
-              "number": "77",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/57530_a-harit.jpg"
-            },
-            {
-              "id": "cmr7oa5on6hk8rx065zdxxua4",
-              "name": "Himad Abdelli",
-              "number": "8",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/81910_h-abdelli.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -3864,7 +3851,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.299Z",
+      "fetchedAt": "2027-01-02T17:43:24.427Z",
       "teams": [
         {
           "teamName": "ES Troyes AC",
@@ -3984,7 +3971,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.299Z",
+      "fetchedAt": "2027-01-02T17:43:24.427Z",
       "teams": [
         {
           "teamName": "Toulouse FC",
@@ -4074,15 +4061,7 @@
               "photo": "https://media.goal-api.com/badges/players/75359_c-tengstedt.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7oa3mx6ghtrx06dxx3qwae",
-              "name": "Jacen Russell Rowe",
-              "number": "13",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/175999_j-russell-rowe.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         },
@@ -4193,57 +4172,7 @@
               "photo": null
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7oa6b06hv8rx06t0snxq7w",
-              "name": "Anthony Lopes",
-              "number": "1",
-              "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/924_a-lopes.jpg"
-            },
-            {
-              "id": "cmr7oa3r96gk6rx06sx3t36ay",
-              "name": "Emmanuel Biumla",
-              "number": "24",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/221932_e-biumla.jpg"
-            },
-            {
-              "id": "cmr7djbd01j50rx06dnj32ze8",
-              "name": "Jordan Lefort",
-              "number": "21",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/20612_j-lefort.jpg"
-            },
-            {
-              "id": "cmr7oa55c6h9qrx06gi7j00w2",
-              "name": "Joseph Kalulu",
-              "number": "17",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/263430_j-kalulu.jpg"
-            },
-            {
-              "id": "cmr7oa3sg6gkorx06nhraomqf",
-              "name": "Branco Van den Boomen",
-              "number": "8",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/20947_b-van-den-boomen.jpg"
-            },
-            {
-              "id": "cmr7upi1v8xl5rx06w4h75ob0",
-              "name": "Amine El Ouazzani",
-              "number": "19",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/104461_a-el-ouazzani.jpg"
-            },
-            {
-              "id": "cmr7be4oh0qzkrx062fmlzfzj",
-              "name": "Amine Sbai",
-              "number": "10",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/104516_a-sbai.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -4259,7 +4188,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.299Z",
+      "fetchedAt": "2027-01-02T17:43:24.428Z",
       "teams": [
         {
           "teamName": "AS Monaco FC",
@@ -4349,29 +4278,7 @@
               "photo": "https://media.goal-api.com/badges/players/101604_m-abline.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7oa5hv6hggrx060zygdxj8",
-              "name": "Vanderson",
-              "number": "2",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/100352_vanderson.jpg"
-            },
-            {
-              "id": "cms1aqnah8kuakw06p5kkbf3i",
-              "name": "Nazinho",
-              "number": "20",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/124035_nazinho.jpg"
-            },
-            {
-              "id": "cmsvb6lwgcf97pg070sokkg2t",
-              "name": "Anis Soubeir",
-              "number": "46",
-              "pos": "M",
-              "photo": null
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         },
@@ -4463,15 +4370,7 @@
               "photo": "https://media.goal-api.com/badges/players/121092_e-wahi.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7be5gn0r9urx06mg82kd34",
-              "name": "Hicham Boudaoui",
-              "number": "6",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/93785_h-boudaoui.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -4487,7 +4386,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.300Z",
+      "fetchedAt": "2027-01-02T17:43:24.428Z",
       "teams": [
         {
           "teamName": "Paris FC",
@@ -4577,71 +4476,7 @@
               "photo": "https://media.goal-api.com/badges/players/60128_t-kadewere.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7fpw652xyhrx06itexktl1",
-              "name": "Mylène Chavas",
-              "number": "16",
-              "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/242384_m-chavas.jpg"
-            },
-            {
-              "id": "cmr7beu9u1039rx06zdw4elc5",
-              "name": "Melween N'Dongala",
-              "number": "18",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/284429_m-naposdongala.jpg"
-            },
-            {
-              "id": "cmr7beuhg1049rx06ark2dtbb",
-              "name": "Celina Ould Hocine",
-              "number": "2",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/284873_c-ould-hocine.jpg"
-            },
-            {
-              "id": "cmr7beuh71045rx06o1slog1c",
-              "name": "Théa Greboval",
-              "number": "19",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/284866_t-greboval.jpg"
-            },
-            {
-              "id": "cmr7beun0104vrx068pif21ie",
-              "name": "Kenza Dufour",
-              "number": "31",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/347989_k-roche-dufour.jpg"
-            },
-            {
-              "id": "cmr7fpw5a2xxxrx06tywu3tcs",
-              "name": "Anaële Le Moguédec",
-              "number": "24",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/375707_a-le-moguedec.jpg"
-            },
-            {
-              "id": "cmr7beusc105drx06ydxopdp6",
-              "name": "Kaja Korošec",
-              "number": "4",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/284870_k-koroec.jpg"
-            },
-            {
-              "id": "cmr7beywb11pnrx06k8n3m33l",
-              "name": "Aurélie Reynders",
-              "number": "34",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/343054_a-reynders.jpg"
-            },
-            {
-              "id": "cmr7beqjj0yvhrx06yvpf14rz",
-              "name": "Maeline Mendy",
-              "number": "27",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/286316_m-mendy.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         },
@@ -4749,7 +4584,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.299Z",
+      "fetchedAt": "2027-01-02T17:43:24.427Z",
       "teams": [
         {
           "teamName": "FC Lorient",
@@ -4839,57 +4674,7 @@
               "photo": "https://media.goal-api.com/badges/players/122083_i-jensen.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7oa5ij6hgurx06zqf7h5iq",
-              "name": "Yvon Mvogo",
-              "number": "38",
-              "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/14552_y-mvogo.jpg"
-            },
-            {
-              "id": "cmr7be5r70rf4rx06hq3awvba",
-              "name": "Montassar Talbi",
-              "number": "3",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/81182_m-talbi.jpg"
-            },
-            {
-              "id": "cmr7oa41c6gp4rx06ybzpc877",
-              "name": "Dembo Sylla",
-              "number": "20",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/207560_d-sylla.jpg"
-            },
-            {
-              "id": "cmr7be36a0qq6rx066kso06yy",
-              "name": "Arthur Avom Ebong",
-              "number": "62",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/265538_a-avom.jpg"
-            },
-            {
-              "id": "cmr7oa5im6hgwrx06ba1uctv4",
-              "name": "Noah Cadiou",
-              "number": "8",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/104466_n-cadiou.jpg"
-            },
-            {
-              "id": "cmr7oa5j96hharx06o7ao8ovc",
-              "name": "Jean Victor Makengo",
-              "number": "17",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/53328_j-makengo.jpg"
-            },
-            {
-              "id": "cmr7uph4b8x4vrx06gbvh5kdw",
-              "name": "Souleymane Faye",
-              "number": "19",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/164919_s-faye.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         },
@@ -4997,7 +4782,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.300Z",
+      "fetchedAt": "2027-01-02T17:43:24.428Z",
       "teams": [
         {
           "teamName": "Lille OSC",
@@ -5179,36 +4964,7 @@
               "photo": null
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7sjvc57vw3rx06ikszgwta",
-              "name": "Mateo Del Blanco",
-              "number": "15",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/165824_m-del-blanco.jpg"
-            },
-            {
-              "id": "cmr7oa3n66ghyrx06xizd48s5",
-              "name": "Pape Diop",
-              "number": "21",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/164183_p-demba.jpg"
-            },
-            {
-              "id": "cmr79jd5z050brx06rjub1mut",
-              "name": "Giovanni Reyna",
-              "number": "10",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/86456_g-reyna.jpg"
-            },
-            {
-              "id": "cmr79jdtt05e8rx068ywzk990",
-              "name": "Conrad Harder",
-              "number": "40",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/240115_c-harder.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -5224,7 +4980,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.298Z",
+      "fetchedAt": "2027-01-02T17:43:24.427Z",
       "teams": [
         {
           "teamName": "AFC Bournemouth",
@@ -5314,36 +5070,7 @@
               "photo": "https://media.goal-api.com/badges/players/94285_evanilson.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7dkr3b222jrx06q7bz5va8",
-              "name": "Michele Di Gregorio",
-              "number": "20",
-              "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/70498_m-di-gregorio.jpg"
-            },
-            {
-              "id": "cmr7hviyv417crx06d3hrsfog",
-              "name": "Adam Smith",
-              "number": "15",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/110883_a-smith.jpg"
-            },
-            {
-              "id": "cmr7hviwf416arx0672i2o2l2",
-              "name": "Bafodé Diakité",
-              "number": "18",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/109479_b-diakite.jpg"
-            },
-            {
-              "id": "cmr7hviwp416erx06a2vpcxhi",
-              "name": "Marcus Tavernier",
-              "number": "16",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/63259_m-tavernier.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         },
@@ -5435,22 +5162,7 @@
               "photo": "https://media.goal-api.com/badges/players/135591_n-jackson.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7fpy8t2ymfrx06pro9suzy",
-              "name": "João Gomes",
-              "number": "35",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/100308_g-joao.jpg"
-            },
-            {
-              "id": "cmr7hvkjv41torx06hfflu1qz",
-              "name": "Alysson",
-              "number": "47",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/275779_alysson.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -5466,7 +5178,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.298Z",
+      "fetchedAt": "2027-01-02T17:43:24.427Z",
       "teams": [
         {
           "teamName": "Brentford FC",
@@ -5556,71 +5268,7 @@
               "photo": "https://media.goal-api.com/badges/players/106635_i-thiago.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7k15ul528krx06uph3j4dx",
-              "name": "A. Grey",
-              "number": "3",
-              "pos": "D",
-              "photo": null
-            },
-            {
-              "id": "cmr7be7vh0rz4rx06to3rrraa",
-              "name": "M. Boni",
-              "number": "9",
-              "pos": "F",
-              "photo": null
-            },
-            {
-              "id": "cmr7k0auj4rezrx06ywak9pt7",
-              "name": "J. Wheeler",
-              "number": "2",
-              "pos": "D",
-              "photo": null
-            },
-            {
-              "id": "cmr7k15wh529erx06naf9aiwn",
-              "name": "L. Picotto",
-              "number": "11",
-              "pos": "D",
-              "photo": null
-            },
-            {
-              "id": "cmtfak8z2343ko807fkhhrlvf",
-              "name": "K. Gorman",
-              "number": "6",
-              "pos": "M",
-              "photo": null
-            },
-            {
-              "id": "cmtyvhdb90rq9pf07089g4pvg",
-              "name": "C. Avenell",
-              "number": "5",
-              "pos": "D",
-              "photo": null
-            },
-            {
-              "id": "cmr7hvely3znqrx06ry4o2glm",
-              "name": "J. Dasilva",
-              "number": "10",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/51818_j-dasilva.jpg"
-            },
-            {
-              "id": "cmr7hvek73zmqrx062jgpblo9",
-              "name": "R. Owen",
-              "number": "8",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/281892_r-owen.jpg"
-            },
-            {
-              "id": "cmr7k15w35298rx06sea8dxzl",
-              "name": "I. Holland",
-              "number": "7",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/281891_i-holland.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         },
@@ -5712,22 +5360,7 @@
               "photo": "https://media.goal-api.com/badges/players/75049_j-larsen.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7hvaip3ypxrx066ga74csk",
-              "name": "Tyrick Mitchell",
-              "number": "3",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/89090_t-mitchell.jpg"
-            },
-            {
-              "id": "cmr7hvajv3yqkrx06qu05i22q",
-              "name": "Eddie Nketiah",
-              "number": "9",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/51820_e-nketiah.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -5743,7 +5376,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.298Z",
+      "fetchedAt": "2027-01-02T17:43:24.427Z",
       "teams": [
         {
           "teamName": "Arsenal FC",
@@ -5833,36 +5466,7 @@
               "photo": "https://media.goal-api.com/badges/players/68259_k-havertz.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7foq1g2ku5rx0603vy4jkh",
-              "name": "Ben White",
-              "number": "4",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/71672_b-white.jpg"
-            },
-            {
-              "id": "cmr7fooc52k6xrx06435qhzna",
-              "name": "Riccardo Calafiori",
-              "number": "33",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/101406_r-calafiori.jpg"
-            },
-            {
-              "id": "cmr7fopzm2ksvrx06o3tgshnw",
-              "name": "Mikel Merino",
-              "number": "23",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/49987_m-merino.jpg"
-            },
-            {
-              "id": "cmr7foq1o2ku9rx06famej02f",
-              "name": "Max Dowman",
-              "number": "56",
-              "pos": "M",
-              "photo": null
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         },
@@ -5954,71 +5558,7 @@
               "photo": "https://media.goal-api.com/badges/players/20959_c-akpom.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmtyvhh321ot0pf07pdgrw7rc",
-              "name": "E. Adams",
-              "number": "18",
-              "pos": "F",
-              "photo": null
-            },
-            {
-              "id": "cmr7jzhjc4gkorx06ebhh2rp9",
-              "name": "N. Negri",
-              "number": "1",
-              "pos": "G",
-              "photo": null
-            },
-            {
-              "id": "cmr7jzhr44gocrx06gr0dxfsp",
-              "name": "J. Dear",
-              "number": "29",
-              "pos": "M",
-              "photo": null
-            },
-            {
-              "id": "cmr7fquc339eurx06tnqoz8fm",
-              "name": "M. McAteer",
-              "number": "15",
-              "pos": "F",
-              "photo": null
-            },
-            {
-              "id": "cmr7jzhp54gnmrx067fpdgenz",
-              "name": "T. McGowan",
-              "number": "17",
-              "pos": "F",
-              "photo": null
-            },
-            {
-              "id": "cmr7jzgo24gdkrx06nl2jn1qf",
-              "name": "M. Hornby",
-              "number": "11",
-              "pos": "F",
-              "photo": null
-            },
-            {
-              "id": "cmtyvheb6101rpf07cfhmtik4",
-              "name": "E. Lawton",
-              "number": "23",
-              "pos": "D",
-              "photo": null
-            },
-            {
-              "id": "cmr7jzhsm4gourx068pd3wt5u",
-              "name": "P. Paige",
-              "number": "24",
-              "pos": "M",
-              "photo": null
-            },
-            {
-              "id": "cmtyvhhri1vukpf07meb65pv9",
-              "name": "J. Slattery",
-              "number": "8",
-              "pos": "F",
-              "photo": null
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -6034,7 +5574,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.298Z",
+      "fetchedAt": "2027-01-02T17:43:24.427Z",
       "teams": [
         {
           "teamName": "Sunderland AFC",
@@ -6346,7 +5886,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.298Z",
+      "fetchedAt": "2027-01-02T17:43:24.427Z",
       "teams": [
         {
           "teamName": "Liverpool FC",
@@ -6616,7 +6156,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.299Z",
+      "fetchedAt": "2027-01-02T17:43:24.428Z",
       "teams": [
         {
           "teamName": "Chelsea FC",
@@ -6706,29 +6246,7 @@
               "photo": null
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7fqkjl36e0rx062qz0k5ls",
-              "name": "Josh Acheampong",
-              "number": "34",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/254449_j-acheampong.jpg"
-            },
-            {
-              "id": "cmr7hvlif42a0rx0691nek5zh",
-              "name": "Estêvão",
-              "number": "41",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/265190_estevao.jpg"
-            },
-            {
-              "id": "cmr7hvecg3zisrx06y87ytimf",
-              "name": "Danny Welbeck",
-              "number": "18",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/95820_d-welbeck.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         },
@@ -6820,15 +6338,7 @@
               "photo": "https://media.goal-api.com/badges/players/246657_m-fernandez-pardo.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7fpxuu2yhxrx062j3uvb6w",
-              "name": "Joelinton",
-              "number": "7",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/44963_joelinton.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -6844,7 +6354,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.298Z",
+      "fetchedAt": "2027-01-02T17:43:24.427Z",
       "teams": [
         {
           "teamName": "Nottingham Forest FC",
@@ -7093,7 +6603,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T09:26:44.024Z",
+      "fetchedAt": "2027-01-02T17:43:24.426Z",
       "teams": [
         {
           "teamName": "Brighton & Hove Albion FC",
@@ -7110,154 +6620,135 @@
               "name": "Bart Verbruggen",
               "number": "1",
               "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/101535_b-verbruggen.jpg",
-              "starts": 3
-            },
-            {
-              "id": "cmr79jd990526rx06m5p6pz2x",
-              "name": "Luka Vušković",
-              "number": "44",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/228233_l-vuskovic.jpg",
-              "starts": 3
-            },
-            {
-              "id": "cmr7hvecd3ziqrx065j5axya4",
-              "name": "Ferdi Kadıoğlu",
-              "number": "24",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/63927_f-kadioglu.jpg",
-              "starts": 3
+              "photo": "https://media.goal-api.com/badges/players/101535_b-verbruggen.jpg"
             },
             {
               "id": "cmtfak72o332ro807ael0x0yi",
               "name": "Costinha",
               "number": "20",
               "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/99676_costinha.jpg",
-              "starts": 2
+              "photo": "https://media.goal-api.com/badges/players/99676_costinha.jpg"
+            },
+            {
+              "id": "cmr79jd990526rx06m5p6pz2x",
+              "name": "Luka Vušković",
+              "number": "44",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/228233_l-vuskovic.jpg"
             },
             {
               "id": "cmr7hveaf3zhurx06nfj5nh5l",
               "name": "Olivier Boscagli",
               "number": "21",
               "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/44447_o-boscagli.jpg",
-              "starts": 2
-            },
-            {
-              "id": "cmr79jbmf046yrx06i1ulq1aw",
-              "name": "Chema Andrés",
-              "number": "14",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/270120_c-andres.jpg",
-              "starts": 4
-            },
-            {
-              "id": "cmr7bf4y4140xrx06wxpy0v6u",
-              "name": "Pascal Groß",
-              "number": "13",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/115179_p-gross.jpg",
-              "starts": 4
-            },
-            {
-              "id": "cmr7hvecn3ziwrx069fnzq8gm",
-              "name": "Jack Hinshelwood",
-              "number": "8",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/221980_j-hinshelwood.jpg",
-              "starts": 3
-            },
-            {
-              "id": "cmr7hvebq3zicrx065sa1b1tf",
-              "name": "Yasin Ayari",
-              "number": "26",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/101177_y-ayari.jpg",
-              "starts": 2
-            },
-            {
-              "id": "cmr7beeje0uxerx06ij3vie88",
-              "name": "Diego Gómez",
-              "number": "25",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/164491_d-gomez.jpg",
-              "starts": 1
-            },
-            {
-              "id": "cmr7hveas3zi2rx06etmndj47",
-              "name": "Charalampos Kostoulas",
-              "number": "19",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/229383_c-kostoulas.jpg",
-              "starts": 3
-            }
-          ],
-          "substitutes": [
-            {
-              "id": "cmr7hv3b13vsnrx06or23d5ge",
-              "name": "Ibrahim Osman",
-              "number": "15",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/146273_i-osman.jpg",
-              "starts": 3
-            },
-            {
-              "id": "cmr7hvec93ziorx06mte6fv0g",
-              "name": "Georginio Rutter",
-              "number": "10",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/121570_g-rutter.jpg",
-              "starts": 2
-            },
-            {
-              "id": "cmr7m6gyj5uf8rx06doyeq0xv",
-              "name": "Michael Svoboda",
-              "number": "30",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/69721_m-svoboda.jpg",
-              "starts": 2
-            },
-            {
-              "id": "cmr7hvib840wmrx067ee63way",
-              "name": "Pascal Struijk",
-              "number": "4",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/68262_p-struijk.jpg",
-              "starts": 2
-            },
-            {
-              "id": "cmr7hveap3zi0rx06ssbrsn34",
-              "name": "Maxim De Cuyper",
-              "number": "29",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/104898_m-de-cuyper.jpg",
-              "starts": 2
+              "photo": "https://media.goal-api.com/badges/players/44447_o-boscagli.jpg"
             },
             {
               "id": "cmr7be5ih0raqrx06yu5gvp57",
               "name": "Jaouen Hadjam",
               "number": "3",
               "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/132282_j-hadjam.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/132282_j-hadjam.jpg"
+            },
+            {
+              "id": "cmr79jbmf046yrx06i1ulq1aw",
+              "name": "Chema Andrés",
+              "number": "14",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/270120_c-andres.jpg"
+            },
+            {
+              "id": "cmr7bf4y4140xrx06wxpy0v6u",
+              "name": "Pascal Groß",
+              "number": "13",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/115179_p-gross.jpg"
+            },
+            {
+              "id": "cmr7hvebq3zicrx065sa1b1tf",
+              "name": "Yasin Ayari",
+              "number": "26",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/101177_y-ayari.jpg"
+            },
+            {
+              "id": "cmr7hveas3zi2rx06etmndj47",
+              "name": "Charalampos Kostoulas",
+              "number": "19",
+              "pos": "F",
+              "photo": "https://media.goal-api.com/badges/players/229383_c-kostoulas.jpg"
+            },
+            {
+              "id": "cmr7hv3b13vsnrx06or23d5ge",
+              "name": "Ibrahim Osman",
+              "number": "15",
+              "pos": "F",
+              "photo": "https://media.goal-api.com/badges/players/146273_i-osman.jpg"
+            },
+            {
+              "id": "cmr7hvec93ziorx06mte6fv0g",
+              "name": "Georginio Rutter",
+              "number": "10",
+              "pos": "F",
+              "photo": "https://media.goal-api.com/badges/players/121570_g-rutter.jpg"
+            }
+          ],
+          "substitutes": [
+            {
+              "id": "cmr7hvecd3ziqrx065j5axya4",
+              "name": "Ferdi Kadıoğlu",
+              "number": "24",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/63927_f-kadioglu.jpg"
+            },
+            {
+              "id": "cmr7hvecn3ziwrx069fnzq8gm",
+              "name": "Jack Hinshelwood",
+              "number": "8",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/221980_j-hinshelwood.jpg"
+            },
+            {
+              "id": "cmr7m6gyj5uf8rx06doyeq0xv",
+              "name": "Michael Svoboda",
+              "number": "30",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/69721_m-svoboda.jpg"
+            },
+            {
+              "id": "cmr7hvib840wmrx067ee63way",
+              "name": "Pascal Struijk",
+              "number": "4",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/68262_p-struijk.jpg"
+            },
+            {
+              "id": "cmr7hveap3zi0rx06ssbrsn34",
+              "name": "Maxim De Cuyper",
+              "number": "29",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/104898_m-de-cuyper.jpg"
+            },
+            {
+              "id": "cmr7beeje0uxerx06ij3vie88",
+              "name": "Diego Gómez",
+              "number": "25",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/164491_d-gomez.jpg"
             },
             {
               "id": "cmr7hvea23zhmrx06jkt9fd2w",
               "name": "Jason Steele",
               "number": "23",
               "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/23918_j-steele.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/23918_j-steele.jpg"
             },
             {
               "id": "cmr7hved03zj4rx06j3yzl11d",
               "name": "Matt O'Riley",
               "number": "33",
               "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/76697_m-oaposriley.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/76697_m-oaposriley.jpg"
             }
           ],
           "predicted": true,
@@ -7278,162 +6769,142 @@
               "name": "Senne Lammens",
               "number": "1",
               "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/124145_s-lammens.jpg",
-              "starts": 5
-            },
-            {
-              "id": "cmr7fp3rf2nt1rx06f2en0kon",
-              "name": "Luke Shaw",
-              "number": "23",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/19649_l-shaw.jpg",
-              "starts": 5
+              "photo": "https://media.goal-api.com/badges/players/124145_s-lammens.jpg"
             },
             {
               "id": "cmr7be4mm0qygrx06t2tp9xyy",
               "name": "Noussair Mazraoui",
               "number": "3",
               "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/52438_n-mazraoui.jpg",
-              "starts": 3
+              "photo": "https://media.goal-api.com/badges/players/52438_n-mazraoui.jpg"
             },
             {
               "id": "cmr7fp3q62ns9rx06wouetr7g",
               "name": "Harry Maguire",
               "number": "5",
               "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/14381_h-maguire.jpg",
-              "starts": 3
+              "photo": "https://media.goal-api.com/badges/players/14381_h-maguire.jpg"
+            },
+            {
+              "id": "cmr7fp3rf2nt1rx06f2en0kon",
+              "name": "Luke Shaw",
+              "number": "23",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/19649_l-shaw.jpg"
             },
             {
               "id": "cmr7fp3nd2nqtrx06dlou6yxq",
               "name": "Patrick Dorgu",
               "number": "13",
               "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/248112_p-dorgu.jpg",
-              "starts": 3
-            },
-            {
-              "id": "cmr7bf4uq13z3rx06xwxbe771",
-              "name": "Bruno Fernandes",
-              "number": "8",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/32291_b-fernandes.jpg",
-              "starts": 5
-            },
-            {
-              "id": "cmr7hvkj841tarx06uyzjl7hp",
-              "name": "Youri Tielemans",
-              "number": "18",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/36852_y-tielemans.jpg",
-              "starts": 4
+              "photo": "https://media.goal-api.com/badges/players/248112_p-dorgu.jpg"
             },
             {
               "id": "cmr7foi332hkbrx06kdo4m7h1",
               "name": "Andrey Santos",
               "number": "17",
               "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/118710_s-andrey.jpg",
-              "starts": 3
+              "photo": "https://media.goal-api.com/badges/players/118710_s-andrey.jpg"
             },
             {
               "id": "cmr7fp3n32nqnrx06uvh6w83r",
               "name": "Kobbie Mainoo",
               "number": "37",
               "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/143165_k-mainoo.jpg",
-              "starts": 3
-            },
-            {
-              "id": "cmr7fp3nq2nr1rx067l7ygedi",
-              "name": "Mason Mount",
-              "number": "7",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/51834_m-mount.jpg",
-              "starts": 3
+              "photo": "https://media.goal-api.com/badges/players/143165_k-mainoo.jpg"
             },
             {
               "id": "cmr7be3500qq0rx06aqhih3qr",
               "name": "Bryan Mbeumo",
               "number": "19",
               "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/73565_b-mbeumo.jpg",
-              "starts": 4
-            }
-          ],
-          "substitutes": [
+              "photo": "https://media.goal-api.com/badges/players/73565_b-mbeumo.jpg"
+            },
             {
-              "id": "cmr7fp3o02nr7rx067wlw7dd3",
-              "name": "Joshua Zirkzee",
-              "number": "11",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/91419_j-zirkzee.jpg",
-              "starts": 3
+              "id": "cmr7hvkj841tarx06uyzjl7hp",
+              "name": "Youri Tielemans",
+              "number": "18",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/36852_y-tielemans.jpg"
+            },
+            {
+              "id": "cmr7bf4uq13z3rx06xwxbe771",
+              "name": "Bruno Fernandes",
+              "number": "8",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/32291_b-fernandes.jpg"
             },
             {
               "id": "cmr7m5auf5g6vrx06qat2ffe5",
               "name": "Marcus Rashford",
               "number": "9",
               "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/62106_m-rashford.jpg",
-              "starts": 2
+              "photo": "https://media.goal-api.com/badges/players/62106_m-rashford.jpg"
+            }
+          ],
+          "substitutes": [
+            {
+              "id": "cmr7fp3nq2nr1rx067l7ygedi",
+              "name": "Mason Mount",
+              "number": "7",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/51834_m-mount.jpg"
+            },
+            {
+              "id": "cmr7fp3o02nr7rx067wlw7dd3",
+              "name": "Joshua Zirkzee",
+              "number": "11",
+              "pos": "F",
+              "photo": "https://media.goal-api.com/badges/players/91419_j-zirkzee.jpg"
             },
             {
               "id": "cmr7fp3o92nrdrx06k18stpyx",
               "name": "Ayden Heaven",
               "number": "26",
               "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/273786_a-heaven.jpg",
-              "starts": 2
+              "photo": "https://media.goal-api.com/badges/players/273786_a-heaven.jpg"
             },
             {
               "id": "cmr7fp3rv2ntbrx062xbmhdnb",
               "name": "Matthijs de Ligt",
               "number": "4",
               "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/56450_m-de-ligt.jpg",
-              "starts": 2
+              "photo": "https://media.goal-api.com/badges/players/56450_m-de-ligt.jpg"
             },
             {
               "id": "cmr7bf4tk13yfrx060kmz8b8a",
               "name": "Diogo Dalot",
               "number": "2",
               "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/56572_d-dalot.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/56572_d-dalot.jpg"
             },
             {
               "id": "cmr7beeak0usyrx06u2fjxdrt",
               "name": "Matheus Cunha",
               "number": "10",
               "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/84348_m-cunha.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/84348_m-cunha.jpg"
             },
             {
               "id": "cmr7fp3rm2nt5rx061vl9z1wa",
               "name": "Leny Yoro",
               "number": "15",
               "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/178705_l-yoro.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/178705_l-yoro.jpg"
             },
             {
               "id": "cmr7bed6y0uhmrx06eg1nitqv",
               "name": "Lisandro Martínez",
               "number": "6",
               "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/78132_l-martinez.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/78132_l-martinez.jpg"
             },
             {
               "id": "cmr7be4ch0qw4rx06h0ag3z0y",
               "name": "Amad Diallo",
               "number": "16",
               "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/105030_a-diallo.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/105030_a-diallo.jpg"
             }
           ],
           "predicted": true,
@@ -7451,7 +6922,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.300Z",
+      "fetchedAt": "2027-01-02T17:43:24.428Z",
       "teams": [
         {
           "teamName": "Manchester City FC",
@@ -7541,36 +7012,7 @@
               "photo": "https://media.goal-api.com/badges/players/68451_e-haaland.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7foobu2k6rrx06s40pnz2j",
-              "name": "Gianluigi Donnarumma",
-              "number": "1",
-              "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/52894_g-donnarumma.jpg"
-            },
-            {
-              "id": "cmr7bf98q15jrrx06mv6e1gg8",
-              "name": "Abdukodir Khusanov",
-              "number": "45",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/175668_a-khusanov.jpg"
-            },
-            {
-              "id": "cmr7fpy652ykxrx06br19vx7l",
-              "name": "Joško Gvardiol",
-              "number": "24",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/105525_j-gvardiol.jpg"
-            },
-            {
-              "id": "cmr7bedcx0uirrx061w30a7xv",
-              "name": "Enzo Fernández",
-              "number": "17",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/98278_e-fernandez.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         },
@@ -7681,71 +7123,7 @@
               "photo": "https://media.goal-api.com/badges/players/339158_e-lehane.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7dj71y1hjnrx060316pp2g",
-              "name": "S. Gaupset",
-              "number": "8",
-              "pos": "M",
-              "photo": null
-            },
-            {
-              "id": "cmr7fpcy52qlorx0624eohvfp",
-              "name": "T. Koga",
-              "number": "32",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/344940_t-koga.jpg"
-            },
-            {
-              "id": "cmr7jzfzl4g9urx06z07ycsaz",
-              "name": "L. Gunning Williams",
-              "number": "18",
-              "pos": "F",
-              "photo": null
-            },
-            {
-              "id": "cmr7jzg0r4ga2rx06s5vkgveu",
-              "name": "E. Morris",
-              "number": "3",
-              "pos": "D",
-              "photo": null
-            },
-            {
-              "id": "cmr7fqqug38xerx06vv13rlmr",
-              "name": "E. Summanen",
-              "number": "25",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/236405_e-summanen.jpg"
-            },
-            {
-              "id": "cmr79jm1e08murx067ibavnam",
-              "name": "C. Dijkstra",
-              "number": "4",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/245205_c-dijkstra.jpg"
-            },
-            {
-              "id": "cmr7fpvbm2xjirx06aek6lr3s",
-              "name": "S. Martinez",
-              "number": "19",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/299792_s-martinez.jpg"
-            },
-            {
-              "id": "cmr7dj6i71hdvrx06rkfkal7t",
-              "name": "O. Holdt",
-              "number": "11",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/300036_o-holdt.jpg"
-            },
-            {
-              "id": "cmr7bex9d10y7rx06ynmmwd02",
-              "name": "S. Panengstuen",
-              "number": "12",
-              "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/307481_s-panengstuen.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -7761,7 +7139,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T11:25:19.564Z",
+      "fetchedAt": "2027-01-02T17:43:24.429Z",
       "teams": [
         {
           "teamName": "Arsenal FC",
@@ -7959,7 +7337,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T11:25:19.564Z",
+      "fetchedAt": "2027-01-02T17:43:24.429Z",
       "teams": [
         {
           "teamName": "Brighton & Hove Albion FC",
@@ -8214,7 +7592,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T11:25:19.564Z",
+      "fetchedAt": "2027-01-02T17:43:24.429Z",
       "teams": [
         {
           "teamName": "Nottingham Forest FC",
@@ -8498,7 +7876,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T11:25:19.564Z",
+      "fetchedAt": "2027-01-02T17:43:24.429Z",
       "teams": [
         {
           "teamName": "Everton FC",
@@ -8588,15 +7966,7 @@
               "photo": "https://media.goal-api.com/badges/players/93529_b-johnson.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7fqklz36f0rx0665d1groj",
-              "name": "Tyrique George",
-              "number": "19",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/275279_t-george.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         },
@@ -8704,7 +8074,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T11:25:19.564Z",
+      "fetchedAt": "2027-01-02T17:43:24.429Z",
       "teams": [
         {
           "teamName": "Sunderland AFC",
@@ -9030,7 +8400,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.299Z",
+      "fetchedAt": "2027-01-02T17:43:24.428Z",
       "teams": [
         {
           "teamName": "Real Madrid CF",
@@ -9120,71 +8490,7 @@
               "photo": "https://media.goal-api.com/badges/players/51921_k-mbappe.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7fp47g2o0jrx065q2w5wi1",
-              "name": "Andriy Lunin",
-              "number": "13",
-              "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/64480_a-lunin.jpg"
-            },
-            {
-              "id": "cmr7fp46g2nzzrx068rml1sia",
-              "name": "Denzel Dumfries",
-              "number": "24",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/45988_d-dumfries.jpg"
-            },
-            {
-              "id": "cmr7fp4a62o29rx06e1xzdcz0",
-              "name": "Éder Militão",
-              "number": "3",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/63621_m-eder.jpg"
-            },
-            {
-              "id": "cmr7fp49p2o1xrx06he08ychi",
-              "name": "Álvaro Carreras",
-              "number": "18",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/105035_a-carreras.jpg"
-            },
-            {
-              "id": "cmr7fp49h2o1prx06ypda1i0j",
-              "name": "Trent Alexander-Arnold",
-              "number": "12",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/51875_t-alexander-arnold.jpg"
-            },
-            {
-              "id": "cmr7fp49v2o23rx06bxxz4i5f",
-              "name": "Thiago Pitarch",
-              "number": "27",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/338661_t-pitarch.jpg"
-            },
-            {
-              "id": "cmr7beeb20utarx06znu0io5e",
-              "name": "Endrick",
-              "number": "9",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/192496_endrick.jpg"
-            },
-            {
-              "id": "cmr7be4no0qz2rx06y8putf6k",
-              "name": "Brahim Díaz",
-              "number": "21",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/64022_b-diaz.jpg"
-            },
-            {
-              "id": "cmr7beeb70utcrx06hwgm918e",
-              "name": "Vinícius Júnior",
-              "number": "7",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/79372_j-vinicius.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         },
@@ -9276,36 +8582,7 @@
               "photo": "https://media.goal-api.com/badges/players/105391_i-azon-monzon.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7m5ab45fwvrx06ubvd5456",
-              "name": "Abdel Abqar",
-              "number": "5",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/113818_a-abqar.jpg"
-            },
-            {
-              "id": "cmr7m5abq5fx7rx06i19dpfn3",
-              "name": "Davinchi",
-              "number": "3",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/282532_davinchi.jpg"
-            },
-            {
-              "id": "cmr7m581k5eybrx06f6wl4agm",
-              "name": "Francho Serrano",
-              "number": "16",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/105388_francho.jpg"
-            },
-            {
-              "id": "cmr7hvix1416krx069jj0ay6j",
-              "name": "Enes Ünal",
-              "number": "19",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/38530_e-unal.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -9321,7 +8598,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.298Z",
+      "fetchedAt": "2027-01-02T17:43:24.427Z",
       "teams": [
         {
           "teamName": "Real Sociedad de Fútbol",
@@ -9411,43 +8688,7 @@
               "photo": "https://media.goal-api.com/badges/players/53708_m-oyarzabal.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7bejhq0wpkrx0650t2702f",
-              "name": "Jon Aramburu",
-              "number": "2",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/118482_j-aramburu.jpg"
-            },
-            {
-              "id": "cmr7m5ayn5g9brx0651vhzz5n",
-              "name": "Aihen Muñoz",
-              "number": "3",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/88768_a-munoz.jpg"
-            },
-            {
-              "id": "cmr7m5axk5g8lrx06hzny6r25",
-              "name": "Carlos Soler",
-              "number": "18",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/57666_c-soler.jpg"
-            },
-            {
-              "id": "cmr7dk2fv1t41rx0677jh95r4",
-              "name": "Job Ochieng",
-              "number": "12",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/212666_j-ochieng.jpg"
-            },
-            {
-              "id": "cmr7m5ax75g8drx06ocfhguij",
-              "name": "Orri Óskarsson",
-              "number": "9",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/185177_o-oskarsson.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         },
@@ -9539,71 +8780,7 @@
               "photo": "https://media.goal-api.com/badges/players/105454_r-garcia.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7m5akk5g1trx060k3bdrfr",
-              "name": "Valentin Rosier",
-              "number": "19",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/61181_v-rosier.jpg"
-            },
-            {
-              "id": "cmr7m5aji5g15rx06vb82j0su",
-              "name": "Enzo Boyomo",
-              "number": "22",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/89946_f-boyomo.jpg"
-            },
-            {
-              "id": "cmr7m5ajw5g1drx06ppa5fofq",
-              "name": "Alejandro Catena",
-              "number": "24",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/73247_a-catena.jpg"
-            },
-            {
-              "id": "cmr7m5ae05fybrx06rvr2rtgo",
-              "name": "Diego Rico",
-              "number": "15",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/24924_d-rico.jpg"
-            },
-            {
-              "id": "cmr7m5alg5g25rx062nl9cscb",
-              "name": "Jon Moncayola",
-              "number": "7",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/92710_j-moncayola.jpg"
-            },
-            {
-              "id": "cmr7m5aj05g0vrx06fvasvs7j",
-              "name": "Lucas Torró",
-              "number": "6",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/20217_l-torro.jpg"
-            },
-            {
-              "id": "cmr7fpso52wp1rx06isjly42h",
-              "name": "Aimar Oroz",
-              "number": "10",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/131674_a-oroz.jpg"
-            },
-            {
-              "id": "cmr7m5ajy5g1frx06hjl8anba",
-              "name": "Ante Budimir",
-              "number": "17",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/50301_a-budimir.jpg"
-            },
-            {
-              "id": "cmr7m5ako5g1vrx064a7rks74",
-              "name": "Raúl Moro",
-              "number": "18",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/117270_r-moro.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -9619,7 +8796,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.298Z",
+      "fetchedAt": "2027-01-02T17:43:24.427Z",
       "teams": [
         {
           "teamName": "Levante UD",
@@ -9801,36 +8978,7 @@
               "photo": "https://media.goal-api.com/badges/players/91979_h-duro.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7m584i5ezvrx06k2muwzld",
-              "name": "Iker Cordoba",
-              "number": "36",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/258292_i-cordoba.jpg"
-            },
-            {
-              "id": "cmr7m5be25ghhrx06xlpm97eu",
-              "name": "Luis Rioja",
-              "number": "11",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/39699_l-rioja.jpg"
-            },
-            {
-              "id": "cmr7be5zm0rjmrx0696xnmgdl",
-              "name": "Aliou Dieng",
-              "number": "15",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/65752_a-dieng.jpg"
-            },
-            {
-              "id": "cmr7m5bce5ggnrx06a7iopb5n",
-              "name": "Filip Ugrinić",
-              "number": "23",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/76322_f-ugrinic.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -9846,7 +8994,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.300Z",
+      "fetchedAt": "2027-01-02T17:43:24.428Z",
       "teams": [
         {
           "teamName": "Real Racing Club de Santander",
@@ -10028,71 +9176,7 @@
               "photo": "https://media.goal-api.com/badges/players/110878_c-saydee.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7bea9o0t6irx06aw4sfmst",
-              "name": "Arthur Okonkwo",
-              "number": "13",
-              "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/74162_a-okonkwo.jpg"
-            },
-            {
-              "id": "cmr7huwir3tf3rx06s6jd1pum",
-              "name": "Kayne Ramsay",
-              "number": "2",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/74204_k-ramsay.jpg"
-            },
-            {
-              "id": "cmr7bf4dl13vvrx06uv47lp9v",
-              "name": "Tyler Bindon",
-              "number": "44",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/249965_t-bindon.jpg"
-            },
-            {
-              "id": "cmrhh4xe4496ulb07o8frkzs8",
-              "name": "Billy Koumetio",
-              "number": "12",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/128429_b-koumetio.jpg"
-            },
-            {
-              "id": "cmtyvhlby2vjwpf072a1mh469",
-              "name": "Josh Edwards",
-              "number": "3",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/87876_j-edwards.jpg"
-            },
-            {
-              "id": "cmr7huwiv3tf5rx06q1x429l9",
-              "name": "Joe Rankin-Costello",
-              "number": "26",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/72558_j-rankin-costello.jpg"
-            },
-            {
-              "id": "cmr7huwa93tdrrx06wfxko86r",
-              "name": "Conor Coventry",
-              "number": "6",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/72827_c-coventry.jpg"
-            },
-            {
-              "id": "cmr7huw9k3tdnrx06hid2g31a",
-              "name": "Sonny Carey",
-              "number": "14",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/71880_s-carey.jpg"
-            },
-            {
-              "id": "cmtyvhoep3njtpf0706fomqhs",
-              "name": "Tyreece Campbell",
-              "number": "7",
-              "pos": null,
-              "photo": null
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -10108,7 +9192,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.300Z",
+      "fetchedAt": "2027-01-02T17:43:24.428Z",
       "teams": [
         {
           "teamName": "Málaga CF",
@@ -10198,71 +9282,7 @@
               "photo": "https://media.goal-api.com/badges/players/60712_e-jauregi.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7m56mn5ekzrx06u31ll3i5",
-              "name": "Alfonso Herrero",
-              "number": "1",
-              "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/10055_a-herrero.jpg"
-            },
-            {
-              "id": "cmr7m56u15em3rx06xivc18j2",
-              "name": "Carlos Puga",
-              "number": "3",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/101970_c-puga.jpg"
-            },
-            {
-              "id": "cmr7m56u55em5rx06cgx8dnke",
-              "name": "Diego Murillo",
-              "number": "16",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/181482_d-murillo.jpg"
-            },
-            {
-              "id": "cmr7m56v05emerx06a90idx58",
-              "name": "Ángel Recio",
-              "number": "15",
-              "pos": "D",
-              "photo": null
-            },
-            {
-              "id": "cmr7m56pd5eldrx06zxi7bizg",
-              "name": "David Larrubia",
-              "number": "10",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/123231_d-larrubia.jpg"
-            },
-            {
-              "id": "cmr7m5alx5g2frx06xepllsgs",
-              "name": "Pablo Martínez",
-              "number": "18",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/95742_p-martinez-andres.jpg"
-            },
-            {
-              "id": "cmr7m56rk5elnrx068mbctjsj",
-              "name": "Joaquín Muñoz",
-              "number": "11",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/74477_j-munoz.jpg"
-            },
-            {
-              "id": "cmr7m56td5elzrx06i6z1upp3",
-              "name": "Chupete",
-              "number": "9",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/237078_chupe.jpg"
-            },
-            {
-              "id": "cmr7fqnfs37u6rx06mia7y0bp",
-              "name": "Adrián Niño",
-              "number": "21",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/247075_a-nino.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         },
@@ -10354,15 +9374,7 @@
               "photo": "https://media.goal-api.com/badges/players/91745_g-valera.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7m59sz5forrx0639j8pubr",
-              "name": "Gonzalo Villar",
-              "number": "12",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/54501_g-villar.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -10378,7 +9390,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T11:25:19.563Z",
+      "fetchedAt": "2027-01-02T17:43:24.429Z",
       "teams": [
         {
           "teamName": "Real Betis Balompié",
@@ -10468,57 +9480,7 @@
               "photo": "https://media.goal-api.com/badges/players/57091_c-hernandez.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7m59m55fl3rx066lmgb7sq",
-              "name": "Manu González",
-              "number": "31",
-              "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/284312_m-gonzalez.jpg"
-            },
-            {
-              "id": "cmr7m59nh5fltrx06ke2vnzb2",
-              "name": "Diego Llorente",
-              "number": "3",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/29401_d-llorente.jpg"
-            },
-            {
-              "id": "cmr7fp4ag2o2frx060mhxl9s0",
-              "name": "Fran García",
-              "number": "11",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/67852_f-garcia.jpg"
-            },
-            {
-              "id": "cmr7ber0f0z0jrx066vnvyoj6",
-              "name": "Facundo Bernal",
-              "number": "6",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/154497_f-bernal.jpg"
-            },
-            {
-              "id": "cmr7bed4v0uhcrx064tne8wlv",
-              "name": "Álvaro Fidalgo",
-              "number": "15",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/51299_a-fidalgo.jpg"
-            },
-            {
-              "id": "cmr7m59q25fn9rx06srwv3w1r",
-              "name": "José Morante",
-              "number": "27",
-              "pos": "F",
-              "photo": null
-            },
-            {
-              "id": "cmr7qey3375d5rx06qifmapjl",
-              "name": "Troy Parrott",
-              "number": "19",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/91271_t-parrott.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         },
@@ -10610,71 +9572,7 @@
               "photo": "https://media.goal-api.com/badges/players/48282_l-boye.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmtyvhu9x4t2vpf07my2s6tdm",
-              "name": "K. Z. Brima",
-              "number": "15",
-              "pos": "F",
-              "photo": null
-            },
-            {
-              "id": "cmr7m5sgx5mpnrx06mosbepyn",
-              "name": "A. Gomez",
-              "number": "11",
-              "pos": "M",
-              "photo": null
-            },
-            {
-              "id": "cmtyvhjho2bsppf07sc1ar3io",
-              "name": "N. Lopez",
-              "number": "6",
-              "pos": "M",
-              "photo": null
-            },
-            {
-              "id": "cmr7fpha62sn0rx063o586zbq",
-              "name": "Kim Shin-Ji",
-              "number": "12",
-              "pos": "M",
-              "photo": null
-            },
-            {
-              "id": "cmtyvhlhl2xdopf079om6odnd",
-              "name": "A. Guallar",
-              "number": "20",
-              "pos": "F",
-              "photo": null
-            },
-            {
-              "id": "cmtyvhis424drpf07ea357hnk",
-              "name": "L. Parera",
-              "number": "2",
-              "pos": "D",
-              "photo": null
-            },
-            {
-              "id": "cmtyvhru54esdpf073eirhbpd",
-              "name": "I. Altamira",
-              "number": "5",
-              "pos": "D",
-              "photo": null
-            },
-            {
-              "id": "cmtyvhpen3uvgpf073drnckaf",
-              "name": "C. Sobron",
-              "number": "7",
-              "pos": "F",
-              "photo": null
-            },
-            {
-              "id": "cmtyvhr8649rdpf07g8moavqt",
-              "name": "M. Izal",
-              "number": "24",
-              "pos": "D",
-              "photo": null
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -10690,7 +9588,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.300Z",
+      "fetchedAt": "2027-01-02T17:43:24.429Z",
       "teams": [
         {
           "teamName": "RC Celta de Vigo",
@@ -10780,36 +9678,7 @@
               "photo": "https://media.goal-api.com/badges/players/146095_h-alvarez.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7m5bhg5gjfrx06xdqnda5b",
-              "name": "Sergio Carreira",
-              "number": "5",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/91527_s-carreira.jpg"
-            },
-            {
-              "id": "cmr7dj4ny1gokrx06nvctpyt5",
-              "name": "Ilaix Moriba",
-              "number": "6",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/132459_i-moriba.jpg"
-            },
-            {
-              "id": "cmr7m5bfe5gibrx06mkjxajbg",
-              "name": "Borja Iglesias",
-              "number": "7",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/37625_b-iglesias.jpg"
-            },
-            {
-              "id": "cmr7fqmjm37dyrx069jgvhqei",
-              "name": "Williot Swedberg",
-              "number": "19",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/101374_w-swedberg.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         },
@@ -10901,71 +9770,7 @@
               "photo": "https://media.goal-api.com/badges/players/397089_bil-nsongo.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7m57nv5ernrx06zqtwzwrh",
-              "name": "Álvaro Ferllo",
-              "number": "25",
-              "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/73203_a-fernandez.jpg"
-            },
-            {
-              "id": "cmr7m57qo5esnrx06hs993cxg",
-              "name": "Ximo Navarro",
-              "number": "23",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/7354_x-navarro.jpg"
-            },
-            {
-              "id": "cmr7m57oo5erzrx0611xbjcj2",
-              "name": "Arnau Comas",
-              "number": "3",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/88940_a-comas.jpg"
-            },
-            {
-              "id": "cmr7beduv0un4rx0609vhkb6t",
-              "name": "José María Giménez",
-              "number": "20",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/29755_j-gimenez.jpg"
-            },
-            {
-              "id": "cmr7m6fgf5tzerx06acr9rwpx",
-              "name": "Angeliño",
-              "number": "17",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/40559_angelino.jpg"
-            },
-            {
-              "id": "cmr7fpybc2yntrx06vyj42aqk",
-              "name": "Adama Traoré",
-              "number": "24",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/29105_a-traore.jpg"
-            },
-            {
-              "id": "cmr7m57on5erxrx06qmva0ibk",
-              "name": "Riki Rodríguez",
-              "number": "14",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/128776_r-rodriguez.jpg"
-            },
-            {
-              "id": "cmr7m57qz5estrx06pboqzz0i",
-              "name": "Yeremay Hernández",
-              "number": "10",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/104212_y-hernandez.jpg"
-            },
-            {
-              "id": "cmr7m57qh5esjrx06lrf4f1wv",
-              "name": "Luismi Cruz",
-              "number": "19",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/133297_c-lusimi.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -10981,7 +9786,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.299Z",
+      "fetchedAt": "2027-01-02T17:43:24.427Z",
       "teams": [
         {
           "teamName": "RCD Espanyol de Barcelona",
@@ -11071,50 +9876,7 @@
               "photo": "https://media.goal-api.com/badges/players/76163_a-gordon.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmrhlgsqm5xjllb07b9196370",
-              "name": "Brian Fariñas",
-              "number": "4",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/396719_brian-farinas.jpg"
-            },
-            {
-              "id": "cmr7m5atp5g6frx063ccc86rn",
-              "name": "Alejandro Balde",
-              "number": "3",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/100274_a-balde.jpg"
-            },
-            {
-              "id": "cmr7fqngo37uorx0671bq7846",
-              "name": "Marc Bernal",
-              "number": "22",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/255180_m-bernal.jpg"
-            },
-            {
-              "id": "cmr7m5asz5g67rx06noh5gcb9",
-              "name": "Gavi",
-              "number": "6",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/100275_gavi.jpg"
-            },
-            {
-              "id": "cmr7foq1q2kubrx069n64vd5v",
-              "name": "Gabriel Jesus",
-              "number": "9",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/50186_j-gabriel.jpg"
-            },
-            {
-              "id": "cmr7bf4tc13ybrx06vwh9w8it",
-              "name": "João Cancelo",
-              "number": "2",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/10435_j-cancelo.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         },
@@ -11206,71 +9968,7 @@
               "photo": "https://media.goal-api.com/badges/players/76163_a-gordon.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7bewgr10ljrx0644ppqjek",
-              "name": "Catalina Coll",
-              "number": "13",
-              "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/244485_c-coll.jpg"
-            },
-            {
-              "id": "cmr7bewia10m3rx06zkvkq0p2",
-              "name": "Aïcha Cámara",
-              "number": "23",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/333987_a-camara.jpg"
-            },
-            {
-              "id": "cmr7bewkj10n1rx066evtsh14",
-              "name": "Irene Paredes",
-              "number": "2",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/244490_i-paredes.jpg"
-            },
-            {
-              "id": "cmr7fqsaz398urx06trb4yjvz",
-              "name": "Renee van Asten",
-              "number": "3",
-              "pos": "D",
-              "photo": null
-            },
-            {
-              "id": "cmr7bewj210mhrx06rsmdnihh",
-              "name": "Esmee Brugts",
-              "number": "22",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/245213_e-brugts.jpg"
-            },
-            {
-              "id": "cmr7bewkc10mxrx06zqsj9o5k",
-              "name": "Aitana Bonmatí",
-              "number": "14",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/231398_a-bonmati.jpg"
-            },
-            {
-              "id": "cmr7bewhc10llrx06aow3nqcw",
-              "name": "Patricia Guijarro",
-              "number": "12",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/231397_p-guijarro.jpg"
-            },
-            {
-              "id": "cmr7bewit10mdrx06xnqy64yf",
-              "name": "Clara Serrajordi Díaz",
-              "number": "16",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/343819_c-serrajordi.jpg"
-            },
-            {
-              "id": "cmr7bewhj10lprx06s0nshhwh",
-              "name": "Caroline Graham Hansen",
-              "number": "10",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/231399_c-graham.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -11286,7 +9984,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.299Z",
+      "fetchedAt": "2027-01-02T17:43:24.428Z",
       "teams": [
         {
           "teamName": "Villarreal CF",
@@ -11395,71 +10093,7 @@
               "photo": null
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7m5apa5g45rx06xmbxv4h8",
-              "name": "Luiz Júnior",
-              "number": "1",
-              "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/105342_j-luiz.jpg"
-            },
-            {
-              "id": "cmr7bef7f0v4orx06auoa6hi3",
-              "name": "Alexander Freeman",
-              "number": "3",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/165560_a-freeman.jpg"
-            },
-            {
-              "id": "cmr7m5aq65g4prx06mcyarhv7",
-              "name": "Juan Foyth",
-              "number": "8",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/73230_j-foyth.jpg"
-            },
-            {
-              "id": "cmr7m5arx5g5jrx06j6tz5wxd",
-              "name": "Pau Navarro",
-              "number": "6",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/253440_p-navarro.jpg"
-            },
-            {
-              "id": "cmr7m5ap65g43rx06i8oa1uh6",
-              "name": "Sergi Cardona",
-              "number": "23",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/124745_s-cardona.jpg"
-            },
-            {
-              "id": "cmr7m59xb5fqrrx06koy928gw",
-              "name": "Ilias Akhomach",
-              "number": "11",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/132475_i-akhomach.jpg"
-            },
-            {
-              "id": "cmr7be5ua0rgsrx06ij5z1t3b",
-              "name": "Pape Gueye",
-              "number": "18",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/73777_p-gueye.jpg"
-            },
-            {
-              "id": "cmr7m5apu5g4jrx06klz7lgnk",
-              "name": "Carlos Maciá",
-              "number": "16",
-              "pos": "M",
-              "photo": null
-            },
-            {
-              "id": "cmr7m5ar75g53rx061891i9u0",
-              "name": "Gerard Moreno",
-              "number": "7",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/13887_g-moreno.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         },
@@ -11551,71 +10185,7 @@
               "photo": "https://media.goal-api.com/badges/players/139224_r-ure.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7hthtz3dl2rx06z1e8ymri",
-              "name": "Odysseas Vlachodimos",
-              "number": "1",
-              "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/9955_o-vlachodimos.jpg"
-            },
-            {
-              "id": "cmr7m5aee5fyjrx06cf651hqt",
-              "name": "Juan Iglesias",
-              "number": "2",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/61038_a-iglesias-sanchez-juan.jpg"
-            },
-            {
-              "id": "cmr7hthwl3dlmrx06v9f6q24z",
-              "name": "Andrés Castrin",
-              "number": "5",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/182188_castrin.jpg"
-            },
-            {
-              "id": "cmr7hthwi3dlkrx06enshpr5v",
-              "name": "Kike Salas",
-              "number": "4",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/133307_k-salas.jpg"
-            },
-            {
-              "id": "cmr7bedqz0umcrx06nxi82k1f",
-              "name": "Gabriel Suazo",
-              "number": "17",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/45765_g-suazo.jpg"
-            },
-            {
-              "id": "cmr7uph288x41rx067qnx97vc",
-              "name": "Giorgi Kochorashvili",
-              "number": "8",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/60698_g-kochorashvili.jpg"
-            },
-            {
-              "id": "cmr7hthx23dlwrx06jeqhfd3p",
-              "name": "Lucien Agoumé",
-              "number": "6",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/115208_l-agoume.jpg"
-            },
-            {
-              "id": "cmr7hthu63dl4rx06ev6lz830",
-              "name": "Rubén Vargas",
-              "number": "11",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/83859_r-vargas.jpg"
-            },
-            {
-              "id": "cmr7fp3lf2npxrx06ntdpw0mw",
-              "name": "Youssouf Fofana",
-              "number": "24",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/87317_y-fofana.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -11631,7 +10201,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T09:26:44.865Z",
+      "fetchedAt": "2027-01-02T17:43:24.426Z",
       "teams": [
         {
           "teamName": "Rayo Vallecano de Madrid",
@@ -11658,166 +10228,146 @@
           },
           "startXI": [
             {
-              "id": "cmr7fp3p32nrvrx06hjcb4cr9",
-              "name": "Jan Oblak",
-              "number": "13",
+              "id": "cmr7bed6w0uhkrx06l5vc1a81",
+              "name": "Juan Musso",
+              "number": "1",
               "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/124730_j-oblak.jpg",
-              "starts": 4
-            },
-            {
-              "id": "cmr7fp3r32nstrx068aciif21",
-              "name": "Robin Le Normand",
-              "number": "24",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/41019_r-le-normand.jpg",
-              "starts": 4
-            },
-            {
-              "id": "cmr7fp3sw2ntrrx06ec84vpj3",
-              "name": "Marcos Llorente",
-              "number": "14",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/40624_m-llorente.jpg",
-              "starts": 4
+              "photo": "https://media.goal-api.com/badges/players/29319_j-musso.jpg"
             },
             {
               "id": "cmr7fp3tk2nu3rx066nejoih7",
               "name": "Marc Pubill",
               "number": "18",
               "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/134746_m-pubill.jpg",
-              "starts": 3
-            },
-            {
-              "id": "cmr79jdfr0560rx06iqkb9a7k",
-              "name": "Alejandro Grimaldo",
-              "number": "22",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/19020_a-grimaldo.jpg",
-              "starts": 3
-            },
-            {
-              "id": "cmr7be24b0qg7rx06q4kf112q",
-              "name": "Kang-in Lee",
-              "number": "7",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/93320_k-lee.jpg",
-              "starts": 4
-            },
-            {
-              "id": "cmr7fp3pz2ns5rx06eg3qw2xl",
-              "name": "Koke",
-              "number": "6",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/8471_koke.jpg",
-              "starts": 3
-            },
-            {
-              "id": "cmr7fp3pr2ns1rx06pbwdn9mv",
-              "name": "Johnny Cardoso",
-              "number": "5",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/126665_j-cardoso.jpg",
-              "starts": 3
-            },
-            {
-              "id": "cmr7fp3p72nrxrx06qhg7vfmz",
-              "name": "Pablo Barrios",
-              "number": "8",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/166646_p-barrios.jpg",
-              "starts": 3
-            },
-            {
-              "id": "cmr7bedah0ui8rx06f7qr8eta",
-              "name": "Giuliano Simeone",
-              "number": "20",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/124725_g-simeone.jpg",
-              "starts": 4
-            },
-            {
-              "id": "cmr7fp3rh2nt3rx06uvjcw4u6",
-              "name": "Alex Baena",
-              "number": "10",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/91741_a-baena.jpg",
-              "starts": 4
-            }
-          ],
-          "substitutes": [
-            {
-              "id": "cmr7bedbl0uigrx06n1xn76sw",
-              "name": "Julián Alvarez",
-              "number": "19",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/99605_j-alvarez.jpg",
-              "starts": 3
-            },
-            {
-              "id": "cmr7fp3qx2nsprx06100493ic",
-              "name": "Dávid Hancko",
-              "number": "17",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/53821_d-hancko.jpg",
-              "starts": 3
-            },
-            {
-              "id": "cmr7fp3t22nttrx06ywib9jiy",
-              "name": "Dani Martinez",
-              "number": "30",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/251847_dani-martinez.jpg",
-              "starts": 2
-            },
-            {
-              "id": "cmr7bee830urmrx06t83qfdj2",
-              "name": "Jonathan David",
-              "number": "15",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/81831_j-david.jpg",
-              "starts": 2
-            },
-            {
-              "id": "cmr7bed6w0uhkrx06l5vc1a81",
-              "name": "Juan Musso",
-              "number": "1",
-              "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/29319_j-musso.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/134746_m-pubill.jpg"
             },
             {
               "id": "cmr7bedbb0uidrx06qnqdo93c",
               "name": "Cristian Romero",
               "number": "21",
               "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/66244_g-romero-cristian.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/66244_g-romero-cristian.jpg"
+            },
+            {
+              "id": "cmr7fp3r32nstrx068aciif21",
+              "name": "Robin Le Normand",
+              "number": "24",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/41019_r-le-normand.jpg"
+            },
+            {
+              "id": "cmr7fp3t22nttrx06ywib9jiy",
+              "name": "Dani Martinez",
+              "number": "30",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/251847_dani-martinez.jpg"
+            },
+            {
+              "id": "cmr7be24b0qg7rx06q4kf112q",
+              "name": "Kang-in Lee",
+              "number": "7",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/93320_k-lee.jpg"
             },
             {
               "id": "cmr7fp3qm2nsjrx06ljoy9ilp",
               "name": "Rodrigo Mendoza",
               "number": "4",
               "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/206717_r-mendoza.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/206717_r-mendoza.jpg"
             },
             {
               "id": "cmr7uph6v8x5vrx06iuy81wnk",
               "name": "Morten Hjulmand",
               "number": "23",
               "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/74440_m-hjulmand.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/74440_m-hjulmand.jpg"
             },
             {
               "id": "cmr7m63hp5q01rx06x91z4cng",
               "name": "Arnau Ortiz",
               "number": "16",
               "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/142678_a-ortiz.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/142678_a-ortiz.jpg"
+            },
+            {
+              "id": "cmr7bedah0ui8rx06f7qr8eta",
+              "name": "Giuliano Simeone",
+              "number": "20",
+              "pos": "F",
+              "photo": "https://media.goal-api.com/badges/players/124725_g-simeone.jpg"
+            },
+            {
+              "id": "cmr7bee830urmrx06t83qfdj2",
+              "name": "Jonathan David",
+              "number": "15",
+              "pos": "F",
+              "photo": "https://media.goal-api.com/badges/players/81831_j-david.jpg"
+            }
+          ],
+          "substitutes": [
+            {
+              "id": "cmr7fp3p32nrvrx06hjcb4cr9",
+              "name": "Jan Oblak",
+              "number": "13",
+              "pos": "G",
+              "photo": "https://media.goal-api.com/badges/players/124730_j-oblak.jpg"
+            },
+            {
+              "id": "cmr7fp3sw2ntrrx06ec84vpj3",
+              "name": "Marcos Llorente",
+              "number": "14",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/40624_m-llorente.jpg"
+            },
+            {
+              "id": "cmr7fp3rh2nt3rx06uvjcw4u6",
+              "name": "Alex Baena",
+              "number": "10",
+              "pos": "F",
+              "photo": "https://media.goal-api.com/badges/players/91741_a-baena.jpg"
+            },
+            {
+              "id": "cmr79jdfr0560rx06iqkb9a7k",
+              "name": "Alejandro Grimaldo",
+              "number": "22",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/19020_a-grimaldo.jpg"
+            },
+            {
+              "id": "cmr7fp3pz2ns5rx06eg3qw2xl",
+              "name": "Koke",
+              "number": "6",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/8471_koke.jpg"
+            },
+            {
+              "id": "cmr7fp3pr2ns1rx06pbwdn9mv",
+              "name": "Johnny Cardoso",
+              "number": "5",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/126665_j-cardoso.jpg"
+            },
+            {
+              "id": "cmr7fp3p72nrxrx06qhg7vfmz",
+              "name": "Pablo Barrios",
+              "number": "8",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/166646_p-barrios.jpg"
+            },
+            {
+              "id": "cmr7bedbl0uigrx06n1xn76sw",
+              "name": "Julián Alvarez",
+              "number": "19",
+              "pos": "F",
+              "photo": "https://media.goal-api.com/badges/players/99605_j-alvarez.jpg"
+            },
+            {
+              "id": "cmr7fp3qx2nsprx06100493ic",
+              "name": "Dávid Hancko",
+              "number": "17",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/53821_d-hancko.jpg"
             }
           ],
           "predicted": true,
@@ -11835,7 +10385,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T11:25:19.563Z",
+      "fetchedAt": "2027-01-02T17:43:24.429Z",
       "teams": [
         {
           "teamName": "GD Estoril Praia",
@@ -11925,15 +10475,7 @@
               "photo": "https://media.goal-api.com/badges/players/94636_y-begraoui.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7upgbc8wsjrx06gg0tl9o6",
-              "name": "Ferro",
-              "number": "4",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/41651_ferro.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         },
@@ -12025,15 +10567,7 @@
               "photo": "https://media.goal-api.com/badges/players/137749_a-butzke.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmsval818a9uzpg07ko6mclrt",
-              "name": "Tomás Tavares",
-              "number": "15",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/96434_t-tavares.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -12049,7 +10583,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.301Z",
+      "fetchedAt": "2027-01-02T17:43:24.429Z",
       "teams": [
         {
           "teamName": "Vitória SC",
@@ -12139,71 +10673,7 @@
               "photo": "https://media.goal-api.com/badges/players/123007_a-ndoye.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmtyvhk8n2j99pf07brhpnn8z",
-              "name": "T. Sornpao",
-              "number": "1",
-              "pos": null,
-              "photo": null
-            },
-            {
-              "id": "cmtyvhuiy4vm7pf07xq1d5psu",
-              "name": "Gabi Zidoi",
-              "number": "3",
-              "pos": null,
-              "photo": null
-            },
-            {
-              "id": "cmtyvhn953evtpf07d9xvzmbq",
-              "name": "Betinha",
-              "number": "10",
-              "pos": null,
-              "photo": null
-            },
-            {
-              "id": "cmtyvhj3e27iopf07tb1irylm",
-              "name": "M. Silva",
-              "number": "11",
-              "pos": null,
-              "photo": null
-            },
-            {
-              "id": "cmtyvhhjo1tj4pf07yr9obabn",
-              "name": "M. Gravante",
-              "number": "13",
-              "pos": null,
-              "photo": null
-            },
-            {
-              "id": "cmtyvhf2914rypf07a9ho9u2k",
-              "name": "J. Turrentine",
-              "number": "15",
-              "pos": null,
-              "photo": null
-            },
-            {
-              "id": "cmtzsey53wglhn607zwejmhno",
-              "name": "S. Wiehe",
-              "number": "17",
-              "pos": null,
-              "photo": null
-            },
-            {
-              "id": "cmtyvhhzq1xglpf072udoxq8i",
-              "name": "M. Baleia",
-              "number": "19",
-              "pos": null,
-              "photo": null
-            },
-            {
-              "id": "cmtyvht7m4l21pf07syesc2ms",
-              "name": "M. Mariano",
-              "number": "20",
-              "pos": null,
-              "photo": null
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         },
@@ -12311,7 +10781,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.300Z",
+      "fetchedAt": "2027-01-02T17:43:24.428Z",
       "teams": [
         {
           "teamName": "Moreirense FC",
@@ -12493,15 +10963,7 @@
               "photo": "https://media.goal-api.com/badges/players/66300_c-andre.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7upel98wflrx06lu0wwe6x",
-              "name": "Luís Silva",
-              "number": "7",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/17482_l-silva.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -12517,7 +10979,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T10:46:49.299Z",
+      "fetchedAt": "2027-01-02T17:43:24.428Z",
       "teams": [
         {
           "teamName": "Sporting Clube de Portugal",
@@ -12621,29 +11083,7 @@
               "photo": "https://media.goal-api.com/badges/players/191859_fernando.jpg"
             }
           ],
-          "substitutes": [
-            {
-              "id": "cmr7uphqz8xftrx06dsga6csr",
-              "name": "Tiago Duarte",
-              "number": "80",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/323146_t-duarte.jpg"
-            },
-            {
-              "id": "cmr7uphrv8xgbrx06468g4pml",
-              "name": "Henrique Silva",
-              "number": "3",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/323144_h-silva.jpg"
-            },
-            {
-              "id": "cmr7uphr78xfxrx06htjjoqg5",
-              "name": "Gonçalo Paciência",
-              "number": "9",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/10441_g-paciencia.jpg"
-            }
-          ],
+          "substitutes": [],
           "predicted": true,
           "available": true
         }
@@ -12659,7 +11099,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T09:26:47.623Z",
+      "fetchedAt": "2027-01-02T17:43:24.426Z",
       "teams": [
         {
           "teamName": "Al Diriyah",
@@ -12676,88 +11116,77 @@
               "name": "Nikola Vasilj",
               "number": "22",
               "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/35956_n-vasilj.jpg",
-              "starts": 2
+              "photo": "https://media.goal-api.com/badges/players/35956_n-vasilj.jpg"
             },
             {
               "id": "cmr7be5jz0rberx06bm08ozfx",
               "name": "Chancel Mbemba",
               "number": "99",
               "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/16308_c-mbemba.jpg",
-              "starts": 2
-            },
-            {
-              "id": "cmr7bfrgt1caarx06zjvam9kk",
-              "name": "Khalid Al-Asiri",
-              "number": "78",
-              "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/248635_k-al-asiri.jpg",
-              "starts": 2
-            },
-            {
-              "id": "cmr7be5u50rgorx06fud58xpl",
-              "name": "Idrissa Gana Gueye",
-              "number": "5",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/335982_i-gueye.jpg",
-              "starts": 2
-            },
-            {
-              "id": "cmtyvhpo13xdhpf073elf758y",
-              "name": "Sultan Farhan",
-              "number": "6",
-              "pos": null,
-              "photo": null,
-              "starts": 2
-            },
-            {
-              "id": "cmr7bg0yl1fu9rx061a9p9elv",
-              "name": "Clayton Diandy",
-              "number": "17",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/408039_c-diandy.jpg",
-              "starts": 2
-            },
-            {
-              "id": "cmr7bea4t0t3yrx06xdukl4v3",
-              "name": "Darwin Núñez",
-              "number": "29",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/91499_d-nunez.jpg",
-              "starts": 2
-            },
-            {
-              "id": "cmr7be89o0s5krx06d88u68sa",
-              "name": "Enzo Millot",
-              "number": "20",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/131921_e-millot.jpg",
-              "starts": 2
+              "photo": "https://media.goal-api.com/badges/players/16308_c-mbemba.jpg"
             },
             {
               "id": "cmr7wtoxz9gmbrx06ub7t8qin",
               "name": "Qasim Lajami",
               "number": "87",
               "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/57862_q-lajami.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/57862_q-lajami.jpg"
+            },
+            {
+              "id": "cmr7bfrgt1caarx06zjvam9kk",
+              "name": "Khalid Al-Asiri",
+              "number": "78",
+              "pos": "D",
+              "photo": "https://media.goal-api.com/badges/players/248635_k-al-asiri.jpg"
             },
             {
               "id": "cmtyvhhhl1t2dpf076kxfxx4i",
               "name": "Abdulaziz Al-Faraj",
               "number": "2",
               "pos": null,
-              "photo": null,
-              "starts": 1
+              "photo": null
+            },
+            {
+              "id": "cmr7be5u50rgorx06fud58xpl",
+              "name": "Idrissa Gana Gueye",
+              "number": "5",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/335982_i-gueye.jpg"
+            },
+            {
+              "id": "cmtyvhpo13xdhpf073elf758y",
+              "name": "Sultan Farhan",
+              "number": "6",
+              "pos": null,
+              "photo": null
             },
             {
               "id": "cmr7be5i00ragrx061s75vtbe",
               "name": "Adil Boulbina",
               "number": "10",
               "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/178997_a-boulbina.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/178997_a-boulbina.jpg"
+            },
+            {
+              "id": "cmr7bg0yl1fu9rx061a9p9elv",
+              "name": "Clayton Diandy",
+              "number": "17",
+              "pos": "F",
+              "photo": "https://media.goal-api.com/badges/players/408039_c-diandy.jpg"
+            },
+            {
+              "id": "cmr7bea4t0t3yrx06xdukl4v3",
+              "name": "Darwin Núñez",
+              "number": "29",
+              "pos": "F",
+              "photo": "https://media.goal-api.com/badges/players/91499_d-nunez.jpg"
+            },
+            {
+              "id": "cmr7be89o0s5krx06d88u68sa",
+              "name": "Enzo Millot",
+              "number": "20",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/131921_e-millot.jpg"
             }
           ],
           "substitutes": [
@@ -12766,24 +11195,21 @@
               "name": "Taher Wadi",
               "number": "12",
               "pos": null,
-              "photo": null,
-              "starts": 1
+              "photo": null
             },
             {
               "id": "cmr7m6ctu5tberx06cjnkgjyj",
               "name": "Berat Djimsiti",
               "number": "19",
               "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/15186_b-djimsiti.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/15186_b-djimsiti.jpg"
             },
             {
               "id": "cmtyvhgzz1nwvpf07174l4zh6",
               "name": "Óscar Rodríguez",
               "number": "14",
               "pos": null,
-              "photo": null,
-              "starts": 1
+              "photo": null
             }
           ],
           "predicted": true,
@@ -12804,88 +11230,77 @@
               "name": "Mory Diaw",
               "number": "1",
               "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/10035_m-diaw.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/10035_m-diaw.jpg"
             },
             {
               "id": "cmr7wtptu9gy5rx06yxcm72ce",
               "name": "Abdullah Al-Hawsawi",
               "number": "27",
               "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/221424_hawswi.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/221424_hawswi.jpg"
             },
             {
               "id": "cmr7dj7bx1hojrx06evjg1v67",
               "name": "Mohammed Al Shwirekh",
               "number": "2",
               "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/250106_m-al-shwirekh.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/250106_m-al-shwirekh.jpg"
             },
             {
               "id": "cmr7dj7av1ho3rx06racvyjst",
               "name": "Ali Al-Bulaihi",
               "number": "55",
               "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/60694_a-al-bulayhi.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/60694_a-al-bulayhi.jpg"
             },
             {
               "id": "cmr7wtr5b9hfvrx06321kqghc",
               "name": "Dhari Sayyar Al-Anazi",
               "number": "21",
               "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/182589_d-al-anazi.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/182589_d-al-anazi.jpg"
             },
             {
               "id": "cmr7djail1ir0rx061w4ywb6i",
               "name": "Thomas Partey",
               "number": "18",
               "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/26852_t-partey.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/26852_t-partey.jpg"
             },
             {
               "id": "cmr7dj7aq1ho1rx06nhib64tp",
               "name": "Josh Brownhill",
               "number": "8",
               "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/41615_j-brownhill.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/41615_j-brownhill.jpg"
             },
             {
               "id": "cmtyvhk8w2jeupf07d0qo3rof",
               "name": "Daniel Podence",
               "number": "11",
               "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/33086_d-podence.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/33086_d-podence.jpg"
             },
             {
               "id": "cmr7dj7ex1hq7rx06y3gz68if",
               "name": "Yacine Adli",
               "number": "29",
               "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/74482_y-adli.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/74482_y-adli.jpg"
             },
             {
               "id": "cmr7dj7d51hpbrx06185pli75",
               "name": "Yannick Carrasco",
               "number": "10",
               "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/9864_y-carrasco.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/9864_y-carrasco.jpg"
             },
             {
               "id": "cmr7wtoyr9gmtrx0665w9l610",
               "name": "Roger Martínez",
               "number": "9",
               "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/37475_b-martinez-tobinson-roger.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/37475_b-martinez-tobinson-roger.jpg"
             }
           ],
           "substitutes": [],
@@ -12904,7 +11319,7 @@
       "status": "",
       "confirmed": false,
       "predicted": true,
-      "fetchedAt": "2027-01-02T09:26:45.727Z",
+      "fetchedAt": "2027-01-02T17:43:24.426Z",
       "teams": [
         {
           "teamName": "Al-Faisaly",
@@ -12935,88 +11350,77 @@
               "name": "Milan Borjan",
               "number": "82",
               "pos": "G",
-              "photo": "https://media.goal-api.com/badges/players/115933_m-borjan.jpg",
-              "starts": 2
+              "photo": "https://media.goal-api.com/badges/players/115933_m-borjan.jpg"
             },
             {
               "id": "cmr7wtpui9gylrx06fwmi9sib",
               "name": "Awad Abdu Dahal",
               "number": "32",
               "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/337029_a-dahal.jpg",
-              "starts": 2
+              "photo": "https://media.goal-api.com/badges/players/337029_a-dahal.jpg"
             },
             {
               "id": "cmr7wtrqt9hs5rx06mgin5yam",
               "name": "Mohammed Al-Khaibari",
               "number": "67",
               "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/104871_m-al-khaibari.jpg",
-              "starts": 2
+              "photo": "https://media.goal-api.com/badges/players/104871_m-al-khaibari.jpg"
             },
             {
               "id": "cmr7wtopk9gihrx0660b9axgl",
               "name": "Hussain Qasim",
               "number": "23",
               "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/101489_h-qasim.jpg",
-              "starts": 2
-            },
-            {
-              "id": "cmri6ve3jec9elb07na7b73pl",
-              "name": "Kader Keïta",
-              "number": "6",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/82899_k-keita.jpg",
-              "starts": 2
-            },
-            {
-              "id": "cmr7wtrs89ht1rx0600bz0aji",
-              "name": "Teddy Okou",
-              "number": "10",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/61388_t-okou.jpg",
-              "starts": 2
-            },
-            {
-              "id": "cmrib5kucfk0qlb07d6yz387o",
-              "name": "Bernard Mensah",
-              "number": "43",
-              "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/39543_b-mensah.jpg",
-              "starts": 2
-            },
-            {
-              "id": "cmr7wtunf9iqcrx06nw6xu8pi",
-              "name": "Hussain Al-Shurafa",
-              "number": "19",
-              "pos": "M",
-              "photo": null,
-              "starts": 2
-            },
-            {
-              "id": "cmr7wtrrx9hsvrx0612w8ap64",
-              "name": "Leandro Antunes",
-              "number": "77",
-              "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/71704_m-curto-antunes-leandro.jpg",
-              "starts": 2
+              "photo": "https://media.goal-api.com/badges/players/101489_h-qasim.jpg"
             },
             {
               "id": "cmr7wtrrz9hsxrx06urubm6bi",
               "name": "Sulaiman Hahya Hazazi",
               "number": "12",
               "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/104876_s-hazazi.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/104876_s-hazazi.jpg"
+            },
+            {
+              "id": "cmri6ve3jec9elb07na7b73pl",
+              "name": "Kader Keïta",
+              "number": "6",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/82899_k-keita.jpg"
             },
             {
               "id": "cmr7wtrr29hsbrx06exswb2xx",
               "name": "Victor Lekhal",
               "number": "22",
               "pos": "M",
-              "photo": "https://media.goal-api.com/badges/players/26188_v-lekhal.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/26188_v-lekhal.jpg"
+            },
+            {
+              "id": "cmr7wtrs89ht1rx0600bz0aji",
+              "name": "Teddy Okou",
+              "number": "10",
+              "pos": "F",
+              "photo": "https://media.goal-api.com/badges/players/61388_t-okou.jpg"
+            },
+            {
+              "id": "cmrib5kucfk0qlb07d6yz387o",
+              "name": "Bernard Mensah",
+              "number": "43",
+              "pos": "M",
+              "photo": "https://media.goal-api.com/badges/players/39543_b-mensah.jpg"
+            },
+            {
+              "id": "cmr7wtunf9iqcrx06nw6xu8pi",
+              "name": "Hussain Al-Shurafa",
+              "number": "19",
+              "pos": "M",
+              "photo": null
+            },
+            {
+              "id": "cmr7wtrrx9hsvrx0612w8ap64",
+              "name": "Leandro Antunes",
+              "number": "77",
+              "pos": "F",
+              "photo": "https://media.goal-api.com/badges/players/71704_m-curto-antunes-leandro.jpg"
             }
           ],
           "substitutes": [
@@ -13025,62 +11429,18 @@
               "name": "Rodrigo Abascal",
               "number": "26",
               "pos": "D",
-              "photo": "https://media.goal-api.com/badges/players/49912_r-abascal-barros.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/49912_r-abascal-barros.jpg"
             },
             {
               "id": "cmr7be5xx0rikrx068z21nb9h",
               "name": "Mahmoud Trézéguet",
               "number": "7",
               "pos": "F",
-              "photo": "https://media.goal-api.com/badges/players/27376_trezeguet.jpg",
-              "starts": 1
+              "photo": "https://media.goal-api.com/badges/players/27376_trezeguet.jpg"
             }
           ],
           "predicted": true,
           "available": true
-        }
-      ],
-      "injuries": [],
-      "substitutions": []
-    },
-    "api-1603120": {
-      "apiId": 1603120,
-      "kickoff": "2026-12-31T17:00:00+00:00",
-      "home": "Al-Ittihad FC",
-      "away": "Al Taawon",
-      "status": "",
-      "confirmed": false,
-      "predicted": true,
-      "fetchedAt": "2026-12-30T17:46:36.602Z",
-      "teams": [
-        {
-          "teamId": null,
-          "teamName": "Al-Ittihad FC",
-          "teamLogo": null,
-          "formation": null,
-          "coach": {
-            "id": null,
-            "name": null,
-            "photo": null
-          },
-          "startXI": [],
-          "substitutes": [],
-          "predicted": true
-        },
-        {
-          "teamId": null,
-          "teamName": "Al Taawon",
-          "teamLogo": null,
-          "formation": null,
-          "coach": {
-            "id": null,
-            "name": null,
-            "photo": null
-          },
-          "startXI": [],
-          "substitutes": [],
-          "predicted": true
         }
       ],
       "injuries": [],
