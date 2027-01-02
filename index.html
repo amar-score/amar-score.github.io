@@ -3046,7 +3046,7 @@ function renderLineup(match){
   const pitchPlayer=p=>{
     const r=ratingFor(p),rv=r&&Number.isFinite(Number(r.rating))?Number(r.rating):null;
     const color=rv==null?"":rv>=7.5?"#22c55e":rv>=6.5?"#eab308":"#f97316";
-    return `<div class="lu-pitch-player"><span class="lu-pitch-number">${p.number!=null?escapeHTML(String(p.number)):"•"}</span><span class="lu-pitch-name">${escapeHTML((p.name||"").split(" ").slice(-1)[0])}</span>${rv==null?"":`<b class="lu-pitch-rating" style="color:${color}">${rv.toFixed(1)}</b>`}</div>`;
+    return `<div class="lu-pitch-player">${luAvatar(p.photo||p.playerImage,p.name,28)}<span class="lu-pitch-number">${p.number!=null?escapeHTML(String(p.number)):"•"}</span><span class="lu-pitch-name">${escapeHTML((p.name||"").split(" ").slice(-1)[0])}</span>${rv==null?"":`<b class="lu-pitch-rating" style="color:${color}">${rv.toFixed(1)}</b>`}</div>`;
   };
   const pitchRows=(t,reverse)=>{
     const list=(t.startXI||[]).slice(0,11);
@@ -3069,7 +3069,6 @@ function renderLineup(match){
     </div>
     ${teamHeading(homeTeam)}
   </div>`+
-  (!confirmed?lu.teams.slice(0,2).map(t=>t.startXI&&t.startXI.length?`<div class="lu-team"><div class="lu-team-head">${t.teamLogo?`<img src="${escapeHTML(t.teamLogo)}" alt="">`:""}<strong>${escapeHTML(t.teamName||"")}</strong><span class="lu-badge-pred">${en?"Possible XI":"Perkiraan XI"}</span></div>${renderPlayers(t.startXI)}</div>`:"").join(""):"")+
   (confirmed?lu.teams.slice(0,2).map(t=>t.substitutes&&t.substitutes.length?`<div class="lu-team"><div class="lu-team-head">${t.teamLogo?`<img src="${escapeHTML(t.teamLogo)}" alt="">`:""}<strong>${escapeHTML(t.teamName||"")}</strong></div><div class="lu-sec">${en?"Substitutes":"Pemain Cadangan"}</div>${renderPlayers(t.substitutes)}</div>`:"").join(""):"");
 
   let injHtml="";
